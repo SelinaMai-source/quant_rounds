@@ -77,16 +77,21 @@ def _robust_z(top: float, med: float, values: np.ndarray) -> float:
     return (top - med) / (mad + EPS)
 
 
-def build_geometry(predictions: pd.DataFrame | None = None) -> pd.DataFrame:
+def build_geometry(
+    predictions: pd.DataFrame | None = None,
+    *,
+    heads: pd.DataFrame | None = None,
+) -> pd.DataFrame:
     """每日几何 + rolling250 分位。index = signal_date。"""
-    if "geometry" in _CACHE and predictions is None:
+    use_cache = predictions is None and heads is None
+    if "geometry" in _CACHE and use_cache:
         return _CACHE["geometry"]
 
     fused = load_fused_alpha() if predictions is None else predictions.copy()
     fused["signal_date"] = pd.to_datetime(fused["signal_date"])
     fused["instrument_id"] = fused["instrument_id"].astype(str)
     fused["score"] = pd.to_numeric(fused["score"], errors="coerce")
-    heads = eligible_heads()
+    heads = eligible_heads() if heads is None else heads
     head_top = []
     for day, block in heads.groupby("signal_date", sort=True):
         five_ord = block.sort_values(["five_score", "instrument_id"], ascending=[False, True])
@@ -200,7 +205,7 @@ def build_geometry(predictions: pd.DataFrame | None = None) -> pd.DataFrame:
         cond.loc[idx] = rolling_percentile(geo.loc[idx, "top1_minus_median"], ROLLING_WINDOW)
     geo["top1_minus_median_p250_by_count"] = cond
 
-    if predictions is None:
+    if use_cache:
         _CACHE["geometry"] = geo
     return geo
 

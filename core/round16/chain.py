@@ -22,14 +22,47 @@ def _ymd_series(s: pd.Series) -> pd.Series:
 
 
 def run_chain(**_: Any) -> dict[str, Any]:
-    kline = load_all_kline()
-    basic = load_all_basic()
-    etf = load_etf()
+    kline, basic, etf = load_all_kline(), load_all_basic(), load_etf()
     if kline.empty or basic.empty:
         payload = {"status": "EMPTY", "n": 0, "reason": "NO_KLINE_OR_BASIC"}
         dump_json(CHAIN_JSON, payload)
         write_md(CHAIN_MD, "# Round16 · 02 合约链\n\nEMPTY。\n")
         return payload
+    out = build_chain(kline, basic, etf)
+    CHAIN_PARQUET.parent.mkdir(parents=True, exist_ok=True)
+    out.to_parquet(CHAIN_PARQUET, index=False)
+    payload = {
+        "status": "DONE",
+        "n": int(len(out)),
+        "n_valid": int(out["valid_quote"].sum()),
+        "n_days": int(out["trade_date"].nunique()),
+        "n_contracts": int(out["contract_code"].nunique()),
+        "n_underlyings": int(out["underlying_code"].nunique(dropna=True)),
+        "min": str(out["trade_date"].min().date()) if len(out) else None,
+        "max": str(out["trade_date"].max().date()) if len(out) else None,
+        "path": str(CHAIN_PARQUET),
+        "no_future_contract_join": True,
+        "bid_ask_present": False,
+        "quote_field": "last/mid_from_close",
+        "pit_tz": "Asia/Shanghai",
+    }
+    dump_json(CHAIN_JSON, payload)
+    write_md(
+        CHAIN_MD,
+        "\n".join([
+            "# Round 16 · 02 合约链重建",
+            "",
+            f"n=`{payload['n']}` valid=`{payload['n_valid']}` days=`{payload['n_days']}` contracts=`{payload['n_contracts']}`。",
+            f"区间 `{payload['min']}` → `{payload['max']}`。仅 start_trade≤D≤last_trade 且未到期。",
+            "日 K 无买卖报价，mid=close，质量见 03。不用未来合约属性构造过去曲面。",
+            f"path=`{CHAIN_PARQUET}`。",
+            "",
+        ]),
+    )
+    return payload
+
+
+def build_chain(kline: pd.DataFrame, basic: pd.DataFrame, etf: pd.DataFrame) -> pd.DataFrame:
     k = kline.copy()
     k["contract_code"] = k["code"].astype(str) if "code" in k.columns else k["_key"].astype(str)
     k["trade_date"] = pd.to_datetime(k["kline_time"], errors="coerce").dt.normalize()
@@ -99,37 +132,7 @@ def run_chain(**_: Any) -> dict[str, Any]:
     ]
     out = m[cols].copy()
     out["tz"] = "Asia/Shanghai"
-    CHAIN_PARQUET.parent.mkdir(parents=True, exist_ok=True)
-    out.to_parquet(CHAIN_PARQUET, index=False)
-    payload = {
-        "status": "DONE",
-        "n": int(len(out)),
-        "n_valid": int(out["valid_quote"].sum()),
-        "n_days": int(out["trade_date"].nunique()),
-        "n_contracts": int(out["contract_code"].nunique()),
-        "n_underlyings": int(out["underlying_code"].nunique(dropna=True)),
-        "min": str(out["trade_date"].min().date()) if len(out) else None,
-        "max": str(out["trade_date"].max().date()) if len(out) else None,
-        "path": str(CHAIN_PARQUET),
-        "no_future_contract_join": True,
-        "bid_ask_present": False,
-        "quote_field": "last/mid_from_close",
-        "pit_tz": "Asia/Shanghai",
-    }
-    dump_json(CHAIN_JSON, payload)
-    write_md(
-        CHAIN_MD,
-        "\n".join([
-            "# Round 16 · 02 合约链重建",
-            "",
-            f"n=`{payload['n']}` valid=`{payload['n_valid']}` days=`{payload['n_days']}` contracts=`{payload['n_contracts']}`。",
-            f"区间 `{payload['min']}` → `{payload['max']}`。仅 start_trade≤D≤last_trade 且未到期。",
-            "日 K 无买卖报价，mid=close，质量见 03。不用未来合约属性构造过去曲面。",
-            f"path=`{CHAIN_PARQUET}`。",
-            "",
-        ]),
-    )
-    return payload
+    return out
 
 
 def load_chain() -> pd.DataFrame:

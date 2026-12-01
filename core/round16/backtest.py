@@ -34,7 +34,10 @@ MIN_EVENTS = 20
 
 
 def _signals(col: str, q: float = 0.90) -> pd.DatetimeIndex:
-    daily = load_factor_daily()
+    return factor_signal_dates(load_factor_daily(), col, q=q)
+
+
+def factor_signal_dates(daily: pd.DataFrame, col: str, q: float = 0.90) -> pd.DatetimeIndex:
     if daily.empty or col not in daily.columns:
         return pd.DatetimeIndex([])
     s = pd.to_numeric(daily.set_index(pd.to_datetime(daily["trade_date"]).dt.normalize())[col], errors="coerce").sort_index()

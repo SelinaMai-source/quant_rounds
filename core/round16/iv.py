@@ -38,6 +38,39 @@ def run_iv(**_: Any) -> dict[str, Any]:
         write_md(IV_MD, "# Round16 · 04 IV\n\n无 valid_quote。\n")
         return payload
     qflag = str((quality or {}).get("quote_quality_default") or "last_close_only")
+    work = calculate_iv(work, quote_quality=qflag)
+    IV_PARQUET.parent.mkdir(parents=True, exist_ok=True)
+    work.to_parquet(IV_PARQUET, index=False)
+    n_ok = int(work["iv"].notna().sum())
+    rate = float(RF_FALLBACK)
+    payload = {
+        "status": "DONE" if n_ok else "NO_CONVERGENCE",
+        "n_iv": n_ok,
+        "n_input": int(len(work)),
+        "unit_tests": tests,
+        "rf": rate,
+        "rf_source": "FALLBACK_CONSTANT_0.02",
+        "failed_as_zero": False,
+        "quote_quality": qflag,
+        "path": str(IV_PARQUET),
+        "ok_rate": float(n_ok / max(len(work), 1)),
+    }
+    dump_json(IV_JSON, payload)
+    write_md(
+        IV_MD,
+        "\n".join([
+            "# Round 16 · 04 隐含波动率",
+            "",
+            f"unit tests=`{tests.get('status')}` n_iv=`{n_ok}` / `{len(work)}` ok_rate=`{payload['ok_rate']:.4f}`。",
+            f"失败不写成 0。quote_quality=`{qflag}` rf=`{rate}` ({payload['rf_source']})。",
+            "合成单测：call/put roundtrip、PC parity、invalid 不填 0。",
+            "",
+        ]),
+    )
+    return payload
+
+
+def calculate_iv(work: pd.DataFrame, *, quote_quality: str = "last_close_only") -> pd.DataFrame:
     rate = float(RF_FALLBACK)
     px = pd.to_numeric(work["last"], errors="coerce").to_numpy(float)
     spot = pd.to_numeric(work["underlying_price"], errors="coerce").to_numpy(float)
@@ -97,38 +130,11 @@ def run_iv(**_: Any) -> dict[str, Any]:
     work["delta"] = deltas
     work["ttm_years"] = t
     work["calculation_status"] = statuses
-    work["quote_quality"] = qflag
+    work["quote_quality"] = quote_quality
     work["source_timestamp"] = work["quote_timestamp"]
     work["rf"] = rate
     work["rf_source"] = "FALLBACK_CONSTANT_0.02"
-    IV_PARQUET.parent.mkdir(parents=True, exist_ok=True)
-    work.to_parquet(IV_PARQUET, index=False)
-    n_ok = int(pd.Series(ivs).notna().sum())
-    payload = {
-        "status": "DONE" if n_ok else "NO_CONVERGENCE",
-        "n_iv": n_ok,
-        "n_input": int(len(work)),
-        "unit_tests": tests,
-        "rf": rate,
-        "rf_source": "FALLBACK_CONSTANT_0.02",
-        "failed_as_zero": False,
-        "quote_quality": qflag,
-        "path": str(IV_PARQUET),
-        "ok_rate": float(n_ok / max(len(work), 1)),
-    }
-    dump_json(IV_JSON, payload)
-    write_md(
-        IV_MD,
-        "\n".join([
-            "# Round 16 · 04 隐含波动率",
-            "",
-            f"unit tests=`{tests.get('status')}` n_iv=`{n_ok}` / `{len(work)}` ok_rate=`{payload['ok_rate']:.4f}`。",
-            f"失败不写成 0。quote_quality=`{qflag}` rf=`{rate}` ({payload['rf_source']})。",
-            "合成单测：call/put roundtrip、PC parity、invalid 不填 0。",
-            "",
-        ]),
-    )
-    return payload
+    return work
 
 
 def load_iv() -> pd.DataFrame:

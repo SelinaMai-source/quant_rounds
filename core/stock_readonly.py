@@ -27,6 +27,7 @@ from .paths import (
     FS01122_STOCK_REPORT_RELATIVE,
     MARKET_END,
     PREDICTION_START,
+    PROJECT_ROOT,
     SIGNAL_END,
     SNAPSHOT_RELATIVE,
     STOCK_ROOT,
@@ -43,6 +44,8 @@ def ensure_stock_src_on_path() -> Path:
     """Insert Stock/src onto sys.path so ``import first_board_hermes`` works."""
     global _STOCK_ON_PATH
     src = STOCK_SRC.resolve()
+    if not src.is_dir():
+        src = PROJECT_ROOT / "src"
     if not src.is_dir():
         raise FileNotFoundError(f"Stock src not found (read-only): {src}")
     text = str(src)

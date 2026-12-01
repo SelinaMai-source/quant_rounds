@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "code": "R7_FS01122_DUAL90_10_CLEAN",
+      "nav_max_abs": 0.0,
+      "actual_trades": 2158,
+      "reference_trades": 2158,
+      "same_trade_keys": true,
+      "pass": true
+    },
+    {
+      "code": "R4_E_top1_minus_median",
+      "nav_max_abs": 0.0,
+      "actual_trades": 1787,
+      "reference_trades": 1787,
+      "same_trade_keys": true,
+      "pass": true
+    },
+    {
+      "code": "R8_E02",
+      "nav_max_abs": 0.0,
+      "actual_trades": 1783,
+      "reference_trades": 1783,
+      "same_trade_keys": true,
+      "pass": true
+    },
+    {
+      "code": "R9_B03",
+      "nav_max_abs": 0.0,
+      "actual_trades": 1149,
+      "reference_trades": 1149,
+      "same_trade_keys": true,
+      "pass": true
+    },
+    {
+      "code": "R16_O01",
+      "nav_max_abs": 0.0,
+      "actual_trades": 1107,
+      "reference_trades": 1107,
+      "same_trade_keys": true,
+      "pass": true
+    },
+    {
+      "code": "P1_BASE_A099",
+      "nav_max_abs": 0.0,
+      "actual_trades": 1114,
+      "reference_trades": 1114,
+      "same_trade_keys": true,
+      "pass": true
+    }
+  ],
+  "clean_risk_thresholds": {
+    "development_period": [
+      "2018-01-01",
+      "2021-12-31"
+    ],
+    "style_low_quantile": 0.2,
+    "style_low_threshold": 0.32333333333333336,
+    "auction_high_quantile": 0.8,
+    "auction_high_threshold": 0.5993333333333334,
+    "breadth_min": 0.45,
+    "weak_style_multiplier": 0.75,
+    "auction_rescue_multiplier": 0.25,
+    "up_weak_multiplier": 0.5,
+    "active_days": 1238,
+    "all_days": 2035,
+    "multiplier_counts": {
+      "0.0": 797,
+      "0.25": 190,
+      "0.375": 74,
+      "0.5": 259,
+      "0.75": 151,
+      "1.0": 564
+    }
+  }
+}

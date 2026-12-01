@@ -1,0 +1,2490 @@
+{
+  "root": "/data1/stock-mxy/课题/一进二策略/result/round27/inputs",
+  "sources": {
+    "amazingdata": {
+      "status": "COMPLETE",
+      "source": "AmazingData SDK",
+      "window": [
+        "2026-06-01",
+        "2026-11-30"
+      ],
+      "problems": [],
+      "files": [
+        {
+          "path": "calendar.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 2310,
+          "sha256": "d0d68519e6550050024774c8b79127495ebfda4b35e131973fa7df77b53f2fd4",
+          "rows": 124,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "etf_daily.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 52556,
+          "sha256": "64b6e3ccaed96b548631448d160bd2959317154fee37278f312dba408113e001",
+          "rows": 1116,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_codes.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 22968,
+          "sha256": "9c3de3b4bc26991e7bfdfed5e6a51b69d2b7b9d35159995e3df9a395e4c4c5db",
+          "rows": 3456
+        },
+        {
+          "path": "option_basic/part-00000.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 13940,
+          "sha256": "9cfbf781e5e804979fded0768639d4d19ef82547db3933815ad957db295d04bd",
+          "rows": 80
+        },
+        {
+          "path": "option_basic/part-00080.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 17249,
+          "sha256": "44a17085df8258bdc4ef7dbbae5a41c85cafc61a4bbf07d2d8c377e50c2af142",
+          "rows": 160
+        },
+        {
+          "path": "option_basic/part-00160.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 20523,
+          "sha256": "3853cb4c891eb3da6eeaa402db66270960d74cf568c049f34bb82bc7afd33c9c",
+          "rows": 240
+        },
+        {
+          "path": "option_basic/part-00240.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 23738,
+          "sha256": "c30e0e4f3feba29a7f6243b85f876d8d7aad6a5329bd7d9816e9d8ba4a7d9578",
+          "rows": 320
+        },
+        {
+          "path": "option_basic/part-00320.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 27025,
+          "sha256": "ef298293602805c4691d0dbf7569fe558db71829999b087b25fe022c1c6cf142",
+          "rows": 400
+        },
+        {
+          "path": "option_basic/part-00400.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 30200,
+          "sha256": "772f1d020bff5428a810662e58f0f13c1e4d6b680e7009c4e52a7d5f1ad81ef6",
+          "rows": 480
+        },
+        {
+          "path": "option_basic/part-00480.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 33642,
+          "sha256": "84541f4953bd508ff35198539d9438aa958285f1e14d594208a4bec005bebef1",
+          "rows": 560
+        },
+        {
+          "path": "option_basic/part-00560.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 36752,
+          "sha256": "1a4795b8cfc046685531ee9edae14898b2356320ef51a8e25d31be18e2282aa9",
+          "rows": 640
+        },
+        {
+          "path": "option_basic/part-00640.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 39788,
+          "sha256": "e0752334110dfe81f24e342d7f501a8d2e218ead1b01ce42835fe1a259f065f9",
+          "rows": 720
+        },
+        {
+          "path": "option_basic/part-00720.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 43053,
+          "sha256": "40d4c80a617b511f0ec5272aa7d2fdf44342d045e4c015830ba80765b6a07d4d",
+          "rows": 800
+        },
+        {
+          "path": "option_basic/part-00800.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 45922,
+          "sha256": "2d831728410b5369d50a152cae23dec4635191052429c4e270de1d3383e3b12d",
+          "rows": 880
+        },
+        {
+          "path": "option_basic/part-00880.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 49122,
+          "sha256": "6beece8378fa57afd971b1b9cdf20c87aa40f51d2217c0f5ea7c080759bd2bec",
+          "rows": 960
+        },
+        {
+          "path": "option_basic/part-00960.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 52728,
+          "sha256": "2db558a2432a2adb3dc1e01ba040a5770528db2fac2d4b15e206a7ab5d6b152a",
+          "rows": 1040
+        },
+        {
+          "path": "option_basic/part-01040.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 55764,
+          "sha256": "b1172c219860af5e604ed61fad044e15c5f0727d3fc86d50d94041f11192ea87",
+          "rows": 1120
+        },
+        {
+          "path": "option_basic/part-01120.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 58955,
+          "sha256": "99959b4b7443fe7e97f6f2c09a0c1e1d0dd453d7e33f634c2acb8bf36989e0ec",
+          "rows": 1200
+        },
+        {
+          "path": "option_basic/part-01200.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 61724,
+          "sha256": "9181baad1ffca045d740e9451d4e49bddab348b8b7d0b36eb943dd6221198997",
+          "rows": 1280
+        },
+        {
+          "path": "option_basic/part-01280.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 64851,
+          "sha256": "dc6a55f60f6b34b97aa15f6a20ffd1d0f94a568ca65f5689723a63f730813c7b",
+          "rows": 1360
+        },
+        {
+          "path": "option_basic/part-01360.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 67945,
+          "sha256": "1dd687a4721767ff6f175762c6658fd08cee1e0631a2a40dba3e0f9ce97c8488",
+          "rows": 1440
+        },
+        {
+          "path": "option_basic/part-01440.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 71192,
+          "sha256": "8ba53d49430a70b3e217dd98251796611e14eca0b31b66ee9666acd867fda6e7",
+          "rows": 1520
+        },
+        {
+          "path": "option_basic/part-01520.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 74976,
+          "sha256": "c69d15655785b48e9295ec203f7d7da7856b7cc75202e6e7cf3e8065fedac4a5",
+          "rows": 1600
+        },
+        {
+          "path": "option_basic/part-01600.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 77312,
+          "sha256": "ad033e6cfdf49866dc8e8c9d9063a276534737bafe292f43ffdd98346f8bbb28",
+          "rows": 1680
+        },
+        {
+          "path": "option_basic/part-01680.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 80454,
+          "sha256": "2f954ba5e779a38535c8800c4a8a9c0307aab2be7ffaff23acfa39b64e2ad847",
+          "rows": 1760
+        },
+        {
+          "path": "option_basic/part-01760.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 83172,
+          "sha256": "c9610c9da4448689092efac908bc82e1e36040afe2e390859bb2756094624854",
+          "rows": 1840
+        },
+        {
+          "path": "option_basic/part-01840.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 86615,
+          "sha256": "768c97f8b98b125366015d1c65b332839bcd599b0c4e1c8ca6b5c47c9e4b6add",
+          "rows": 1920
+        },
+        {
+          "path": "option_basic/part-01920.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 89839,
+          "sha256": "98d707b0c8c2d3ba2bf7fa5bb6c77b143b52e235211e4c439ccc6e49ea09e6d5",
+          "rows": 2000
+        },
+        {
+          "path": "option_basic/part-02000.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 93720,
+          "sha256": "ed52d96bd953a402b1e436a00006b106a04392531a9611b51843b99d356d5528",
+          "rows": 2080
+        },
+        {
+          "path": "option_basic/part-02080.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 96842,
+          "sha256": "396b872de4940ce1b216ca9a54387d372ab37cad32160e73b364cb5c558654b4",
+          "rows": 2160
+        },
+        {
+          "path": "option_basic/part-02160.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 100035,
+          "sha256": "67532ef112b2d24a90b5467a88dd2e7617e3123b222883178574c43ffb166655",
+          "rows": 2240
+        },
+        {
+          "path": "option_basic/part-02240.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 103208,
+          "sha256": "187d22074cbf4865a85671b2f1051229575cd82119735dce196223290785c82e",
+          "rows": 2320
+        },
+        {
+          "path": "option_basic/part-02320.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 106014,
+          "sha256": "4cf45b26ba85adff7bf4982015e08dcc367f637aaa5d073aa13c38521e5db043",
+          "rows": 2400
+        },
+        {
+          "path": "option_basic/part-02400.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 109154,
+          "sha256": "a68acd1efb2e6cb362de00c16d7a6763e04e329e955563228d87c704b503eec8",
+          "rows": 2480
+        },
+        {
+          "path": "option_basic/part-02480.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 112312,
+          "sha256": "ec254a766e0214793093316972a3ce72d277cd97cc959f9e3add903b33058054",
+          "rows": 2560
+        },
+        {
+          "path": "option_basic/part-02560.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 115420,
+          "sha256": "35b2a3b5741df035dfefeb0c7352c11beac1a9cb526fb543b5f1381565dbc47e",
+          "rows": 2640
+        },
+        {
+          "path": "option_basic/part-02640.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 118457,
+          "sha256": "00c591f4af8bf6f99a904750adf3082d7b211ac8aab244c6ca5700c6ee2df1e4",
+          "rows": 2720
+        },
+        {
+          "path": "option_basic/part-02720.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 121351,
+          "sha256": "8120ff082d6549d2c3c41eca69d095e55dfeafe4469b6f2a0d312794e705e932",
+          "rows": 2800
+        },
+        {
+          "path": "option_basic/part-02800.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 124513,
+          "sha256": "bccda42e6c9a739ca88ecce5ecc9200ce55ec2c789cc6e58e337c10558de314d",
+          "rows": 2880
+        },
+        {
+          "path": "option_basic/part-02880.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 127708,
+          "sha256": "8258170d725948c8b8806cf2380e307f033bcbe4419482f87047d03d8c6cb765",
+          "rows": 2960
+        },
+        {
+          "path": "option_basic/part-02960.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 130811,
+          "sha256": "1d6ea19e50db3473c0824f4c1587c960971007d58f7a598a8d02d01f2eab0311",
+          "rows": 3040
+        },
+        {
+          "path": "option_basic/part-03040.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 134055,
+          "sha256": "3a5dadc4fc0041db30b67ceabe66e0c4a452a9a6536e2ae5f1c49e7f980b16ff",
+          "rows": 3120
+        },
+        {
+          "path": "option_basic/part-03120.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 136802,
+          "sha256": "8966fcab55435a58193bf1ca7493fe16161e74d4518a71685698f2c52e0d7e7e",
+          "rows": 3200
+        },
+        {
+          "path": "option_basic/part-03200.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 139921,
+          "sha256": "822ea5910fb2e50979da3a85c5bef10076cfd212e5e4c33f9496fe8c2a847391",
+          "rows": 3280
+        },
+        {
+          "path": "option_basic/part-03280.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 142977,
+          "sha256": "3631cfb70761b6e5ee923f96b345a41420e4e2e4c0fc875b6f67c316ec4ae2ae",
+          "rows": 3360
+        },
+        {
+          "path": "option_basic/part-03360.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 145971,
+          "sha256": "8457555717eb4403350b7c4ce1cf69b4b6141f0898fb795eb03b30310464a8f5",
+          "rows": 3440
+        },
+        {
+          "path": "option_basic/part-03440.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 146494,
+          "sha256": "fdac1b08e96067d30e0f57ced064cdebdb723b4ef73ea7539aa149b2124d2be0",
+          "rows": 3456
+        },
+        {
+          "path": "option_daily/part-00000.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 32743,
+          "sha256": "73773fafc7de81ab400b275885167c301ddfad94b235e747e25698582f74cce7",
+          "rows": 680,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-00040.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 32167,
+          "sha256": "b55b671ad16b6068f98d8f6fe9add06de4da3fa036b27a9eddc1fd184f1ed47d",
+          "rows": 678,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-00080.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 29212,
+          "sha256": "68b6a51a5dbc9492f019a3f120282104ff0c8e236ed91b8886add98dcdc478bc",
+          "rows": 679,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-00120.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 33339,
+          "sha256": "061c3ce93bcebb5d3ed3449917c75c19131f5ef42d7ddba89925d2d993590b29",
+          "rows": 680,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-00160.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 43769,
+          "sha256": "010da981facbb8ca3a20af18eb9a77197987415c11a9a704a2a2fde3c9bf3904",
+          "rows": 940,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-00200.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 115861,
+          "sha256": "cc4c9ae6504088f94f3f783a40ddeb9b6acdc265c03122a5ac25cd9bc8f2528b",
+          "rows": 3274,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-00240.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 126485,
+          "sha256": "53711928676e1b563e4d01dfd8c966338ef17009733aa1bab7e8f06472a74155",
+          "rows": 3274,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-00280.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 100727,
+          "sha256": "d9abad1c83fa58d0f9b9b1a4eee38bd244f0ae201ff7de010426e60b769bcf98",
+          "rows": 2865,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-00320.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 78551,
+          "sha256": "6cfc5b07e89a29bf2b8ebd1b4899f4f3b69399e70ef6cc2b465bcd66ce918f98",
+          "rows": 2214,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-00360.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 154209,
+          "sha256": "3bc8c3a8514c56c643f4efcb89ee6be047a0ea6a1832e984e777d9fcdbdb09e0",
+          "rows": 4858,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00400.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 163487,
+          "sha256": "a4345bccc770b711eb2fb1bb7e017b6b3f228e10f98e509eca1fb3f17e005fa7",
+          "rows": 4804,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00440.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 136607,
+          "sha256": "9a9c39467b2a78f3dc25fd6d392be484955ef88e85cbbb977a101172943deb8d",
+          "rows": 4086,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00480.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 109802,
+          "sha256": "1ef48f155ecf5b5eadca9724dfa993b02440d568eb1fbd8811897627015ccdbb",
+          "rows": 3004,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00520.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 104928,
+          "sha256": "bdb778f4b6b50a68fee6104daf80cfb7eff63b1671ce743637ee2dc8486f5283",
+          "rows": 2961,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00560.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 70960,
+          "sha256": "5d0d15d46ef25aec58261604ac14f65eec59bf86e1302cabaae9940c9b1dbdbd",
+          "rows": 1818,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00600.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 64092,
+          "sha256": "43bcdfb1629c259a9f6d5b0f937c33d5de48451d1ef4d1a1c1f81b85f4c36bc0",
+          "rows": 1477,
+          "first_date": "2026-06-01",
+          "last_date": "2026-07-22"
+        },
+        {
+          "path": "option_daily/part-00640.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 69580,
+          "sha256": "c6d21f86a4103990c6eb481914aad86b76c4d3d321f522bad01bffb5daab1fbb",
+          "rows": 1633,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00680.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 69001,
+          "sha256": "8476d6b5ee9796f9f77f58613c53d566ad7c91ab73c27b844734015c3ba44847",
+          "rows": 1723,
+          "first_date": "2026-06-02",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00720.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 75669,
+          "sha256": "ad26162cd780eba6c689d28aa776536449662863ab091fb56599513702bf4fd5",
+          "rows": 1994,
+          "first_date": "2026-06-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00760.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 72848,
+          "sha256": "77dc5afba02506f33e5c1d165251f48b742006d43352da4762dcf977aec4d77a",
+          "rows": 1793,
+          "first_date": "2026-06-25",
+          "last_date": "2026-08-26"
+        },
+        {
+          "path": "option_daily/part-00800.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 70231,
+          "sha256": "34681cbc423bf2013cb474a3805d537a522ea63a6de3d678d71665dada89a9ab",
+          "rows": 1691,
+          "first_date": "2026-06-25",
+          "last_date": "2026-08-26"
+        },
+        {
+          "path": "option_daily/part-00840.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 74257,
+          "sha256": "3f8a31274140b670b0640dea7c796877e3b79da244e69461ddaf819b7006fc61",
+          "rows": 1990,
+          "first_date": "2026-06-26",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00880.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 77101,
+          "sha256": "0496d9086ef059a6fb2595f2f1890b510a379c072e5836e38007e9ecd99080d0",
+          "rows": 2057,
+          "first_date": "2026-06-30",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-00920.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 39645,
+          "sha256": "1e5ad6489a4d418482054cfdadc9ccb31c263733c8cf8bd5ce21c57ada02081c",
+          "rows": 802,
+          "first_date": "2026-07-09",
+          "last_date": "2026-08-26"
+        },
+        {
+          "path": "option_daily/part-00960.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 103535,
+          "sha256": "7d5090c7675401752929d9e302e8d585543d6de74aa84f256231c4eb543aa43c",
+          "rows": 2634,
+          "first_date": "2026-07-15",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01000.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 62773,
+          "sha256": "5075a55412cc46541d874519cdce19075f9cbc0cc6adce6902ba53b89b8a1912",
+          "rows": 1432,
+          "first_date": "2026-07-16",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01040.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 94853,
+          "sha256": "705011c8e0138bcf4eb370ea87dde81596465ef23a2268cc6305d105046b7d45",
+          "rows": 2743,
+          "first_date": "2026-07-20",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01080.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 121170,
+          "sha256": "8cfa43c00ea5e994c1fb02796a3e69f78d1300be75dae9579b046d25e5635d8d",
+          "rows": 3334,
+          "first_date": "2026-07-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01120.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 104323,
+          "sha256": "f419510d6f8d695e4842e974f7716e73d77c5d227ab1b1e4a10698d4e58fd0c3",
+          "rows": 2923,
+          "first_date": "2026-07-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01160.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 91120,
+          "sha256": "17ae9fc84b9c30005775eeb5cf3c9909e46fc6485b9e4b641f6551417f95f009",
+          "rows": 2162,
+          "first_date": "2026-07-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01200.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 61752,
+          "sha256": "469e9840ebe18e11973eb7bdecd3d182fd277d13f4bb0163c3580da8014e0905",
+          "rows": 1558,
+          "first_date": "2026-08-27",
+          "last_date": "2026-10-28"
+        },
+        {
+          "path": "option_daily/part-01240.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 62905,
+          "sha256": "411c6209a34f22fb0d7af9c90f8dc4e853823097d30d16f455796bc4b4b631c3",
+          "rows": 1559,
+          "first_date": "2026-08-27",
+          "last_date": "2026-10-28"
+        },
+        {
+          "path": "option_daily/part-01280.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 58241,
+          "sha256": "1d2f8ae4fb3b1a093e9fde3ff62f061e59aebfdf20e929e54716e1f660511320",
+          "rows": 1417,
+          "first_date": "2026-08-27",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01320.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 62006,
+          "sha256": "0f1c0cfc886df33d553c81ae2c4b95991d5c63d2e1b2ab86e9169d2459a377fe",
+          "rows": 1579,
+          "first_date": "2026-09-16",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01360.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 61275,
+          "sha256": "dd74698264253dbba4ff3c79ac0724bde15cd97d35b78a5fd9aa1715e678332b",
+          "rows": 1558,
+          "first_date": "2026-09-24",
+          "last_date": "2026-11-25"
+        },
+        {
+          "path": "option_daily/part-01400.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 56373,
+          "sha256": "646a580e4ea99727cfbb37518f55043c8040e43ba6c99e76fe99f4f4f0c96a7d",
+          "rows": 1435,
+          "first_date": "2026-09-24",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01440.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 50718,
+          "sha256": "0c826e8b0cd128463c7e14ffdc66ba401b9e524f9062c932a601b1cc45fed7c5",
+          "rows": 1136,
+          "first_date": "2026-09-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01480.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 49072,
+          "sha256": "861841f50dc3d4f7b6eb480277c95a9ed43bebf336e3855ae35ef5611c19c353",
+          "rows": 1064,
+          "first_date": "2026-10-14",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01520.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 42485,
+          "sha256": "841c461c2e0e94e83feb5707bb4e19ae15559708b66b8d139dede6676289cb39",
+          "rows": 924,
+          "first_date": "2026-10-16",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01560.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 37992,
+          "sha256": "3536bb5243919f1a2e8dd79fec82950b3868f17e6721cf53f43e77febf994ec8",
+          "rows": 788,
+          "first_date": "2026-10-28",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01600.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 45239,
+          "sha256": "4b594a2c03dd8622ea89334a951deb90655b14b4f3cf9fe2b59fcedc1d77cfe4",
+          "rows": 920,
+          "first_date": "2026-10-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01640.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 40964,
+          "sha256": "108299cb194f129456aa2b9938991044dd8663019df69e18026708309485b8e4",
+          "rows": 878,
+          "first_date": "2026-10-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01680.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 38665,
+          "sha256": "cb2ed832186644a7e7d0444fca2f39a38ad33b993f30154eb00f974723f32fe6",
+          "rows": 819,
+          "first_date": "2026-10-30",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01720.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 23381,
+          "sha256": "9ede8f930b38635518a704647d18d512291d014720443cb6db8c12e1c74c3d41",
+          "rows": 367,
+          "first_date": "2026-11-04",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01760.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 12526,
+          "sha256": "c6b933f914df2d9d9962b3b0a1ed8d205eda01151bcbea45ac8db4580f234d4e",
+          "rows": 120,
+          "first_date": "2026-11-26",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01800.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 12471,
+          "sha256": "7783be9d045487f261c22fb1a50cddcac2ebe304323bb68445c459b47722c4dd",
+          "rows": 118,
+          "first_date": "2026-11-26",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01840.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 12678,
+          "sha256": "9d07814001cdb4e40ed996f25a6b8f0e45b625171201e09fb5203ce8194bfd2a",
+          "rows": 119,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-01880.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 28566,
+          "sha256": "7a9c5c55ad4908e3ef10b07e15ac8a00f60d562484a8ad1a1f578eb243058d24",
+          "rows": 663,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-01920.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 31848,
+          "sha256": "ec820521ca50b756fcc39314bde2627b92a2f9be36c8b860f38b45ede4daa542",
+          "rows": 675,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-01960.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 29363,
+          "sha256": "780baf9c8d05512b03b320598bea905f83ec094f207f76273fee4a83b735d5bf",
+          "rows": 646,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-02000.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 29418,
+          "sha256": "120f66794dbf68727c40fdd1c119f0d1b17817b3e947041ccdf3ebe76cc33636",
+          "rows": 673,
+          "first_date": "2026-06-01",
+          "last_date": "2026-06-24"
+        },
+        {
+          "path": "option_daily/part-02040.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 70484,
+          "sha256": "adad0a2f8b98f706195af8144177f0417695489a11af75dde39f5070624ed50b",
+          "rows": 1811,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-02080.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 115814,
+          "sha256": "04f721451e74b27939f5ae8a4018ee615fbb70c1d270823740a0a16457eaf32f",
+          "rows": 3252,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-02120.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 101855,
+          "sha256": "eb2874d89be2764883d3fdb5018b26b17433f3b60efaaa11e9bda9fac21ae702",
+          "rows": 2960,
+          "first_date": "2026-06-01",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "option_daily/part-02160.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 98259,
+          "sha256": "36aea6231530d9d010efb9b53b4d0801be85e3721c6c6b66f7a2fcc784301b3a",
+          "rows": 2736,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02200.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 151940,
+          "sha256": "e3bc818e0d20d3534e58b36b1a98e1d7e46854fe2e8ddda13e67b82a8ad94365",
+          "rows": 4668,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02240.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 113719,
+          "sha256": "256790a8155b508eec9f089201758fbef3072ca88baa4f0e765b3288585a7b38",
+          "rows": 3239,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02280.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 87829,
+          "sha256": "bc3f884d7a88081174725d7efe4cd558a1b67f48367c671c5f7d94f8df37cbd3",
+          "rows": 2420,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02320.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 60610,
+          "sha256": "541c5a88a002b53ca3e18ea6faf35894b6b978234340290b921866b3590f5438",
+          "rows": 1460,
+          "first_date": "2026-06-01",
+          "last_date": "2026-07-22"
+        },
+        {
+          "path": "option_daily/part-02360.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 58740,
+          "sha256": "f018980b9cb7ba037a4f7b5a50bf3222999c584d300bcc1804d8aea09ad55e5a",
+          "rows": 1385,
+          "first_date": "2026-06-01",
+          "last_date": "2026-07-22"
+        },
+        {
+          "path": "option_daily/part-02400.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 68133,
+          "sha256": "a9d4f89b2e12cb74c40f1604ff4f7f9b07298058c921e0d56723048e9667a53b",
+          "rows": 1725,
+          "first_date": "2026-06-09",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02440.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 71338,
+          "sha256": "ae15c03c2fd75a0f75a0e30199fc6a970f88ef362e7d1b76b246542b1ceddbc4",
+          "rows": 1819,
+          "first_date": "2026-06-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02480.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 66122,
+          "sha256": "b213a11dfc18ac5dfa842b6e703b48957309c1a19a437adcf0ab318ab996b2fb",
+          "rows": 1719,
+          "first_date": "2026-06-25",
+          "last_date": "2026-08-26"
+        },
+        {
+          "path": "option_daily/part-02520.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 62591,
+          "sha256": "b414f6c72a1aad821feb64f17415ce1ff2d0bd9f4dead05674efac7b7a188d8a",
+          "rows": 1481,
+          "first_date": "2026-06-26",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02560.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 56687,
+          "sha256": "946abd13c02ef8ac4a4c529f47bbec2df7395ba428ca329278bbd9f096219ee5",
+          "rows": 1316,
+          "first_date": "2026-07-17",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02600.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 102935,
+          "sha256": "598a9df30d0e319f05f3bd9c373cb6c29b58aeda5f7d6c2c4ea08e3413b8de98",
+          "rows": 2663,
+          "first_date": "2026-07-20",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02640.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 107670,
+          "sha256": "904f3dcce44100d0eb839666f4f0590708138e155c53975e748c3a91a9e350ae",
+          "rows": 2997,
+          "first_date": "2026-07-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02680.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 89269,
+          "sha256": "f5c6bf5de08ae8e13632f6aaf9cfa6dfa733083c0a160f562b6fd56ad78b1b39",
+          "rows": 2339,
+          "first_date": "2026-07-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02720.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 59732,
+          "sha256": "6e2d82d07c5e3ef46992a1ad33f5f0658db8f247bd3734d6d4809203dc74960b",
+          "rows": 1490,
+          "first_date": "2026-08-27",
+          "last_date": "2026-10-28"
+        },
+        {
+          "path": "option_daily/part-02760.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 59513,
+          "sha256": "63b61b085ac63998f19d78b50b01826c4a929eb994fc826bd54471c956818030",
+          "rows": 1477,
+          "first_date": "2026-08-27",
+          "last_date": "2026-10-28"
+        },
+        {
+          "path": "option_daily/part-02800.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 53627,
+          "sha256": "e61049e1c77283a90e4444419b3132ff1a93748d937e39a9ad8c5757d4e900b1",
+          "rows": 1428,
+          "first_date": "2026-09-03",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02840.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 56427,
+          "sha256": "03a6722958b72d4a7a1b7b89bd26af464711696b230f2c848791448ff22d6e19",
+          "rows": 1522,
+          "first_date": "2026-09-24",
+          "last_date": "2026-11-25"
+        },
+        {
+          "path": "option_daily/part-02880.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 56649,
+          "sha256": "c101e8cbfff16bd4255d447d18278c229dba17200d5f0a7a975b20c288075229",
+          "rows": 1325,
+          "first_date": "2026-09-24",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02920.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 49763,
+          "sha256": "b97c91447abb0a5a946021569e026eab07b38a659e94a7b39ce7038fb0a76d0c",
+          "rows": 1126,
+          "first_date": "2026-09-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-02960.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 49037,
+          "sha256": "d862e8130689568bbfd27e8e17aea15d2f408dbcafc6d096960f435e2569bed6",
+          "rows": 1060,
+          "first_date": "2026-10-14",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03000.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 46209,
+          "sha256": "e3652c1cd89113f3019f6eedfb51193051ba83f9f45f71eb8026611ab0b1d825",
+          "rows": 1013,
+          "first_date": "2026-10-16",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03040.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 41199,
+          "sha256": "dd35697ad7fbc4010f1265d1603c6d2f3467a538f392713c8c98ecd22dccc2b7",
+          "rows": 860,
+          "first_date": "2026-10-20",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03080.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 40020,
+          "sha256": "2e8ab2faad856cc60d3c3847ee12aed660b283b7ad0b57daabb27ee4c6c33d9d",
+          "rows": 789,
+          "first_date": "2026-10-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03120.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 38001,
+          "sha256": "62ed39e2807d3ab73fe05d6aae08fe4db037a8fdf0f3474f450c835925b34b5d",
+          "rows": 743,
+          "first_date": "2026-10-28",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03160.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 38913,
+          "sha256": "802285a7d1b3b3d46cec3bef9cbd18aa53ddde2201ba2f5bb65a6b2c48592f58",
+          "rows": 831,
+          "first_date": "2026-10-29",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03200.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 39978,
+          "sha256": "ee9e57a5791d96b296beb618fd6347d24acb12d06cab51dca194568c8e6f5f8c",
+          "rows": 767,
+          "first_date": "2026-10-30",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03240.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 35168,
+          "sha256": "4c10169f301b84090f5595bd3db4b0ef832c9ff68aa4a40134b97572f2bb830b",
+          "rows": 696,
+          "first_date": "2026-11-02",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03280.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 19888,
+          "sha256": "58c38be6114c7088dbdac8cd98b70ea3593fca6854a55e0ead7b9927dc2fac33",
+          "rows": 285,
+          "first_date": "2026-11-17",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03320.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 13927,
+          "sha256": "349b36f0dcdb13881a64cd193e70de8eb1d1974f27fd9bf39f47446d3d6774ec",
+          "rows": 153,
+          "first_date": "2026-11-23",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03360.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 12446,
+          "sha256": "e5cb2efb25b6ba3cdfdf01f11792799d3688679ef179f2cd7474df0ee256d873",
+          "rows": 120,
+          "first_date": "2026-11-26",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03400.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 11292,
+          "sha256": "2744c7ab412ce85a17a7a0bc99027e2d0817c7993492d8d767cb293222a8cedb",
+          "rows": 96,
+          "first_date": "2026-11-26",
+          "last_date": "2026-11-30"
+        },
+        {
+          "path": "option_daily/part-03440.parquet",
+          "source": "AmazingData SDK",
+          "bytes": 7049,
+          "sha256": "31fc47fabb5f45ff309e48b7d70445f4b82691514ee543207d100584432bed19",
+          "rows": 16,
+          "first_date": "2026-11-30",
+          "last_date": "2026-11-30"
+        }
+      ]
+    },
+    "hermes_archive": {
+      "status": "COMPLETE",
+      "files": [
+        {
+          "path": "mkt_equd.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 48591533,
+          "sha256": "02022c0826f2c8cd9501749c869e73be87825c6735306ec449c01368b36782c7",
+          "rows": 698189,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "mkt_limit.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 17213876,
+          "sha256": "d9e012cd428e3930872ad9dd139a4997f7aff02ac27686ce0a0d90de5abc0bb7",
+          "rows": 963193,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_limit/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_limit/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_limit/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_limit/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_limit/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_limit/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_limit/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_limit/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_limit/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_limit/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_limit/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_limit/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_limit/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_limit/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_limit/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_limit/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_limit/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_limit/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_limit/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_limit/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_limit/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_limit/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_limit/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_limit/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_limit/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_limit/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_limit/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_limit/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_limit/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_limit/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_limit/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_limit/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_limit/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_limit/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_limit/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_limit/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_limit/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_limit/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_limit/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_limit/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "mkt_equd_adj_af.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 28328568,
+          "sha256": "9b89b2b84710e6e3aaed754efcb6ce3ec7497d78b610d7f8bc0d0a19d49bca83",
+          "rows": 698189,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd_adj_af/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd_adj_af/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd_adj_af/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd_adj_af/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd_adj_af/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd_adj_af/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd_adj_af/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd_adj_af/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd_adj_af/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd_adj_af/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd_adj_af/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd_adj_af/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd_adj_af/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd_adj_af/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd_adj_af/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd_adj_af/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd_adj_af/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd_adj_af/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd_adj_af/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd_adj_af/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd_adj_af/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd_adj_af/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd_adj_af/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd_adj_af/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd_adj_af/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd_adj_af/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd_adj_af/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd_adj_af/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd_adj_af/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd_adj_af/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd_adj_af/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd_adj_af/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd_adj_af/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd_adj_af/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd_adj_af/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd_adj_af/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd_adj_af/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd_adj_af/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd_adj_af/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd_adj_af/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "mkt_equd_eval.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 61913004,
+          "sha256": "3c2fd4db5360cb6ac31a525af76a73da29fab7caac54a9c93ad08a2a35566f39",
+          "rows": 698178,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd_eval/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd_eval/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd_eval/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd_eval/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd_eval/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd_eval/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd_eval/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd_eval/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd_eval/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd_eval/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd_eval/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd_eval/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd_eval/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd_eval/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd_eval/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd_eval/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd_eval/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd_eval/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd_eval/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd_eval/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd_eval/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd_eval/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd_eval/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd_eval/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd_eval/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd_eval/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd_eval/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd_eval/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd_eval/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd_eval/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd_eval/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd_eval/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd_eval/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd_eval/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd_eval/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd_eval/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd_eval/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd_eval/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd_eval/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd_eval/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "mkt_equd_eval_new.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 55338463,
+          "sha256": "2089b80c56635e76728b4ae072175265951951c54624a3bac8858d1b1818ef0a",
+          "rows": 698189,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd_eval_new/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equd_eval_new/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd_eval_new/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equd_eval_new/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd_eval_new/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equd_eval_new/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd_eval_new/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equd_eval_new/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd_eval_new/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equd_eval_new/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd_eval_new/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equd_eval_new/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd_eval_new/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equd_eval_new/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd_eval_new/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equd_eval_new/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd_eval_new/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equd_eval_new/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd_eval_new/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equd_eval_new/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd_eval_new/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equd_eval_new/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd_eval_new/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equd_eval_new/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd_eval_new/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equd_eval_new/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd_eval_new/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equd_eval_new/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd_eval_new/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equd_eval_new/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd_eval_new/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equd_eval_new/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd_eval_new/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equd_eval_new/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd_eval_new/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equd_eval_new/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd_eval_new/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equd_eval_new/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd_eval_new/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equd_eval_new/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "mkt_equ_mf_new.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 131068891,
+          "sha256": "16684b03fa5a8a1e339339c6a498d6978915bdd023bff208ff1e6a7f4a089946",
+          "rows": 656202,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equ_mf_new/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_equ_mf_new/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equ_mf_new/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_equ_mf_new/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equ_mf_new/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_equ_mf_new/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equ_mf_new/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_equ_mf_new/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equ_mf_new/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_equ_mf_new/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equ_mf_new/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_equ_mf_new/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equ_mf_new/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_equ_mf_new/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equ_mf_new/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_equ_mf_new/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equ_mf_new/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_equ_mf_new/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equ_mf_new/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_equ_mf_new/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equ_mf_new/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_equ_mf_new/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equ_mf_new/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_equ_mf_new/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equ_mf_new/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_equ_mf_new/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equ_mf_new/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_equ_mf_new/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equ_mf_new/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_equ_mf_new/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equ_mf_new/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_equ_mf_new/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equ_mf_new/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_equ_mf_new/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equ_mf_new/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_equ_mf_new/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equ_mf_new/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_equ_mf_new/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equ_mf_new/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_equ_mf_new/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "mkt_div_yield.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 38498913,
+          "sha256": "410ff5d979c3b88c87cf37635420c7ad22a46bb751305461951c48f40366d700",
+          "rows": 688452,
+          "first_date": "2026-06-01",
+          "last_date": "2026-11-30",
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_div_yield/part-20261001-20261130.parquet",
+            "hermes-eod-20261130-622327ac574f/raw/mkt_div_yield/deleted-20261001-20261130.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_div_yield/part-20260930-20260930.parquet",
+            "hermes-eod-20260930-501cc67a0308/raw/mkt_div_yield/deleted-20260930-20260930.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_div_yield/part-20260925-20260929.parquet",
+            "hermes-eod-20260929-20ad399ee722/raw/mkt_div_yield/deleted-20260925-20260929.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_div_yield/part-20260924-20260924.parquet",
+            "hermes-eod-20260924-0be3b06e89d4/raw/mkt_div_yield/deleted-20260924-20260924.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_div_yield/part-20260923-20260923.parquet",
+            "hermes-eod-20260923-ccfa2e26e9e1/raw/mkt_div_yield/deleted-20260923-20260923.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_div_yield/part-20260922-20260922.parquet",
+            "hermes-eod-20260922-37e4819ea936/raw/mkt_div_yield/deleted-20260922-20260922.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_div_yield/part-20260919-20260921.parquet",
+            "hermes-eod-20260921-2bf384efe7d5/raw/mkt_div_yield/deleted-20260919-20260921.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_div_yield/part-20260917-20260918.parquet",
+            "hermes-eod-20260918-6baa0d9c7412/raw/mkt_div_yield/deleted-20260917-20260918.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_div_yield/part-20260916-20260916.parquet",
+            "hermes-eod-20260916-5a82873229ae/raw/mkt_div_yield/deleted-20260916-20260916.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_div_yield/part-20260915-20260915.parquet",
+            "hermes-eod-20260915-29172e35b415/raw/mkt_div_yield/deleted-20260915-20260915.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_div_yield/part-20260911-20260914.parquet",
+            "hermes-eod-20260914-25e77dcdb0e7/raw/mkt_div_yield/deleted-20260911-20260914.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_div_yield/part-20260910-20260910.parquet",
+            "hermes-eod-20260910-7d2001fa395b/raw/mkt_div_yield/deleted-20260910-20260910.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_div_yield/part-20260909-20260909.parquet",
+            "hermes-eod-20260909-1edcb42a679e/raw/mkt_div_yield/deleted-20260909-20260909.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_div_yield/part-20260908-20260908.parquet",
+            "hermes-eod-20260908-8fe059f9f2d5/raw/mkt_div_yield/deleted-20260908-20260908.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_div_yield/part-20260905-20260907.parquet",
+            "hermes-eod-20260907-21673da93ae8/raw/mkt_div_yield/deleted-20260905-20260907.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_div_yield/part-20260904-20260904.parquet",
+            "hermes-eod-20260904-3350669b4b86/raw/mkt_div_yield/deleted-20260904-20260904.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_div_yield/part-20260903-20260903.parquet",
+            "hermes-eod-20260903-654a97f0100d/raw/mkt_div_yield/deleted-20260903-20260903.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_div_yield/part-20260902-20260902.parquet",
+            "hermes-eod-20260902-8b02be7bd5fb/raw/mkt_div_yield/deleted-20260902-20260902.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_div_yield/part-20260901-20260901.parquet",
+            "hermes-eod-20260901-657648a14daa/raw/mkt_div_yield/deleted-20260901-20260901.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_div_yield/part-20260601-20260831.parquet",
+            "hermes-eod-20260831-399010549b59/raw/mkt_div_yield/deleted-20260601-20260831.parquet"
+          ],
+          "missing_sessions": []
+        },
+        {
+          "path": "md_security.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 223111227,
+          "sha256": "c749f6446f3aae7ffbfb6541e82053a5b1a6aba44e6bbfbf7fad0468bb61bbe8",
+          "rows": 2268078,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_security/part-all.parquet"
+          ]
+        },
+        {
+          "path": "md_sec_symbol.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 448356,
+          "sha256": "d35621464aaca0529065482836c1c2dfc792e0be4ff3afb2a2771a01077a8c94",
+          "rows": 14008,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_sec_symbol/part-all.parquet"
+          ]
+        },
+        {
+          "path": "md_sec_chg.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 23098638,
+          "sha256": "4e1cf9c7427ee1985bed2cba98bf834c473d9a729792a941351d73200d4a9aa5",
+          "rows": 1075698,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_sec_chg/part-all.parquet"
+          ]
+        },
+        {
+          "path": "md_trade_cal.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 5022031,
+          "sha256": "adea5535620f20b2a413624229e036b2f284090e6ea9a5838cb255fd95f580bb",
+          "rows": 208261,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_trade_cal/part-all.parquet"
+          ]
+        },
+        {
+          "path": "md_sec_halt.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 6305776,
+          "sha256": "2ed315621be1d28ee8ef6e3d4fce358c2e3002a25c3c6cbebd3b8cf5448df7aa",
+          "rows": 126339,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_sec_halt/part-all.parquet"
+          ]
+        },
+        {
+          "path": "equ_inst_sstate.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 144785,
+          "sha256": "2771d63519ffc25c277abf7edb8e05dbf0fed3a15cc57950a1e2fe24453960e8",
+          "rows": 3999,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/equ_inst_sstate/part-all.parquet"
+          ]
+        },
+        {
+          "path": "md_inst_type.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 3088982,
+          "sha256": "b63edf20f9e3b4f98990722c4588cc261ac632dbeb5480305e8c596ba2aa64e6",
+          "rows": 180295,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_inst_type/part-all.parquet"
+          ]
+        },
+        {
+          "path": "md_type.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 411765,
+          "sha256": "2929fa0453a3272a195ae316facdad16baa2116b645c3c6c12a4587d9fc05798",
+          "rows": 11747,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/md_type/part-all.parquet"
+          ]
+        },
+        {
+          "path": "equ_shares_change.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 11668049,
+          "sha256": "2cbb4f62645542f109659df17aacc7d3a1757ceef0c95740160758f1d4ce2c8e",
+          "rows": 159251,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/equ_shares_change/part-all.parquet"
+          ]
+        },
+        {
+          "path": "equ_free_shares.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 5412808,
+          "sha256": "bb72fae8a02e533894300889e1dad32c12bf2ceec9e0325ca3f95dee13541498",
+          "rows": 211998,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/equ_free_shares/part-all.parquet"
+          ]
+        },
+        {
+          "path": "equ_div_pit.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 9676551,
+          "sha256": "378aa1978a83abfac1082f09d5d6b28e01458e54ab6aa6f6dfaef2b8cf961789",
+          "rows": 178631,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/equ_div_pit/part-all.parquet"
+          ]
+        },
+        {
+          "path": "equ_splits.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 12361,
+          "sha256": "5eb1a756e5b7606bd1aa7b090e90136fb9853eba7776649d8bc44d66eca62465",
+          "rows": 51,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/equ_splits/part-all.parquet"
+          ]
+        },
+        {
+          "path": "equ_allot.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 268772,
+          "sha256": "e2fb50f2fdf9bc399fc505a6a19d415eec427ec1e1d80d7ffbb5f2aabecf8de4",
+          "rows": 1692,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/equ_allot/part-all.parquet"
+          ]
+        },
+        {
+          "path": "mkt_adjf_af.parquet",
+          "source": "Hermes EOD server archive",
+          "bytes": 2493291,
+          "sha256": "e98ebf2e5491344212e222430c07a22de50281f90c2990ab0b77de1dd779ade8",
+          "rows": 62836,
+          "partitions": [
+            "hermes-eod-20261130-622327ac574f/raw/mkt_adjf_af/part-all.parquet"
+          ]
+        }
+      ]
+    },
+    "hermes_supplement": {
+      "status": "ACQUIRED",
+      "files": [
+        {
+          "path": "stock_microstructure-2026-06.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 227051,
+          "sha256": "3dc0c4ffb98c891b04882e372f2d2e1503c5c896b0336007ee3ef40dc165054b"
+        },
+        {
+          "path": "mkt_limit_ind-2026-06.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 809201,
+          "sha256": "1c80454e5697faa45597fb6d280418c524eddf22983107b15040abf33533efac"
+        },
+        {
+          "path": "stock_microstructure-2026-07.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 191185,
+          "sha256": "a8d68230a25247fdc95e63d1d5e3a8facb41e02cda2fa9245c3e89282f36e5ac"
+        },
+        {
+          "path": "mkt_limit_ind-2026-07.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 837941,
+          "sha256": "06c40d5f94d9ef51568bc1665e41d48c6ab83b8ed699fc243d99275b5d2d32a0"
+        },
+        {
+          "path": "stock_microstructure-2026-08.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 160692,
+          "sha256": "711cd7efe958c6515d33ede19e4ebaa97ae4a1260919c94473a3f08acb42f448"
+        },
+        {
+          "path": "mkt_limit_ind-2026-08.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 449514,
+          "sha256": "d71e5a8df33b271aa0a956f8a507a395ecfc724cd419e762104a0ade6ecec815"
+        },
+        {
+          "path": "stock_microstructure-2026-09.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 121246,
+          "sha256": "a06cbaabf3d2be012cdfd9f174b99779537e1f80d2d4eb86e406cfebf6d7480a"
+        },
+        {
+          "path": "mkt_limit_ind-2026-09.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 375300,
+          "sha256": "a7cc21b7c4554cede00dc172d8cc19ab2cba2c477a4be115044fc54bda383a52"
+        },
+        {
+          "path": "stock_microstructure-2026-10.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 87887,
+          "sha256": "6dde77ec3e370c8488e27b167efb5ca54400e83001a8f26b0c245483c56e7417"
+        },
+        {
+          "path": "mkt_limit_ind-2026-10.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 362310,
+          "sha256": "260fd3b68f60c74dec069dff0cf1880eb5b9a8abb54872b7397b8ac5f693926d"
+        },
+        {
+          "path": "stock_microstructure-2026-11.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 186019,
+          "sha256": "b4a91c98bc62b728263747fa9de43b554af6f7a886505d60dc6ec5c14712d0e2"
+        },
+        {
+          "path": "mkt_limit_ind-2026-11.tsv",
+          "source": "Hermes ClickHouse",
+          "bytes": 588819,
+          "sha256": "dc2f00973ebdd7abbf0f533ba2b45d663ae13d2b1748afd13d3caf632a1f6fd9"
+        }
+      ]
+    },
+    "minutes": {
+      "status": "COMPLETE",
+      "files": [
+        {
+          "path": "2026-07-27.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 416268,
+          "sha256": "5118fe725a9a66eeb3512aea51857ea30ece4628e408447c5aafd3e72f3c2382",
+          "rows": 29040,
+          "first_date": "2026-07-27",
+          "last_date": "2026-07-27"
+        },
+        {
+          "path": "2026-07-28.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 188571,
+          "sha256": "b7653d0923e9def7b41383e4787326dbb020c038704b596fa96d528b5be722d3",
+          "rows": 16322,
+          "first_date": "2026-07-28",
+          "last_date": "2026-07-28"
+        },
+        {
+          "path": "2026-07-29.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 269522,
+          "sha256": "680b8fb06ffcb84d1d39923f9f2a05a431a12fa944a369c4bec1a79b3d1aaeb7",
+          "rows": 20880,
+          "first_date": "2026-07-29",
+          "last_date": "2026-07-29"
+        },
+        {
+          "path": "2026-07-30.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 174002,
+          "sha256": "cbbbaa307a3edc6aa0404ceb85f4510e34713b37975e6cae79cc6cec8a3baa2c",
+          "rows": 13682,
+          "first_date": "2026-07-30",
+          "last_date": "2026-07-30"
+        },
+        {
+          "path": "2026-07-31.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 314554,
+          "sha256": "74d0869204e6753dfa3dc8946a4ce2b509c202e9148b8a3da92d83157beb5278",
+          "rows": 24962,
+          "first_date": "2026-07-31",
+          "last_date": "2026-07-31"
+        },
+        {
+          "path": "2026-08-03.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 236587,
+          "sha256": "4b7659f9eee497e5c0a57a71f0d04a652be194b1ff17302ffdf25152babf84a7",
+          "rows": 20400,
+          "first_date": "2026-08-03",
+          "last_date": "2026-08-03"
+        },
+        {
+          "path": "2026-08-04.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 508309,
+          "sha256": "040efdaaaee90213904266576842e6c93445c6c86a44135c81e860974fb8ac53",
+          "rows": 33842,
+          "first_date": "2026-08-04",
+          "last_date": "2026-08-04"
+        },
+        {
+          "path": "2026-08-05.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 344054,
+          "sha256": "3a85cb38c65a96d7a6cde9ef45c5e80e122ea121dbca93f7b5043dd36dedb4eb",
+          "rows": 25202,
+          "first_date": "2026-08-05",
+          "last_date": "2026-08-05"
+        },
+        {
+          "path": "2026-08-06.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 285402,
+          "sha256": "86958de702d596965f76c2db47cbef758d21efd97cf09ba1f99c0456864323e0",
+          "rows": 20160,
+          "first_date": "2026-08-06",
+          "last_date": "2026-08-06"
+        },
+        {
+          "path": "2026-08-07.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 285444,
+          "sha256": "bda08e945ec048dc2fbe00518f764492f2d34d80cd4f8f0a914932a03ad173f0",
+          "rows": 18000,
+          "first_date": "2026-08-07",
+          "last_date": "2026-08-07"
+        },
+        {
+          "path": "2026-08-10.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 338288,
+          "sha256": "00cf06f210f7fc3bf257d2f44e380de7f20adeeab12a057dd12ed9060bee1720",
+          "rows": 24960,
+          "first_date": "2026-08-10",
+          "last_date": "2026-08-10"
+        },
+        {
+          "path": "2026-08-11.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 211524,
+          "sha256": "d6d6e97710059ed7996ca9a6c16e7a5b2d0d2e1f160b8d39429b204514a70727",
+          "rows": 14400,
+          "first_date": "2026-08-11",
+          "last_date": "2026-08-11"
+        },
+        {
+          "path": "2026-08-12.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 306734,
+          "sha256": "161e07fd3e8fbd3d5a1938c53cf77f87fa059319e4ea726ba1b2ad0839b6556b",
+          "rows": 23282,
+          "first_date": "2026-08-12",
+          "last_date": "2026-08-12"
+        },
+        {
+          "path": "2026-08-13.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 196086,
+          "sha256": "18f37c4f273c5a785cb933074a897015c91e3cb2deadbe56fdabde2dbc45afc0",
+          "rows": 14880,
+          "first_date": "2026-08-13",
+          "last_date": "2026-08-13"
+        },
+        {
+          "path": "2026-08-14.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 247748,
+          "sha256": "52c04b0a19b80e581182e0ba8c9e04108fbe9f7b4c81742fddab4d8ad61a3c8c",
+          "rows": 15362,
+          "first_date": "2026-08-14",
+          "last_date": "2026-08-14"
+        },
+        {
+          "path": "2026-08-17.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 358213,
+          "sha256": "674910a58ec544b8b92195a99a512de02843d20fbaa6bf6447370344c3fc6844",
+          "rows": 26400,
+          "first_date": "2026-08-17",
+          "last_date": "2026-08-17"
+        },
+        {
+          "path": "2026-08-18.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 263123,
+          "sha256": "ab91c5ca27c41dcd28ded5e75a3b9a812a86933adf97e022edb5b1ca931809e6",
+          "rows": 19442,
+          "first_date": "2026-08-18",
+          "last_date": "2026-08-18"
+        },
+        {
+          "path": "2026-08-19.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 123956,
+          "sha256": "ad94f8b7104e0cd0afe8ab79f19ae420bdf363f794f5db1175c9695e5d2681f8",
+          "rows": 9120,
+          "first_date": "2026-08-19",
+          "last_date": "2026-08-19"
+        },
+        {
+          "path": "2026-08-20.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 242265,
+          "sha256": "3441f22f115241608677261313e32fccc336feafcfea4cf27d46680e433d3ecd",
+          "rows": 20162,
+          "first_date": "2026-08-20",
+          "last_date": "2026-08-20"
+        },
+        {
+          "path": "2026-08-21.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 198421,
+          "sha256": "cdcf46430dfd17819c655eb3dfbbd6fb7b5419d796a54ff3d14fe7aef40190c9",
+          "rows": 14160,
+          "first_date": "2026-08-21",
+          "last_date": "2026-08-21"
+        },
+        {
+          "path": "2026-08-24.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 152624,
+          "sha256": "6d03b7b0a4e019995b540a73f63423285723dfaa8fbbf258e1cf2aabcb849566",
+          "rows": 11760,
+          "first_date": "2026-08-24",
+          "last_date": "2026-08-24"
+        },
+        {
+          "path": "2026-08-25.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 229530,
+          "sha256": "143beab11b7fa37741c0e06035c198f1e001a764a6d5eb26da71475ba9c7b2ac",
+          "rows": 16800,
+          "first_date": "2026-08-25",
+          "last_date": "2026-08-25"
+        },
+        {
+          "path": "2026-08-26.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 162551,
+          "sha256": "ee8ccddb92f26942d706f0a29dffe7b1f86fd0976c08197dad3c8ae010d469c5",
+          "rows": 13440,
+          "first_date": "2026-08-26",
+          "last_date": "2026-08-26"
+        },
+        {
+          "path": "2026-08-27.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 263842,
+          "sha256": "5144dd9b30bf0acaddbe796b7ca778ea58e18de5f398654f06e7b6ba67481408",
+          "rows": 18722,
+          "first_date": "2026-08-27",
+          "last_date": "2026-08-27"
+        },
+        {
+          "path": "2026-08-28.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 266213,
+          "sha256": "1216e1c6f7f32a58355f669478bc4f4b76131147ada4f5dcd6d3a9dbb6e5cf0e",
+          "rows": 19922,
+          "first_date": "2026-08-28",
+          "last_date": "2026-08-28"
+        },
+        {
+          "path": "2026-08-31.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 305785,
+          "sha256": "481f1730f60c8e6b26bc3ebd397ed54f96de79f3087952ff31e05c0db53f3514",
+          "rows": 21364,
+          "first_date": "2026-08-31",
+          "last_date": "2026-08-31"
+        },
+        {
+          "path": "2026-09-01.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 261972,
+          "sha256": "1839e7b13e4bf9eef0d1fbbf6d792248c1fd7b458ff046fcc1c4dec0def36f48",
+          "rows": 20646,
+          "first_date": "2026-09-01",
+          "last_date": "2026-09-01"
+        },
+        {
+          "path": "2026-09-02.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 183043,
+          "sha256": "f0389f906053f8e7b6b0674810fd583be74c7b032a87a9b01ccb1eb76358a8ec",
+          "rows": 13206,
+          "first_date": "2026-09-02",
+          "last_date": "2026-09-02"
+        },
+        {
+          "path": "2026-09-03.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 171523,
+          "sha256": "5098a704452500e1be41b8db34c9a005d0f0d15bf29b6447a216f94230e85f6d",
+          "rows": 11040,
+          "first_date": "2026-09-03",
+          "last_date": "2026-09-03"
+        },
+        {
+          "path": "2026-09-04.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 138028,
+          "sha256": "0617e3da34ffe34051385a364f61789881c7b10eafbcb83278632f6bc5cb3dc3",
+          "rows": 10082,
+          "first_date": "2026-09-04",
+          "last_date": "2026-09-04"
+        },
+        {
+          "path": "2026-09-07.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 323121,
+          "sha256": "80e2508a782992c0a527af08a6fbc13f90a5b94c665659d7a54942c09570e051",
+          "rows": 22802,
+          "first_date": "2026-09-07",
+          "last_date": "2026-09-07"
+        },
+        {
+          "path": "2026-09-08.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 239823,
+          "sha256": "e95cbede4bc57c2a4c8a570d7885091a9c86f001a714388b008ab472c974f9f3",
+          "rows": 18002,
+          "first_date": "2026-09-08",
+          "last_date": "2026-09-08"
+        },
+        {
+          "path": "2026-09-09.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 172835,
+          "sha256": "7f693b0472a988d3540aeb6aa3dce6aadbc4231146560fdee8222bb4c1fab8af",
+          "rows": 11760,
+          "first_date": "2026-09-09",
+          "last_date": "2026-09-09"
+        },
+        {
+          "path": "2026-09-10.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 133098,
+          "sha256": "a1b7a552b02c45f05368f5e5ff6b5e5f61dd3e50bf27ce5c176ebaf3f3e82a6c",
+          "rows": 9602,
+          "first_date": "2026-09-10",
+          "last_date": "2026-09-10"
+        },
+        {
+          "path": "2026-09-11.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 148842,
+          "sha256": "8db994cac83c6244253226a76f1e0aad388cbf582d4a381b8538e8b226e435ab",
+          "rows": 9600,
+          "first_date": "2026-09-11",
+          "last_date": "2026-09-11"
+        },
+        {
+          "path": "2026-09-14.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 198441,
+          "sha256": "67d5f265e955b3d3acbf30f61317bae8432b97e8c2934bfcbf8e8849f7958f81",
+          "rows": 13680,
+          "first_date": "2026-09-14",
+          "last_date": "2026-09-14"
+        },
+        {
+          "path": "2026-09-15.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 111965,
+          "sha256": "b55468adbca7aab956f903bfa621a74a7bb6b1a92d2db61b92729677507c5bbe",
+          "rows": 7680,
+          "first_date": "2026-09-15",
+          "last_date": "2026-09-15"
+        },
+        {
+          "path": "2026-09-16.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 312432,
+          "sha256": "1409830784e23dbdd94815ab28ca9293b3a4b7f2fa7a02a488a642f91694582f",
+          "rows": 21840,
+          "first_date": "2026-09-16",
+          "last_date": "2026-09-16"
+        },
+        {
+          "path": "2026-09-17.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 183501,
+          "sha256": "08b5e778c7e716b0183a8785c161874b8b33a12e136d9e3952865f636e8d6fcb",
+          "rows": 12000,
+          "first_date": "2026-09-17",
+          "last_date": "2026-09-17"
+        },
+        {
+          "path": "2026-09-18.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 256749,
+          "sha256": "8d2d0ea0d05e9055f3ff798f5c783f8d834829897a6d60a322fda57cd89ca572",
+          "rows": 19202,
+          "first_date": "2026-09-18",
+          "last_date": "2026-09-18"
+        },
+        {
+          "path": "2026-09-21.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 339102,
+          "sha256": "19de84928eb938b6e6a77cf64ecd97174127bfca59f35e2ef213f58277eaa890",
+          "rows": 25444,
+          "first_date": "2026-09-21",
+          "last_date": "2026-09-21"
+        },
+        {
+          "path": "2026-09-22.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 208493,
+          "sha256": "05a103fb4becae64f26dd74ab9916e795b656a042ed55c2aa1c1391627f1dbeb",
+          "rows": 15602,
+          "first_date": "2026-09-22",
+          "last_date": "2026-09-22"
+        },
+        {
+          "path": "2026-09-23.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 189310,
+          "sha256": "499afe855400174bea277923b7403a5456a6864ec171c786739caa1bd7e8948a",
+          "rows": 12240,
+          "first_date": "2026-09-23",
+          "last_date": "2026-09-23"
+        },
+        {
+          "path": "2026-09-24.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 180790,
+          "sha256": "27ef9f7e07e21508c12a86e4e68479aaf87185cd40b5e2800f2bf1a4aca95ffc",
+          "rows": 12722,
+          "first_date": "2026-09-24",
+          "last_date": "2026-09-24"
+        },
+        {
+          "path": "2026-09-28.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 126677,
+          "sha256": "d57ebdf95a4c2d04b3b845e8a40a776a7f2f57ee35e809534cc086f28a9ba4f5",
+          "rows": 8400,
+          "first_date": "2026-09-28",
+          "last_date": "2026-09-28"
+        },
+        {
+          "path": "2026-09-29.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 184222,
+          "sha256": "c79c2e7ce6d5a457192dfa23e8843ed0283aa3d93052ee71ab617e14e4350045",
+          "rows": 13682,
+          "first_date": "2026-09-29",
+          "last_date": "2026-09-29"
+        },
+        {
+          "path": "2026-09-30.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 168067,
+          "sha256": "50e147fae265587d616ccc5dadf3b95faf8a6e075c61bd795094c129d34a2a2f",
+          "rows": 13440,
+          "first_date": "2026-09-30",
+          "last_date": "2026-09-30"
+        },
+        {
+          "path": "2026-10-08.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 138532,
+          "sha256": "1254e9b19d38c3b3f6fe31a9aa4745bb7ad884b7d9515b0c5efe09a8a4533437",
+          "rows": 10802,
+          "first_date": "2026-10-08",
+          "last_date": "2026-10-08"
+        },
+        {
+          "path": "2026-10-09.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 285676,
+          "sha256": "8f219339fbafc2671d995b9fa61cc84a590739ff94c8b0abd3a2adaccac2ce4a",
+          "rows": 17280,
+          "first_date": "2026-10-09",
+          "last_date": "2026-10-09"
+        },
+        {
+          "path": "2026-10-12.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 156960,
+          "sha256": "06b8fa2e000501a930ab5d34bedcc419ef1ff83f2ea5fd7dfcd23521161b2ae3",
+          "rows": 11520,
+          "first_date": "2026-10-12",
+          "last_date": "2026-10-12"
+        },
+        {
+          "path": "2026-10-13.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 241917,
+          "sha256": "6ece670b583b56d6890598a2cb8ed3c1d5c88fa22120796757f054ebf33f9678",
+          "rows": 16800,
+          "first_date": "2026-10-13",
+          "last_date": "2026-10-13"
+        },
+        {
+          "path": "2026-10-14.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 119091,
+          "sha256": "549f4a093a1979e3b7e05502dc601267eea569016682873db894f7ac2c7b3369",
+          "rows": 9360,
+          "first_date": "2026-10-14",
+          "last_date": "2026-10-14"
+        },
+        {
+          "path": "2026-10-15.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 124783,
+          "sha256": "4c2241f4795761f1b1def26b6cd9b4b58f163798272d8df59f990b6de68c0c47",
+          "rows": 8640,
+          "first_date": "2026-10-15",
+          "last_date": "2026-10-15"
+        },
+        {
+          "path": "2026-10-16.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 199604,
+          "sha256": "d429313a7d0717786623bb5cf4b4350c69344a0e6f1600a189d5b70ab33d1c23",
+          "rows": 15124,
+          "first_date": "2026-10-16",
+          "last_date": "2026-10-16"
+        },
+        {
+          "path": "2026-10-19.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 194702,
+          "sha256": "b6b4de87aaa13e9643b249830cf295dbd5e833daf895ef131e85c3304770c822",
+          "rows": 12000,
+          "first_date": "2026-10-19",
+          "last_date": "2026-10-19"
+        },
+        {
+          "path": "2026-10-20.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 191319,
+          "sha256": "92ebc30a1db3148642f663bad498feb4435c8524de1f490e81e0973f09b8ba9b",
+          "rows": 13684,
+          "first_date": "2026-10-20",
+          "last_date": "2026-10-20"
+        },
+        {
+          "path": "2026-10-21.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 163328,
+          "sha256": "b530d9886b50714506ca75dadf720a09f13403c06542117900b19200771fba74",
+          "rows": 12000,
+          "first_date": "2026-10-21",
+          "last_date": "2026-10-21"
+        },
+        {
+          "path": "2026-10-22.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 114204,
+          "sha256": "1706cecef2597aac7c9ae3227eb6c9710d450be802095f6ad2fb9430ae839fa8",
+          "rows": 7920,
+          "first_date": "2026-10-22",
+          "last_date": "2026-10-22"
+        },
+        {
+          "path": "2026-10-23.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 381346,
+          "sha256": "cc445e9b6bc4b69245fec634e6f70387b9df0d977757ae2b0631e524eb9fa568",
+          "rows": 20164,
+          "first_date": "2026-10-23",
+          "last_date": "2026-10-23"
+        },
+        {
+          "path": "2026-10-26.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 192885,
+          "sha256": "38744028fdd259a006db4060f89d8ab498c77e32315c968e7099f96d9cf23eb7",
+          "rows": 14160,
+          "first_date": "2026-10-26",
+          "last_date": "2026-10-26"
+        },
+        {
+          "path": "2026-10-27.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 145755,
+          "sha256": "077feb65b9f23e473685a41f1ff0f1daa1f460fa0ff709ed388133f6b162b89f",
+          "rows": 10560,
+          "first_date": "2026-10-27",
+          "last_date": "2026-10-27"
+        },
+        {
+          "path": "2026-10-28.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 260483,
+          "sha256": "8d546de337fe0d3274f1280b0d775ce0d8cf2ec24acfce0482dd3c0bccc41e65",
+          "rows": 17764,
+          "first_date": "2026-10-28",
+          "last_date": "2026-10-28"
+        },
+        {
+          "path": "2026-10-29.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 126723,
+          "sha256": "0e17f96442855774b34397c80c978fe0eb9aee84a64d4660274fbc81e7f32e58",
+          "rows": 9600,
+          "first_date": "2026-10-29",
+          "last_date": "2026-10-29"
+        },
+        {
+          "path": "2026-10-30.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 155571,
+          "sha256": "7cf3368e1e674b88d48f9819a637debe8bba4ec0eac34cfeec06980ad80a22c1",
+          "rows": 12000,
+          "first_date": "2026-10-30",
+          "last_date": "2026-10-30"
+        },
+        {
+          "path": "2026-11-02.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 444648,
+          "sha256": "ac06c00260237178c51a1f42f39ddd5f9907d9d16780417b21559f20bacebe5c",
+          "rows": 31920,
+          "first_date": "2026-11-02",
+          "last_date": "2026-11-02"
+        },
+        {
+          "path": "2026-11-03.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 152183,
+          "sha256": "202ee1251fa608a2c76e41447d6997e53694c48e0b6cd60907750ec942d6a9f4",
+          "rows": 12480,
+          "first_date": "2026-11-03",
+          "last_date": "2026-11-03"
+        },
+        {
+          "path": "2026-11-04.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 590726,
+          "sha256": "9e63d2d808fb6228d45732a03eed35203bcc3868681dcaba177013223eb3d85e",
+          "rows": 29764,
+          "first_date": "2026-11-04",
+          "last_date": "2026-11-04"
+        },
+        {
+          "path": "2026-11-05.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 289468,
+          "sha256": "c9837f2ff02623620effa0c02039ecf4d68078b3e5006a26aad1356c01f6a165",
+          "rows": 20642,
+          "first_date": "2026-11-05",
+          "last_date": "2026-11-05"
+        },
+        {
+          "path": "2026-11-06.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 112789,
+          "sha256": "e78a6ca6334ede13cb6788ff1a05b19ac7598adff233a3613a78e5e354a34c35",
+          "rows": 7920,
+          "first_date": "2026-11-06",
+          "last_date": "2026-11-06"
+        },
+        {
+          "path": "2026-11-09.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 185610,
+          "sha256": "5b498b34fcf3514ff2e71db4e70d20df8ad5fa9c39feff2fc56eba965c46af9e",
+          "rows": 13920,
+          "first_date": "2026-11-09",
+          "last_date": "2026-11-09"
+        },
+        {
+          "path": "2026-11-10.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 332600,
+          "sha256": "c7b382b5a73eafe1f853a542bbd91ead2a0e386008b97c6b1909803bcbba0fc0",
+          "rows": 22800,
+          "first_date": "2026-11-10",
+          "last_date": "2026-11-10"
+        },
+        {
+          "path": "2026-11-11.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 321085,
+          "sha256": "c0d1fa079a802090d0682015ab556e908c50cd3d874c499343753b15d12db6f9",
+          "rows": 20402,
+          "first_date": "2026-11-11",
+          "last_date": "2026-11-11"
+        },
+        {
+          "path": "2026-11-12.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 135332,
+          "sha256": "5bd63b394f3c94ccfff08634a3c4a83772d9846788019668fe8097145d2fe820",
+          "rows": 8880,
+          "first_date": "2026-11-12",
+          "last_date": "2026-11-12"
+        },
+        {
+          "path": "2026-11-13.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 130021,
+          "sha256": "ff476ba02044a738db0730dc473bd7ebfe6e9846655d271a9289b53bc37ed681",
+          "rows": 9120,
+          "first_date": "2026-11-13",
+          "last_date": "2026-11-13"
+        },
+        {
+          "path": "2026-11-16.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 115621,
+          "sha256": "0960d2e70657f5e3b78dde8dac0ca5f8a9a71cea6dc187af3d838e752db81c88",
+          "rows": 7920,
+          "first_date": "2026-11-16",
+          "last_date": "2026-11-16"
+        },
+        {
+          "path": "2026-11-17.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 127319,
+          "sha256": "a723306bbd237505bf9eccc4edff94926b7d2c22648e4121b9e34fdac8152822",
+          "rows": 9362,
+          "first_date": "2026-11-17",
+          "last_date": "2026-11-17"
+        },
+        {
+          "path": "2026-11-18.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 161674,
+          "sha256": "2532a5fe66edeb185ea3eab480b3447c8ad6e5d851c1329900e3f728efa2ed1b",
+          "rows": 10322,
+          "first_date": "2026-11-18",
+          "last_date": "2026-11-18"
+        },
+        {
+          "path": "2026-11-19.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 101178,
+          "sha256": "11005bfe7a5e36daf4241c3d597babef7810a2121d8e630eb4adf33c28a61c56",
+          "rows": 6720,
+          "first_date": "2026-11-19",
+          "last_date": "2026-11-19"
+        },
+        {
+          "path": "2026-11-20.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 108985,
+          "sha256": "1e8a8c625cbbdf60f8c3d8bf91b47a5c888f65d824d0c92f39cb72e93c87e8ee",
+          "rows": 7200,
+          "first_date": "2026-11-20",
+          "last_date": "2026-11-20"
+        },
+        {
+          "path": "2026-11-23.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 590592,
+          "sha256": "1c4cfec81e814e677fabd1e7f3815176876f4a284ae3dffad1ac1d465a509535",
+          "rows": 36482,
+          "first_date": "2026-11-23",
+          "last_date": "2026-11-23"
+        },
+        {
+          "path": "2026-11-24.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 185019,
+          "sha256": "0b01295dd34e243ca02a4fc3054557feb002e4cb783f3f33a95df333dcdccbf0",
+          "rows": 15360,
+          "first_date": "2026-11-24",
+          "last_date": "2026-11-24"
+        },
+        {
+          "path": "2026-11-25.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 178079,
+          "sha256": "3a1739220e3fc3f8a467bf98bc95d72d705fd8228ba9566f968f13728c981de0",
+          "rows": 13920,
+          "first_date": "2026-11-25",
+          "last_date": "2026-11-25"
+        },
+        {
+          "path": "2026-11-26.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 237438,
+          "sha256": "933da9cddbb430cb6af614dc89d341a6488b4e0e4084f33399fa6c41d76f18a4",
+          "rows": 16800,
+          "first_date": "2026-11-26",
+          "last_date": "2026-11-26"
+        },
+        {
+          "path": "2026-11-27.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 1802991,
+          "sha256": "eb62ce379629a250962b79b3dcf0919d1b046d686d1c27544cbb06d09ef05f42",
+          "rows": 105848,
+          "first_date": "2026-11-27",
+          "last_date": "2026-11-27"
+        },
+        {
+          "path": "2026-11-30.parquet",
+          "source": "AmazingData minute bars",
+          "bytes": 845256,
+          "sha256": "393e954496b694ba6a581e0e1c4a628662a79626058288bbb2a13f74f2a64efa",
+          "rows": 56890,
+          "first_date": "2026-11-30",
+          "last_date": "2026-11-30"
+        }
+      ],
+      "problems": []
+    }
+  },
+  "server_command": "python tools/run_round27.py --stage all"
+}

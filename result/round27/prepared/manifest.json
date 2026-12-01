@@ -1,0 +1,51 @@
+{
+  "status": "COMPLETE",
+  "snapshot_fingerprint": "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704",
+  "files": [
+    {
+      "path": "calendar.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 2310,
+      "sha256": "d0d68519e6550050024774c8b79127495ebfda4b35e131973fa7df77b53f2fd4",
+      "rows": 124,
+      "first_date": "2026-06-01",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "market.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 16559775,
+      "sha256": "9348b6b1b33db2aee9d28fb69cc7376175e3ad7661f56541e0a984bdde2cddc3",
+      "rows": 572387,
+      "first_date": "2026-07-01",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "context.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 146182,
+      "sha256": "ddf361c5550c313c4c90d78b56e3b5d19d3b9cf39e98f1e179e80ff2e4760274",
+      "rows": 3376,
+      "first_date": "2013-01-04",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "candidates.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 403737,
+      "sha256": "ebd43faaa6bc4f4b537d2553a823b25895735490f1af25b4e3fe142598096032",
+      "rows": 3723,
+      "first_date": "2026-06-02",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "option_factors_daily.parquet",
+      "source": "Round 16 and AmazingData",
+      "bytes": 139347,
+      "sha256": "21e24883bdb0b13a9f97a51ac90a02b6deeb6d9ed2768db35ea6312775aef98c",
+      "rows": 2866,
+      "first_date": "2015-02-09",
+      "last_date": "2026-11-30"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "status": "COMPLETE",
+  "snapshot_id": "round27-hermes-eod",
+  "snapshot_fingerprint": "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704",
+  "candidate_filter": {
+    "contract": "AI_07.21 original candidate research filters after hard first-board definition",
+    "parameters": {
+      "min_listing_days": 60,
+      "min_amount": 50000000.0,
+      "min_float_mv": 1000000000.0,
+      "exclude_one_word_first_board": true,
+      "exclude_bj": true,
+      "exclude_resume_anomaly": true,
+      "missing_filter_inputs": "fail_closed"
+    },
+    "layers": [
+      {
+        "layer": "C0_first_board_hard",
+        "before": 3302,
+        "rejected": 0,
+        "after": 3302,
+        "reason": "not_hard_first_board"
+      },
+      {
+        "layer": "filter_ST",
+        "before": 3302,
+        "rejected": 121,
+        "after": 3181,
+        "reason": "ST"
+      },
+      {
+        "layer": "filter_listing_days",
+        "before": 3181,
+        "rejected": 33,
+        "after": 3148,
+        "reason": "listing_days"
+      },
+      {
+        "layer": "filter_amount",
+        "before": 3148,
+        "rejected": 95,
+        "after": 3053,
+        "reason": "amount"
+      },
+      {
+        "layer": "filter_float_mv",
+        "before": 3053,
+        "rejected": 28,
+        "after": 3025,
+        "reason": "float_mv"
+      },
+      {
+        "layer": "filter_one_word",
+        "before": 3025,
+        "rejected": 62,
+        "after": 2963,
+        "reason": "one_word_board"
+      },
+      {
+        "layer": "filter_bj",
+        "before": 2963,
+        "rejected": 28,
+        "after": 2935,
+        "reason": "bj_board"
+      },
+      {
+        "layer": "filter_resume_anomaly",
+        "before": 2935,
+        "rejected": 6,
+        "after": 2929,
+        "reason": "resume_anomaly"
+      }
+    ],
+    "rows_before": 3302,
+    "rows_after": 2929,
+    "reject_reasons": {
+      "ST": 121,
+      "amount": 95,
+      "one_word_board": 62,
+      "listing_days": 33,
+      "bj_board": 28,
+      "float_mv": 28,
+      "resume_anomaly": 6
+    }
+  },
+  "normalization_quality": {
+    "unmapped_money_flow_rows": 9737,
+    "unmapped_limit_event_rows": 85
+  },
+  "files": [
+    {
+      "path": "calendar.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 2310,
+      "sha256": "d0d68519e6550050024774c8b79127495ebfda4b35e131973fa7df77b53f2fd4",
+      "rows": 124,
+      "first_date": "2026-06-01",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "market.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 16559775,
+      "sha256": "9348b6b1b33db2aee9d28fb69cc7376175e3ad7661f56541e0a984bdde2cddc3",
+      "rows": 572387,
+      "first_date": "2026-07-01",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "context.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 146182,
+      "sha256": "ddf361c5550c313c4c90d78b56e3b5d19d3b9cf39e98f1e179e80ff2e4760274",
+      "rows": 3376,
+      "first_date": "2013-01-04",
+      "last_date": "2026-11-30"
+    },
+    {
+      "path": "candidates.parquet",
+      "source": "Hermes and AmazingData",
+      "bytes": 403737,
+      "sha256": "ebd43faaa6bc4f4b537d2553a823b25895735490f1af25b4e3fe142598096032",
+      "rows": 3723,
+      "first_date": "2026-06-02",
+      "last_date": "2026-11-30"
+    }
+  ]
+}
