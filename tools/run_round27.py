@@ -8,13 +8,14 @@ import fcntl
 import json
 import os
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 
-from core.round27.io import ROOT, IncompleteInputs, write_json, write_parquet
+from core.round27.io import ROOT, START, IncompleteInputs, write_json, write_parquet
 
 
 def acquire(inputs):
@@ -72,11 +73,17 @@ def prepare(inputs, prepared, snapshot_path):
 
 
 def main():
+    from core.round27.replay import YEAR_START, replay, run_historical_parity, verify
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("all", "acquire", "prepare", "parity", "replay", "verify", "publish"), default="all")
     parser.add_argument("--snapshot", type=Path, help="Use an existing canonical Hermes snapshot for the extension")
     parser.add_argument("--hermes-env", type=Path, help="Load the server's authorized Hermes connection settings")
+    parser.add_argument("--start-date", type=date.fromisoformat, choices=(START, YEAR_START), default=START,
+                        help="Evaluation window start for replay and verify")
     args = parser.parse_args()
+    if args.start_date != START and args.stage not in {"all", "replay", "verify"}:
+        parser.error("--start-date applies to all, replay, and verify")
     if args.hermes_env is not None:
         for raw_line in args.hermes_env.read_text(encoding="utf-8").splitlines():
             key, equals, value = raw_line.removeprefix("export ").partition("=")
@@ -85,8 +92,6 @@ def main():
                 os.environ.setdefault(key, value.strip().strip("'\""))
     inputs, prepared = ROOT / "inputs", ROOT / "prepared"
     ROOT.mkdir(parents=True, exist_ok=True)
-
-    from core.round27.replay import replay, run_historical_parity, verify
 
     with (ROOT / ".run.lock").open("a") as lock:
         try:
@@ -103,9 +108,9 @@ def main():
             if args.stage in {"all", "prepare"}:
                 prepare(inputs, prepared, args.snapshot)
             if args.stage in {"all", "replay"}:
-                replay(prepared)
+                replay(prepared, start=args.start_date)
             if args.stage == "verify":
-                verify(prepared)
+                verify(prepared, start=args.start_date)
             if args.stage == "publish":
                 from core.round27.publish import publish
 

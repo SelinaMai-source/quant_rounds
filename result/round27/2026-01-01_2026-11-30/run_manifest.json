@@ -1,0 +1,610 @@
+{
+  "status": "COMPLETE",
+  "inputs_sha256": "9b04c1187258ce186132d40e90572c84c6831a4ed61e39caa348bd40ae5f9be9",
+  "files": [
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/report.json",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 3181,
+      "sha256": "28176a3756a1fc6a523977d1704b37ed84cf1cc0ed2e7434128412e0ae987688"
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/signals.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 52205,
+      "sha256": "5b82d3ea6980c1ca793275298f618ef5e4640cf34ef2419b51aff9c040672c75",
+      "rows": 4192
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/trades.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 58363,
+      "sha256": "aed3e949bebc3e050fa003a3d362d6074cadc8c778266e6b12eb984ca51ff882",
+      "rows": 251
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/rejections.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 6850,
+      "sha256": "220e99cbf7809f70fc8aa69ecd7a0a3911b9b7e3f044ce310f1487975d6d76b6",
+      "rows": 53
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/positions.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 17263,
+      "sha256": "26ae26380d82dd924c2cc780c82608ff7952f2e38f1a0fd96cf40ef5ea507d58",
+      "rows": 278
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/sleeve_states.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 14483,
+      "sha256": "2a9f0d81e978acb137c7800b7e6eacbfec1441db84a7af42dccf01bd14e6bcb9",
+      "rows": 438
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/nav.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 10147,
+      "sha256": "56ade349ea598ff8109448b71f8f27ab8858448bd625ed48e486c1377fabd358",
+      "rows": 219
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/cashflows.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 636,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "rows": 0
+    },
+    {
+      "path": "strategies/R7_FS01122_DUAL90_10_CLEAN/costs.parquet",
+      "source": "R7_FS01122_DUAL90_10_CLEAN",
+      "bytes": 28205,
+      "sha256": "01c7df9cc2ae5a58dfbac817ca61baff89e9f18273b895964e7b1526b1ed795b",
+      "rows": 503
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/report.json",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 3180,
+      "sha256": "986d6c6a2473bd06c9cc49e4037d123f6906f9e6e2b775c684fef447ce10a9f4"
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/signals.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 46324,
+      "sha256": "cd1237ea77428125da3e4e885b8c5d4528740e11d66e5f72fbe4f61ea1ef3515",
+      "rows": 3510
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/trades.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 49142,
+      "sha256": "44924cc2fa751e0f3499dfaaf30ca795d20361106f38b5fab309db535720dc9c",
+      "rows": 193
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/rejections.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 6376,
+      "sha256": "a6c016e2bb14fe50ec87013b53d9fcb624d45a75f3458efbeffd08f75abe9ee2",
+      "rows": 39
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/positions.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 14668,
+      "sha256": "11b3d4e7cc906e62ab535cb22cf486c32248a7c616069bf3f61021f916ec0939",
+      "rows": 214
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/sleeve_states.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 13025,
+      "sha256": "a0ac579af1fe33547e89ea3b5b0debd8b4958cdf255604a9890f04c32891da33",
+      "rows": 438
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/nav.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 9510,
+      "sha256": "19681ef69593ad8aa47c80188786d72e9c052a64f4da0d9bb69e290ee191e3b0",
+      "rows": 219
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/cashflows.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 636,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "rows": 0
+    },
+    {
+      "path": "strategies/R4_E_top1_minus_median/costs.parquet",
+      "source": "R4_E_top1_minus_median",
+      "bytes": 23470,
+      "sha256": "0d8093a7a9b13d276890a629772ca70b7680f97191af0835ede004bac7256c07",
+      "rows": 386
+    },
+    {
+      "path": "strategies/R8_E02/report.json",
+      "source": "R8_E02",
+      "bytes": 3163,
+      "sha256": "7172d5ca9eea8cb5fc0de04b410f7d29ec931aa9a810eb928d87db0ad95c048d"
+    },
+    {
+      "path": "strategies/R8_E02/signals.parquet",
+      "source": "R8_E02",
+      "bytes": 46576,
+      "sha256": "744e0ad9d784166ba115039ec838b3fac0eb4a7e25d4ecf214d4d29a81083884",
+      "rows": 3510
+    },
+    {
+      "path": "strategies/R8_E02/trades.parquet",
+      "source": "R8_E02",
+      "bytes": 48428,
+      "sha256": "f2e9ebcf90f5e8b9ef9bcd91b0530614114d4354f63a2638a449f62090c8ca02",
+      "rows": 188
+    },
+    {
+      "path": "strategies/R8_E02/rejections.parquet",
+      "source": "R8_E02",
+      "bytes": 6560,
+      "sha256": "7e72f6c152d45c70a0e4eaac8c18cc9dae96fe0b04dad118a2b6160118d9f7bc",
+      "rows": 44
+    },
+    {
+      "path": "strategies/R8_E02/positions.parquet",
+      "source": "R8_E02",
+      "bytes": 14536,
+      "sha256": "e1bfc43e4578641b552d864d49b99903d31759c799898cc5c90ba5def908951e",
+      "rows": 209
+    },
+    {
+      "path": "strategies/R8_E02/sleeve_states.parquet",
+      "source": "R8_E02",
+      "bytes": 13032,
+      "sha256": "b2df7ec5782451269d08aa842ca84050459b173f9956e304920f9eda94e1c816",
+      "rows": 438
+    },
+    {
+      "path": "strategies/R8_E02/nav.parquet",
+      "source": "R8_E02",
+      "bytes": 9515,
+      "sha256": "d30ba4c8fc76653e16411ad3a73660553fa83070b45f8c3be3848655ba65f9e1",
+      "rows": 219
+    },
+    {
+      "path": "strategies/R8_E02/cashflows.parquet",
+      "source": "R8_E02",
+      "bytes": 636,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "rows": 0
+    },
+    {
+      "path": "strategies/R8_E02/costs.parquet",
+      "source": "R8_E02",
+      "bytes": 23037,
+      "sha256": "bfba7e53bf4ede9a8eb6ad20f38c37452730578c7857cf6cadc243fd0f46388d",
+      "rows": 376
+    },
+    {
+      "path": "strategies/R9_B03/report.json",
+      "source": "R9_B03",
+      "bytes": 3156,
+      "sha256": "0006ec22bff05cf8480725e4aa1d9a52d6fd98076e3277cd8bf364ce29584d8a"
+    },
+    {
+      "path": "strategies/R9_B03/signals.parquet",
+      "source": "R9_B03",
+      "bytes": 46595,
+      "sha256": "ee44036fafa632b64060011eb014c1cb97c42b76111132c9e4bfa6f78c5d9eac",
+      "rows": 3510
+    },
+    {
+      "path": "strategies/R9_B03/trades.parquet",
+      "source": "R9_B03",
+      "bytes": 40735,
+      "sha256": "b36bec6c06935d3a6ab66169b0cab0e8dff3afc45a85f9442e1490a0e71f066b",
+      "rows": 131
+    },
+    {
+      "path": "strategies/R9_B03/rejections.parquet",
+      "source": "R9_B03",
+      "bytes": 8185,
+      "sha256": "2e028c2842b63c2a5b88805d91d5cc71f417f1bdb9485a2e759fc30c6a54506a",
+      "rows": 97
+    },
+    {
+      "path": "strategies/R9_B03/positions.parquet",
+      "source": "R9_B03",
+      "bytes": 12961,
+      "sha256": "1551262f1864df1f25a06fdf2f064d872d1232d4b201207cd535748c151d165a",
+      "rows": 148
+    },
+    {
+      "path": "strategies/R9_B03/sleeve_states.parquet",
+      "source": "R9_B03",
+      "bytes": 12708,
+      "sha256": "4cff45e852603da46691827a2cbe9bb56bd41e3c7bb81099285f12feb74ad3c1",
+      "rows": 438
+    },
+    {
+      "path": "strategies/R9_B03/nav.parquet",
+      "source": "R9_B03",
+      "bytes": 9313,
+      "sha256": "765a0ad36e421ad289ca61c84d709c5f32615313978a4a5a465f05d42eec522a",
+      "rows": 219
+    },
+    {
+      "path": "strategies/R9_B03/cashflows.parquet",
+      "source": "R9_B03",
+      "bytes": 636,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "rows": 0
+    },
+    {
+      "path": "strategies/R9_B03/costs.parquet",
+      "source": "R9_B03",
+      "bytes": 18529,
+      "sha256": "c55a97bbe91411dbec86527e23ed538959aa6fe0821faa72bab4e4d42f66d7f3",
+      "rows": 262
+    },
+    {
+      "path": "strategies/R16_O01/report.json",
+      "source": "R16_O01",
+      "bytes": 3161,
+      "sha256": "b8b23404c96bae456864e7d302dbd1788104354144dd9bda068b80cb3b611ea9"
+    },
+    {
+      "path": "strategies/R16_O01/signals.parquet",
+      "source": "R16_O01",
+      "bytes": 46606,
+      "sha256": "4b9567b04dbf9bd943eaa0cd7ad1d098dae743d6622d297bc32c7cbc95613eca",
+      "rows": 3510
+    },
+    {
+      "path": "strategies/R16_O01/trades.parquet",
+      "source": "R16_O01",
+      "bytes": 39607,
+      "sha256": "137babdf783c1bebea36d3f7e12a25170495e53988261d465337c33a5b044e2e",
+      "rows": 124
+    },
+    {
+      "path": "strategies/R16_O01/rejections.parquet",
+      "source": "R16_O01",
+      "bytes": 8399,
+      "sha256": "b35ddec90bcea7d8141ec5480f59ad40d72ed6dcea6bee3771ada84b137d448d",
+      "rows": 104
+    },
+    {
+      "path": "strategies/R16_O01/positions.parquet",
+      "source": "R16_O01",
+      "bytes": 12778,
+      "sha256": "f7d9460807494e387ec4537712eba8e24f7ebb897ba9a7161f091c737677eb07",
+      "rows": 141
+    },
+    {
+      "path": "strategies/R16_O01/sleeve_states.parquet",
+      "source": "R16_O01",
+      "bytes": 12698,
+      "sha256": "509d2ad91b70b5ba55aa1d9c6f5d4ab0cb16fb779d23c9d5d3354200a35bb0b0",
+      "rows": 438
+    },
+    {
+      "path": "strategies/R16_O01/nav.parquet",
+      "source": "R16_O01",
+      "bytes": 9308,
+      "sha256": "b4df9e227b59cc3690ed80262b1621cbaea9c6742e1f348c320d931ba20f12f6",
+      "rows": 219
+    },
+    {
+      "path": "strategies/R16_O01/cashflows.parquet",
+      "source": "R16_O01",
+      "bytes": 636,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "rows": 0
+    },
+    {
+      "path": "strategies/R16_O01/costs.parquet",
+      "source": "R16_O01",
+      "bytes": 17902,
+      "sha256": "17505af902b2406453d24f67e519f276d853300a9d89ee7b8ca2d07e4b34b5c8",
+      "rows": 248
+    },
+    {
+      "path": "strategies/P1_BASE_A099/report.json",
+      "source": "P1_BASE_A099",
+      "bytes": 3166,
+      "sha256": "34f85247637cdf9d96d1c97ceafd1c179157c3bdb709b357fcaf5f5a23ae094a"
+    },
+    {
+      "path": "strategies/P1_BASE_A099/signals.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 46541,
+      "sha256": "265be53b5188ccfb7cfc53d438bf0df6c5a0a3c5e12a0ffa3d388f566258e5ec",
+      "rows": 3510
+    },
+    {
+      "path": "strategies/P1_BASE_A099/trades.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 39610,
+      "sha256": "40bb68ed899ffe4fc097bf4f4a0cc67f68d4e342f8fcc3f650d0b3b8eee049d3",
+      "rows": 124
+    },
+    {
+      "path": "strategies/P1_BASE_A099/rejections.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 8399,
+      "sha256": "b35ddec90bcea7d8141ec5480f59ad40d72ed6dcea6bee3771ada84b137d448d",
+      "rows": 104
+    },
+    {
+      "path": "strategies/P1_BASE_A099/positions.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 12778,
+      "sha256": "f7d9460807494e387ec4537712eba8e24f7ebb897ba9a7161f091c737677eb07",
+      "rows": 141
+    },
+    {
+      "path": "strategies/P1_BASE_A099/sleeve_states.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 12698,
+      "sha256": "509d2ad91b70b5ba55aa1d9c6f5d4ab0cb16fb779d23c9d5d3354200a35bb0b0",
+      "rows": 438
+    },
+    {
+      "path": "strategies/P1_BASE_A099/nav.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 9308,
+      "sha256": "b4df9e227b59cc3690ed80262b1621cbaea9c6742e1f348c320d931ba20f12f6",
+      "rows": 219
+    },
+    {
+      "path": "strategies/P1_BASE_A099/cashflows.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 636,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "rows": 0
+    },
+    {
+      "path": "strategies/P1_BASE_A099/costs.parquet",
+      "source": "P1_BASE_A099",
+      "bytes": 17902,
+      "sha256": "17505af902b2406453d24f67e519f276d853300a9d89ee7b8ca2d07e4b34b5c8",
+      "rows": 248
+    }
+  ],
+  "models": [
+    {
+      "path": "round7/models/five/seed101/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78281,
+      "sha256": "7f2dd1d63ad6d05207ff5fb1c7240a53ac1dafc4aadaae18aefc0c436d986838"
+    },
+    {
+      "path": "round7/models/five/seed17/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78281,
+      "sha256": "7f2dd1d63ad6d05207ff5fb1c7240a53ac1dafc4aadaae18aefc0c436d986838"
+    },
+    {
+      "path": "round7/models/five/seed202/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78281,
+      "sha256": "7f2dd1d63ad6d05207ff5fb1c7240a53ac1dafc4aadaae18aefc0c436d986838"
+    },
+    {
+      "path": "round7/models/five/seed42/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78281,
+      "sha256": "7f2dd1d63ad6d05207ff5fb1c7240a53ac1dafc4aadaae18aefc0c436d986838"
+    },
+    {
+      "path": "round7/models/five/seed73/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78281,
+      "sha256": "7f2dd1d63ad6d05207ff5fb1c7240a53ac1dafc4aadaae18aefc0c436d986838"
+    },
+    {
+      "path": "round7/models/ten/seed101/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78394,
+      "sha256": "df3cc8c7e0638502cc846fd3b46c35e602fb6cc3cd8a3dc650fb4cc0f2c861d5"
+    },
+    {
+      "path": "round7/models/ten/seed17/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78394,
+      "sha256": "df3cc8c7e0638502cc846fd3b46c35e602fb6cc3cd8a3dc650fb4cc0f2c861d5"
+    },
+    {
+      "path": "round7/models/ten/seed202/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78394,
+      "sha256": "df3cc8c7e0638502cc846fd3b46c35e602fb6cc3cd8a3dc650fb4cc0f2c861d5"
+    },
+    {
+      "path": "round7/models/ten/seed42/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78394,
+      "sha256": "df3cc8c7e0638502cc846fd3b46c35e602fb6cc3cd8a3dc650fb4cc0f2c861d5"
+    },
+    {
+      "path": "round7/models/ten/seed73/models/xgbranker_2023_2025_to_2026.json",
+      "source": "Round 7 frozen 2026 model",
+      "bytes": 78394,
+      "sha256": "df3cc8c7e0638502cc846fd3b46c35e602fb6cc3cd8a3dc650fb4cc0f2c861d5"
+    }
+  ],
+  "p1_vs_v5": {
+    "signals": {
+      "keys_equal": true,
+      "equal_excluding_score": true,
+      "score_max_abs_delta": 1.1102230246251565e-16
+    },
+    "trades": {
+      "keys_equal": true,
+      "equal_excluding_score": true,
+      "score_max_abs_delta": 1.1102230246251565e-16
+    },
+    "nav": true
+  },
+  "metrics": [
+    {
+      "sharpe": 0.0987426745551033,
+      "cagr": -0.008689434840994048,
+      "total": -0.007830419526814403,
+      "max_dd": -0.22290902854577876,
+      "trades": 251,
+      "terminal_positions": 1,
+      "monthly": {
+        "2026-01": 0.028631470381121904,
+        "2026-02": 0.023501641087567027,
+        "2026-03": 0.01593755152718379,
+        "2026-04": 0.049684315328826,
+        "2026-05": -0.13693475369018548,
+        "2026-06": 0.0682453858571419,
+        "2026-07": 0.10906634771940982,
+        "2026-08": 0.04770293108600443,
+        "2026-09": 0.024906940557131385,
+        "2026-10": -0.09174414960484167,
+        "2026-11": -0.11384670496389382
+      }
+    },
+    {
+      "sharpe": -0.1600368312097727,
+      "cagr": -0.07123763054083954,
+      "total": -0.06440049180786378,
+      "max_dd": -0.1880023895224261,
+      "trades": 193,
+      "terminal_positions": 0,
+      "monthly": {
+        "2026-01": 0.014645904733460835,
+        "2026-02": 0.010225978859237594,
+        "2026-03": -0.016097236788716662,
+        "2026-04": 0.07401204924771099,
+        "2026-05": -0.14213953019455494,
+        "2026-06": 0.03616922166248404,
+        "2026-07": 0.08225336326663601,
+        "2026-08": 0.043669189232029115,
+        "2026-09": 0.05569145223105054,
+        "2026-10": -0.08400763930951083,
+        "2026-11": -0.11033274959767148
+      }
+    },
+    {
+      "sharpe": -0.0526792208206783,
+      "cagr": -0.04346267177259655,
+      "total": -0.03923493996533911,
+      "max_dd": -0.17858132608520738,
+      "trades": 188,
+      "terminal_positions": 0,
+      "monthly": {
+        "2026-01": 0.003821604345100038,
+        "2026-02": 0.01657539749532555,
+        "2026-03": -0.007504608946271363,
+        "2026-04": 0.06808219050908848,
+        "2026-05": -0.13251519784432697,
+        "2026-06": 0.05007392298912383,
+        "2026-07": 0.08856900913707699,
+        "2026-08": 0.030569015050303294,
+        "2026-09": 0.04824424306289332,
+        "2026-10": -0.07757067432146991,
+        "2026-11": -0.10117009735621718
+      }
+    },
+    {
+      "sharpe": -0.033223751551784655,
+      "cagr": -0.037613248106457275,
+      "total": -0.03394436937432099,
+      "max_dd": -0.173789705251311,
+      "trades": 131,
+      "terminal_positions": 0,
+      "monthly": {
+        "2026-01": -0.0010967883348171892,
+        "2026-02": 0.019503955285931074,
+        "2026-03": 0.00010530751086879064,
+        "2026-04": 0.06161787208103697,
+        "2026-05": -0.12598731246391826,
+        "2026-06": 0.05963367819962895,
+        "2026-07": 0.08364588848104781,
+        "2026-08": 0.01478391200259721,
+        "2026-09": 0.03936690104563523,
+        "2026-10": -0.07543737642396775,
+        "2026-11": -0.0870727043952706
+      }
+    },
+    {
+      "sharpe": 0.04987377523661845,
+      "cagr": -0.01776237408323189,
+      "total": -0.016013705255395028,
+      "max_dd": -0.16985076391899478,
+      "trades": 124,
+      "terminal_positions": 0,
+      "monthly": {
+        "2026-01": -0.0010967883348171892,
+        "2026-02": 0.019503955285931074,
+        "2026-03": 0.0041749151850098976,
+        "2026-04": 0.06136815406747842,
+        "2026-05": -0.1255062472716728,
+        "2026-06": 0.06978753446978714,
+        "2026-07": 0.08365943539782972,
+        "2026-08": 0.013210558479585854,
+        "2026-09": 0.04496055087221018,
+        "2026-10": -0.07451524144312505,
+        "2026-11": -0.08738969191870716
+      }
+    },
+    {
+      "sharpe": 0.04987377523661845,
+      "cagr": -0.01776237408323189,
+      "total": -0.016013705255395028,
+      "max_dd": -0.16985076391899478,
+      "trades": 124,
+      "terminal_positions": 0,
+      "monthly": {
+        "2026-01": -0.0010967883348171892,
+        "2026-02": 0.019503955285931074,
+        "2026-03": 0.0041749151850098976,
+        "2026-04": 0.06136815406747842,
+        "2026-05": -0.1255062472716728,
+        "2026-06": 0.06978753446978714,
+        "2026-07": 0.08365943539782972,
+        "2026-08": 0.013210558479585854,
+        "2026-09": 0.04496055087221018,
+        "2026-10": -0.07451524144312505,
+        "2026-11": -0.08738969191870716
+      }
+    }
+  ],
+  "clean_risk_thresholds": {
+    "development_period": [
+      "2018-01-01",
+      "2021-12-31"
+    ],
+    "style_low_quantile": 0.2,
+    "style_low_threshold": 0.32333333333333336,
+    "auction_high_quantile": 0.8,
+    "auction_high_threshold": 0.5993333333333334,
+    "breadth_min": 0.45,
+    "weak_style_multiplier": 0.75,
+    "auction_rescue_multiplier": 0.25,
+    "up_weak_multiplier": 0.5,
+    "active_days": 1315,
+    "all_days": 2157,
+    "multiplier_counts": {
+      "0.0": 842,
+      "0.25": 208,
+      "0.375": 79,
+      "0.5": 271,
+      "0.75": 159,
+      "1.0": 598
+    }
+  },
+  "window": [
+    "2026-01-01",
+    "2026-11-30"
+  ],
+  "historical_market_snapshot_fingerprint": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c"
+}
