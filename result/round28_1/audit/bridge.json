@@ -1,0 +1,191 @@
+{
+  "status": "COMPLETE",
+  "window": [
+    "2026-06-02",
+    "2026-07-01"
+  ],
+  "reason": "frozen canonical candidate panel ends July 1",
+  "same_candidates": 794,
+  "only_frozen": 0,
+  "only_rebuilt": 0,
+  "filters": {
+    "contract": "AI_07.21 original candidate research filters after hard first-board definition",
+    "parameters": {
+      "min_listing_days": 60,
+      "min_amount": 50000000.0,
+      "min_float_mv": 1000000000.0,
+      "exclude_one_word_first_board": true,
+      "exclude_bj": true,
+      "exclude_resume_anomaly": true,
+      "missing_filter_inputs": "fail_closed"
+    },
+    "layers": [
+      {
+        "layer": "C0_first_board_hard",
+        "before": 929,
+        "rejected": 0,
+        "after": 929,
+        "reason": "not_hard_first_board"
+      },
+      {
+        "layer": "filter_ST",
+        "before": 929,
+        "rejected": 67,
+        "after": 862,
+        "reason": "ST"
+      },
+      {
+        "layer": "filter_listing_days",
+        "before": 862,
+        "rejected": 9,
+        "after": 853,
+        "reason": "listing_days"
+      },
+      {
+        "layer": "filter_amount",
+        "before": 853,
+        "rejected": 21,
+        "after": 832,
+        "reason": "amount"
+      },
+      {
+        "layer": "filter_float_mv",
+        "before": 832,
+        "rejected": 13,
+        "after": 819,
+        "reason": "float_mv"
+      },
+      {
+        "layer": "filter_one_word",
+        "before": 819,
+        "rejected": 16,
+        "after": 803,
+        "reason": "one_word_board"
+      },
+      {
+        "layer": "filter_bj",
+        "before": 803,
+        "rejected": 7,
+        "after": 796,
+        "reason": "bj_board"
+      },
+      {
+        "layer": "filter_resume_anomaly",
+        "before": 796,
+        "rejected": 2,
+        "after": 794,
+        "reason": "resume_anomaly"
+      }
+    ],
+    "rows_before": 929,
+    "rows_after": 794,
+    "reject_reasons": {
+      "ST": 67,
+      "amount": 21,
+      "one_word_board": 16,
+      "float_mv": 13,
+      "listing_days": 9,
+      "bj_board": 7,
+      "resume_anomaly": 2
+    }
+  },
+  "minute_partitions": [
+    {
+      "date": "2026-06-02",
+      "sha256": "9257791838079ffbde497da7ac389a77c6aeb96d1b2390de98fb4fe67de051e4"
+    },
+    {
+      "date": "2026-06-03",
+      "sha256": "45d0a1393d4bf9ccd82c5bd597b5d7a1835759d0fac346dda324a84d93ec8a72"
+    },
+    {
+      "date": "2026-06-04",
+      "sha256": "78a71ec0d1c75ce0309edfd2f858ac24cb0d53b0c417553323af128a4ca6ac62"
+    },
+    {
+      "date": "2026-06-05",
+      "sha256": "05add9c707656c5357c86e953ee3220a160913e297f6a34ad7c5bbe2cf30ca1f"
+    },
+    {
+      "date": "2026-06-08",
+      "sha256": "914e019aaac599d2ff53b1db4fca5ed1eeb2e852a05e2abf4ce866f3a04b603e"
+    },
+    {
+      "date": "2026-06-09",
+      "sha256": "5659df64fc56585c81f3762be5df38e08a545ca67bd1f2664009e936e71823a8"
+    },
+    {
+      "date": "2026-06-10",
+      "sha256": "917d3cd5b106c2e7baae2db5c1651ac9455852a5dc8412411be104c3b9f0177b"
+    },
+    {
+      "date": "2026-06-11",
+      "sha256": "4fd76dc7c17c1dbfeafeccda0d35bea9ad620bbbdc918f7c66bdbe5acf63770d"
+    },
+    {
+      "date": "2026-06-12",
+      "sha256": "77bea709509291c77dc239a04782ba2539b473872eba98fda9850162c4ccb531"
+    },
+    {
+      "date": "2026-06-15",
+      "sha256": "c5aacda5e6c0fd23e4af8fe854cd73bc377f68ae569de1dc789fdb554f553090"
+    },
+    {
+      "date": "2026-06-16",
+      "sha256": "cdd523f7f721817ebafcc2981c1719bc9d415a4bfecb8a42971c43cb27856be9"
+    },
+    {
+      "date": "2026-06-17",
+      "sha256": "7d2a90bf06e6631d0136c9694932a241ce8a3c6ceef8cf1f226cc3fd69ddbe3c"
+    },
+    {
+      "date": "2026-06-18",
+      "sha256": "ff0f3fb7cf3fadc196868b2e847f19e5d6c101fc7110e7e84c95ca7ae06a644c"
+    },
+    {
+      "date": "2026-06-22",
+      "sha256": "14c8348c9c7490d552a9fc7a9d17a032331ac93d383d582682836bf0286f07cb"
+    },
+    {
+      "date": "2026-06-23",
+      "sha256": "386278583ca68948082a015739b37a2a5691d8923bf99cb18e85abe11cee075d"
+    },
+    {
+      "date": "2026-06-24",
+      "sha256": "a6ffce1f49898985299b97403dcbee4b0dc261be855ac2cf4facc446554f9dc7"
+    },
+    {
+      "date": "2026-06-25",
+      "sha256": "4142f429f272fa0e3bd497a1e2ea5f5f533c6300df7778a2375562413df5cc1a"
+    },
+    {
+      "date": "2026-06-26",
+      "sha256": "d99de6e14afdd547228e47bb434f2da06d34392b5b18866073d0a4e3ec5f480b"
+    },
+    {
+      "date": "2026-06-29",
+      "sha256": "c26ad55846a1abeb814640416eb8daa339728ba069f9ec7c37b83bf8122ce7b0"
+    },
+    {
+      "date": "2026-06-30",
+      "sha256": "52eda1834c4c22a83aadaa8c02d97ce28cb7552017438b58f743d7356532c107"
+    },
+    {
+      "date": "2026-07-01",
+      "sha256": "7fdc0646d467100081374185f922f715715a200ff45c5f3a1374386a1ec4d0ba"
+    }
+  ],
+  "vendor_primitives": "PCV and BCVP are contemporaneous Hermes vendor primitives, independently joined from source by their stock-day keys",
+  "vendor_delivery_crosscheck": {
+    "h1_consistent_buy_ratio": {
+      "cofinite": 793,
+      "same": 793
+    },
+    "h1_last15m_volume_ratio": {
+      "cofinite": 793,
+      "same": 793
+    }
+  },
+  "minute_formula_prior_evidence": "32a512235e474bdeeb9914d46e065e4183b43ff8b91ebc1e67f4cbc812fd07c3",
+  "diagnostic_scope": "Bounded comparison; observed differences classified before deciding whether a feature was causally wrong."
+}

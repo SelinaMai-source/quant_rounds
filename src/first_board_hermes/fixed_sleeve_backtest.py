@@ -118,6 +118,8 @@ def run_fixed_dual_sleeve_top3_backtest(
     end_date: Any | None = None,
     allow_terminal_open: bool = False,
     unconditional_entry_slippage_bps: float = 0.0,
+    trace_sizing: bool = False,
+    sizing_fractions: dict[tuple[pd.Timestamp, int, int], float] | None = None,
 ) -> dict[str, Any]:
     """Run a strict two-sleeve Top3 backtest with limit-up close holds.
 
@@ -156,6 +158,7 @@ def run_fixed_dual_sleeve_top3_backtest(
         raise ValueError("backtest calendar must contain at least three sessions")
     calendar_position = {day: offset for offset, day in enumerate(calendar)}
 
+    sizing_rows: list[dict[str, Any]] = []
     entry_schedule: dict[pd.Timestamp, dict[str, Any]] = {}
     insufficient_horizon: list[dict[str, Any]] = []
     required_horizon = 1 if allow_terminal_open else 2
@@ -207,6 +210,8 @@ def run_fixed_dual_sleeve_top3_backtest(
             "signal_date": signal_date,
             "planned_exit_date": exit_not_before,
             "entry_extra_slippage_bps": float(unconditional_entry_slippage_bps),
+            "sizing_trace": sizing_rows if trace_sizing else None,
+            "sizing_fractions": sizing_fractions,
             "sleeve_id": int((offset + 1) % config.sleeve_count),
             "market_up_ratio": up_ratio,
             "market_gate_pass": market_gate_pass,
@@ -406,6 +411,8 @@ def run_fixed_dual_sleeve_top3_backtest(
         "cashflows": pd.DataFrame(cashflows),
         "costs": pd.DataFrame(cost_rows),
     }
+    if trace_sizing:
+        frames["sizing"] = pd.DataFrame(sizing_rows)
     report = _build_report(frames, sleeves, config, skipped_insufficient_sleeve_cash, {
         "limit_up": limit_up_delay_attempts,
         "limit_down": limit_down_delay_attempts,
@@ -644,19 +651,21 @@ def _open_cohort(
 ) -> bool:
     picks = scheduled["picks"]
     cohort_id = f"{scheduled['signal_date'].date()}-sleeve-{sleeve.sleeve_id}"
-    if config.rank_name_budget_nav_fractions is not None:
+    frozen = scheduled.get("sizing_fractions")
+    if frozen is not None:
+        if config.rank_name_budget_nav_fractions is None:
+            raise ValueError("frozen sizing fractions require native rank NAV sizing")
+        fractions = [frozen[(day, sleeve.sleeve_id, int(pick["selection_rank"]))] for pick in picks]
+        if any(not np.isfinite(x) or not 0 <= x <= 1 for x in fractions):
+            raise ValueError("invalid frozen sizing fraction")
+        target_name_budgets = [entry_portfolio_nav * x for x in fractions]
+    elif config.rank_name_budget_nav_fractions is not None:
         target_name_budgets = [
             entry_portfolio_nav
             * config.rank_name_budget_nav_fractions[int(pick["selection_rank"]) - 1]
             * float(pick["allocation_multiplier"])
             for pick in picks
         ]
-        total_target = sum(target_name_budgets)
-        scale = min(
-            1.0,
-            sleeve.cash * config.cohort_cash_fraction / max(total_target, 1e-12),
-        )
-        per_name_cash_caps = [value * scale for value in target_name_budgets]
     else:
         target_name_budget = (
             entry_portfolio_nav * scheduled["name_budget_nav_fraction"]
@@ -667,12 +676,16 @@ def _open_cohort(
             target_name_budget * float(pick["allocation_multiplier"])
             for pick in picks
         ]
-        total_target = sum(target_name_budgets)
-        scale = min(
-            1.0,
-            sleeve.cash * config.cohort_cash_fraction / max(total_target, 1e-12),
-        )
-        per_name_cash_caps = [value * scale for value in target_name_budgets]
+    scale = min(1.0, sleeve.cash * config.cohort_cash_fraction / max(sum(target_name_budgets), 1e-12))
+    per_name_cash_caps = [value * scale for value in target_name_budgets]
+    trace = scheduled.get("sizing_trace")
+    if trace is not None:
+        for pick, target, cap in zip(picks, target_name_budgets, per_name_cash_caps, strict=True):
+            trace.append({"signal_date": scheduled["signal_date"], "execution_date": day, "sleeve_id": sleeve.sleeve_id,
+                          "selection_rank": pick["selection_rank"], "instrument_id": pick["instrument_id"],
+                          "allocation_multiplier": pick["allocation_multiplier"], "target_budget": target,
+                          "sizing_portfolio_nav": entry_portfolio_nav, "target_fraction": target / entry_portfolio_nav,
+                          "sleeve_cash_before_cohort": sleeve.cash, "cash_cap": cap, "cash_scale": scale})
     opened = False
     for pick, target_name_budget, per_name_cash in zip(
         picks, target_name_budgets, per_name_cash_caps, strict=True

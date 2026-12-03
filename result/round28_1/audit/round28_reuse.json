@@ -1,0 +1,26 @@
+{
+  "status": "VERIFIED",
+  "source_commit": "3577edc586b685fe39803d072d56d790086069d4",
+  "reuse": {
+    "models": 360,
+    "books": 80,
+    "private_files": 800
+  },
+  "frozen_metadata_sha256": {
+    "run_record.json": "4566b307e5c46bba11371458298ba3ef9d73571e9d8159f211e4cb502e6d934d",
+    "data_manifest.json": "3559436b8c4290cfce80b845f42f29bcf273fbe954cc0952fce4f0e728272196",
+    "preregistration.json": "049d6a6ca3408d364db99f28d0ad049bbdd5cfaa272bf956bbcba767b367c39e",
+    "model_hashes.csv": "b01e92963b17a09822664fd4cdd8f80603274ab3b2512b030bc9ff415b3bd257",
+    "private_ledger_manifest.csv": "28adaac5c1392780c460cd7aabd419753da7b1628923f319e76964782ccf4ea4",
+    "verification.json": "c43d4e3d1b1b509c21a47eb052a48cf4735f8f0c68a2c769935fe9f3c88db1ba"
+  },
+  "round28_data_version": "acf17bf2eb6d84ec548076a1b1054763509540431e506bf3c2ddaae2553d7d24",
+  "market_sha256": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+  "round28_executed_sources_verified": {
+    "engine_sha256": "src/first_board_hermes/fixed_sleeve_backtest.py",
+    "ranker_factory_sha256": "src/first_board_hermes/baseline.py",
+    "portfolio_driver_sha256": "core/round28/backtest.py",
+    "factor_implementation_sha256": "core/round28/factors.py",
+    "input_implementation_sha256": "core/round28/data.py"
+  }
+}

@@ -307,6 +307,8 @@ def run_local_fixed_sleeve_backtest(
         if phase_boundary:
             kwargs.update(allow_terminal_open=True,
                           unconditional_entry_slippage_bps=float(vh.get("buy_extra_slippage_bps", 0.0)))
+        if vh.get("trace_sizing") or "sizing_fractions" in vh:
+            kwargs.update(trace_sizing=bool(vh.get("trace_sizing")), sizing_fractions=vh.get("sizing_fractions"))
         if use_hist:
             with historical_stamp_tax_patch():
                 result = stock["run_fixed_dual_sleeve_top3_backtest"](**kwargs)

@@ -1,0 +1,54 @@
+{
+  "base": "3577edc586b685fe39803d072d56d790086069d4",
+  "bridge": [
+    "2026-06-02",
+    "2026-07-01"
+  ],
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "ROUND7_FLAT_5BP": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "HISTORICAL_FEE_CORRECTED": {
+      "historical_stamp_tax": true
+    }
+  },
+  "budget_slot": [
+    "execution_date",
+    "sleeve_id",
+    "selection_rank"
+  ],
+  "new_replays": {
+    "F1": "F1_FIVE_E0_BUDGET_REPLAY",
+    "F2": "F2_FIVE_E0_BUDGET_REPLAY"
+  },
+  "replacement_models": 0,
+  "diagnostic_bands": [
+    "2018–2023",
+    "2024–2025",
+    "2026"
+  ],
+  "f3_condition": [
+    "g1_ret_5",
+    "h8_pullback_from_20d_high"
+  ],
+  "quantiles": "average rank, no splitting ties",
+  "round28_reuse_sha256": "ecd1421021609f9a99cb9f4ca009bd9da078628ad2dcb67cdae7d95b4678db93",
+  "CURRENT_BASELINE_CHANGED": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "AUTO_PROMOTE": false,
+  "sha256": "a50349500eeac7217200fe9667814dd10e5b023d38ae71b3f73ab27055dd8fe8"
+}
