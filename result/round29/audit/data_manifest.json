@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETE",
+  "utc": "2026-12-03T18:26:56.095489+00:00",
+  "new_remote_downloads": 0,
+  "round28_data_version": "acf17bf2eb6d84ec548076a1b1054763509540431e506bf3c2ddaae2553d7d24",
+  "input_version": "e9fbddec8ff2d0b4cf228aa29f119a9638ea5bc852626ad682d536fbc9965792",
+  "first_session": "2013-01-04",
+  "end_session": "2026-11-30",
+  "expected_sessions": 3376,
+  "source_files": 442,
+  "requested_fields": {
+    "Hermes daily_raw": "OHLC CNY, pre_close same-session reference, volume shares, pause and exchange limits",
+    "Hermes daily_post_adjusted": "post-adjustment multiplier and close, verified against raw prices",
+    "Hermes original capital event": "FLOAT_SHARES; announcement date known after day + effective date",
+    "Hermes instruments/ST/md_sec_halt": "effective listing, delisting, risk warning, and documented halt intervals"
+  },
+  "vintage": "verified archived files; vendor full historical revision timing inherits Round28 limits"
+}

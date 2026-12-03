@@ -1,0 +1,50 @@
+{
+  "historically_delisted_securities_encountered": 267,
+  "capital_event_rows": 158688,
+  "conflicting_version_rows": 356,
+  "events_corrected_to_announced_security": 53,
+  "events_recovered_from_raw_explicit_ticker": 0,
+  "unmapped_non_universe_event_rows": 575,
+  "capital_events_no_announcement": 0,
+  "corporate_actions": 63320,
+  "actions_known_by_ex_date": 63315,
+  "status": "COMPLETE",
+  "candidate_rows": 61759,
+  "market_days_below_95pct": 1,
+  "full_market_daily_sessions": 3376,
+  "factor_panel_sha256": "179f6656e009365220a91e83df6fdce585ed87144b9cac5465595db493139da6",
+  "planning_definition": "PIT listed/delisted stocks, ST transition log, signed halt notices, daily observed quote; ambiguous fields remain in potential coverage.",
+  "normal_limit_exception": "Only evidenced nonstandard finite positive bands are excluded as exceptional; missing fields damage coverage.",
+  "factors": {
+    "G1": {
+      "coverage": 0.8530254699719879,
+      "reasons": {
+        "OK": 52682,
+        "INSUFFICIENT_VALID": 9077
+      }
+    },
+    "G2": {
+      "coverage": 0.974319532375848,
+      "reasons": {
+        "OK": 60173,
+        "INSUFFICIENT_VALID": 1586
+      }
+    },
+    "G3": {
+      "coverage": 0.9879531728169174,
+      "reasons": {
+        "OK": 61015,
+        "INCOMPLETE_TEN": 744
+      }
+    },
+    "G4": {
+      "coverage": 0.9883093962013634,
+      "reasons": {
+        "OK": 61037,
+        "INSUFFICIENT_VALID_TURNOVER": 722
+      }
+    }
+  },
+  "implementation_sha256": "6da772c9f088746aaa1bab4865d7be027b2fe64ed5e0d7fcd282de872cbdf7c3",
+  "preregistration_sha256": "8bd9f367389da3b323686669937be692592e278051ba041f66d413a77aea79b1"
+}

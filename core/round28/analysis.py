@@ -177,28 +177,28 @@ def _metrics_by_resample(returns, index):
     dd = (wealth / peak - 1).min(axis=1)
     cagr = wealth[:, -1] ** (252/n) - 1
     ulcer = np.sqrt(np.mean(np.square(wealth / peak - 1), axis=1))
-    return np.stack([mean, sharpe, cagr, dd, ulcer], axis=1)
+    return np.stack([mean, sharpe, cagr, dd, ulcer, wealth[:, -1] - 1], axis=1)
 
 
 def _boot_metrics(returns, index):
     return np.concatenate([_metrics_by_resample(returns, portion) for portion in np.array_split(index, 25)])
 
 
-def inference(curves, project):
-    candidates = list(MAIN)[1:]
-    returns = curves.loc[:, list(MAIN)].pct_change().iloc[1:]
+def inference(curves, project, *, main=MAIN, baseline=E0):
+    candidates = list(main)[1:]
+    returns = curves.loc[:, list(main)].pct_change().iloc[1:]
     if returns.isna().any().any():
         raise AssertionError("paired daily series must share the complete phase calendar")
     index = sample_indices(len(returns))
-    base = returns[E0].to_numpy()
-    baseline = _boot_metrics(base, index)
+    base = returns[baseline].to_numpy()
+    boot_base = _boot_metrics(base, index)
     results = []
     for candidate in candidates:
         sample = _boot_metrics(returns[candidate].to_numpy(), index)
-        values = sample - baseline
+        values = sample - boot_base
         raw = {"experiment": candidate, "replications": len(index), "block": BOOT["block_sessions"],
                "daily_returns": len(base), "method": "paired circular blocks, same indices for every variant"}
-        for i, metric in enumerate(("mean", "sharpe", "cagr", "max_dd", "ulcer")):
+        for i, metric in enumerate(("mean", "sharpe", "cagr", "max_dd", "ulcer", "total_return")):
             raw.update({f"delta_{metric}_mean": float(values[:, i].mean()),
                         f"delta_{metric}_p025": float(np.quantile(values[:, i], .025)),
                         f"delta_{metric}_p975": float(np.quantile(values[:, i], .975)),
@@ -291,12 +291,12 @@ def periods(curves, freq):
     return result
 
 
-def figures(curves, folder):
+def figures(curves, folder, *, main=MAIN, baseline=E0):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    columns = list(MAIN)
+    columns = list(main)
     for mode in ("NAV", "Drawdown"):
         fig, ax = plt.subplots(figsize=(11, 5.4), layout="constrained")
         values = curves[columns]
@@ -308,8 +308,8 @@ def figures(curves, folder):
             ax.set_ylabel("Drawdown (%)")
         for label in columns:
             ax.plot(values.index, values[label], label=label.removeprefix("R28_"),
-                    linewidth=2.3 if label == E0 else 1.05, color="#191919" if label == E0 else None,
-                    alpha=1 if label == E0 else .75)
+                    linewidth=2.3 if label == baseline else 1.05, color="#191919" if label == baseline else None,
+                    alpha=1 if label == baseline else .75)
         ax.grid(axis="y", linewidth=.6, alpha=.35)
         ax.legend(loc="best", ncols=2, fontsize=8)
         ax.set_title(f"Round 28 | {folder.name} | {mode}")
@@ -317,7 +317,7 @@ def figures(curves, folder):
         plt.close(fig)
 
 
-def analyze_stage(project, root, phase):
+def analyze_stage(project, root, phase, *, main=MAIN, baseline=E0):
     folder = root / phase
     index = json.loads((folder / "book_index.json").read_text())
     raw = pd.DataFrame([{k: v for k, v in row.items() if k != "books"} for row in index])
@@ -326,10 +326,10 @@ def analyze_stage(project, root, phase):
     for row in raw.itertuples(index=False):
         code, fee = row.experiment, row.fee
         book = folder / "books" / fee / code
-        base = folder / "books" / fee / E0
+        base = folder / "books" / fee / baseline
         if fee == S0:
             curves[code] = pd.read_parquet(book / "nav.parquet").set_index("trade_date")["total_asset"]
-            if code != E0:
+            if code != baseline:
                 realized.append({"experiment": code, **attribution(base, book)})
         else:
             own_baseline_fee = folder / "books" / S0 / code
@@ -344,22 +344,24 @@ def analyze_stage(project, root, phase):
     attribution_table = pd.DataFrame(realized)
     attribution_table.to_csv(folder / "trade_attribution.csv", index=False)
     pd.DataFrame(stress).to_csv(folder / "cost_attribution.csv", index=False)
-    figures(curve, folder)
-    boot, spa = inference(curve, project)
+    figures(curve, folder, main=main, baseline=baseline)
+    boot, spa = inference(curve, project, main=main, baseline=baseline)
     boot.to_csv(folder / "paired_bootstrap.csv", index=False)
     write_json(folder / "spa.json", spa)
     freeze = json.loads((root / "audit" / "preregistration.json").read_text())
-    gate = freeze["economic_gate"]
-    monthly_log = np.log1p(month).sub(np.log1p(month[E0]), axis=0)
-    yearly_log = np.log1p(year).sub(np.log1p(year[E0]), axis=0)
+    gate = freeze.get("economic_gate")
+    if gate is None:
+        gate = json.loads((root / "audit" / "economic_gate.json").read_text())
+    monthly_log = np.log1p(month).sub(np.log1p(month[baseline]), axis=0)
+    yearly_log = np.log1p(year).sub(np.log1p(year[baseline]), axis=0)
     concentration = []
     decision_rows = []
     for code in list(curve.columns):
-        if code == E0:
+        if code == baseline:
             decision_rows.append({"experiment": code, "decision": "BASELINE"})
             continue
-        base, this = (by_book.loc[(S0, key)] for key in (E0, code))
-        fee_deltas = {fee: float(by_book.loc[(fee, code), "terminal_nav"] / by_book.loc[(fee, E0), "terminal_nav"] - 1)
+        base, this = (by_book.loc[(S0, key)] for key in (baseline, code))
+        fee_deltas = {fee: float(by_book.loc[(fee, code), "terminal_nav"] / by_book.loc[(fee, baseline), "terminal_nav"] - 1)
                       for fee in COSTS}
         changes = attribution_table.set_index("experiment").loc[code]
         outside_years = float(yearly_log.loc[~yearly_log.index.isin(["2024", "2025"]), code].sum()) if phase.startswith("stage1") else None
@@ -374,7 +376,7 @@ def analyze_stage(project, root, phase):
         }
         valid_flags = all(v for v in flags.values() if isinstance(v, bool))
         status = "ECONOMIC_GATE_PASS" if valid_flags else "ECONOMIC_GATE_FAIL"
-        if code not in MAIN:
+        if code not in main:
             status = "CONDITIONAL_DIAGNOSTIC"
         decision_rows.append({"experiment": code, "decision": status, **flags,
                               "relative_wealth_delta": fee_deltas[S0], "outside_2024_2025_log_delta": outside_years,
@@ -392,14 +394,18 @@ def analyze_stage(project, root, phase):
     decision.to_csv(folder / "economic_gate.csv", index=False)
     pd.DataFrame(concentration).to_csv(folder / "concentration.csv", index=False)
     raw = raw.merge(decision[["experiment", "decision"]], on="experiment", validate="many_to_one")
-    for metric in ("cagr", "sharpe", "total_return", "max_dd"):
-        raw[f"delta_{metric}"] = raw[metric] - raw["fee"].map(by_book.loc[(slice(None), E0), metric].droplevel("experiment"))
-    raw["factor"] = raw["experiment"].map(lambda code: code.split("_")[1] if code != E0 else "E0")
-    raw["head"] = raw["experiment"].map(lambda code: code.split("_")[2] if code != E0 else "FIVE+TEN")
+    comparisons = ("cagr", "sharpe", "total_return", "max_dd", "terminal_nav", "completed_trades",
+                   "win_rate", "mean_trade_net", "average_holding_sessions", "turnover", "average_exposure",
+                   "average_cash_ratio", "trading_costs", "rejected_orders", "terminal_positions", "unrealized_pnl",
+                   "commission", "transfer_fee", "stamp_tax", "slippage_cost", "buy_fills")
+    for metric in comparisons:
+        raw[f"delta_{metric}"] = raw[metric] - raw["fee"].map(by_book.loc[(slice(None), baseline), metric].droplevel("experiment"))
+    raw["factor"] = raw["experiment"].map(lambda code: code.split("_")[1] if code != baseline else "E0")
+    raw["head"] = raw["experiment"].map(lambda code: code.split("_")[2] if code != baseline else "FIVE+TEN")
     raw.to_csv(folder / "cost_scenarios.csv", index=False)
-    main = raw.loc[raw["fee"].eq(S0) & raw["experiment"].isin(MAIN)].copy()
-    main.to_csv(folder / "summary.csv", index=False)
-    conditional = raw.loc[raw["fee"].eq(S0) & ~raw["experiment"].isin(MAIN)].copy()
+    main_summary = raw.loc[raw["fee"].eq(S0) & raw["experiment"].isin(main)].copy()
+    main_summary.to_csv(folder / "summary.csv", index=False)
+    conditional = raw.loc[raw["fee"].eq(S0) & ~raw["experiment"].isin(main)].copy()
     report_folds = pd.read_csv(root / "factors" / "training_correlations.csv")
     year_start, year_end = (int(date[:4]) for date in STAGES[phase])
     report_folds = report_folds.loc[report_folds["forecast_year"].between(year_start, year_end)]
@@ -407,7 +413,7 @@ def analyze_stage(project, root, phase):
     for (head, factor), fold in report_folds.loc[report_folds["nearest"]].groupby(["head", "factor"]):
         tested = int(fold["dropped"].sum())
         for mode in ("REMOVE", "REPLACE"):
-            plan.append({"experiment": f"R28_{factor}_{head.upper()}_{mode}", "factor": factor, "head": head.upper(),
+            plan.append({"experiment": f"{baseline.split('_')[0]}_{factor}_{head.upper()}_{mode}", "factor": factor, "head": head.upper(),
                          "triggered_folds": tested, "total_folds": len(fold), "max_abs_train_rho": fold["fold_abs_rho"].max(),
                          "status": "TRIGGERED" if tested else "NOT_TRIGGERED",
                          "reason": "" if tested else "No forecast fold met the frozen threshold |rho| >= 0.60."})
@@ -417,4 +423,4 @@ def analyze_stage(project, root, phase):
                 "primary_comparator_id", "delta_cagr", "delta_sharpe", "delta_total_return"]
         diagnostic = diagnostic.merge(conditional[cols], on="experiment", how="left", validate="one_to_one")
     diagnostic.to_csv(folder / "conditional_summary.csv", index=False)
-    return main, year, month, spa, decision
+    return main_summary, year, month, spa, decision

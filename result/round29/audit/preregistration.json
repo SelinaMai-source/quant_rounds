@@ -1,0 +1,159 @@
+{
+  "formulas": {
+    "G1": {
+      "response_sessions": 252,
+      "pair_minimum": 200,
+      "z_add": 2.55e-06,
+      "z_previous_sessions": 200,
+      "z_previous_valid_min": 160,
+      "model": "r[u] ~ intercept + r[u-1] + (v[u-1]*r[u-1]); c, no clipping"
+    },
+    "G2": {
+      "response_sessions": 60,
+      "pair_minimum": 50,
+      "model": "r ~ intercept + leave-own-out market return + leave-own-out up/down touch proportion; abs(c)"
+    },
+    "G3": {
+      "sessions": 10,
+      "valid_min": 10,
+      "theta": 0.1,
+      "delta": 0.7,
+      "rank": "descending average ties",
+      "model": "weighted return minus equal weight return"
+    },
+    "G4": {
+      "sessions": 20,
+      "valid_min": 15,
+      "ddof": 1,
+      "model": "std(raw share turnover) / positive mean"
+    }
+  },
+  "last_observation": "D-1, windows fixed on exchange sessions",
+  "historical_data": "Round28 archive raw/corporate actions/adjustment and announcement-aligned FLOAT_SHARES",
+  "tolerance": {
+    "limit_CNY": 0.00500001,
+    "adjustment_relative": 0.003,
+    "standardized_OLS_condition_max": 100000000.0
+  },
+  "market": "point-in-time XSHG/XSHE ordinary A, listed for 60 exchange sessions, non-ST, tradable normal limit; include delisted",
+  "min_market_field_coverage": 0.95,
+  "controls_min_valid_lag20": 15,
+  "directions": {
+    "G1": 1,
+    "G2": -1,
+    "G3": -1,
+    "G4": -1
+  },
+  "controls": {
+    "G1": [
+      "lmsw_b",
+      "lag20_vol",
+      "lag20_turn"
+    ],
+    "G2": [
+      "apl_b",
+      "lag20_vol",
+      "lag_log_float_cap"
+    ],
+    "G3": [
+      "lag10_return",
+      "lag10_max_return",
+      "lag20_vol"
+    ],
+    "G4": [
+      "lag20_turn",
+      "lag20_vol",
+      "lag_log_float_cap"
+    ]
+  },
+  "conditions": "rank residuals within day on listed controls and the corresponding E0 OOF score",
+  "trigger_replace_abs_rho": 0.6,
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "fees": {
+    "ROUND7_FLAT_5BP": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "HISTORICAL_FEE_CORRECTED": {
+      "historical_stamp_tax": true
+    }
+  },
+  "statistics": {
+    "replications": 5000,
+    "block_sessions": 20,
+    "seed": 17
+  },
+  "train": "original heads and exact 3 prior years, matured labels only, XGB native added NaN",
+  "main": {
+    "R29_E0": [
+      "base",
+      "base"
+    ],
+    "R29_G1_FIVE_ADD": [
+      "G1",
+      "base"
+    ],
+    "R29_G1_TEN_ADD": [
+      "base",
+      "G1"
+    ],
+    "R29_G1_BOTH_ADD": [
+      "G1",
+      "G1"
+    ],
+    "R29_G2_FIVE_ADD": [
+      "G2",
+      "base"
+    ],
+    "R29_G2_TEN_ADD": [
+      "base",
+      "G2"
+    ],
+    "R29_G2_BOTH_ADD": [
+      "G2",
+      "G2"
+    ],
+    "R29_G3_FIVE_ADD": [
+      "G3",
+      "base"
+    ],
+    "R29_G3_TEN_ADD": [
+      "base",
+      "G3"
+    ],
+    "R29_G3_BOTH_ADD": [
+      "G3",
+      "G3"
+    ],
+    "R29_G4_FIVE_ADD": [
+      "G4",
+      "base"
+    ],
+    "R29_G4_TEN_ADD": [
+      "base",
+      "G4"
+    ],
+    "R29_G4_BOTH_ADD": [
+      "G4",
+      "G4"
+    ]
+  },
+  "CURRENT_BASELINE_CHANGED": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "AUTO_PROMOTE": false,
+  "data_version": "e9fbddec8ff2d0b4cf228aa29f119a9638ea5bc852626ad682d536fbc9965792",
+  "canonical_economic_threshold_sha256": "0bf20fed62e839ebae207b2f03e2c480ce9f370ed54ad8a5039eb226ef85241e",
+  "sha256": "8bd9f367389da3b323686669937be692592e278051ba041f66d413a77aea79b1"
+}

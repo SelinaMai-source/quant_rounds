@@ -111,12 +111,12 @@ def prepare(project, root):
     write_parquet(root / "private" / "gaps.parquet", gap_frame)
 
 
-def correlation_plan(root):
+def correlation_plan(root, factor_features=FEATURES):
     records = []
     choices = {}
     for (name, year), (train, _) in FOLD_DATA.items():
         cols = HEADS[name].features
-        for factor, feature in FEATURES.items():
+        for factor, feature in factor_features.items():
             values = [train[feature].corr(train[col], method="spearman") for col in cols]
             nearest = max(range(len(cols)), key=lambda col_idx: abs(values[col_idx]) if np.isfinite(values[col_idx]) else -1)
             high = values[nearest]

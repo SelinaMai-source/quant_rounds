@@ -31,7 +31,7 @@ def headline(frame):
     rows = [[f"`{row.experiment}`", f"{row.sharpe:.3f}", percent(row.cagr), percent(row.total_return, True),
              f"{row.terminal_nav:,.2f}", percent(row.max_dd), row.completed_trades, row.terminal_positions,
              f"{row.delta_sharpe:+.3f}", percent(row.delta_cagr, True), percent(row.delta_total_return, True),
-             percent(row.delta_max_dd, True), f"`{E0}`", row.decision]
+             percent(row.delta_max_dd, True), f"`{row.primary_comparator_id}`", row.decision]
             for row in frame.itertuples(index=False)]
     return md(fields, rows)
 
