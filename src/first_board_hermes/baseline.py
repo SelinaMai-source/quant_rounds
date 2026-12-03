@@ -201,10 +201,12 @@ def in_memory_complete_cases(
     *,
     require_target: bool,
     target: str = TARGET,
+    required_features: Sequence[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Drop non-finite model inputs on a copy; the source parquet is untouched."""
-    needed = [*features, *([target] if require_target else [])]
-    missing = sorted({*KEYS, *needed} - set(frame.columns))
+    complete = features if required_features is None else required_features
+    needed = [*complete, *([target] if require_target else [])]
+    missing = sorted({*KEYS, *features, *needed} - set(frame.columns))
     if missing:
         raise ValueError(f"panel missing required columns: {missing}")
     work = frame.copy()
@@ -254,18 +256,24 @@ def rolling_train_predict(
     target: str = TARGET,
     label_end_column: str = "next2_date",
     save_models: bool = True,
+    native_nan_features: Sequence[str] = (),
+    required_features: Sequence[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Fit exact three-calendar-year windows and predict the following year."""
     config = config or RankerConfig()
     features = list(features)
-    unknown = sorted(set(features) - set(ALL_FEATURES))
+    unknown = sorted(set(features) - set(ALL_FEATURES) - set(native_nan_features))
     if unknown or not features:
         raise ValueError(f"invalid feature subset; unknown={unknown}, count={len(features)}")
+    if required_features is not None and set(features) - set(native_nan_features) - set(required_features):
+        raise ValueError("new optional features must be explicitly declared")
+    if required_features is None and native_nan_features:
+        required_features = [name for name in features if name not in native_nan_features]
     training, train_clean_audit = in_memory_complete_cases(
-        training_panel, features, require_target=True, target=target
+        training_panel, features, require_target=True, target=target, required_features=required_features,
     )
     candidates, candidate_clean_audit = in_memory_complete_cases(
-        candidate_panel, features, require_target=False, target=target
+        candidate_panel, features, require_target=False, target=target, required_features=required_features,
     )
     if label_end_column not in training:
         raise ValueError(f"training panel missing label end column {label_end_column}")

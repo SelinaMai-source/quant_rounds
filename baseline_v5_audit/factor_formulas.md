@@ -19,11 +19,11 @@
 ## `g_prim_px_vol_corr`
 
 - 隶属：Five,Ten
-- 公式状态：`VERIFIED_AS_VENDOR_CACHE_NO_LOCAL_FORMULA`
+- 公式状态：`SOURCE_VERIFIED`
 - 迁移类：`RECOMPUTE_ON_SECOND_BOARD`
 - 源路径：`tools/combine_first_board_factor_caches.py (PRIMITIVES) + AmazingData minute factor cache; listed in tools/build_first_board_single_model_assets.py MINUTE_PRIMITIVE_FEATURES`
-- 函数：`cache merge of vendor minute primitive; NO in-repo correlation computation`
-- 精确公式：供应商分钟因子缓存列 g_prim_px_vol_corr = corr(minute_price, minute_volume)（本仓库无自算代码；docs/数据与策略详解.md §8.2）
+- 函数：`vendor minute cache merge; verified rebuild in core/round27/features.py::_px_amount_corr`
+- 精确公式：按分钟时间排序后计算 `corr(diff(log(close)), amount)`，首分钟无收益，恒定零收益返回 0。Round 28 以两代 AmazingData 分钟快照及供应商缓存逐股票对账。
 - 表/列：AmazingData/minute factor cache: g_prim_px_vol_corr
 - 回看：当日分钟序列；对齐：signal_date=D；available_at：`D_close`
 - 缺失：NaN; train complete-case; 禁止 fillna(0)；归一：无额外截面归一；预期[-1,1]但供应商越界未在代码截断确认；单位：corr
@@ -284,7 +284,7 @@ OPEN_INFORMATION。源码用 D+1 `open/pre_close-1`，不是 D close 比。融�
 
 ### 分钟因子
 
-`fb_*` 来自 `compute_minute_extension_factors`；`g_prim_px_vol_corr` 仅有供应商缓存列，无本地相关公式。
+`fb_*` 来自 `compute_minute_extension_factors`；`g_prim_px_vol_corr` 由 `core/round27/features.py::_px_amount_corr` 重建，计算分钟对数收益与成交额的相关性。
 
 ### 资金流因子
 

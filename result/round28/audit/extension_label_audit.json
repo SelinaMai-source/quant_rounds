@@ -1,0 +1,29 @@
+{
+  "contract": "D+1 modeled open buy; first executable modeled close from D+2; limit-up close held",
+  "costs": {
+    "slippage_bps": 12.3,
+    "commission_bps": 1.0,
+    "transfer_fee_bps": 0.1,
+    "sell_tax_bps": 5.0
+  },
+  "rows": 2929,
+  "valid_labels": 2517,
+  "reasons": {
+    "ok": 2517,
+    "no_executable_exit_before_cutoff": 242,
+    "buy_open_limit_up": 118,
+    "missing_market_history": 44,
+    "sell_limit_up_hold": 4,
+    "buy_paused": 4
+  },
+  "delayed_exit_rows": 143,
+  "maximum_exit_signal_offset": 8,
+  "five_reasons": {
+    "ok": 2477,
+    "insufficient_horizon": 290,
+    "buy_open_limit_up": 114,
+    "sell_close_limit_down": 44,
+    "missing_buy_open": 4
+  },
+  "late_outcomes": "Five horizon / Ten no executable close through cutoff are pending where applicable."
+}

@@ -273,7 +273,8 @@ def run_local_fixed_sleeve_backtest(
     if config is None:
         config = stock["FixedSleeveConfig"]()
     vh = dict(validation_hooks or {})
-    if vh.get("buy_extra_slippage_bps"):
+    phase_boundary = bool(vh.get("allow_terminal_open"))
+    if vh.get("buy_extra_slippage_bps") and not phase_boundary:
         config = apply_buy_adverse_bps(config, vh["buy_extra_slippage_bps"])
     use_hist = bool(vh.get("historical_stamp_tax"))
     if overlay_hooks:
@@ -303,6 +304,9 @@ def run_local_fixed_sleeve_backtest(
             start_date=start_date,
             end_date=end_date,
         )
+        if phase_boundary:
+            kwargs.update(allow_terminal_open=True,
+                          unconditional_entry_slippage_bps=float(vh.get("buy_extra_slippage_bps", 0.0)))
         if use_hist:
             with historical_stamp_tax_patch():
                 result = stock["run_fixed_dual_sleeve_top3_backtest"](**kwargs)

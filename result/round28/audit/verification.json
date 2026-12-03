@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE",
+  "main_models": 360,
+  "trained_models_total": 360,
+  "formal_books": 80,
+  "ledger_files_hashed": 800,
+  "same_fit_and_forecast_masks": true,
+  "label_cutoffs_checked": true,
+  "frozen_registration_sha256": "f4de81232c284d23f7289de0ccead7e665af0848056add1d6fcfc1f3ea927f40",
+  "canonical_economic_threshold_sha256": "0bf20fed62e839ebae207b2f03e2c480ce9f370ed54ad8a5039eb226ef85241e",
+  "stages": {
+    "stage1_2018_2025": {
+      "formal_books": 40,
+      "main_books": 40,
+      "spa_alternatives": 9,
+      "matched_fits": true
+    },
+    "stage2_2026_0101_1130": {
+      "formal_books": 40,
+      "main_books": 40,
+      "spa_alternatives": 9,
+      "matched_fits": true
+    }
+  },
+  "checks": [
+    "asset identity",
+    "terminal position value and date",
+    "historical and constant sell tax",
+    "realized stress cost",
+    "family SPA"
+  ],
+  "CURRENT_BASELINE_CHANGED": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "AUTO_PROMOTE": false
+}

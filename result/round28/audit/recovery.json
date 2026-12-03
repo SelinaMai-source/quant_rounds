@@ -1,0 +1,17 @@
+{
+  "steps": [
+    "DISCOVER local archived data and full partition hashes",
+    "RECOVER reuse Round27 authorized extension",
+    "VALIDATE complete raw exchange dates, keys, adjusted-price identity, original announcements",
+    "RECOMPUTE session-aligned factor panel and reason-coded missing values"
+  ],
+  "new_remote_downloads": 0,
+  "all_raw_exchange_sessions_present": true,
+  "recovery_status": "Recovered explicit historical security mappings from archived original Hermes share announcements",
+  "share_event_mappings_corrected": 53,
+  "raw_share_events_added": 0,
+  "source_column": "equ_shares_change.FLOAT_SHARES, canonical circulating_shares (distinct from free_float_shares)",
+  "superseded_evidence": "Initial run kept under private/pre_share_recovery, entire matrix rerun on corrected input.",
+  "missing_adjustment_exchange_sessions": [],
+  "record_level_missing_policy": "keep NaN, publish counts; no price filling by Round28"
+}

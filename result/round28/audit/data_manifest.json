@@ -1,0 +1,46 @@
+{
+  "version": "acf17bf2eb6d84ec548076a1b1054763509540431e506bf3c2ddaae2553d7d24",
+  "zyquant": "2.0.10",
+  "discovered_utc": "2026-12-03T15:32:50.044201+00:00",
+  "archive_snapshot": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+  "extension_snapshot": "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704",
+  "sessions_per_year": {
+    "2013": 238,
+    "2014": 245,
+    "2015": 244,
+    "2016": 244,
+    "2017": 244,
+    "2018": 243,
+    "2019": 244,
+    "2020": 243,
+    "2021": 243,
+    "2022": 242,
+    "2023": 242,
+    "2024": 242,
+    "2025": 243,
+    "2026": 219
+  },
+  "first_session": "2013-01-04",
+  "last_session": "2026-11-30",
+  "vendor_raw": {
+    "source": "Hermes mkt_equd + limits + halt status",
+    "prices": "CNY/share",
+    "amount": "CNY",
+    "volume": "shares",
+    "available_at": "exchange session close, opening quote at open"
+  },
+  "vendor_adjusted": {
+    "source": "Hermes ACCUM_ADJ_FACTOR_2",
+    "revision": "current snapshot, cross-session ratios checked"
+  },
+  "circulating_shares": {
+    "source": "Hermes equ_shares_change.FLOAT_SHARES as canonical circulating_shares",
+    "available_at": "original announcement date, conservative next date; effective date also required",
+    "revision": "historical snapshot preferred for repeated IDs; immutable vintage not independently proved"
+  },
+  "limit_status": {
+    "source": "Hermes daily limit pair and historical ST, board date regimes; no D+1 field"
+  },
+  "minute_industry_money_flow_options": "Prepared Round 27 validated snapshot and exact legacy candidate panels; provider-vintage limitations inherited",
+  "recovery": "Existing verified Round 27 recoveries precede this round. Missing session and factor reasons are checked at recompute."
+}

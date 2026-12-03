@@ -116,6 +116,8 @@ def run_fixed_dual_sleeve_top3_backtest(
     config: FixedSleeveConfig = FixedSleeveConfig(),
     start_date: Any | None = None,
     end_date: Any | None = None,
+    allow_terminal_open: bool = False,
+    unconditional_entry_slippage_bps: float = 0.0,
 ) -> dict[str, Any]:
     """Run a strict two-sleeve Top3 backtest with limit-up close holds.
 
@@ -145,6 +147,7 @@ def run_fixed_dual_sleeve_top3_backtest(
         market_lookup = prepared.market_lookup
         market_up_ratio = prepared.market_up_ratio
         action_lookup = prepared.action_lookup
+    untrimmed_calendar = calendar
     if start_date is not None:
         calendar = calendar[calendar >= pd.Timestamp(start_date)]
     if end_date is not None:
@@ -155,10 +158,11 @@ def run_fixed_dual_sleeve_top3_backtest(
 
     entry_schedule: dict[pd.Timestamp, dict[str, Any]] = {}
     insufficient_horizon: list[dict[str, Any]] = []
+    required_horizon = 1 if allow_terminal_open else 2
     for signal_date, block in scores.groupby("signal_date", sort=True):
         signal_date = pd.Timestamp(signal_date)
         offset = calendar_position.get(signal_date)
-        if offset is None or offset + 2 >= len(calendar):
+        if offset is None or offset + required_horizon >= len(calendar):
             insufficient_horizon.append({
                 "event": "signal_rejected", "reason": "insufficient_horizon",
                 "signal_date": signal_date, "execution_date": pd.NaT,
@@ -193,9 +197,16 @@ def run_fixed_dual_sleeve_top3_backtest(
             effective_name_budget_nav_fraction = (
                 config.reduced_name_budget_nav_fraction
             )
+        if offset + 2 < len(calendar):
+            exit_not_before = calendar[offset + 2]
+        else:
+            next_outside = untrimmed_calendar.searchsorted(calendar[-1], side="right")
+            exit_not_before = (untrimmed_calendar[next_outside]
+                               if next_outside < len(untrimmed_calendar) else pd.Timestamp.max)
         entry_schedule[calendar[offset + 1]] = {
             "signal_date": signal_date,
-            "planned_exit_date": calendar[offset + 2],
+            "planned_exit_date": exit_not_before,
+            "entry_extra_slippage_bps": float(unconditional_entry_slippage_bps),
             "sleeve_id": int((offset + 1) % config.sleeve_count),
             "market_up_ratio": up_ratio,
             "market_gate_pass": market_gate_pass,
@@ -364,7 +375,10 @@ def run_fixed_dual_sleeve_top3_backtest(
                     "quantity": position.quantity, "last_close": position.last_close,
                     "market_value": market_value,
                     "signal_date": position.signal_date,
-                    "planned_exit_date": position.planned_exit_date,
+                    "planned_exit_date": position.planned_exit_date if position.planned_exit_date != pd.Timestamp.max else pd.NaT,
+                    "entry_date": position.entry_date,
+                    "buy_cost": position.buy_cost,
+                    "unrealized_pnl": market_value - position.buy_cost + position.cash_dividend,
                 })
             total_market_value += sleeve_market_value
             sleeve_states.append({
@@ -692,7 +706,7 @@ def _open_cohort(
                 "open_gap": open_gap,
             })
             continue
-        entry_slippage_bps = config.costs.slippage_bps
+        entry_slippage_bps = config.costs.slippage_bps + scheduled.get("entry_extra_slippage_bps", 0.0)
         if (
             config.high_gap_threshold is not None
             and _finite(open_gap)
@@ -747,6 +761,10 @@ def _open_cohort(
             "side": "buy", "commission": commission, "transfer_fee": transfer_fee,
             "stamp_tax": 0.0,
             "entry_slippage_bps": entry_slippage_bps,
+            "signal_date": scheduled["signal_date"], "selection_rank": pick["selection_rank"],
+            "quantity": quantity, "notional": notional, "price": price,
+            "allocation_multiplier": pick["allocation_multiplier"],
+            "target_name_budget": target_name_budget,
             "slippage_cost": quantity * (price - entry_reference_price),
         })
         opened = True

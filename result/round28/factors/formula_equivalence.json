@@ -1,0 +1,9 @@
+{
+  "formulas": {
+    "F1": "Average overnight returns ending D−1. Distinct from g1_ret_5 total return and D+1 d1_open_gap.",
+    "F2": "Turnover × price discount; equivalent to that interaction by algebra, distinct from either term alone.",
+    "F3": "252-session decayed band mass. J2 is mean VWAP displacement, J3 distance from past high, and J4 prior return per turnover."
+  },
+  "prior_artifact_sha256": "c28c45b45c7a10e25b257ada6e1836414d50acd82db3ffd43d7f0fd22d09ad6a",
+  "legacy_diagnostic_availability": "Round21.2 archived J2/J3/J4 samples; post-archive rows left missing."
+}
