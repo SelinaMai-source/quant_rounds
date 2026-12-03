@@ -71,6 +71,7 @@ def report(project, root, old):
     b2 = budget.loc[budget["stage"].str.startswith("stage2") & budget["fee"].eq(S0)].set_index("factor")
     budget_figure(root, budget)
     ten = oof.loc[oof["head"].eq("ten")].set_index("period")
+    five = oof.loc[oof["head"].eq("five")].set_index("period")
     measured = leg.set_index("period")
     trade_return = actual.set_index("period")
     f3_formal = cond.loc[cond["pool"].eq("formal_model")].set_index("stage")
@@ -102,7 +103,8 @@ def report(project, root, old):
         md(["时期", "平仓", "单笔实际净收益", "实际尾部 p05", "延长持有段有效笔数", "延长段均值"], [
             [r.period, r.closed, percent(r.mean_actual_net_ret, True), percent(r.actual_net_p05, True),
              r.subsequent_hold_rows, percent(r.extended_log_mean, True)] for r in actual.itertuples(index=False)]),
-        f"从 2024–2025 到 2026，Ten RankIC 由 {ten.loc['2024–2025', 'rank_ic']:+.4f} 降至 {ten.loc['2026', 'rank_ic']:+.4f}。"
+        f"从 2024–2025 到 2026，Ten RankIC 从 {ten.loc['2024–2025', 'rank_ic']:+.4f} 到 {ten.loc['2026', 'rank_ic']:+.4f}，"
+        f"Five 从 {five.loc['2024–2025', 'rank_ic']:+.4f} 到 {five.loc['2026', 'rank_ic']:+.4f}，两个 Head 的这个截面排名指标都略升。"
         f"同期 Top2 买入前对数收益由 {percent(measured.loc['2024–2025', 'pre_buy_log_mean'], True)} 升至 {percent(measured.loc['2026', 'pre_buy_log_mean'], True)}，"
         f"固定买入后收益由 {percent(measured.loc['2024–2025', 'post_buy_fixed_log_mean'], True)} 降至 {percent(measured.loc['2026', 'post_buy_fixed_log_mean'], True)}。"
         f"实际平仓单笔净收益由 {percent(trade_return.loc['2024–2025', 'mean_actual_net_ret'], True)} 降至 {percent(trade_return.loc['2026', 'mean_actual_net_ret'], True)}。"
