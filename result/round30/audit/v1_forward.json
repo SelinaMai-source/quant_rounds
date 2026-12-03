@@ -1,0 +1,145 @@
+{
+  "status": "COMPLETE",
+  "frozen_candidate_rows": 63696,
+  "forward_rebuilt_rows": 2929,
+  "forward_key_comparison_round27_independent": {
+    "both": 2929,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "original_2026_model_train_only_2023_2025": true,
+  "bridge_first_rebuilt_day": "2026-07-02",
+  "phase_end_labels": {
+    "contract": "D+1 modeled open buy; first executable modeled close from D+2; limit-up close held",
+    "costs": {
+      "slippage_bps": 12.3,
+      "commission_bps": 1.0,
+      "transfer_fee_bps": 0.1,
+      "sell_tax_bps": 5.0
+    },
+    "rows": 2929,
+    "valid_labels": 2517,
+    "reasons": {
+      "ok": 2517,
+      "no_executable_exit_before_cutoff": 242,
+      "buy_open_limit_up": 118,
+      "missing_market_history": 44,
+      "sell_limit_up_hold": 4,
+      "buy_paused": 4
+    },
+    "delayed_exit_rows": 143,
+    "maximum_exit_signal_offset": 8
+  },
+  "filters": {
+    "contract": "AI_07.21 original candidate research filters after hard first-board definition",
+    "parameters": {
+      "min_listing_days": 60,
+      "min_amount": 50000000.0,
+      "min_float_mv": 1000000000.0,
+      "exclude_one_word_first_board": true,
+      "exclude_bj": true,
+      "exclude_resume_anomaly": true,
+      "missing_filter_inputs": "fail_closed"
+    },
+    "layers": [
+      {
+        "layer": "C0_first_board_hard",
+        "before": 3302,
+        "rejected": 0,
+        "after": 3302,
+        "reason": "not_hard_first_board"
+      },
+      {
+        "layer": "filter_ST",
+        "before": 3302,
+        "rejected": 121,
+        "after": 3181,
+        "reason": "ST"
+      },
+      {
+        "layer": "filter_listing_days",
+        "before": 3181,
+        "rejected": 33,
+        "after": 3148,
+        "reason": "listing_days"
+      },
+      {
+        "layer": "filter_amount",
+        "before": 3148,
+        "rejected": 95,
+        "after": 3053,
+        "reason": "amount"
+      },
+      {
+        "layer": "filter_float_mv",
+        "before": 3053,
+        "rejected": 28,
+        "after": 3025,
+        "reason": "float_mv"
+      },
+      {
+        "layer": "filter_one_word",
+        "before": 3025,
+        "rejected": 62,
+        "after": 2963,
+        "reason": "one_word_board"
+      },
+      {
+        "layer": "filter_bj",
+        "before": 2963,
+        "rejected": 28,
+        "after": 2935,
+        "reason": "bj_board"
+      },
+      {
+        "layer": "filter_resume_anomaly",
+        "before": 2935,
+        "rejected": 6,
+        "after": 2929,
+        "reason": "resume_anomaly"
+      }
+    ],
+    "rows_before": 3302,
+    "rows_after": 2929,
+    "reject_reasons": {
+      "ST": 121,
+      "amount": 95,
+      "one_word_board": 62,
+      "listing_days": 33,
+      "bj_board": 28,
+      "float_mv": 28,
+      "resume_anomaly": 6
+    }
+  },
+  "coverage": {
+    "fb_limit_close_minute_ratio": {
+      "archive": 1.0,
+      "extension": 1.0
+    },
+    "h5_close_limit_retention": {
+      "archive": 0.997676463200201,
+      "extension": 1.0
+    },
+    "h1_last15m_volume_ratio": {
+      "archive": 0.99134953529264,
+      "extension": 1.0
+    },
+    "g0_amt_vs_5": {
+      "archive": 1.0,
+      "extension": 1.0
+    },
+    "ind_first_board_count_log": {
+      "archive": 0.999921502135142,
+      "extension": 1.0
+    },
+    "ind_stock_seal_quality_rank": {
+      "archive": 0.997676463200201,
+      "extension": 1.0
+    }
+  },
+  "inputs": {
+    "candidates.parquet": "8e873d5bfdf00f39eaca38ceb71e119babe66c429fa028968b70452922cae600",
+    "training.parquet": "8ae58d05f401564bba480159912b3b03430c43f079430810e95871372a13f635",
+    "market.parquet": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74"
+  }
+}

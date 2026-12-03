@@ -89,13 +89,15 @@ def st_timeline(old, new):
     return {name: list(zip(block["asof"], block["is_st"])) for name, block in history.groupby("instrument_id")}
 
 
-def materialize(project, root):
+def materialize(project, root, *, candidate_keys=None):
     old, new, prepared = sources(project)
     days = calendar(old, new)
     expected_dates = days.to_numpy()
     old_candidate = load_candidate_inputs(prepared)
     panel = pd.concat([f[KEYS] for pieces in old_candidate.values() for f in pieces], ignore_index=True).drop_duplicates()
     panel = panel.loc[panel["trade_date"].ge("2015-01-01")].sort_values(KEYS)
+    if candidate_keys is not None:
+        panel = candidate_keys[KEYS].drop_duplicates().sort_values(KEYS)
     events = {name: days.get_indexer(block["trade_date"]) for name, block in panel.groupby("instrument_id", sort=False)}
     raw = _range(old, new, "daily_raw", RAW_COLUMNS)
     adjusted = _range(old, new, "daily_post_adjusted", KEYS + ["adjustment_factor", "close_post"])

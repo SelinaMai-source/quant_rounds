@@ -1,0 +1,19 @@
+{
+  "id": "R30_D0_HASH_NOISE",
+  "role": "single fixed diagnostic; excluded from 10-candidate Holm, SPA and promotion",
+  "differentials": {
+    "delta_sharpe_95": [
+      -0.537420586705382,
+      0.6995106608764372
+    ],
+    "delta_total_return_95": [
+      -7.3839549744950785,
+      13.646499030916667
+    ],
+    "delta_calendar_CAGR_95": [
+      -0.13312130042455747,
+      0.1998528228932187
+    ]
+  },
+  "paired_bootstrap_draws": 5000
+}

@@ -211,12 +211,14 @@ def data_inventory(project, out):
     return payload
 
 
-def materialize(project, root):
+def materialize(project, root, *, candidate_keys=None):
     old, new, prepared = sources(project)
     days = calendar(old, new)
     tables = load_candidate_inputs(prepared)
     candidates = pd.concat([frame[KEYS] for pair in tables.values() for frame in pair]).drop_duplicates()
     candidates = candidates.loc[candidates["trade_date"].between("2015-01-01", CUTOFF)]
+    if candidate_keys is not None:
+        candidates = candidate_keys[KEYS].drop_duplicates().copy()
     ids = set(candidates["instrument_id"])
     raw = _range(old, new, "daily_raw", RAW_COLUMNS)
     uncovered = days.difference(pd.DatetimeIndex(raw["trade_date"].unique()))

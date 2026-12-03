@@ -1,0 +1,210 @@
+{
+  "CURRENT_RESEARCH_BASELINE": "baseline_v1",
+  "REFERENCE_ID": "R1_00_baseline",
+  "DEPRECATED_RESEARCH_BASELINE": "baseline_v5",
+  "AUTO_PROMOTE_CANDIDATE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "source_round29_sha": "70ed5365c50f526b35cf29f4981ae8f445f82a69",
+  "model": {
+    "objective": "rank:ndcg",
+    "eval_metric": "ndcg@3",
+    "ndcg_exp_gain": true,
+    "n_estimators": 50,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_child_weight": 1.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "tree_method": "hist",
+    "n_jobs": 2,
+    "rank_n_bins": 5
+  },
+  "feature_order": [
+    "fb_limit_close_minute_ratio",
+    "h5_close_limit_retention",
+    "h1_last15m_volume_ratio",
+    "g0_amt_vs_5",
+    "ind_first_board_count_log",
+    "ind_stock_seal_quality_rank"
+  ],
+  "label": "label_exit_rule_net",
+  "label_end": "actual_exit_date",
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    202
+  ],
+  "five_bin": true,
+  "fit": "Y-3..Y-1, label effective before Y; only original six-column complete cases, new NaNs passed natively",
+  "aggregation": "mean daily percentile rank with average ties, instrument tie-break",
+  "execution": {
+    "initial_cash": 300000.0,
+    "sleeve_count": 2,
+    "sleeve_cash": 150000.0,
+    "top_k": 1,
+    "name_budget": 90000.0,
+    "name_budget_nav_fraction": 0.3,
+    "rank_name_budget_nav_fractions": null,
+    "cohort_cash_fraction": 1.0,
+    "lot_size": 100,
+    "costs": {
+      "slippage_bps": 12.3,
+      "commission_bps": 1.0,
+      "transfer_fee_bps": 0.1,
+      "sell_tax_bps": 5.0
+    },
+    "limit_up_tolerance": 0.005,
+    "market_up_ratio_min": 0.45,
+    "market_up_ratio_full_allocation_min": null,
+    "reduced_name_budget_nav_fraction": null,
+    "high_gap_threshold": null,
+    "high_gap_extra_entry_slippage_bps": 0.0,
+    "open_gap_min": -0.02,
+    "open_gap_max": 0.07,
+    "minimum_score": null,
+    "exit_mode": "close_from_d2",
+    "ma_window": 5,
+    "max_holding_sessions": 10
+  },
+  "gap": "D+1 open / D raw close - 1 after Top1",
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "fees": {
+    "S0_V1_ORIGINAL": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "S3_HISTORICAL_STAMP_TAX": {
+      "historical_stamp_tax": true
+    }
+  },
+  "experiments": {
+    "R30_E0_V1": null,
+    "R30_M_F1_ADD": "pre_event_cto20",
+    "R30_M_F2_ADD": "t1_profit_supply",
+    "R30_M_F3_ADD": "overhead_cost_mass",
+    "R30_M_G1_ADD": "r29_lmsw_c2_252",
+    "R30_M_G2_ADD": "r29_apl_beta60",
+    "R30_M_G3_ADD": "r29_pre_salience10",
+    "R30_M_G4_ADD": "r29_pre_turnover_cv20",
+    "R30_N1_CHL20_ADD": "r30_chl20",
+    "R30_N2_LEADER_OC_ADD": "r30_leader_oc_d",
+    "R30_N3_RSKEW_ADD": "r30_rskew_d",
+    "R30_D0_HASH_NOISE": "r30_hash_noise_v1"
+  },
+  "migrated_sources": {
+    "round28": {
+      "factor_panel_sha": "cc3cc5b2c4dc4c8fd1a4a8e688b3fbdce31e11f5b10f51595259431472da18e8",
+      "audit_sha": "957176bd1941e4fc25da4736471a65cb29622b6166b5af7cd6b8b41d783db388",
+      "contract_sha": "049d6a6ca3408d364db99f28d0ad049bbdd5cfaa272bf956bbcba767b367c39e"
+    },
+    "round29": {
+      "factor_panel_sha": "179f6656e009365220a91e83df6fdce585ed87144b9cac5465595db493139da6",
+      "audit_sha": "2ce3ecc4320bf003082225b316ef3ca4edbba1daa9476107d2fbef3570cf7fcf",
+      "contract_sha": "e8b33d122b86861bc2bf60268c616e68699165cdc4b869ecad6bed4d1f8a7a77"
+    },
+    "inputs": {
+      "round27_prepared_manifest": "9b04c1187258ce186132d40e90572c84c6831a4ed61e39caa348bd40ae5f9be9",
+      "round27_microstructure_manifest": "53a6304d923b128958d1248c3b96a77b5401e816b1f8f6dbff63c62d5a4bd56c",
+      "full_market_sha256": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+      "old_hermes": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+      "extension_hermes": "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704"
+    }
+  },
+  "formulas": {
+    "r30_chl20": {
+      "window": "D-20..D-1",
+      "pairs": "t=D-20..D-2",
+      "minimum_pairs": 12,
+      "formula": "mean(2*sqrt(max((c_t-eta_t)*(c_t-eta_(t+1)),0)))",
+      "price": "logged fully verified adjusted H/L/C, nonzero ranges, no raw limit-touch TICK_TOL=0.00500001"
+    },
+    "r30_leader_oc_d": {
+      "PIT": "known and effective industry, total CNY market cap, ST and listing at D-1",
+      "industry": "original SW L1 layer, historical published SW taxonomy and V2021 from its official effective date",
+      "leaders": "ceil(0.30*n), descending market cap then stock code, frozen at D-1",
+      "formula": "mean(log(close_D/open_D)) after excluding self, invalid, suspended, and limit-touched; n>=3; no refill"
+    },
+    "r30_rskew_d": {
+      "time": "Asia/Shanghai 48 five-minute periods from official daily open; start-time minute bars",
+      "formula": "sqrt(48)*sum(log(P[k]/P[k-1])**3)/(sum(log(P[k]/P[k-1])**2)**1.5)",
+      "validity": "exact 240 minute slots, positive prices, EOD close reconciliation, missing bar unknown, RV>0"
+    },
+    "r30_hash_noise_v1": "int(sha256('R30_NOISE_V1|YYYY-MM-DD|instrument_id').hexdigest()[:13],16)/16**13"
+  },
+  "controls": {
+    "r30_chl20": [
+      "lag20_vol",
+      "lag20_turn",
+      "lag_log_float_cap"
+    ],
+    "r30_leader_oc_d": [
+      "ind_first_board_count_log",
+      "ind_stock_seal_quality_rank",
+      "r30_market_oc_d"
+    ],
+    "r30_rskew_d": [
+      "fb_limit_close_minute_ratio",
+      "r30_d_realized_variance",
+      "r30_d_stock_oc"
+    ]
+  },
+  "directions": {
+    "pre_event_cto20": 1,
+    "t1_profit_supply": -1,
+    "overhead_cost_mass": -1,
+    "r29_lmsw_c2_252": 1,
+    "r29_apl_beta60": -1,
+    "r29_pre_salience10": -1,
+    "r29_pre_turnover_cv20": -1,
+    "r30_chl20": -1,
+    "r30_leader_oc_d": 1,
+    "r30_rskew_d": -1
+  },
+  "statistics": {
+    "replications": 5000,
+    "block_sessions": 20,
+    "seed": 17,
+    "spa_holm_family": [
+      "R30_M_F1_ADD",
+      "R30_M_F2_ADD",
+      "R30_M_F3_ADD",
+      "R30_M_G1_ADD",
+      "R30_M_G2_ADD",
+      "R30_M_G3_ADD",
+      "R30_M_G4_ADD",
+      "R30_N1_CHL20_ADD",
+      "R30_N2_LEADER_OC_ADD",
+      "R30_N3_RSKEW_ADD"
+    ],
+    "noise_excluded": true
+  },
+  "economic_gate": {
+    "delta_sharpe_strictly_gt": 0.05,
+    "delta_calendar_cagr_gte": 0.01,
+    "relative_terminal_wealth_gte": 0.01,
+    "max_drawdown_worsens_lte": 0.02,
+    "filled_top1_identity_change": true,
+    "positive_relative_every_fee": true,
+    "positive_without_2024_2025": true
+  },
+  "seed_account_trigger": "candidate passes both phases, then compare candidate and E0 five original S0 seeds",
+  "cagr": "(last NAV / initial NAV)**(365.25/calendar_elapsed_days)-1",
+  "identity_hash": "49939e34e387add7efcbf7bb3e66ddccade6f2c3fe00ceda0c41211c6788dff4",
+  "sha256": "2641fad1fe0b931a889efaffc337c7d376d36299f83f32652bbb6c86b79ff6b9"
+}

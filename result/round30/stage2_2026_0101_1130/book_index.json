@@ -1,0 +1,4466 @@
+[
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 307691.1036398773,
+    "total_return": 0.025637012132924353,
+    "cagr": 0.028501655515883018,
+    "sharpe": 0.24235540848664947,
+    "max_dd": -0.17209428381459746,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-08-04",
+    "dd_recovery": null,
+    "completed_trades": 87,
+    "win_rate": 0.3448275862068966,
+    "mean_trade_net": -0.0009898164846399863,
+    "average_holding_sessions": 2.0804597701149423,
+    "turnover": 47.18909300301524,
+    "average_exposure": 0.11931250810039085,
+    "average_cash_ratio": 0.8806874918996092,
+    "trading_costs": 22583.89636012281,
+    "rejected_orders": 138,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2718.654011311497,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 88,
+    "commission": 1508.7662655979998,
+    "transfer_fee": 150.87662655980003,
+    "stamp_tax": 3763.989347965,
+    "slippage_cost": 17160.26412000001,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_E0_V1",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "1ee2e3d09651664e569bc8c44886fb5130a3c5aa21f6e55735d63fd8f769f019",
+    "books": {
+      "trades.parquet": {
+        "sha256": "d2fe520942c402ee2a515805600e3892978e17fc2af3028bb68958076c9d93bd",
+        "bytes": 35563,
+        "rows": 87
+      },
+      "rejections.parquet": {
+        "sha256": "43bcf61f721e0355ff4c017a831d2ff446aeec56019c17ad887b353333831e16",
+        "bytes": 10225,
+        "rows": 138
+      },
+      "positions.parquet": {
+        "sha256": "86740070b3e48fe0c01035880149272b88ee68a8a1d9d220c3084077cff52fe4",
+        "bytes": 15669,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "677ebf34dfed6fe391194572e718a815e800037113c3bcad858d76e2ad120bb9",
+        "bytes": 11990,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "8019f971a0c17e14ba1eaa808432ea370797973b5e97ca87f16e404666ce767c",
+        "bytes": 13375,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "066c7fa7d987a391e37fcbab9a1c31652a350f23a57d037ed7e7f9708342efa5",
+        "bytes": 22819,
+        "rows": 175
+      },
+      "terminal.parquet": {
+        "sha256": "2295dbdc01de6abf8a61da77ca215c305d8242d44a8b0e0aaaddc80c9658d067",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "a1c11e52e92637467cba543f0ab8d530c4987fb00cdc9c2896e8cd723aaf51fc",
+        "bytes": 8258,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "fa64e856a86a272ef326c06dd42444cfc6c325d8b9a011287d560445503f61ae",
+        "bytes": 29710,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.553
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 239546.23420752696,
+    "total_return": -0.20151255264157686,
+    "cagr": -0.2210676159110846,
+    "sharpe": -1.3419581276605699,
+    "max_dd": -0.29750145987495347,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 92,
+    "win_rate": 0.3804347826086957,
+    "mean_trade_net": -0.00883206170373842,
+    "average_holding_sessions": 2.0652173913043477,
+    "turnover": 53.708286993987066,
+    "average_exposure": 0.1300629719393206,
+    "average_cash_ratio": 0.8699370280606794,
+    "trading_costs": 24562.765792473132,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 4201.026434511994,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 93,
+    "commission": 1575.2543465800002,
+    "transfer_fee": 157.525434658,
+    "stamp_tax": 3910.125151235,
+    "slippage_cost": 18919.86086000013,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 11,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_F1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "f4f17baef1471805522778a47e3fbed5cf4379c41da44f50b9d265634af2e808",
+    "books": {
+      "trades.parquet": {
+        "sha256": "c260037a0d28514bc6bb35e6c42971539efbc63eaee8d29d0fd427f1320a2bf1",
+        "bytes": 36687,
+        "rows": 92
+      },
+      "rejections.parquet": {
+        "sha256": "d54c809ec8f0b59ac128b9795d8353ea49b79de756ed20539be68c311807f1e5",
+        "bytes": 10010,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "b79503dbece2ef1cf7a7cd260a64c0d3f63f372e3920ddb28b0d83f20eb17143",
+        "bytes": 16055,
+        "rows": 99
+      },
+      "sleeve_states.parquet": {
+        "sha256": "5ebd7874eda0a1cd928e66e7280a0ad1252d390f9a343c94a0a3dd279d15e6d0",
+        "bytes": 12137,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "2a94b9ba432e2211e78eca0c27ba7e88e97d3c0f74e7c66ed6039541d8168fa5",
+        "bytes": 13620,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "a3393b585a752ad77150c5c91cfc032ddfb86821f0d36a789b475c63ef901c22",
+        "bytes": 23639,
+        "rows": 185
+      },
+      "terminal.parquet": {
+        "sha256": "82aeea8e5d9c00eeb78fd0e2f402fd2d7e63768716b366f9e86f260e9f562887",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "cd393e76f657f64a2bdbdcc0ddb321268391a2c6f1cdf365fad436e8b1640b11",
+        "bytes": 8314,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "ef2b6a6e372e724d9c51dbcc34fb7bae983057a1f86208da99c28a6ee88244e1",
+        "bytes": 30421,
+        "rows": 317
+      }
+    },
+    "runtime_seconds": 0.529
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 405424.46293523035,
+    "total_return": 0.35141487645076785,
+    "cagr": 0.3970093213197696,
+    "sharpe": 1.5893858226067379,
+    "max_dd": -0.1376199135655336,
+    "dd_peak": "2026-06-25",
+    "dd_trough": "2026-08-24",
+    "dd_recovery": "2026-09-30",
+    "completed_trades": 82,
+    "win_rate": 0.5,
+    "mean_trade_net": 0.013170458687323675,
+    "average_holding_sessions": 2.0365853658536586,
+    "turnover": 48.00992466953607,
+    "average_exposure": 0.11544207116840444,
+    "average_cash_ratio": 0.8845579288315956,
+    "trading_costs": 27403.537064769735,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7612.231231672195,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 83,
+    "commission": 1778.5411545860002,
+    "transfer_fee": 177.8541154586,
+    "stamp_tax": 4442.934834725,
+    "slippage_cost": 21004.206960000134,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_F2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "862d64f6ad2b92c865bd2349c06a474f64f7117654dcf0858b90c19008553b3c",
+    "books": {
+      "trades.parquet": {
+        "sha256": "15dc35e5604b11b7bd29f8c32d20e41cb78925e7c746b45f5a97bb1863f08c1c",
+        "bytes": 34684,
+        "rows": 82
+      },
+      "rejections.parquet": {
+        "sha256": "f69fc9dcd575f20d3364a694ba6ec0bcefa03160b90b049d96e3c990ca0f7f2e",
+        "bytes": 10393,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "76cc71081bbd9f8167499f0fff5f58d49d49c2cfea3c02a7ab9857454997755b",
+        "bytes": 15072,
+        "rows": 86
+      },
+      "sleeve_states.parquet": {
+        "sha256": "33421d8a8e7b56588ee07e72288db756a70bd98ca15abfba5e6c3bc1d0bc38bd",
+        "bytes": 11740,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "1b946849ec88c68a3875cd7790dc353ee12b2446ac2d04f4fd09d92d622400af",
+        "bytes": 12889,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "3c10d2e8f2f23829409dee22f8bf10315da6810330b15b65bd4b76e42dac8e26",
+        "bytes": 22194,
+        "rows": 165
+      },
+      "terminal.parquet": {
+        "sha256": "7bdad007ac959e8d70c0d2a7c4e98d47aa977153f8757c664266d03e743c035c",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "08a48c08af2548f8f279add144b47cc5a2e1d29d6826f081c4e98dbe118038be",
+        "bytes": 8209,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "95f2d5fe9da7782dc7e7472d1a28d828a0b19a0e3547b6a1087ca2b0477de4d2",
+        "bytes": 29412,
+        "rows": 304
+      }
+    },
+    "runtime_seconds": 0.527
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 253783.6489544501,
+    "total_return": -0.15405450348516636,
+    "cagr": -0.1695054358111261,
+    "sharpe": -0.7788196734790839,
+    "max_dd": -0.22935999425290643,
+    "dd_peak": "2026-06-25",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.4117647058823529,
+    "mean_trade_net": -0.005877998439022193,
+    "average_holding_sessions": 2.070588235294118,
+    "turnover": 49.9987920353479,
+    "average_exposure": 0.1223764233142515,
+    "average_cash_ratio": 0.8776235766857485,
+    "trading_costs": 22140.35104555021,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2613.9017123204903,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1460.3000126410002,
+    "transfer_fee": 146.0300012641,
+    "stamp_tax": 3624.7012016450008,
+    "slippage_cost": 16909.31983000011,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_F3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "458b219cf081afcedba3a9aca02ec7bdce75393b814734ff3b59323dd9bf3588",
+    "books": {
+      "trades.parquet": {
+        "sha256": "4b64a840c61d6f1a8a0a0e30398b525a7baaf7599c34d6f523270a45c5df18e9",
+        "bytes": 35236,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "05e8d1ef66e1d1edbd846154c6276014bba255d63479e31f36630e37bd08a952",
+        "bytes": 10310,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "9b2d5915c982bbcf6c8f1436f89ccc98f85f110e53ada1d0986fc62f8281f80e",
+        "bytes": 15451,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "a4a0883e3b3abbc49ed1692ec57d7a22fb9d4edbc29fa597d2755550e2f75194",
+        "bytes": 11918,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "330fe3d111119932d042842870b399a973d1e3b0eea6ee255199c3353c24dda5",
+        "bytes": 13338,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "875aba082f85371b1a5bee3904648136ced0cff4db70267802ef9cd44794c45c",
+        "bytes": 22607,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "db2c2ba132ff2013310ce6f8f4976b7cf58fb4b2a56cb90ea5243eff5b6fa029",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "2927da044ef27d4206dc4e3bb2c8a3c2282c6b856db7681cf37e2e857a8852b6",
+        "bytes": 8282,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "5203ec6828bca7ba89b37897058e3ebeefaa96611a2162d12e455e25a8e62ba0",
+        "bytes": 29731,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.53
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 253285.3159449775,
+    "total_return": -0.15571561351674168,
+    "cagr": -0.17131569236364375,
+    "sharpe": -1.1100042609784762,
+    "max_dd": -0.257837099808117,
+    "dd_peak": "2026-01-28",
+    "dd_trough": "2026-09-30",
+    "dd_recovery": null,
+    "completed_trades": 80,
+    "win_rate": 0.3875,
+    "mean_trade_net": -0.006867299709274998,
+    "average_holding_sessions": 2.1,
+    "turnover": 46.697271352543375,
+    "average_exposure": 0.118308256135956,
+    "average_cash_ratio": 0.881691743864044,
+    "trading_costs": 20554.68405502244,
+    "rejected_orders": 146,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3518.9146753901005,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 81,
+    "commission": 1321.7710194840001,
+    "transfer_fee": 132.1771019484,
+    "stamp_tax": 3274.3554535900003,
+    "slippage_cost": 15826.380480000042,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_G1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "f85bca93fa1f8c33f4c9419c26a15008d384d5a8170cac22b560b5e674e01c19",
+    "books": {
+      "trades.parquet": {
+        "sha256": "eb4e94500f09eb5350d4804f904eda1ea1f00cf1f646ce492b9a27a28ef86f42",
+        "bytes": 34157,
+        "rows": 80
+      },
+      "rejections.parquet": {
+        "sha256": "5ac0c61311fa6e6ee0bfd008d986deb01b302efa9a04dc145b70b16ae048ee5e",
+        "bytes": 10569,
+        "rows": 146
+      },
+      "positions.parquet": {
+        "sha256": "3edebe4fc32c4feaa347dfabe3976006243fb67b87a78efd7067cae2e3bccae3",
+        "bytes": 15109,
+        "rows": 89
+      },
+      "sleeve_states.parquet": {
+        "sha256": "1a19385d96fef8b98e642db497948598fb36c9c3b881f06edb058763850e23e8",
+        "bytes": 11654,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "dc89cf66a433a0387f44cc4c2556f78dc7ab443fbff7b7a9de6e8068b3514fc2",
+        "bytes": 12935,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "256b36fd0b41db81b842fb41edca1fbbd6d2e4112c9a96e94af5555c64f4c944",
+        "bytes": 22072,
+        "rows": 161
+      },
+      "terminal.parquet": {
+        "sha256": "232981250b732107af72d55f4893bd2570c062863d2555ca3ab8f600feb6977b",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "313806b0050cbeedeb2bcd903dfe544564ed78bdfa78d321d6b515bda45e6223",
+        "bytes": 8105,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "0fe350a8203335492774610356b99f4e5e00c44e35ab5852f8493d52f7a8ac2b",
+        "bytes": 29251,
+        "rows": 307
+      }
+    },
+    "runtime_seconds": 0.529
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 297080.5947341678,
+    "total_return": -0.009731350886107326,
+    "cagr": -0.010797765481012411,
+    "sharpe": 0.03687719136266909,
+    "max_dd": -0.23848097628929787,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 83,
+    "win_rate": 0.37349397590361444,
+    "mean_trade_net": -0.0008297182658276431,
+    "average_holding_sessions": 2.072289156626506,
+    "turnover": 46.467498145731305,
+    "average_exposure": 0.1151689217221852,
+    "average_cash_ratio": 0.8848310782778148,
+    "trading_costs": 23422.405265832484,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3262.3848135737935,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 84,
+    "commission": 1529.9042010839999,
+    "transfer_fee": 152.9904201084,
+    "stamp_tax": 3811.95836464,
+    "slippage_cost": 17927.552280000084,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 21,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_G2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "3408b55ecba329fb28fdd8bb9644aec9ab17385b03f18416643aab6607303f1c",
+    "books": {
+      "trades.parquet": {
+        "sha256": "1461c48b2aa98a0abea5470f60a350199fe0ca7d4f1ec218856b6f28cdd53657",
+        "bytes": 34983,
+        "rows": 83
+      },
+      "rejections.parquet": {
+        "sha256": "e23f82be7f475fdbfa768633a75f3c2c6298ebbb2159e38869331adb221d7733",
+        "bytes": 10412,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "f66fb66f38f17838ad4345d619505ab55bd1a450d30ac2074b1e5089a45bfe2e",
+        "bytes": 15390,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "6b1dfad08080cc05a06bed335887037969f00d19aa47e722e1b4915a53fcdf15",
+        "bytes": 11808,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "778b92f88c1f63fbf291c747efd5672e3c959d4a4ca6e298cf0ad22d7575a6da",
+        "bytes": 13112,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "6ca555a40c38a4366999681d6ca77d67b31a125f8ef1d88c0f633b757cd78275",
+        "bytes": 22360,
+        "rows": 167
+      },
+      "terminal.parquet": {
+        "sha256": "90f62c4d8de62385af3be86766af7d3af9014bb4efe764274af6a5ffc917db86",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "70495e2e84789616f292164996b0e3d63d7c1917fa1ac3d213f15e5b2151adff",
+        "bytes": 8189,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "c39691bc7001e69e3c5d42cec9c57c0004c5b5cbb2a90c2c74d9bd75ce409c0d",
+        "bytes": 29463,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.521
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 241978.16887826854,
+    "total_return": -0.19340610373910483,
+    "cagr": -0.21228348603370473,
+    "sharpe": -1.0708319958665369,
+    "max_dd": -0.31974006321836024,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 79,
+    "win_rate": 0.4050632911392405,
+    "mean_trade_net": -0.009303854178227641,
+    "average_holding_sessions": 2.0253164556962027,
+    "turnover": 45.96157587154533,
+    "average_exposure": 0.1083675181354813,
+    "average_cash_ratio": 0.8916324818645187,
+    "trading_costs": 19680.83112173149,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7721.2000443600045,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 80,
+    "commission": 1302.5999020150002,
+    "transfer_fee": 130.25999020150002,
+    "stamp_tax": 3226.5091395150002,
+    "slippage_cost": 15021.46208999999,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 24,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_G3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "cdc53da259c6d30617fe903ed1fd30f095f92e3b36fbc79b7199ccfb672e4049",
+    "books": {
+      "trades.parquet": {
+        "sha256": "ab1ce955d671b1e511e8056e01167f6483b814c4b395ac04567b46145ece4583",
+        "bytes": 33960,
+        "rows": 79
+      },
+      "rejections.parquet": {
+        "sha256": "bb73493f29536d05d6c00b120abc3564ad873584b8b5b0fee87e28c742f6e727",
+        "bytes": 10523,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "fef751e80bc4459690901245364b8061fe09f91bff1ad5728d52fecf903fb260",
+        "bytes": 14826,
+        "rows": 82
+      },
+      "sleeve_states.parquet": {
+        "sha256": "7c22dd0727c9ce11b0874506861028a20a14fb05c5c045f608e8fc835dc785da",
+        "bytes": 11474,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "f948fd33d2fc0da44b6203dfc0874512f4af30f5833fdcd2d2b1da09be27674b",
+        "bytes": 12778,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "76af824ee1f4f9f2bc6ba976f3f42653e08a360a38322c2b90c742e0b1fce23a",
+        "bytes": 21762,
+        "rows": 159
+      },
+      "terminal.parquet": {
+        "sha256": "b605629a44c33ec1354c4550143366e4d52e70ca80022eaa86115a1f4e27c025",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "60a74b3d4ebc8dbc0c317dd212502413b4bb6071f4a2ef4f94345a1a7ac61bb1",
+        "bytes": 7985,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "0d3e6b6e7096ef5351e02fde4d65536b02264890242f366b621acf0c2763555a",
+        "bytes": 28843,
+        "rows": 300
+      }
+    },
+    "runtime_seconds": 0.519
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 256546.47465568339,
+    "total_return": -0.14484508448105538,
+    "cagr": -0.1594620412259824,
+    "sharpe": -0.7723844300697117,
+    "max_dd": -0.21565284464811985,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-07-30",
+    "dd_recovery": null,
+    "completed_trades": 89,
+    "win_rate": 0.34831460674157305,
+    "mean_trade_net": -0.0050103466128866335,
+    "average_holding_sessions": 2.056179775280899,
+    "turnover": 51.354774820328025,
+    "average_exposure": 0.12580463929752084,
+    "average_cash_ratio": 0.8741953607024792,
+    "trading_costs": 21028.525344316597,
+    "rejected_orders": 134,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2912.633336585699,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 90,
+    "commission": 1409.320769315,
+    "transfer_fee": 140.9320769315,
+    "stamp_tax": 3496.0916280700003,
+    "slippage_cost": 15982.180870000095,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 14,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_M_G4_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "e5220051e2f19c23272ae72296731ab7f1d184933185ddb2682fc2b1564c641d",
+    "books": {
+      "trades.parquet": {
+        "sha256": "496161933984744deb0a3d156613601595f237b83e4778ba5689370ee739612c",
+        "bytes": 36232,
+        "rows": 89
+      },
+      "rejections.parquet": {
+        "sha256": "274dfead18f8204ee3fa3d56c755863ae4f921b3c7c4761c1e065401ffa28bc9",
+        "bytes": 10097,
+        "rows": 134
+      },
+      "positions.parquet": {
+        "sha256": "542445866e5653da3980e87b715ec431dc4ec900f9f801da4ec4b279bc7cb2cb",
+        "bytes": 15732,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "84ee3311baa6c9eabe1d57766fd483987f125bd7c83eb11db22f07cc9d8cdf4a",
+        "bytes": 12097,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "a9214929d659df6d6c24349da932a75e5bc497af3e512c8cbf2e8bab0b3849cf",
+        "bytes": 13465,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "d487a741ff72cf45b2be91397bbe6b26fe61dc6fe2acd74f16eaf294bf568ffb",
+        "bytes": 23148,
+        "rows": 179
+      },
+      "terminal.parquet": {
+        "sha256": "1ca36915b0acc5c0fe39c55ef276e39eec0b82a9a0f455dc096da78c3f9f840b",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "f1d2007a1f0c70a30297c70477c448c0415aee9098f8ff9f1f888a51db03dafb",
+        "bytes": 8367,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "fbec7354b0f4cb020773a721a16a7008a06a58557c91202f3c2d731035c07ed2",
+        "bytes": 30180,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.554
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 272462.3690492985,
+    "total_return": -0.09179210316900499,
+    "cagr": -0.10137596948023431,
+    "sharpe": -0.46767271110102754,
+    "max_dd": -0.15605368121548602,
+    "dd_peak": "2026-05-11",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.4772727272727273,
+    "mean_trade_net": -0.0035935720449233664,
+    "average_holding_sessions": 2.022727272727273,
+    "turnover": 51.92714906143602,
+    "average_exposure": 0.12111921629903408,
+    "average_cash_ratio": 0.8788807837009659,
+    "trading_costs": 23057.63095070152,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 6985.620059886001,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1495.5815099650001,
+    "transfer_fee": 149.5581509965,
+    "stamp_tax": 3711.7905997400003,
+    "slippage_cost": 17700.70069000002,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 15,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_N1_CHL20_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "4005bcf62cbe149ad709d796ea9a49418a2a668c90d8051c044cf60ff51c841b",
+    "books": {
+      "trades.parquet": {
+        "sha256": "cc629aff48e3ae32b59d6673bebc92a6f56f483b426497cb734dd0049f523854",
+        "bytes": 35762,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "8fb5539bc8bca41d67d58674c706ae0b15698ae637d930fbd5d500ca01ec1f35",
+        "bytes": 10104,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "4b28aa2e8865bbc098fbc7ed201e4720c4dd08cc982df48e74271a2f4adca7af",
+        "bytes": 15588,
+        "rows": 91
+      },
+      "sleeve_states.parquet": {
+        "sha256": "d1c8d1e1228db781331747d629dbe9f20d2752180469739c84f697ceb117823e",
+        "bytes": 11884,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "5d2866c1e5f7fa67194261c625f5b56d35d03f682c1306dd399b0ef9973ea1b4",
+        "bytes": 13360,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "7051e0f9d13dde769a1c02776ed14fab931109d7fe2850605c319085055fbb5c",
+        "bytes": 23066,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "1dbd59b3f3c0f66c0d39a03356bac0720b23d245b2ef705332b12889173b7460",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "1ede3bad8f1e48ff16801b7630ad2a3ff3b273eed93957decb1faa550004448c",
+        "bytes": 8219,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "b0f4e30ecdc9b7e996f94a9d0a2bafd18cc72a4e7f517c739b96b03d43680a86",
+        "bytes": 29888,
+        "rows": 309
+      }
+    },
+    "runtime_seconds": 0.529
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 281008.3434464046,
+    "total_return": -0.0633055218453179,
+    "cagr": -0.07003081984941784,
+    "sharpe": -0.30374786143149146,
+    "max_dd": -0.2568396400396875,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-08-04",
+    "dd_recovery": null,
+    "completed_trades": 86,
+    "win_rate": 0.38372093023255816,
+    "mean_trade_net": -0.003171431741987474,
+    "average_holding_sessions": 2.058139534883721,
+    "turnover": 47.574225451478426,
+    "average_exposure": 0.11500309717207605,
+    "average_cash_ratio": 0.884996902827924,
+    "trading_costs": 22211.65655359547,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2899.8976120655934,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 87,
+    "commission": 1487.0793660140002,
+    "transfer_fee": 148.70793660139998,
+    "stamp_tax": 3702.33303098,
+    "slippage_cost": 16873.536220000067,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 18,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_N2_LEADER_OC_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "2d7248526588d69fc764d8ef7bce6088b409602bba424d5e0df1fb5e08fa3b89",
+    "books": {
+      "trades.parquet": {
+        "sha256": "f21a7d2c5780e2eedb13badf0c5d2a399d6dcc51e56f49766302df6c913ccab9",
+        "bytes": 35370,
+        "rows": 86
+      },
+      "rejections.parquet": {
+        "sha256": "1577a396fc556a7317cce1661fc53cdc2925dc37f9212d4d5336a076ec9f275f",
+        "bytes": 10256,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "f9045ebe6660764d58d6f1ceff85f08a0a624becfa461a83e46800b71e80fd43",
+        "bytes": 15498,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "d1b3f13d0df0910df9ec5abcc8e8f8ddedbe77be0527499a85ca19f6aa0b46ca",
+        "bytes": 11922,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "27e11274d7db9e731052a6dffa34317651193464e54c304da55270314cbc8d74",
+        "bytes": 13254,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "8637f894fc4b4c9df8d1d7c385b1b53feff9aaa440b29bf6e9c97ce2d67129ec",
+        "bytes": 22670,
+        "rows": 173
+      },
+      "terminal.parquet": {
+        "sha256": "4ecce0dc66b270eaf8aa2504fea7db6146a7f14c9f4da236416092a2fdff6b33",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3bc4c4474a77ed0b00f81928d57d907547245023653ee3306b48c1de2b4308a2",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "e416d78588c166ebc7d9436b623fad90cad03eba22ebc95629337d1d6dd90ba1",
+        "bytes": 29651,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.52
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 280143.7276162966,
+    "total_return": -0.06618757461234459,
+    "cagr": -0.07320691248874933,
+    "sharpe": -0.3111713781641768,
+    "max_dd": -0.21075331992430357,
+    "dd_peak": "2026-03-18",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.3977272727272727,
+    "mean_trade_net": -0.0021280213092456633,
+    "average_holding_sessions": 2.0568181818181817,
+    "turnover": 52.064202320130434,
+    "average_exposure": 0.12614024364559628,
+    "average_cash_ratio": 0.8738597563544037,
+    "trading_costs": 24032.27238370356,
+    "rejected_orders": 135,
+    "terminal_positions": 1,
+    "unrealized_pnl": 5256.064421868883,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1558.973120435,
+    "transfer_fee": 155.8973120435,
+    "stamp_tax": 3872.202501225,
+    "slippage_cost": 18445.19945000006,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 16,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_N3_RSKEW_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "76361405818780b491b33d1dfb51eba06d34b8dc81817913acc5003b92a99485",
+    "books": {
+      "trades.parquet": {
+        "sha256": "9616238eac6ab501693a7cd5f43b5d39706d09e3b6b8fdda922c5c97c75f7c0d",
+        "bytes": 35805,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "5b0ad0322684d6e1b0704aa7f4b58c26b3a4060f27452f80c839e231e72c63ee",
+        "bytes": 10148,
+        "rows": 135
+      },
+      "positions.parquet": {
+        "sha256": "83f101723f723039d1285896e78bb59cb7c0912a29c73e44a7ed9e238b648e43",
+        "bytes": 15699,
+        "rows": 94
+      },
+      "sleeve_states.parquet": {
+        "sha256": "8eadae52b27ff70cbab505bf5ece5e018568fd46e9c63a9af2ff4635fdc5811b",
+        "bytes": 11908,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "9ebb05f38f66b5667232c5f080870b09f8c3cac09dc8717962441972402c6c0a",
+        "bytes": 13378,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "8ee0636c3f7db7315d500f6386394334c5709c5ef2e5b0a1991c4a7f80c0b857",
+        "bytes": 23132,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "e9ec73b38ed76f602a986a0d4dac34818518eeeadabe30204dc36f6ae4ec4140",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3e209a3135a9dff61fd19a41f074d48f7cf569467cc74b22ffbb82e76d1fb704",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "14181b62c82b13829756b8995e050976d2d4b97302c63fc48db31d2e54c90d6e",
+        "bytes": 29953,
+        "rows": 312
+      }
+    },
+    "runtime_seconds": 0.522
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 276214.34721567313,
+    "total_return": -0.07928550928108957,
+    "cagr": -0.0876275067384642,
+    "sharpe": -0.3733781320181592,
+    "max_dd": -0.3126305866724872,
+    "dd_peak": "2026-04-23",
+    "dd_trough": "2026-11-03",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.3764705882352941,
+    "mean_trade_net": -0.0026163240500079957,
+    "average_holding_sessions": 2.0470588235294116,
+    "turnover": 50.3923565780799,
+    "average_exposure": 0.12080008625815293,
+    "average_cash_ratio": 0.879199913741847,
+    "trading_costs": 24599.652784327136,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3510.096585116102,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1639.84184562,
+    "transfer_fee": 163.984184562,
+    "stamp_tax": 4073.907134145,
+    "slippage_cost": 18721.919620000135,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 19,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S0_V1_ORIGINAL",
+    "experiment": "R30_D0_HASH_NOISE",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "24a6a00b7dcee4bbfde02224c6ee228329092a50b5884b83315713f7d2358f71",
+    "books": {
+      "trades.parquet": {
+        "sha256": "411869c1232908408d223b5d36fb57608368f183c140fc23f81feffc9e99d782",
+        "bytes": 35262,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "8cef03a5290716009443ac96f463b0a92fe5492202b1d556bbdd5c14384fa1ca",
+        "bytes": 10302,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "3b588557492592637030ec15cf4aaa5bdf6b17a7795a633534074ea13bb8c096",
+        "bytes": 15458,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "4f1878ae9042d91fd362d8b8812793125d893cdeecf200cf465b7aac84343aa9",
+        "bytes": 11922,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "a43ecfe86f13ca1ecde89dd3d36899f84d21618f9236b8c3ff6b3a27f319d53a",
+        "bytes": 13122,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "11b5cfef5fc9013fef43c6f03ec651f0078082d96cd54835fe55e6686214fe80",
+        "bytes": 22655,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "4e51bc479fb805a2301903b6e509e77513dd48e7da503119c346708f85c56593",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "4274f06490b9b1d4db81f4c73db5a149647d5de2efb87429799d2b347718d84b",
+        "bytes": 8074,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "ab12faa4d48f46fa4d36eb17f063a547b6f9117a7b1086214c6b4207650d1be6",
+        "bytes": 29533,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.522
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 300271.81293009577,
+    "total_return": 0.0009060431003191649,
+    "cagr": 0.0010059232718340194,
+    "sharpe": 0.10829574679123724,
+    "max_dd": -0.17512908568826446,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-08-04",
+    "dd_recovery": null,
+    "completed_trades": 87,
+    "win_rate": 0.3333333333333333,
+    "mean_trade_net": -0.0018770962891754845,
+    "average_holding_sessions": 2.0804597701149423,
+    "turnover": 47.132456148469146,
+    "average_exposure": 0.11889599473386224,
+    "average_cash_ratio": 0.8811040052661377,
+    "trading_costs": 28780.18706990427,
+    "rejected_orders": 138,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2498.1640939373974,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 88,
+    "commission": 1485.994432059,
+    "transfer_fee": 148.5994432059,
+    "stamp_tax": 3705.93116464,
+    "slippage_cost": 23439.66202999937,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_E0_V1",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "4503d71e9f058d60908bbbea39ec262c704603358bb35040bb820c272925a17e",
+    "books": {
+      "trades.parquet": {
+        "sha256": "48ce6dd892217bd218edd1c7fc9d94ff02998a022365b6de6c4255a863d96b36",
+        "bytes": 35585,
+        "rows": 87
+      },
+      "rejections.parquet": {
+        "sha256": "43bcf61f721e0355ff4c017a831d2ff446aeec56019c17ad887b353333831e16",
+        "bytes": 10225,
+        "rows": 138
+      },
+      "positions.parquet": {
+        "sha256": "26edcc4d506eebaab88d7892a70c675ebacd56b0287bdfe55be543a59d095f93",
+        "bytes": 15668,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "d6549174a30e0186bfe1b44612aa021f4d7abb29e6f8dbf9454ebfe86862bfc6",
+        "bytes": 11999,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "8513d548bee6d29a118631cc15fa46a82514e7546d3233951ab53621a08b7bca",
+        "bytes": 13381,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "3edd51c2e83c8032bdfee7b2267bd07e96400904ae05496f976fd536ced62679",
+        "bytes": 22810,
+        "rows": 175
+      },
+      "terminal.parquet": {
+        "sha256": "866b0ca5a58f20cf932cdcb4b416109a94fcb6675a2dc52107fed895ce1316bd",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "a1c11e52e92637467cba543f0ab8d530c4987fb00cdc9c2896e8cd723aaf51fc",
+        "bytes": 8258,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "e65ae63442b59ea6c004b561b0f0557b59896c8ac4e7ed663b2e356739bf3ce8",
+        "bytes": 29677,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.53
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 232794.01939907752,
+    "total_return": -0.2240199353364083,
+    "cagr": -0.24540480026802236,
+    "sharpe": -1.5213551156182528,
+    "max_dd": -0.3077169099852527,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 92,
+    "win_rate": 0.3804347826086957,
+    "mean_trade_net": -0.009763473182109576,
+    "average_holding_sessions": 2.0652173913043477,
+    "turnover": 53.75504010628666,
+    "average_exposure": 0.13007237563571578,
+    "average_cash_ratio": 0.8699276243642842,
+    "trading_costs": 31619.980600922598,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3888.806820855003,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 93,
+    "commission": 1555.735683203,
+    "transfer_fee": 155.5735683203,
+    "stamp_tax": 3860.5169194,
+    "slippage_cost": 26048.154429999297,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 11,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_F1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "b3872eec2a420757893f7eaf17b83ae9c2e099186acffbe8f88a7c0a37962cee",
+    "books": {
+      "trades.parquet": {
+        "sha256": "2ff8a8c23c88d04b0ccce8149a80a3f2a63669a8ce081502944dcfa3b3fd0ea9",
+        "bytes": 36743,
+        "rows": 92
+      },
+      "rejections.parquet": {
+        "sha256": "d54c809ec8f0b59ac128b9795d8353ea49b79de756ed20539be68c311807f1e5",
+        "bytes": 10010,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "da258c525ec17163ce8fe3554aafc12885a1d5cacdef0e15d1a846a611396935",
+        "bytes": 16067,
+        "rows": 99
+      },
+      "sleeve_states.parquet": {
+        "sha256": "0bd0fac84947de2ba19c564230302ac0dd38f5f624a9467d4ee29b8f8d696b3f",
+        "bytes": 12119,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "22310975fcd761c69027febe9cbdd9bb2df20f7768f0aa6b7aa0c3a1462dd76c",
+        "bytes": 13623,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "bc23ebe8c8babbb29051b3bc438119eadd65f1f3444a1d03ad6a99b2c1e4db4a",
+        "bytes": 23669,
+        "rows": 185
+      },
+      "terminal.parquet": {
+        "sha256": "a4f31e9b385eb528f434c7c4c4fe6ea27f995b7ddadd45796c3cdcf313a94d84",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "cd393e76f657f64a2bdbdcc0ddb321268391a2c6f1cdf365fad436e8b1640b11",
+        "bytes": 8314,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "1769fae29f01b75c5b03d75072d47d64e97edf3246cf5e3d0b606086f0eb0dfe",
+        "bytes": 30451,
+        "rows": 317
+      }
+    },
+    "runtime_seconds": 0.527
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 395967.3060488893,
+    "total_return": 0.31989102016296433,
+    "cagr": 0.3608781618012853,
+    "sharpe": 1.4734525044422455,
+    "max_dd": -0.1425558772083636,
+    "dd_peak": "2026-06-25",
+    "dd_trough": "2026-08-24",
+    "dd_recovery": "2026-09-30",
+    "completed_trades": 82,
+    "win_rate": 0.5,
+    "mean_trade_net": 0.012204775620160327,
+    "average_holding_sessions": 2.0365853658536586,
+    "turnover": 48.022322219224364,
+    "average_exposure": 0.11541054562411236,
+    "average_cash_ratio": 0.8845894543758877,
+    "trading_costs": 35347.69395111068,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7316.051989388099,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 83,
+    "commission": 1753.9556913739998,
+    "transfer_fee": 175.3955691374,
+    "stamp_tax": 4379.8313506,
+    "slippage_cost": 29038.511339999284,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_F2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "1d2eebfe4b75d79f42f539be57a32624376f40cffbb077e2b12b5478b213cf53",
+    "books": {
+      "trades.parquet": {
+        "sha256": "f9f894c6f1af52a8af23c709e404bc32efc87803ecbd995ffd4eb6577c023fa9",
+        "bytes": 34674,
+        "rows": 82
+      },
+      "rejections.parquet": {
+        "sha256": "f69fc9dcd575f20d3364a694ba6ec0bcefa03160b90b049d96e3c990ca0f7f2e",
+        "bytes": 10393,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "f1ae9711edf1da2c068797847baad126e8abb43ac5b967f32e53ec08442f12da",
+        "bytes": 15067,
+        "rows": 86
+      },
+      "sleeve_states.parquet": {
+        "sha256": "ffe57a03c3c5941168d30a1db7b9626afe55c5b3d89bed0f60d2eb49384c8d79",
+        "bytes": 11743,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "0a0df19c24ccd5d730b66dc595defa8bd6990ed5f68be2d2f8b91f8d3b2b7754",
+        "bytes": 12908,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "3afc5cd8051254caf6b10877978157e7195467ff9c9e55046880af7001510b50",
+        "bytes": 22205,
+        "rows": 165
+      },
+      "terminal.parquet": {
+        "sha256": "a56b0eb136541c0bb800c935c97665098278b02a79d5c91087d24a4aa76d36c7",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "08a48c08af2548f8f279add144b47cc5a2e1d29d6826f081c4e98dbe118038be",
+        "bytes": 8209,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "fb604c7abd08cba8208369cbfdd462ea7bd15c742d7cadb4de6ac4056eddcea3",
+        "bytes": 29415,
+        "rows": 304
+      }
+    },
+    "runtime_seconds": 0.521
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 248321.01451427754,
+    "total_return": -0.17226328495240817,
+    "cagr": -0.18932759653814113,
+    "sharpe": -0.8951434574198738,
+    "max_dd": -0.23834783628185618,
+    "dd_peak": "2026-05-26",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.4117647058823529,
+    "mean_trade_net": -0.00680036245043124,
+    "average_holding_sessions": 2.070588235294118,
+    "turnover": 49.98013587507456,
+    "average_exposure": 0.12220463423460262,
+    "average_cash_ratio": 0.8777953657653974,
+    "trading_costs": 28617.985485722424,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2480.4263397941904,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1444.27930698,
+    "transfer_fee": 144.427930698,
+    "stamp_tax": 3583.720628045,
+    "slippage_cost": 23445.557619999425,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_F3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "3713a56174802a62b082e45fd6a09a53ae0512516e13f10fddd35ba19d0a422a",
+    "books": {
+      "trades.parquet": {
+        "sha256": "a3184735172cdcfb1a8252c49f2868c4de44341eda87241c0537998dbf441ec6",
+        "bytes": 35208,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "05e8d1ef66e1d1edbd846154c6276014bba255d63479e31f36630e37bd08a952",
+        "bytes": 10310,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "c31b73d97c23f0700f459791ea45d9c0e84fc2266b103448be86881fd5c66033",
+        "bytes": 15435,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "e91c0a1e8a3749e612b51aa8a804186f360a6cb9043a256a642c8c92918c6f9d",
+        "bytes": 11918,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "24b3d7a911d42dd38dec09e7a847168f29fca8e8ca5d80cf2781e9b52326a954",
+        "bytes": 13347,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "ffd7c40a03557dbf4fc8c20c7d23fd8761bd9e60e8e8056af3fdeb52f749b707",
+        "bytes": 22576,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "6c2a2641b730537ad1486a4833043ee7764f93d986ae2406e3b5394db96235cf",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "2927da044ef27d4206dc4e3bb2c8a3c2282c6b856db7681cf37e2e857a8852b6",
+        "bytes": 8282,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "ec00d06063ab2edad511a7e127abe35e9dcd00ffb7924b1ce6f54954a79d1074",
+        "bytes": 29701,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.561
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 248021.71491201984,
+    "total_return": -0.17326095029326716,
+    "cagr": -0.19041228128445853,
+    "sharpe": -1.269419435948462,
+    "max_dd": -0.2683685870428705,
+    "dd_peak": "2026-01-28",
+    "dd_trough": "2026-09-30",
+    "dd_recovery": null,
+    "completed_trades": 80,
+    "win_rate": 0.3875,
+    "mean_trade_net": -0.007820697734167433,
+    "average_holding_sessions": 2.1,
+    "turnover": 46.68007095797757,
+    "average_exposure": 0.11812073254650342,
+    "average_cash_ratio": 0.8818792674534965,
+    "trading_costs": 26663.285087980345,
+    "rejected_orders": 146,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3370.9421100417967,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 81,
+    "commission": 1307.552349519,
+    "transfer_fee": 130.7552349519,
+    "stamp_tax": 3237.89635351,
+    "slippage_cost": 21987.081149999445,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_G1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "c41a6844d0d3fad5b80534974544350ce73506906636daa268bb6756b6d4879d",
+    "books": {
+      "trades.parquet": {
+        "sha256": "aa6cd0c5d1c1f7a330a2a0f1b30f42a8057fe58afb31aeb8603b9443676c15eb",
+        "bytes": 34165,
+        "rows": 80
+      },
+      "rejections.parquet": {
+        "sha256": "5ac0c61311fa6e6ee0bfd008d986deb01b302efa9a04dc145b70b16ae048ee5e",
+        "bytes": 10569,
+        "rows": 146
+      },
+      "positions.parquet": {
+        "sha256": "a455436a8c2f6d1365e969f9a0b2e5957c93c660e5d5a84928a88af9c0683759",
+        "bytes": 15109,
+        "rows": 89
+      },
+      "sleeve_states.parquet": {
+        "sha256": "2bd39f9d9c7bc6c98c8878444be4fd92e6a7bae76f6f4ca52e1f14922819bcf1",
+        "bytes": 11648,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "7ce7754472bef582a11144c5fa9374809bf932dd51fa6e63312ba368a677f3a0",
+        "bytes": 12930,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "ffad413cd1dff355a7ac3fa8f00a88fe0581b919062ef736af37bd72afd45f34",
+        "bytes": 22081,
+        "rows": 161
+      },
+      "terminal.parquet": {
+        "sha256": "3550f8576cf402445ac748f7938b163dd0271c12ad7d0acccb9e48a44ef525bc",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "313806b0050cbeedeb2bcd903dfe544564ed78bdfa78d321d6b515bda45e6223",
+        "bytes": 8105,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "b1a38866bf888a52291b48cad25bdd750b2cf5c0465a5d3a008d98067afe7fbe",
+        "bytes": 29260,
+        "rows": 307
+      }
+    },
+    "runtime_seconds": 0.531
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 291224.1343232405,
+    "total_return": -0.029252885589198363,
+    "cagr": -0.03242323977326911,
+    "sharpe": -0.08074525049235011,
+    "max_dd": -0.24576348329716646,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 83,
+    "win_rate": 0.3614457831325301,
+    "mean_trade_net": -0.0017694131340385741,
+    "average_holding_sessions": 2.072289156626506,
+    "turnover": 46.671208977243744,
+    "average_exposure": 0.11554842604074952,
+    "average_cash_ratio": 0.8844515739592504,
+    "trading_costs": 30409.86567675933,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3211.925263633806,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 84,
+    "commission": 1519.33856875,
+    "transfer_fee": 151.933856875,
+    "stamp_tax": 3784.070291135,
+    "slippage_cost": 24954.522959999333,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 21,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_G2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "1b1a6fdaaeb8dc84b85c29128223966b15aa85344ca0b2dc9ee150245a8509ca",
+    "books": {
+      "trades.parquet": {
+        "sha256": "f6f8bb00f7b9bfcb896302a1366ab39698c4bd5283c54a0b9de3bcb8fb330bb2",
+        "bytes": 34937,
+        "rows": 83
+      },
+      "rejections.parquet": {
+        "sha256": "e23f82be7f475fdbfa768633a75f3c2c6298ebbb2159e38869331adb221d7733",
+        "bytes": 10412,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "a2d30fc4730f43a9ccb159a993deaa16b9e31f2e9420ef15bee36a73f933bb24",
+        "bytes": 15356,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "98a796834ef5781d8daea4aecbcf7c00a404db12d2ae5da779fec27d258cf414",
+        "bytes": 11801,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "16456fb7a1e76e118c8808f3098f5b584571edb05a6ab9531e9c8fc31709d926",
+        "bytes": 13119,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "52b701428ec1b763c76e517a7c685b3dbec844c797aef855af21d75f365c6dd9",
+        "bytes": 22333,
+        "rows": 167
+      },
+      "terminal.parquet": {
+        "sha256": "3c3d4b947cd531141c4a24794e9f00573bc79daf8058dc2aba3e4a53d038327c",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "70495e2e84789616f292164996b0e3d63d7c1917fa1ac3d213f15e5b2151adff",
+        "bytes": 8189,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "a5570b48912bcad5a4bee4c9a8ac0c8d46fb36f96763c7e1c3d9313db4473a91",
+        "bytes": 29436,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.529
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 238514.25926108035,
+    "total_return": -0.2049524691297322,
+    "cagr": -0.22479213903631456,
+    "sharpe": -1.149880222519346,
+    "max_dd": -0.3236432381249149,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 79,
+    "win_rate": 0.4050632911392405,
+    "mean_trade_net": -0.010223683163671848,
+    "average_holding_sessions": 2.0253164556962027,
+    "turnover": 45.867810669516125,
+    "average_exposure": 0.10804846428689818,
+    "average_cash_ratio": 0.8919515357131018,
+    "trading_costs": 25431.740738919587,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7662.393576360002,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 80,
+    "commission": 1287.902377632,
+    "transfer_fee": 128.79023776320003,
+    "stamp_tax": 3188.8859035250007,
+    "slippage_cost": 20826.162219999387,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 24,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_G3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "597891d3fc2a6f203048e91fc6561e1e9c190606d99831cef65695ec83d3569e",
+    "books": {
+      "trades.parquet": {
+        "sha256": "dcc101fb4cfeb942dcf8a0b16160a5784d29574cfcd84d0fbd9f77aef641e8d2",
+        "bytes": 33964,
+        "rows": 79
+      },
+      "rejections.parquet": {
+        "sha256": "bb73493f29536d05d6c00b120abc3564ad873584b8b5b0fee87e28c742f6e727",
+        "bytes": 10523,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "783d9e86049ee487e914b0088d513777534bc89a7de3b7606b32ea9145ea44d8",
+        "bytes": 14829,
+        "rows": 82
+      },
+      "sleeve_states.parquet": {
+        "sha256": "a0278d1f7fddd2f73fa544834bb62abbe78a8c8921d499664d310fd112c2b53a",
+        "bytes": 11472,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "4360a10b67e27fa8470df3b620733226f5459b9228d77fbf39383a8ed00a3612",
+        "bytes": 12779,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "68ab40aaa09b4adf7b56eea5bf253781f2c4a79a7c1c2f3b32f4bf1f2e41e9e5",
+        "bytes": 21762,
+        "rows": 159
+      },
+      "terminal.parquet": {
+        "sha256": "bb00ef7db43b52b2146039ed14cc4a992419e6df3365b772b1d8a92874cf5809",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "60a74b3d4ebc8dbc0c317dd212502413b4bb6071f4a2ef4f94345a1a7ac61bb1",
+        "bytes": 7985,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "236f32e7dd5449dcc8a38f5d25ebbd1b25f9062823d9fc9773ca302168a670aa",
+        "bytes": 28843,
+        "rows": 300
+      }
+    },
+    "runtime_seconds": 0.517
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 251981.1923224168,
+    "total_return": -0.16006269225861058,
+    "cagr": -0.17605122457043065,
+    "sharpe": -0.8704428344194677,
+    "max_dd": -0.21818369254030512,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-07-30",
+    "dd_recovery": null,
+    "completed_trades": 89,
+    "win_rate": 0.34831460674157305,
+    "mean_trade_net": -0.005908091621386312,
+    "average_holding_sessions": 2.056179775280899,
+    "turnover": 51.38791877657434,
+    "average_exposure": 0.12578981504583317,
+    "average_cash_ratio": 0.8742101849541668,
+    "trading_costs": 27142.80767758332,
+    "rejected_orders": 134,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2772.2412032994034,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 90,
+    "commission": 1396.6415027990001,
+    "transfer_fee": 139.6641502799,
+    "stamp_tax": 3463.692054505,
+    "slippage_cost": 22142.80996999942,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 14,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_M_G4_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "758dc8113bee4e9c32bc61f8da771c63281d748f4b394cd479b5ce627576b4e7",
+    "books": {
+      "trades.parquet": {
+        "sha256": "066b5d457202f8065b6b050f68ebd51bef442912a0dcc355ab696c1bfdb4519f",
+        "bytes": 36226,
+        "rows": 89
+      },
+      "rejections.parquet": {
+        "sha256": "274dfead18f8204ee3fa3d56c755863ae4f921b3c7c4761c1e065401ffa28bc9",
+        "bytes": 10097,
+        "rows": 134
+      },
+      "positions.parquet": {
+        "sha256": "1d4d8351859668c18bed863f824a231183928fcbcdc3196bccaf0052ada50d91",
+        "bytes": 15727,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "bafe7bf72bf8e81ee46f55751d3f5659dab45fc5af87d0d208757ffea3c84079",
+        "bytes": 12096,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "a7dc64fe19899caa37de0e8f08200b9e02473abc4c66c2d0f33f3e0af2a69443",
+        "bytes": 13465,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "2a6fbe51967ac3dc628ef338291589166aa5393e23db88ad1c728f7248239400",
+        "bytes": 23146,
+        "rows": 179
+      },
+      "terminal.parquet": {
+        "sha256": "f0ca8ae3f6ce1e2868e9888c57767df306a9aed42ea53dab4973aa8c6a6dc4c2",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "f1d2007a1f0c70a30297c70477c448c0415aee9098f8ff9f1f888a51db03dafb",
+        "bytes": 8367,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "3d1b8f91c8d5b46cbbf3e19f7ec09a29d6350a5a7288aaaae5d22544ce729ae0",
+        "bytes": 30178,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.524
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 266782.76540487574,
+    "total_return": -0.11072411531708082,
+    "cagr": -0.12214813174833816,
+    "sharpe": -0.5939163083675706,
+    "max_dd": -0.16692980195090867,
+    "dd_peak": "2026-05-11",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.4659090909090909,
+    "mean_trade_net": -0.004521795659579444,
+    "average_holding_sessions": 2.022727272727273,
+    "turnover": 51.77863405992491,
+    "average_exposure": 0.12070081417324159,
+    "average_cash_ratio": 0.8792991858267584,
+    "trading_costs": 29642.23459512439,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 6714.391568972496,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1474.6313294410002,
+    "transfer_fee": 147.4631329441,
+    "stamp_tax": 3658.5766827400003,
+    "slippage_cost": 24361.563449999292,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 15,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_N1_CHL20_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "3113e2396ea2205ca8db8db16ab3f5584ebfdf0743f3231463d3e29a08f3f51c",
+    "books": {
+      "trades.parquet": {
+        "sha256": "64124fddd0dba28b5a91cfae4250d9cd36956b699ee154c06d25209bf519b2d9",
+        "bytes": 35764,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "8fb5539bc8bca41d67d58674c706ae0b15698ae637d930fbd5d500ca01ec1f35",
+        "bytes": 10104,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "6b85654973700a75cd5e53da72c02a48ce65f090c8569c47361002c010c10784",
+        "bytes": 15582,
+        "rows": 91
+      },
+      "sleeve_states.parquet": {
+        "sha256": "a1080c9d36cdecf20b4757f1587aaf3b1274334ef5a753fd026878601976a048",
+        "bytes": 11875,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "b6b8b5b562ee7ddcc72ae7297a1338cc6037630ae4a4575b81996f3f38df1dda",
+        "bytes": 13363,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "08d14d9bc868ba319d93efeb61be1bb904f95537dbca3fd749b7f497d1e7f954",
+        "bytes": 23081,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "d78f85b6512577a848c066ffc40d082f211a24e35cde025d521763d64509ef00",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "1ede3bad8f1e48ff16801b7630ad2a3ff3b273eed93957decb1faa550004448c",
+        "bytes": 8219,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "40792014de3876edfda88f071d5bcd791bc19a620fa3891be8c8165b8519bf00",
+        "bytes": 29895,
+        "rows": 309
+      }
+    },
+    "runtime_seconds": 0.526
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 274596.96569141536,
+    "total_return": -0.08467678102861542,
+    "cagr": -0.09355665608659514,
+    "sharpe": -0.44303315719061465,
+    "max_dd": -0.26266312123594115,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 86,
+    "win_rate": 0.38372093023255816,
+    "mean_trade_net": -0.004056222871800071,
+    "average_holding_sessions": 2.058139534883721,
+    "turnover": 47.70288564401981,
+    "average_exposure": 0.11512869767141634,
+    "average_cash_ratio": 0.8848713023285837,
+    "trading_costs": 28467.034308584825,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2676.604386361505,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 87,
+    "commission": 1471.792614614,
+    "transfer_fee": 147.17926146139996,
+    "stamp_tax": 3663.24633251,
+    "slippage_cost": 23184.816099999425,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 18,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_N2_LEADER_OC_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "d5c977f587d360d78206c743079b3e80f0581c71058487e9198a6ab2ba5bfe12",
+    "books": {
+      "trades.parquet": {
+        "sha256": "bc11a2a567c5f47c30f7f523de3bb59d49080b937d9e86392b51cc8368163e5c",
+        "bytes": 35407,
+        "rows": 86
+      },
+      "rejections.parquet": {
+        "sha256": "1577a396fc556a7317cce1661fc53cdc2925dc37f9212d4d5336a076ec9f275f",
+        "bytes": 10256,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "35547c84b43748541e3c0eccef2f4b4c49f71513b5df3adcabac8abacaa466df",
+        "bytes": 15507,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "48bca9c618980cb3f35bea57e767a0a564b8a3f9abe477c58aeac4b92df012e9",
+        "bytes": 11942,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "61a52d4ae24b9d2e3a8761aa895123533114805f9beec4f41e57ed0b2d2278a3",
+        "bytes": 13283,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "b4411a85e65ac818f317ac862a286e41e3035ccdaff82cae34743cb19e84dbee",
+        "bytes": 22697,
+        "rows": 173
+      },
+      "terminal.parquet": {
+        "sha256": "d664d4ab93007d91b0d112cd7c4cbc6c86680f1df218827b9e95b0cf181703c0",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3bc4c4474a77ed0b00f81928d57d907547245023653ee3306b48c1de2b4308a2",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "098bb3f1fd32a58ac17480d5d09dd4bb00f397a6803737355f90f6952cad345b",
+        "bytes": 29654,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.536
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 273869.8482879675,
+    "total_return": -0.08710050570677497,
+    "cagr": -0.09622093929635789,
+    "sharpe": -0.4492042224832508,
+    "max_dd": -0.22275790643748683,
+    "dd_peak": "2026-03-18",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.38636363636363635,
+    "mean_trade_net": -0.0030690718167518697,
+    "average_holding_sessions": 2.0568181818181817,
+    "turnover": 51.96183649014741,
+    "average_exposure": 0.12566437047254816,
+    "average_cash_ratio": 0.8743356295274518,
+    "trading_costs": 30941.15171203249,
+    "rejected_orders": 135,
+    "terminal_positions": 1,
+    "unrealized_pnl": 4996.328187874795,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1536.359898371,
+    "transfer_fee": 153.6359898371,
+    "stamp_tax": 3814.827413825,
+    "slippage_cost": 25436.32840999939,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 16,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_N3_RSKEW_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "445ceb9bc56ac54a8fbabe3f0065c94d72b354273f13e4f204d8f5a78f1c5ed6",
+    "books": {
+      "trades.parquet": {
+        "sha256": "7733440781cbf39a7a8d9a930442aff7307ef901033df1c211cbaf26c40a56f3",
+        "bytes": 35712,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "5b0ad0322684d6e1b0704aa7f4b58c26b3a4060f27452f80c839e231e72c63ee",
+        "bytes": 10148,
+        "rows": 135
+      },
+      "positions.parquet": {
+        "sha256": "942f695b1cd13479beccffae63fc692dce3c734eaf065b7b0fbfa36cc27c2a23",
+        "bytes": 15655,
+        "rows": 94
+      },
+      "sleeve_states.parquet": {
+        "sha256": "2c6e9377a0f7ea3cd44e607e1b172d5e7d191ba21792b72313f23317a9f4b433",
+        "bytes": 11907,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "354d46e73f0e3cdf0077775eef7169dee5db694b199007f69eeefef6e49de70c",
+        "bytes": 13380,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "bf7338cd0de3ec8f9568ba33cceef68c43e147815d16cb6fb3ac88c97f179b01",
+        "bytes": 23086,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "53aa47c4fa97241e47df79f2c2c2db28bd45abf961d4cbc7c4070f6dfe78740f",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3e209a3135a9dff61fd19a41f074d48f7cf569467cc74b22ffbb82e76d1fb704",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "58000509771f3ddb7b20060af8e376f958ae73a95c868146c51b94c1906a6b2a",
+        "bytes": 29888,
+        "rows": 312
+      }
+    },
+    "runtime_seconds": 0.524
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 269834.9652337256,
+    "total_return": -0.10055011588758134,
+    "cagr": -0.11099123335337013,
+    "sharpe": -0.5058304788561877,
+    "max_dd": -0.32092238046237975,
+    "dd_peak": "2026-04-23",
+    "dd_trough": "2026-11-03",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.36470588235294116,
+    "mean_trade_net": -0.003521068318029033,
+    "average_holding_sessions": 2.0470588235294116,
+    "turnover": 50.491677163353266,
+    "average_exposure": 0.12098762477810504,
+    "average_cash_ratio": 0.879012375221895,
+    "trading_costs": 31669.034766274584,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3355.8709303098003,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1621.895209332,
+    "transfer_fee": 162.18952093320001,
+    "stamp_tax": 4027.8807560100004,
+    "slippage_cost": 25857.069279999385,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 19,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S1_BUY_PLUS_10BP",
+    "experiment": "R30_D0_HASH_NOISE",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "38409825f6e7c1ec085ce961d86508c918345012fd66ed346c18bf70c4cb3b8c",
+    "books": {
+      "trades.parquet": {
+        "sha256": "ded700b3b6ba6cb303a10f798abe524889d15217d8c36087fa807e993def9480",
+        "bytes": 35235,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "8cef03a5290716009443ac96f463b0a92fe5492202b1d556bbdd5c14384fa1ca",
+        "bytes": 10302,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "44692f77a56b0b83cea2813659b218455aee37e9142ff1af216a550ebe959a01",
+        "bytes": 15448,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "25c319e3b80c4c8d8ffc82dca3b378147374fb08c586b81efca3309c2561ff80",
+        "bytes": 11925,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "2487091579d370dafd9ab1f26a7c822e8e2f5542c92b6fff8b3c7fad484f074f",
+        "bytes": 13158,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "b7952a88c63d6f94c6a1dc495e625a6b64f70e1618c564c003bdef39a910dd65",
+        "bytes": 22644,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "4cc81e7170eeb697badf5d593e0d155f5b26d54e86afeb09810d4c71777a629e",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "4274f06490b9b1d4db81f4c73db5a149647d5de2efb87429799d2b347718d84b",
+        "bytes": 8074,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "054dc145d7a2b19b9ad785752aad3a964ebf64599be53f81aeb3a977c8277898",
+        "bytes": 29522,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.553
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 295770.0930216671,
+    "total_return": -0.014099689927776327,
+    "cagr": -0.015641017065177287,
+    "sharpe": 0.025600068268158402,
+    "max_dd": -0.17681056223711022,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-08-04",
+    "dd_recovery": null,
+    "completed_trades": 87,
+    "win_rate": 0.3218390804597701,
+    "mean_trade_net": -0.002743526993847272,
+    "average_holding_sessions": 2.0804597701149423,
+    "turnover": 47.070356455385365,
+    "average_exposure": 0.11870843379963046,
+    "average_cash_ratio": 0.8812915662003695,
+    "trading_costs": 34778.906978333114,
+    "rejected_orders": 138,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2458.917777317394,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 88,
+    "commission": 1470.323495171,
+    "transfer_fee": 147.0323495171,
+    "stamp_tax": 3665.614003645,
+    "slippage_cost": 29495.937130000017,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_E0_V1",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "a12c79f69a294d420db571b5a1a7ae02573f559a52ee06a910b274521b99e259",
+    "books": {
+      "trades.parquet": {
+        "sha256": "d68496dfb589503540fd0cab544e9d31bb22faf434d7b701cf97da2b49d4580e",
+        "bytes": 35609,
+        "rows": 87
+      },
+      "rejections.parquet": {
+        "sha256": "43bcf61f721e0355ff4c017a831d2ff446aeec56019c17ad887b353333831e16",
+        "bytes": 10225,
+        "rows": 138
+      },
+      "positions.parquet": {
+        "sha256": "bf74f29f059bdd5d995fb768289ab788a3e29c79261ddf399e48ff05bde8d39a",
+        "bytes": 15665,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "728fd0e6bd569dff9a5129b3bb221e0313f8a7ea4c10ed3a4bcab09bfee1cd6e",
+        "bytes": 11991,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "545b38a6c5470d6d26116952378fc6fe9e710de3a17fc1ac7874ce63a00d10ae",
+        "bytes": 13360,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "df4063704e6ffb6a731bdb8c575f1f8e01ab22c7b5944d8d2e288a6e3749cb40",
+        "bytes": 22840,
+        "rows": 175
+      },
+      "terminal.parquet": {
+        "sha256": "fe1815c8ce16a221cf7d24ecc0af4b7bf3ff4c9bd456d385eed5bb3ec4a94355",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "a1c11e52e92637467cba543f0ab8d530c4987fb00cdc9c2896e8cd723aaf51fc",
+        "bytes": 8258,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "b4b5e20799504e84c566c821fb77e05ae8a75437b1e5e4b5392d56ca2c1bb467",
+        "bytes": 29707,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.529
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 228282.23464619849,
+    "total_return": -0.23905921784600503,
+    "cagr": -0.2616235835598537,
+    "sharpe": -1.6481906498027172,
+    "max_dd": -0.31381346066836835,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 92,
+    "win_rate": 0.358695652173913,
+    "mean_trade_net": -0.010669942063205451,
+    "average_holding_sessions": 2.0652173913043477,
+    "turnover": 53.7605651494745,
+    "average_exposure": 0.13005677963623566,
+    "average_cash_ratio": 0.8699432203637644,
+    "trading_costs": 38406.76535380161,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3839.1513593550117,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 93,
+    "commission": 1539.7743415149998,
+    "transfer_fee": 153.9774341515,
+    "stamp_tax": 3819.470968135,
+    "slippage_cost": 32893.542610000106,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 11,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_F1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "19d8a94c0e1b9a06bb8be5ac26c64bb348491cd9a02632c0f40496a57b5b1dd2",
+    "books": {
+      "trades.parquet": {
+        "sha256": "d08875a9ff197c6fcf3f51264d0a7bc09939aa93189d93ecebbd7d31a457594c",
+        "bytes": 36637,
+        "rows": 92
+      },
+      "rejections.parquet": {
+        "sha256": "d54c809ec8f0b59ac128b9795d8353ea49b79de756ed20539be68c311807f1e5",
+        "bytes": 10010,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "5e89cb3c60243efa009517671acf26231f8850ce808fad2562e0ce3a18354eb3",
+        "bytes": 16046,
+        "rows": 99
+      },
+      "sleeve_states.parquet": {
+        "sha256": "263af440b1f1cf00075a119ed40c53e747a299a83d47139a3c46c47b5a0af780",
+        "bytes": 12133,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "aabf88be6b7b89971f9103ea944df4e9d328be8e697aaf73735a090b77f61df8",
+        "bytes": 13651,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "560d3da53bc1391e77e72888bdc3584e88fefadb3e7941c688a624dea7fc418f",
+        "bytes": 23582,
+        "rows": 185
+      },
+      "terminal.parquet": {
+        "sha256": "5c2210b0eaf0d24a9a13a8266a7341bcc4109ca3e4e190c9ed6cc54631489f7d",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "cd393e76f657f64a2bdbdcc0ddb321268391a2c6f1cdf365fad436e8b1640b11",
+        "bytes": 8314,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "7a6720a441c3383bc5d25ec0118d217cd233c2521512ccf7d7ec2406dc150cf1",
+        "bytes": 30388,
+        "rows": 317
+      }
+    },
+    "runtime_seconds": 0.527
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 387879.7253098343,
+    "total_return": 0.29293241769944767,
+    "cagr": 0.33005473479211833,
+    "sharpe": 1.3800321369304651,
+    "max_dd": -0.14470839353638254,
+    "dd_peak": "2026-06-25",
+    "dd_trough": "2026-08-24",
+    "dd_recovery": "2026-10-08",
+    "completed_trades": 82,
+    "win_rate": 0.4878048780487805,
+    "mean_trade_net": 0.011263095485675138,
+    "average_holding_sessions": 2.0365853658536586,
+    "turnover": 47.86596898486119,
+    "average_exposure": 0.11496182341956826,
+    "average_cash_ratio": 0.8850381765804317,
+    "trading_costs": 42728.274690165745,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7025.479363763981,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 83,
+    "commission": 1725.323254896,
+    "transfer_fee": 172.5323254896,
+    "stamp_tax": 4306.949269780001,
+    "slippage_cost": 36523.46984000014,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_F2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "4a72994992fd0d591bc1c0e5a3d5ba7c7294356f06569cf0792512bec3573e2d",
+    "books": {
+      "trades.parquet": {
+        "sha256": "ddaeb53bcb538985f588f37d462115e0fe80d2f65753a7fe32ae6920c7c9ea76",
+        "bytes": 34718,
+        "rows": 82
+      },
+      "rejections.parquet": {
+        "sha256": "f69fc9dcd575f20d3364a694ba6ec0bcefa03160b90b049d96e3c990ca0f7f2e",
+        "bytes": 10393,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "fa8f756f170cd95c92da22d4fae36e965b1ec831f96e5ee8ec94fb19671b5b2c",
+        "bytes": 15066,
+        "rows": 86
+      },
+      "sleeve_states.parquet": {
+        "sha256": "58012285eb7b27899ffcc5ae0afeee1aa789dc64c28b8719d2138823db7722bb",
+        "bytes": 11739,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "fce117859f97a92811478badef625e113a5653f12cceb4163e705f3e1cb0d78e",
+        "bytes": 12925,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "33cd8f9729a2bfbb846ac6a799ab9e28269edec2afcda373ed0530e3cf018752",
+        "bytes": 22236,
+        "rows": 165
+      },
+      "terminal.parquet": {
+        "sha256": "adb66870a1a3ede4d48a7290b60ddeba072ee37cc2653030b01826949babbb18",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "08a48c08af2548f8f279add144b47cc5a2e1d29d6826f081c4e98dbe118038be",
+        "bytes": 8209,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "9468aa5ec271e97cd3160b01df34fd5dd4ffb3aa127dbc0a7eed5d74c2fb8de2",
+        "bytes": 29422,
+        "rows": 304
+      }
+    },
+    "runtime_seconds": 0.521
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 243811.6549173746,
+    "total_return": -0.18729448360875134,
+    "cagr": -0.20565450857497347,
+    "sharpe": -0.9868985372515645,
+    "max_dd": -0.24517979492473985,
+    "dd_peak": "2026-05-26",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.4117647058823529,
+    "mean_trade_net": -0.007703194220580894,
+    "average_holding_sessions": 2.070588235294118,
+    "turnover": 49.931883215633555,
+    "average_exposure": 0.12207283490589989,
+    "average_cash_ratio": 0.8779271650941001,
+    "trading_costs": 34794.345082625376,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2350.4093476478956,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1428.231129973,
+    "transfer_fee": 142.82311299730003,
+    "stamp_tax": 3542.909729655,
+    "slippage_cost": 29680.381110000075,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_F3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "c676cbf1c70075d020802178bd59bde6652651a9525b4ac64ef930b3d7491e23",
+    "books": {
+      "trades.parquet": {
+        "sha256": "17cce38659ace22e49096483424dbbaf0a5f84e82ee5499f6310e59d5dc73e08",
+        "bytes": 35206,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "05e8d1ef66e1d1edbd846154c6276014bba255d63479e31f36630e37bd08a952",
+        "bytes": 10310,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "32ad7876719a656cb5a0fc9bad735201a14648949fed72cc04c7f20343123fcf",
+        "bytes": 15434,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "b6e8b86cec3ddf86c4a359b36be7ea1ee79bd8e50d9fce87cc392d8ecb81fdc8",
+        "bytes": 11909,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "53f834d50beb6ef1ae1755e63f9515928b0a5d103c411bad2c1eff6d1e2c8196",
+        "bytes": 13336,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "a4c2d22920ec9bc7c8a784b33d0b873bcd057312b4ebe18c775c76ce9cc42034",
+        "bytes": 22556,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "2a0463806aca17edfc5754dd6642643c35d28aa9e23d26bc7a423ac2f758b3db",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "2927da044ef27d4206dc4e3bb2c8a3c2282c6b856db7681cf37e2e857a8852b6",
+        "bytes": 8282,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "41ef7c5fd3a9be5359835775863a63f7fa7091fa008fba5b73aeb1e16bb5fa55",
+        "bytes": 29681,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.524
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 242147.813643508,
+    "total_return": -0.19284062118830658,
+    "cagr": -0.21167036625826496,
+    "sharpe": -1.4353559595061125,
+    "max_dd": -0.2818856339526139,
+    "dd_peak": "2026-01-28",
+    "dd_trough": "2026-09-30",
+    "dd_recovery": null,
+    "completed_trades": 80,
+    "win_rate": 0.375,
+    "mean_trade_net": -0.008761751557190592,
+    "average_holding_sessions": 2.1,
+    "turnover": 46.765242895016826,
+    "average_exposure": 0.11822166174301883,
+    "average_cash_ratio": 0.8817783382569812,
+    "trading_costs": 32585.18635649205,
+    "rejected_orders": 146,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3154.455718845187,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 81,
+    "commission": 1295.0082870790002,
+    "transfer_fee": 129.5008287079,
+    "stamp_tax": 3205.889270705,
+    "slippage_cost": 27954.78797000015,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_G1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "9ebe3c303ccd21a61494240352c6ea33bc00e8ce005a9f1ae74ad1454c3bc5f4",
+    "books": {
+      "trades.parquet": {
+        "sha256": "26621b6f58e225ed1dad8c40ea7c531ed4486330a0551b0c8d751e231f7bbc80",
+        "bytes": 34163,
+        "rows": 80
+      },
+      "rejections.parquet": {
+        "sha256": "5ac0c61311fa6e6ee0bfd008d986deb01b302efa9a04dc145b70b16ae048ee5e",
+        "bytes": 10569,
+        "rows": 146
+      },
+      "positions.parquet": {
+        "sha256": "d6a69585aca0541b57c499021be96d6f505bb54dbe98731d944f418bf7667fef",
+        "bytes": 15110,
+        "rows": 89
+      },
+      "sleeve_states.parquet": {
+        "sha256": "d7787ecbc6d75881dc46d083374cd976c367b89aa86376736accc5ed44ca137e",
+        "bytes": 11651,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "f78ebc32ab39d4342595e0852a5031836406a7a207dfd2871bb8b22e42329df0",
+        "bytes": 12931,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "0ac808d756dbc9253206535b7f6ca369391be95aa5f5efb58db2ca5386d97e64",
+        "bytes": 22074,
+        "rows": 161
+      },
+      "terminal.parquet": {
+        "sha256": "b0fae766d6643603c2cece57b923a0d1fdea3d8af3123dabcf3de1411f527c05",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "313806b0050cbeedeb2bcd903dfe544564ed78bdfa78d321d6b515bda45e6223",
+        "bytes": 8105,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "328d4c49b25a44ac8a4c66c68df4429aa79c0c83719a28c6d2d1bd0043049ff3",
+        "bytes": 29254,
+        "rows": 307
+      }
+    },
+    "runtime_seconds": 0.527
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 285418.5819557799,
+    "total_return": -0.04860472681406691,
+    "cagr": -0.05381349005693914,
+    "sharpe": -0.2018042481870275,
+    "max_dd": -0.25043301690908515,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 83,
+    "win_rate": 0.3373493975903614,
+    "mean_trade_net": -0.002696421409449998,
+    "average_holding_sessions": 2.072289156626506,
+    "turnover": 46.47260804896538,
+    "average_exposure": 0.11491150391696589,
+    "average_cash_ratio": 0.8850884960830341,
+    "trading_costs": 36819.41804421992,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2985.8287295996925,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 84,
+    "commission": 1493.2577882680002,
+    "transfer_fee": 149.3257788268,
+    "stamp_tax": 3718.140297125,
+    "slippage_cost": 31458.694180000122,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 21,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_G2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "75c0e813e355a355f61f1a21ba26a5fff8667a59f87bfc14822f2b58abc1b14c",
+    "books": {
+      "trades.parquet": {
+        "sha256": "8b983019f50495b2655834b7fc315d6a60f4846801a58d58b814291514dfb806",
+        "bytes": 34973,
+        "rows": 83
+      },
+      "rejections.parquet": {
+        "sha256": "e23f82be7f475fdbfa768633a75f3c2c6298ebbb2159e38869331adb221d7733",
+        "bytes": 10412,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "f1b5e840fae1991c51dc66f5600ca78b1f02e3f709433e0cb65777443d80507e",
+        "bytes": 15368,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "fd3e63dc5589f0215bc36784b3dd3994b32ebbfc07571456d9ec73ec28ca98ad",
+        "bytes": 11797,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "67eec8a1740f0350f0addc04ea865ea24a4c3a116d1225f09ad8ab84211a692f",
+        "bytes": 13165,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "372d4142a2e4ad4cd88f5f4451598509eb235bcbf3705c52517e81f0f5eec805",
+        "bytes": 22354,
+        "rows": 167
+      },
+      "terminal.parquet": {
+        "sha256": "af084e9691b79d1e145a6bedbc5aca0290233da4e1776b09ce1ef735d962e834",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "70495e2e84789616f292164996b0e3d63d7c1917fa1ac3d213f15e5b2151adff",
+        "bytes": 8189,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "3a4e239d6a4e530cb56bf10948073c61d90b5a7b5fd18834ce59aa7c6eea1e07",
+        "bytes": 29457,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.521
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 233220.48844090226,
+    "total_return": -0.22259837186365916,
+    "cagr": -0.24386994347227953,
+    "sharpe": -1.2682336208545688,
+    "max_dd": -0.33342376673137375,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 79,
+    "win_rate": 0.3924050632911392,
+    "mean_trade_net": -0.011122641155064197,
+    "average_holding_sessions": 2.0253164556962027,
+    "turnover": 45.92339745635223,
+    "average_exposure": 0.10807858465994295,
+    "average_cash_ratio": 0.8919214153400571,
+    "trading_costs": 30981.51155909807,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7603.58710836,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 80,
+    "commission": 1275.96437783,
+    "transfer_fee": 127.596437783,
+    "stamp_tax": 3157.7063834850005,
+    "slippage_cost": 26420.24436000007,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 24,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_G3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "0018d48aa1f73dca878ee76802c04bc12df75646ec702a81488aec2879b7bd4f",
+    "books": {
+      "trades.parquet": {
+        "sha256": "6770db1910150533c8adbaad62c272bd8fc1585cde41b0dabe9b07bcce29f157",
+        "bytes": 33950,
+        "rows": 79
+      },
+      "rejections.parquet": {
+        "sha256": "bb73493f29536d05d6c00b120abc3564ad873584b8b5b0fee87e28c742f6e727",
+        "bytes": 10523,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "3b0cb9645c1a36b8a5fd7de67bdf38e1db46adfc389ff8713fdaa84fce99bc75",
+        "bytes": 14830,
+        "rows": 82
+      },
+      "sleeve_states.parquet": {
+        "sha256": "ba63a5c6b33ba697d9c5b2ce4d75f3f0013432c02096a589c9d81e3d507f6529",
+        "bytes": 11479,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "85d7445a80aed1ff72eb043058fbba981522a82cf5aaa9fa16daaed7a2d020d8",
+        "bytes": 12791,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "4226b37ffe3de852195aa5def529a2e307755f1cc6027477158cf9b2882fd96d",
+        "bytes": 21747,
+        "rows": 159
+      },
+      "terminal.parquet": {
+        "sha256": "0521061bdbd203725f631f6f69b17f73dcc7a7ef3f80983e544faddcb8e203d9",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "60a74b3d4ebc8dbc0c317dd212502413b4bb6071f4a2ef4f94345a1a7ac61bb1",
+        "bytes": 7985,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "1694bae480e89f806067e3b117cc9ddd284e49fe887eddcb7853ec25f74b6b1e",
+        "bytes": 28809,
+        "rows": 300
+      }
+    },
+    "runtime_seconds": 0.52
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 246062.29041205565,
+    "total_return": -0.1797923652931478,
+    "cagr": -0.1975098165843251,
+    "sharpe": -1.0077631314893463,
+    "max_dd": -0.2284046205489073,
+    "dd_peak": "2026-01-06",
+    "dd_trough": "2026-07-30",
+    "dd_recovery": null,
+    "completed_trades": 89,
+    "win_rate": 0.3258426966292135,
+    "mean_trade_net": -0.00679396265009453,
+    "average_holding_sessions": 2.056179775280899,
+    "turnover": 51.44270628459628,
+    "average_exposure": 0.12574487917102256,
+    "average_cash_ratio": 0.8742551208289775,
+    "trading_costs": 32986.70958794449,
+    "rejected_orders": 134,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2564.082924706796,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 90,
+    "commission": 1380.5262187540002,
+    "transfer_fee": 138.0526218754,
+    "stamp_tax": 3422.812467315,
+    "slippage_cost": 28045.318280000087,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 14,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_M_G4_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "1082480b588a2c966bc5f8a4bcb01d1a5cfd6d2ec6f3111c2e7a8ed99cd4f844",
+    "books": {
+      "trades.parquet": {
+        "sha256": "fe66886c8f52d3d9cc126cee75b0712f855e213e58a6a84637317e02ea9feee2",
+        "bytes": 36236,
+        "rows": 89
+      },
+      "rejections.parquet": {
+        "sha256": "274dfead18f8204ee3fa3d56c755863ae4f921b3c7c4761c1e065401ffa28bc9",
+        "bytes": 10097,
+        "rows": 134
+      },
+      "positions.parquet": {
+        "sha256": "3d78a5f0881a69f6fa5c16ac7f5a860b42ddab7874a4373e06ff78fca2c9ab69",
+        "bytes": 15726,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "951e45ea585c35cf1e5b55123efb2a51875c797c8d1074b4d55f871510b2371b",
+        "bytes": 12080,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "07535d9b39c76087ff740eaf5c966aa5dffd1c62d438feb85c15e6d32f076004",
+        "bytes": 13467,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "c8753c17bb45a4cbb75fbeaf3275a596a04439783c6a11144c7b35e89001a934",
+        "bytes": 23154,
+        "rows": 179
+      },
+      "terminal.parquet": {
+        "sha256": "ff2551048ecb55c707191fef2405e8280e5a611cc0adb7d510e299f9628135c0",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "f1d2007a1f0c70a30297c70477c448c0415aee9098f8ff9f1f888a51db03dafb",
+        "bytes": 8367,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "cc8ef49a53a9dccb61dfa06b765f89e195cc21e953e5ff5aec00c337935084e6",
+        "bytes": 30186,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.558
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 261001.77940233238,
+    "total_return": -0.12999406865889207,
+    "cagr": -0.1432410940885308,
+    "sharpe": -0.7195407470113574,
+    "max_dd": -0.1773118749557029,
+    "dd_peak": "2026-05-11",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.45454545454545453,
+    "mean_trade_net": -0.005439182606682224,
+    "average_holding_sessions": 2.022727272727273,
+    "turnover": 51.85654045491765,
+    "average_exposure": 0.1208352701386898,
+    "average_cash_ratio": 0.8791647298613102,
+    "trading_costs": 36108.220597667765,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 6447.573563159007,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1459.9777105070002,
+    "transfer_fee": 145.9977710507,
+    "stamp_tax": 3621.0844861100004,
+    "slippage_cost": 30881.160630000064,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 15,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_N1_CHL20_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "73abf294e938a6e1163704f1f5c9af4f247b81137245c077cd1c9dabe49e383b",
+    "books": {
+      "trades.parquet": {
+        "sha256": "0f61b4ec11c0954672a928896ec7cb39e380268bfc5fd58829a6f0789269e941",
+        "bytes": 35758,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "8fb5539bc8bca41d67d58674c706ae0b15698ae637d930fbd5d500ca01ec1f35",
+        "bytes": 10104,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "201a1a8165df176a080c38a0d09df8f7ea1b931f401c1343df58279c8da2b0c1",
+        "bytes": 15583,
+        "rows": 91
+      },
+      "sleeve_states.parquet": {
+        "sha256": "dc8bd784944ef6923606cee3aba615b38978a08b2e3be96e932b87e17343b671",
+        "bytes": 11895,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "553655a5c950abe1a475427a38eabfc686025282ab58c08f0f5971f1be2ceb1e",
+        "bytes": 13377,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "d94b00759c7413a8db744bc74d859167ff954566645ec10aefd07d996cf68b41",
+        "bytes": 23056,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "64fd93486dd2e92c265137ec12de5c07f66f0796ae6cb328a2001b42b15008eb",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "1ede3bad8f1e48ff16801b7630ad2a3ff3b273eed93957decb1faa550004448c",
+        "bytes": 8219,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "1ce39ebcff59937a3c6d5ad4048e94bf2d0a149b72c9afc8e0f9f185673a7271",
+        "bytes": 29878,
+        "rows": 309
+      }
+    },
+    "runtime_seconds": 0.541
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 271171.7722315227,
+    "total_return": -0.09609409256159096,
+    "cagr": -0.10610032868102603,
+    "sharpe": -0.5191467601813549,
+    "max_dd": -0.26590224719966493,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 86,
+    "win_rate": 0.37209302325581395,
+    "mean_trade_net": -0.0049181992056400855,
+    "average_holding_sessions": 2.058139534883721,
+    "turnover": 47.55452357475072,
+    "average_exposure": 0.11467146796168486,
+    "average_cash_ratio": 0.8853285320383152,
+    "trading_costs": 34384.227768477394,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2634.554761411491,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 87,
+    "commission": 1454.577808943,
+    "transfer_fee": 145.45778089430002,
+    "stamp_tax": 3619.33730864,
+    "slippage_cost": 29164.854870000097,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 18,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_N2_LEADER_OC_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "89be55c75f3a606f260eb54461ce267f2f204a89a9d6efe0d3558714da2ac962",
+    "books": {
+      "trades.parquet": {
+        "sha256": "8202efbdba749e36494fccdadfb87612de653cd11d2371fe96ec440212753a81",
+        "bytes": 35377,
+        "rows": 86
+      },
+      "rejections.parquet": {
+        "sha256": "1577a396fc556a7317cce1661fc53cdc2925dc37f9212d4d5336a076ec9f275f",
+        "bytes": 10256,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "9c831ba9fb1cf3db43ff17a594e70d9f6bf601d631d940b0f55704e202f5f819",
+        "bytes": 15502,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "be419aad34de73906852fbdaab6d05d831441249fc674b5f38f3e1685452e3d1",
+        "bytes": 11944,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "4be2eb9c27f3c604aab74dd0cc412bb413edd21dbf3748565b266ca24e1680a8",
+        "bytes": 13284,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "9fc740dab233f60c61da90b3a03b433a1f56f9ec8b469fa69b1aa7423b2c98b1",
+        "bytes": 22674,
+        "rows": 173
+      },
+      "terminal.parquet": {
+        "sha256": "b19dd9393e7437ddaa5dd4a91e37842272c659292abcb9ca5e412c41d3e1bfbc",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3bc4c4474a77ed0b00f81928d57d907547245023653ee3306b48c1de2b4308a2",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "7284aa7be400824643ba386116a6f593051205983052d6e539b6bd642de4d8da",
+        "bytes": 29631,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.524
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 268242.8375225161,
+    "total_return": -0.10585720825827971,
+    "cagr": -0.11681278299033282,
+    "sharpe": -0.5692489907256234,
+    "max_dd": -0.2347143224317726,
+    "dd_peak": "2026-03-18",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.375,
+    "mean_trade_net": -0.003998047418337996,
+    "average_holding_sessions": 2.0568181818181817,
+    "turnover": 51.95245757358575,
+    "average_exposure": 0.12557821525204388,
+    "average_cash_ratio": 0.8744217847479561,
+    "trading_costs": 37680.162477484075,
+    "rejected_orders": 135,
+    "terminal_positions": 1,
+    "unrealized_pnl": 4917.835554634788,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1517.93489464,
+    "transfer_fee": 151.793489464,
+    "stamp_tax": 3767.34121338,
+    "slippage_cost": 32243.092880000077,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 16,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_N3_RSKEW_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "310db4ec3faa8e9cab29f99959879257334257e2fcebd81ec04a75f7e08e6ee5",
+    "books": {
+      "trades.parquet": {
+        "sha256": "9924c686e9013f1dc9a9f316eb2924beffdb3f2dd13b6de15cb62ef6b0de9d60",
+        "bytes": 35747,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "5b0ad0322684d6e1b0704aa7f4b58c26b3a4060f27452f80c839e231e72c63ee",
+        "bytes": 10148,
+        "rows": 135
+      },
+      "positions.parquet": {
+        "sha256": "d88119eb26e6df2fd40e335ad39ad11cd301811c87b0e476242c7f86b28138e8",
+        "bytes": 15676,
+        "rows": 94
+      },
+      "sleeve_states.parquet": {
+        "sha256": "e30d22c933da35ad667ea2e77b1c9b0d167bda86465ca5ca0700c9c7288c299c",
+        "bytes": 11913,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "dc48512d4754852717ec659897385ade2f36db73f7a9becf57d74f5867cfb9e2",
+        "bytes": 13390,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "e2981314ab7aaa19537b95eb5bdcb07ce49fb9f4bf7856562297dcc0e3d63f8c",
+        "bytes": 23079,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "d44fd689f7163ea81578e99a35818322a2303daa960431ab93ba151af33b7a21",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3e209a3135a9dff61fd19a41f074d48f7cf569467cc74b22ffbb82e76d1fb704",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "5959c57930948dd82faa97c369221c34ef2a8d6519c0b8602275a350830e1b85",
+        "bytes": 29892,
+        "rows": 312
+      }
+    },
+    "runtime_seconds": 0.523
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 262568.0638221674,
+    "total_return": -0.12477312059277534,
+    "cagr": -0.13753126096911417,
+    "sharpe": -0.6656782419437436,
+    "max_dd": -0.3303835918304794,
+    "dd_peak": "2026-04-23",
+    "dd_trough": "2026-11-03",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.36470588235294116,
+    "mean_trade_net": -0.004403754854907972,
+    "average_holding_sessions": 2.0470588235294116,
+    "turnover": 50.51821152325774,
+    "average_exposure": 0.12089255410730228,
+    "average_cash_ratio": 0.8791074458926977,
+    "trading_costs": 38358.93617783258,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3133.8791301972087,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1603.2491651750001,
+    "transfer_fee": 160.32491651750001,
+    "stamp_tax": 3980.3349061400004,
+    "slippage_cost": 32615.027190000073,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 19,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S2_BUY_PLUS_20BP",
+    "experiment": "R30_D0_HASH_NOISE",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "094266e21dcaac11c2334b54a0fba7cc982868ace37370b613edc2b6ef1ab70a",
+    "books": {
+      "trades.parquet": {
+        "sha256": "d3b452b47d4a0e24ca1f5c1e6ed6716fe198337368f3db8d34f795232810ec76",
+        "bytes": 35189,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "8cef03a5290716009443ac96f463b0a92fe5492202b1d556bbdd5c14384fa1ca",
+        "bytes": 10302,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "6c23ae50f68707714030fbd4aca59215f2bccdcd02a2e114bb6a167e2b76272a",
+        "bytes": 15423,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "7af832e52471d1050a21decc773f198debfe76917c101c88ed9a0c83e8bd2e83",
+        "bytes": 11919,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "bb75f32f23d3333e508ddbb820da0f64bd645623e8d493a5ebfb12be3dd21914",
+        "bytes": 13154,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "e2743bc396971bea16124aeeabf6cf1d59adb16532d62df781110a3d0f0c5645",
+        "bytes": 22624,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "8df3ed9c3baca4eb8e8936cdb8468ca537932b210943e9317ef82049e2eca5aa",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "4274f06490b9b1d4db81f4c73db5a149647d5de2efb87429799d2b347718d84b",
+        "bytes": 8074,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "96b7924a749e4d1ee9f0ce51e802213046cfbedd886d0c54a5a71905c615af79",
+        "bytes": 29491,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.524
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 307691.1036398773,
+    "total_return": 0.025637012132924353,
+    "cagr": 0.028501655515883018,
+    "sharpe": 0.24235540848664947,
+    "max_dd": -0.17209428381459746,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-08-04",
+    "dd_recovery": null,
+    "completed_trades": 87,
+    "win_rate": 0.3448275862068966,
+    "mean_trade_net": -0.0009898164846399863,
+    "average_holding_sessions": 2.0804597701149423,
+    "turnover": 47.18909300301524,
+    "average_exposure": 0.11931250810039085,
+    "average_cash_ratio": 0.8806874918996092,
+    "trading_costs": 22583.89636012281,
+    "rejected_orders": 138,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2718.654011311497,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 88,
+    "commission": 1508.7662655979998,
+    "transfer_fee": 150.87662655980003,
+    "stamp_tax": 3763.989347965,
+    "slippage_cost": 17160.26412000001,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_E0_V1",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "4f5e38c4306f626fdf64e93ee5b5dac9d4f9b4263c9a68a156a6f703479e8112",
+    "books": {
+      "trades.parquet": {
+        "sha256": "d2fe520942c402ee2a515805600e3892978e17fc2af3028bb68958076c9d93bd",
+        "bytes": 35563,
+        "rows": 87
+      },
+      "rejections.parquet": {
+        "sha256": "43bcf61f721e0355ff4c017a831d2ff446aeec56019c17ad887b353333831e16",
+        "bytes": 10225,
+        "rows": 138
+      },
+      "positions.parquet": {
+        "sha256": "86740070b3e48fe0c01035880149272b88ee68a8a1d9d220c3084077cff52fe4",
+        "bytes": 15669,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "677ebf34dfed6fe391194572e718a815e800037113c3bcad858d76e2ad120bb9",
+        "bytes": 11990,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "8019f971a0c17e14ba1eaa808432ea370797973b5e97ca87f16e404666ce767c",
+        "bytes": 13375,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "066c7fa7d987a391e37fcbab9a1c31652a350f23a57d037ed7e7f9708342efa5",
+        "bytes": 22819,
+        "rows": 175
+      },
+      "terminal.parquet": {
+        "sha256": "2295dbdc01de6abf8a61da77ca215c305d8242d44a8b0e0aaaddc80c9658d067",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "a1c11e52e92637467cba543f0ab8d530c4987fb00cdc9c2896e8cd723aaf51fc",
+        "bytes": 8258,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "fa64e856a86a272ef326c06dd42444cfc6c325d8b9a011287d560445503f61ae",
+        "bytes": 29710,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.531
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 239546.23420752696,
+    "total_return": -0.20151255264157686,
+    "cagr": -0.2210676159110846,
+    "sharpe": -1.3419581276605699,
+    "max_dd": -0.29750145987495347,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 92,
+    "win_rate": 0.3804347826086957,
+    "mean_trade_net": -0.00883206170373842,
+    "average_holding_sessions": 2.0652173913043477,
+    "turnover": 53.708286993987066,
+    "average_exposure": 0.1300629719393206,
+    "average_cash_ratio": 0.8699370280606794,
+    "trading_costs": 24562.765792473132,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 4201.026434511994,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 93,
+    "commission": 1575.2543465800002,
+    "transfer_fee": 157.525434658,
+    "stamp_tax": 3910.125151235,
+    "slippage_cost": 18919.86086000013,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 11,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_F1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "49693ec3b287631a0bf830912a9ad13657c0fac92ed5586934d5daec5905559c",
+    "books": {
+      "trades.parquet": {
+        "sha256": "c260037a0d28514bc6bb35e6c42971539efbc63eaee8d29d0fd427f1320a2bf1",
+        "bytes": 36687,
+        "rows": 92
+      },
+      "rejections.parquet": {
+        "sha256": "d54c809ec8f0b59ac128b9795d8353ea49b79de756ed20539be68c311807f1e5",
+        "bytes": 10010,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "b79503dbece2ef1cf7a7cd260a64c0d3f63f372e3920ddb28b0d83f20eb17143",
+        "bytes": 16055,
+        "rows": 99
+      },
+      "sleeve_states.parquet": {
+        "sha256": "5ebd7874eda0a1cd928e66e7280a0ad1252d390f9a343c94a0a3dd279d15e6d0",
+        "bytes": 12137,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "2a94b9ba432e2211e78eca0c27ba7e88e97d3c0f74e7c66ed6039541d8168fa5",
+        "bytes": 13620,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "a3393b585a752ad77150c5c91cfc032ddfb86821f0d36a789b475c63ef901c22",
+        "bytes": 23639,
+        "rows": 185
+      },
+      "terminal.parquet": {
+        "sha256": "82aeea8e5d9c00eeb78fd0e2f402fd2d7e63768716b366f9e86f260e9f562887",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "cd393e76f657f64a2bdbdcc0ddb321268391a2c6f1cdf365fad436e8b1640b11",
+        "bytes": 8314,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "ef2b6a6e372e724d9c51dbcc34fb7bae983057a1f86208da99c28a6ee88244e1",
+        "bytes": 30421,
+        "rows": 317
+      }
+    },
+    "runtime_seconds": 0.53
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 405424.46293523035,
+    "total_return": 0.35141487645076785,
+    "cagr": 0.3970093213197696,
+    "sharpe": 1.5893858226067379,
+    "max_dd": -0.1376199135655336,
+    "dd_peak": "2026-06-25",
+    "dd_trough": "2026-08-24",
+    "dd_recovery": "2026-09-30",
+    "completed_trades": 82,
+    "win_rate": 0.5,
+    "mean_trade_net": 0.013170458687323675,
+    "average_holding_sessions": 2.0365853658536586,
+    "turnover": 48.00992466953607,
+    "average_exposure": 0.11544207116840444,
+    "average_cash_ratio": 0.8845579288315956,
+    "trading_costs": 27403.537064769735,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7612.231231672195,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 83,
+    "commission": 1778.5411545860002,
+    "transfer_fee": 177.8541154586,
+    "stamp_tax": 4442.934834725,
+    "slippage_cost": 21004.206960000134,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_F2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "f132cf6f78da37384f4b123ffd52fbc4651d77cb5bbf06399819cfd0884371a5",
+    "books": {
+      "trades.parquet": {
+        "sha256": "15dc35e5604b11b7bd29f8c32d20e41cb78925e7c746b45f5a97bb1863f08c1c",
+        "bytes": 34684,
+        "rows": 82
+      },
+      "rejections.parquet": {
+        "sha256": "f69fc9dcd575f20d3364a694ba6ec0bcefa03160b90b049d96e3c990ca0f7f2e",
+        "bytes": 10393,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "76cc71081bbd9f8167499f0fff5f58d49d49c2cfea3c02a7ab9857454997755b",
+        "bytes": 15072,
+        "rows": 86
+      },
+      "sleeve_states.parquet": {
+        "sha256": "33421d8a8e7b56588ee07e72288db756a70bd98ca15abfba5e6c3bc1d0bc38bd",
+        "bytes": 11740,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "1b946849ec88c68a3875cd7790dc353ee12b2446ac2d04f4fd09d92d622400af",
+        "bytes": 12889,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "3c10d2e8f2f23829409dee22f8bf10315da6810330b15b65bd4b76e42dac8e26",
+        "bytes": 22194,
+        "rows": 165
+      },
+      "terminal.parquet": {
+        "sha256": "7bdad007ac959e8d70c0d2a7c4e98d47aa977153f8757c664266d03e743c035c",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "08a48c08af2548f8f279add144b47cc5a2e1d29d6826f081c4e98dbe118038be",
+        "bytes": 8209,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "95f2d5fe9da7782dc7e7472d1a28d828a0b19a0e3547b6a1087ca2b0477de4d2",
+        "bytes": 29412,
+        "rows": 304
+      }
+    },
+    "runtime_seconds": 0.523
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 253783.6489544501,
+    "total_return": -0.15405450348516636,
+    "cagr": -0.1695054358111261,
+    "sharpe": -0.7788196734790839,
+    "max_dd": -0.22935999425290643,
+    "dd_peak": "2026-06-25",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.4117647058823529,
+    "mean_trade_net": -0.005877998439022193,
+    "average_holding_sessions": 2.070588235294118,
+    "turnover": 49.9987920353479,
+    "average_exposure": 0.1223764233142515,
+    "average_cash_ratio": 0.8776235766857485,
+    "trading_costs": 22140.35104555021,
+    "rejected_orders": 139,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2613.9017123204903,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1460.3000126410002,
+    "transfer_fee": 146.0300012641,
+    "stamp_tax": 3624.7012016450008,
+    "slippage_cost": 16909.31983000011,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 17,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_F3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "7cdfbd520c3076134e954e46903cb91c0c2a62102a67d2cf9c245948f6742fc7",
+    "books": {
+      "trades.parquet": {
+        "sha256": "4b64a840c61d6f1a8a0a0e30398b525a7baaf7599c34d6f523270a45c5df18e9",
+        "bytes": 35236,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "05e8d1ef66e1d1edbd846154c6276014bba255d63479e31f36630e37bd08a952",
+        "bytes": 10310,
+        "rows": 139
+      },
+      "positions.parquet": {
+        "sha256": "9b2d5915c982bbcf6c8f1436f89ccc98f85f110e53ada1d0986fc62f8281f80e",
+        "bytes": 15451,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "a4a0883e3b3abbc49ed1692ec57d7a22fb9d4edbc29fa597d2755550e2f75194",
+        "bytes": 11918,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "330fe3d111119932d042842870b399a973d1e3b0eea6ee255199c3353c24dda5",
+        "bytes": 13338,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "875aba082f85371b1a5bee3904648136ced0cff4db70267802ef9cd44794c45c",
+        "bytes": 22607,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "db2c2ba132ff2013310ce6f8f4976b7cf58fb4b2a56cb90ea5243eff5b6fa029",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "2927da044ef27d4206dc4e3bb2c8a3c2282c6b856db7681cf37e2e857a8852b6",
+        "bytes": 8282,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "5203ec6828bca7ba89b37897058e3ebeefaa96611a2162d12e455e25a8e62ba0",
+        "bytes": 29731,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.555
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 253285.3159449775,
+    "total_return": -0.15571561351674168,
+    "cagr": -0.17131569236364375,
+    "sharpe": -1.1100042609784762,
+    "max_dd": -0.257837099808117,
+    "dd_peak": "2026-01-28",
+    "dd_trough": "2026-09-30",
+    "dd_recovery": null,
+    "completed_trades": 80,
+    "win_rate": 0.3875,
+    "mean_trade_net": -0.006867299709274998,
+    "average_holding_sessions": 2.1,
+    "turnover": 46.697271352543375,
+    "average_exposure": 0.118308256135956,
+    "average_cash_ratio": 0.881691743864044,
+    "trading_costs": 20554.68405502244,
+    "rejected_orders": 146,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3518.9146753901005,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 81,
+    "commission": 1321.7710194840001,
+    "transfer_fee": 132.1771019484,
+    "stamp_tax": 3274.3554535900003,
+    "slippage_cost": 15826.380480000042,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 22,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_G1_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "d1696ac9599d079eab7ba3771f01b1bc4ee019fec0d904cb6b855124b1faba75",
+    "books": {
+      "trades.parquet": {
+        "sha256": "eb4e94500f09eb5350d4804f904eda1ea1f00cf1f646ce492b9a27a28ef86f42",
+        "bytes": 34157,
+        "rows": 80
+      },
+      "rejections.parquet": {
+        "sha256": "5ac0c61311fa6e6ee0bfd008d986deb01b302efa9a04dc145b70b16ae048ee5e",
+        "bytes": 10569,
+        "rows": 146
+      },
+      "positions.parquet": {
+        "sha256": "3edebe4fc32c4feaa347dfabe3976006243fb67b87a78efd7067cae2e3bccae3",
+        "bytes": 15109,
+        "rows": 89
+      },
+      "sleeve_states.parquet": {
+        "sha256": "1a19385d96fef8b98e642db497948598fb36c9c3b881f06edb058763850e23e8",
+        "bytes": 11654,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "dc89cf66a433a0387f44cc4c2556f78dc7ab443fbff7b7a9de6e8068b3514fc2",
+        "bytes": 12935,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "256b36fd0b41db81b842fb41edca1fbbd6d2e4112c9a96e94af5555c64f4c944",
+        "bytes": 22072,
+        "rows": 161
+      },
+      "terminal.parquet": {
+        "sha256": "232981250b732107af72d55f4893bd2570c062863d2555ca3ab8f600feb6977b",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "313806b0050cbeedeb2bcd903dfe544564ed78bdfa78d321d6b515bda45e6223",
+        "bytes": 8105,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "0fe350a8203335492774610356b99f4e5e00c44e35ab5852f8493d52f7a8ac2b",
+        "bytes": 29251,
+        "rows": 307
+      }
+    },
+    "runtime_seconds": 0.555
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 297080.5947341678,
+    "total_return": -0.009731350886107326,
+    "cagr": -0.010797765481012411,
+    "sharpe": 0.03687719136266909,
+    "max_dd": -0.23848097628929787,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 83,
+    "win_rate": 0.37349397590361444,
+    "mean_trade_net": -0.0008297182658276431,
+    "average_holding_sessions": 2.072289156626506,
+    "turnover": 46.467498145731305,
+    "average_exposure": 0.1151689217221852,
+    "average_cash_ratio": 0.8848310782778148,
+    "trading_costs": 23422.405265832484,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3262.3848135737935,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 84,
+    "commission": 1529.9042010839999,
+    "transfer_fee": 152.9904201084,
+    "stamp_tax": 3811.95836464,
+    "slippage_cost": 17927.552280000084,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 21,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_G2_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "76e24881a5785f75543214a39218132c22561bae0dc97dafe030b53b818bca15",
+    "books": {
+      "trades.parquet": {
+        "sha256": "1461c48b2aa98a0abea5470f60a350199fe0ca7d4f1ec218856b6f28cdd53657",
+        "bytes": 34983,
+        "rows": 83
+      },
+      "rejections.parquet": {
+        "sha256": "e23f82be7f475fdbfa768633a75f3c2c6298ebbb2159e38869331adb221d7733",
+        "bytes": 10412,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "f66fb66f38f17838ad4345d619505ab55bd1a450d30ac2074b1e5089a45bfe2e",
+        "bytes": 15390,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "6b1dfad08080cc05a06bed335887037969f00d19aa47e722e1b4915a53fcdf15",
+        "bytes": 11808,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "778b92f88c1f63fbf291c747efd5672e3c959d4a4ca6e298cf0ad22d7575a6da",
+        "bytes": 13112,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "6ca555a40c38a4366999681d6ca77d67b31a125f8ef1d88c0f633b757cd78275",
+        "bytes": 22360,
+        "rows": 167
+      },
+      "terminal.parquet": {
+        "sha256": "90f62c4d8de62385af3be86766af7d3af9014bb4efe764274af6a5ffc917db86",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "70495e2e84789616f292164996b0e3d63d7c1917fa1ac3d213f15e5b2151adff",
+        "bytes": 8189,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "c39691bc7001e69e3c5d42cec9c57c0004c5b5cbb2a90c2c74d9bd75ce409c0d",
+        "bytes": 29463,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.525
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 241978.16887826854,
+    "total_return": -0.19340610373910483,
+    "cagr": -0.21228348603370473,
+    "sharpe": -1.0708319958665369,
+    "max_dd": -0.31974006321836024,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 79,
+    "win_rate": 0.4050632911392405,
+    "mean_trade_net": -0.009303854178227641,
+    "average_holding_sessions": 2.0253164556962027,
+    "turnover": 45.96157587154533,
+    "average_exposure": 0.1083675181354813,
+    "average_cash_ratio": 0.8916324818645187,
+    "trading_costs": 19680.83112173149,
+    "rejected_orders": 141,
+    "terminal_positions": 1,
+    "unrealized_pnl": 7721.2000443600045,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 80,
+    "commission": 1302.5999020150002,
+    "transfer_fee": 130.25999020150002,
+    "stamp_tax": 3226.5091395150002,
+    "slippage_cost": 15021.46208999999,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 24,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_G3_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "887e81a67d04b721a92c4cb6d654672e1a3ff232486ac4c9796556ba552260b8",
+    "books": {
+      "trades.parquet": {
+        "sha256": "ab1ce955d671b1e511e8056e01167f6483b814c4b395ac04567b46145ece4583",
+        "bytes": 33960,
+        "rows": 79
+      },
+      "rejections.parquet": {
+        "sha256": "bb73493f29536d05d6c00b120abc3564ad873584b8b5b0fee87e28c742f6e727",
+        "bytes": 10523,
+        "rows": 141
+      },
+      "positions.parquet": {
+        "sha256": "fef751e80bc4459690901245364b8061fe09f91bff1ad5728d52fecf903fb260",
+        "bytes": 14826,
+        "rows": 82
+      },
+      "sleeve_states.parquet": {
+        "sha256": "7c22dd0727c9ce11b0874506861028a20a14fb05c5c045f608e8fc835dc785da",
+        "bytes": 11474,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "f948fd33d2fc0da44b6203dfc0874512f4af30f5833fdcd2d2b1da09be27674b",
+        "bytes": 12778,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "76af824ee1f4f9f2bc6ba976f3f42653e08a360a38322c2b90c742e0b1fce23a",
+        "bytes": 21762,
+        "rows": 159
+      },
+      "terminal.parquet": {
+        "sha256": "b605629a44c33ec1354c4550143366e4d52e70ca80022eaa86115a1f4e27c025",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "60a74b3d4ebc8dbc0c317dd212502413b4bb6071f4a2ef4f94345a1a7ac61bb1",
+        "bytes": 7985,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "0d3e6b6e7096ef5351e02fde4d65536b02264890242f366b621acf0c2763555a",
+        "bytes": 28843,
+        "rows": 300
+      }
+    },
+    "runtime_seconds": 0.521
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 256546.47465568339,
+    "total_return": -0.14484508448105538,
+    "cagr": -0.1594620412259824,
+    "sharpe": -0.7723844300697117,
+    "max_dd": -0.21565284464811985,
+    "dd_peak": "2026-06-22",
+    "dd_trough": "2026-07-30",
+    "dd_recovery": null,
+    "completed_trades": 89,
+    "win_rate": 0.34831460674157305,
+    "mean_trade_net": -0.0050103466128866335,
+    "average_holding_sessions": 2.056179775280899,
+    "turnover": 51.354774820328025,
+    "average_exposure": 0.12580463929752084,
+    "average_cash_ratio": 0.8741953607024792,
+    "trading_costs": 21028.525344316597,
+    "rejected_orders": 134,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2912.633336585699,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 90,
+    "commission": 1409.320769315,
+    "transfer_fee": 140.9320769315,
+    "stamp_tax": 3496.0916280700003,
+    "slippage_cost": 15982.180870000095,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 14,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_M_G4_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "acf20ba16b0fcd7f367dcff22eff1f2622a1fd9bede5032414c645d3da00b3e2",
+    "books": {
+      "trades.parquet": {
+        "sha256": "496161933984744deb0a3d156613601595f237b83e4778ba5689370ee739612c",
+        "bytes": 36232,
+        "rows": 89
+      },
+      "rejections.parquet": {
+        "sha256": "274dfead18f8204ee3fa3d56c755863ae4f921b3c7c4761c1e065401ffa28bc9",
+        "bytes": 10097,
+        "rows": 134
+      },
+      "positions.parquet": {
+        "sha256": "542445866e5653da3980e87b715ec431dc4ec900f9f801da4ec4b279bc7cb2cb",
+        "bytes": 15732,
+        "rows": 95
+      },
+      "sleeve_states.parquet": {
+        "sha256": "84ee3311baa6c9eabe1d57766fd483987f125bd7c83eb11db22f07cc9d8cdf4a",
+        "bytes": 12097,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "a9214929d659df6d6c24349da932a75e5bc497af3e512c8cbf2e8bab0b3849cf",
+        "bytes": 13465,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "d487a741ff72cf45b2be91397bbe6b26fe61dc6fe2acd74f16eaf294bf568ffb",
+        "bytes": 23148,
+        "rows": 179
+      },
+      "terminal.parquet": {
+        "sha256": "1ca36915b0acc5c0fe39c55ef276e39eec0b82a9a0f455dc096da78c3f9f840b",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "f1d2007a1f0c70a30297c70477c448c0415aee9098f8ff9f1f888a51db03dafb",
+        "bytes": 8367,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "fbec7354b0f4cb020773a721a16a7008a06a58557c91202f3c2d731035c07ed2",
+        "bytes": 30180,
+        "rows": 313
+      }
+    },
+    "runtime_seconds": 0.527
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 272462.3690492985,
+    "total_return": -0.09179210316900499,
+    "cagr": -0.10137596948023431,
+    "sharpe": -0.46767271110102754,
+    "max_dd": -0.15605368121548602,
+    "dd_peak": "2026-05-11",
+    "dd_trough": "2026-11-25",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.4772727272727273,
+    "mean_trade_net": -0.0035935720449233664,
+    "average_holding_sessions": 2.022727272727273,
+    "turnover": 51.92714906143602,
+    "average_exposure": 0.12111921629903408,
+    "average_cash_ratio": 0.8788807837009659,
+    "trading_costs": 23057.63095070152,
+    "rejected_orders": 132,
+    "terminal_positions": 1,
+    "unrealized_pnl": 6985.620059886001,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1495.5815099650001,
+    "transfer_fee": 149.5581509965,
+    "stamp_tax": 3711.7905997400003,
+    "slippage_cost": 17700.70069000002,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 15,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_N1_CHL20_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "2410e9bf030ebff4e6465365bf88f3287554ad0d02e0558785080eeb8c951259",
+    "books": {
+      "trades.parquet": {
+        "sha256": "cc629aff48e3ae32b59d6673bebc92a6f56f483b426497cb734dd0049f523854",
+        "bytes": 35762,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "8fb5539bc8bca41d67d58674c706ae0b15698ae637d930fbd5d500ca01ec1f35",
+        "bytes": 10104,
+        "rows": 132
+      },
+      "positions.parquet": {
+        "sha256": "4b28aa2e8865bbc098fbc7ed201e4720c4dd08cc982df48e74271a2f4adca7af",
+        "bytes": 15588,
+        "rows": 91
+      },
+      "sleeve_states.parquet": {
+        "sha256": "d1c8d1e1228db781331747d629dbe9f20d2752180469739c84f697ceb117823e",
+        "bytes": 11884,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "5d2866c1e5f7fa67194261c625f5b56d35d03f682c1306dd399b0ef9973ea1b4",
+        "bytes": 13360,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "7051e0f9d13dde769a1c02776ed14fab931109d7fe2850605c319085055fbb5c",
+        "bytes": 23066,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "1dbd59b3f3c0f66c0d39a03356bac0720b23d245b2ef705332b12889173b7460",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "1ede3bad8f1e48ff16801b7630ad2a3ff3b273eed93957decb1faa550004448c",
+        "bytes": 8219,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "b0f4e30ecdc9b7e996f94a9d0a2bafd18cc72a4e7f517c739b96b03d43680a86",
+        "bytes": 29888,
+        "rows": 309
+      }
+    },
+    "runtime_seconds": 0.539
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 281008.3434464046,
+    "total_return": -0.0633055218453179,
+    "cagr": -0.07003081984941784,
+    "sharpe": -0.30374786143149146,
+    "max_dd": -0.2568396400396875,
+    "dd_peak": "2026-05-14",
+    "dd_trough": "2026-08-04",
+    "dd_recovery": null,
+    "completed_trades": 86,
+    "win_rate": 0.38372093023255816,
+    "mean_trade_net": -0.003171431741987474,
+    "average_holding_sessions": 2.058139534883721,
+    "turnover": 47.574225451478426,
+    "average_exposure": 0.11500309717207605,
+    "average_cash_ratio": 0.884996902827924,
+    "trading_costs": 22211.65655359547,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 2899.8976120655934,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 87,
+    "commission": 1487.0793660140002,
+    "transfer_fee": 148.70793660139998,
+    "stamp_tax": 3702.33303098,
+    "slippage_cost": 16873.536220000067,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 18,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_N2_LEADER_OC_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "3641216be352c0de0f969bebae2c2c0215adc877146eb8753bfd68b9e40278bc",
+    "books": {
+      "trades.parquet": {
+        "sha256": "f21a7d2c5780e2eedb13badf0c5d2a399d6dcc51e56f49766302df6c913ccab9",
+        "bytes": 35370,
+        "rows": 86
+      },
+      "rejections.parquet": {
+        "sha256": "1577a396fc556a7317cce1661fc53cdc2925dc37f9212d4d5336a076ec9f275f",
+        "bytes": 10256,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "f9045ebe6660764d58d6f1ceff85f08a0a624becfa461a83e46800b71e80fd43",
+        "bytes": 15498,
+        "rows": 92
+      },
+      "sleeve_states.parquet": {
+        "sha256": "d1b3f13d0df0910df9ec5abcc8e8f8ddedbe77be0527499a85ca19f6aa0b46ca",
+        "bytes": 11922,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "27e11274d7db9e731052a6dffa34317651193464e54c304da55270314cbc8d74",
+        "bytes": 13254,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "8637f894fc4b4c9df8d1d7c385b1b53feff9aaa440b29bf6e9c97ce2d67129ec",
+        "bytes": 22670,
+        "rows": 173
+      },
+      "terminal.parquet": {
+        "sha256": "4ecce0dc66b270eaf8aa2504fea7db6146a7f14c9f4da236416092a2fdff6b33",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3bc4c4474a77ed0b00f81928d57d907547245023653ee3306b48c1de2b4308a2",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "e416d78588c166ebc7d9436b623fad90cad03eba22ebc95629337d1d6dd90ba1",
+        "bytes": 29651,
+        "rows": 310
+      }
+    },
+    "runtime_seconds": 0.524
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 280143.7276162966,
+    "total_return": -0.06618757461234459,
+    "cagr": -0.07320691248874933,
+    "sharpe": -0.3111713781641768,
+    "max_dd": -0.21075331992430357,
+    "dd_peak": "2026-03-18",
+    "dd_trough": "2026-11-13",
+    "dd_recovery": null,
+    "completed_trades": 88,
+    "win_rate": 0.3977272727272727,
+    "mean_trade_net": -0.0021280213092456633,
+    "average_holding_sessions": 2.0568181818181817,
+    "turnover": 52.064202320130434,
+    "average_exposure": 0.12614024364559628,
+    "average_cash_ratio": 0.8738597563544037,
+    "trading_costs": 24032.27238370356,
+    "rejected_orders": 135,
+    "terminal_positions": 1,
+    "unrealized_pnl": 5256.064421868883,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 89,
+    "commission": 1558.973120435,
+    "transfer_fee": 155.8973120435,
+    "stamp_tax": 3872.202501225,
+    "slippage_cost": 18445.19945000006,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 16,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_N3_RSKEW_ADD",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "628f7905cdf1e9e6f0c18357287349b22e3e4a7dbd7036ee25947d3f9e9f337d",
+    "books": {
+      "trades.parquet": {
+        "sha256": "9616238eac6ab501693a7cd5f43b5d39706d09e3b6b8fdda922c5c97c75f7c0d",
+        "bytes": 35805,
+        "rows": 88
+      },
+      "rejections.parquet": {
+        "sha256": "5b0ad0322684d6e1b0704aa7f4b58c26b3a4060f27452f80c839e231e72c63ee",
+        "bytes": 10148,
+        "rows": 135
+      },
+      "positions.parquet": {
+        "sha256": "83f101723f723039d1285896e78bb59cb7c0912a29c73e44a7ed9e238b648e43",
+        "bytes": 15699,
+        "rows": 94
+      },
+      "sleeve_states.parquet": {
+        "sha256": "8eadae52b27ff70cbab505bf5ece5e018568fd46e9c63a9af2ff4635fdc5811b",
+        "bytes": 11908,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "9ebb05f38f66b5667232c5f080870b09f8c3cac09dc8717962441972402c6c0a",
+        "bytes": 13378,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "8ee0636c3f7db7315d500f6386394334c5709c5ef2e5b0a1991c4a7f80c0b857",
+        "bytes": 23132,
+        "rows": 177
+      },
+      "terminal.parquet": {
+        "sha256": "e9ec73b38ed76f602a986a0d4dac34818518eeeadabe30204dc36f6ae4ec4140",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "3e209a3135a9dff61fd19a41f074d48f7cf569467cc74b22ffbb82e76d1fb704",
+        "bytes": 8180,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "14181b62c82b13829756b8995e050976d2d4b97302c63fc48db31d2e54c90d6e",
+        "bytes": 29953,
+        "rows": 312
+      }
+    },
+    "runtime_seconds": 0.529
+  },
+  {
+    "status": "COMPLETE",
+    "terminal_nav": 276214.34721567313,
+    "total_return": -0.07928550928108957,
+    "cagr": -0.0876275067384642,
+    "sharpe": -0.3733781320181592,
+    "max_dd": -0.3126305866724872,
+    "dd_peak": "2026-04-23",
+    "dd_trough": "2026-11-03",
+    "dd_recovery": null,
+    "completed_trades": 85,
+    "win_rate": 0.3764705882352941,
+    "mean_trade_net": -0.0026163240500079957,
+    "average_holding_sessions": 2.0470588235294116,
+    "turnover": 50.3923565780799,
+    "average_exposure": 0.12080008625815293,
+    "average_cash_ratio": 0.879199913741847,
+    "trading_costs": 24599.652784327136,
+    "rejected_orders": 137,
+    "terminal_positions": 1,
+    "unrealized_pnl": 3510.096585116102,
+    "initial_nav": 300000.0,
+    "valuation_rows": 219,
+    "daily_returns": 218,
+    "start_session": "2026-01-05",
+    "end_session": "2026-11-30",
+    "buy_fills": 86,
+    "commission": 1639.84184562,
+    "transfer_fee": 163.984184562,
+    "stamp_tax": 4073.907134145,
+    "slippage_cost": 18721.919620000135,
+    "calendar_years": 0.9007529089664613,
+    "market_gate_rejected_signals": 113,
+    "open_gap_rejections": 19,
+    "stage": "stage2_2026_0101_1130",
+    "fee": "S3_HISTORICAL_STAMP_TAX",
+    "experiment": "R30_D0_HASH_NOISE",
+    "primary_comparator_id": "R30_E0_V1",
+    "book_key": "d8a9318dcadfba4f8bd5aaf7628b5ba6bbd5b8af017d9a86eb73293e4b6caf24",
+    "books": {
+      "trades.parquet": {
+        "sha256": "411869c1232908408d223b5d36fb57608368f183c140fc23f81feffc9e99d782",
+        "bytes": 35262,
+        "rows": 85
+      },
+      "rejections.parquet": {
+        "sha256": "8cef03a5290716009443ac96f463b0a92fe5492202b1d556bbdd5c14384fa1ca",
+        "bytes": 10302,
+        "rows": 137
+      },
+      "positions.parquet": {
+        "sha256": "3b588557492592637030ec15cf4aaa5bdf6b17a7795a633534074ea13bb8c096",
+        "bytes": 15458,
+        "rows": 90
+      },
+      "sleeve_states.parquet": {
+        "sha256": "4f1878ae9042d91fd362d8b8812793125d893cdeecf200cf465b7aac84343aa9",
+        "bytes": 11922,
+        "rows": 438
+      },
+      "nav.parquet": {
+        "sha256": "a43ecfe86f13ca1ecde89dd3d36899f84d21618f9236b8c3ff6b3a27f319d53a",
+        "bytes": 13122,
+        "rows": 219
+      },
+      "cashflows.parquet": {
+        "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+        "bytes": 636,
+        "rows": 0
+      },
+      "costs.parquet": {
+        "sha256": "11b5cfef5fc9013fef43c6f03ec651f0078082d96cd54835fe55e6686214fe80",
+        "bytes": 22655,
+        "rows": 171
+      },
+      "terminal.parquet": {
+        "sha256": "4e51bc479fb805a2301903b6e509e77513dd48e7da503119c346708f85c56593",
+        "bytes": 7753,
+        "rows": 1
+      },
+      "plans.parquet": {
+        "sha256": "4274f06490b9b1d4db81f4c73db5a149647d5de2efb87429799d2b347718d84b",
+        "bytes": 8074,
+        "rows": 219
+      },
+      "orders.parquet": {
+        "sha256": "ab12faa4d48f46fa4d36eb17f063a547b6f9117a7b1086214c6b4207650d1be6",
+        "bytes": 29533,
+        "rows": 308
+      }
+    },
+    "runtime_seconds": 0.512
+  }
+]

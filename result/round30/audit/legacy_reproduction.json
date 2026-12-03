@@ -1,0 +1,236 @@
+{
+  "status": "ARCHIVE_REPLAY_MATCH",
+  "identity_sha256": "49939e34e387add7efcbf7bb3e66ddccade6f2c3fe00ceda0c41211c6788dff4",
+  "window": [
+    "2018-01-01",
+    "2026-06-01",
+    "2026-07-24"
+  ],
+  "archive_ledgers": "Only original report retained at authoritative run path; archived-score replay supplies comparable daily/lot files",
+  "archive_reference": {
+    "final_asset": 1754295.8218074911,
+    "annualized_return": 0.22926299026798613,
+    "sharpe_zero_rate": 1.1740312608395955,
+    "max_drawdown": -0.2062163662863894,
+    "completed_trades": 874
+  },
+  "ensemble": {
+    "ref_rows": 46147,
+    "new_rows": 46147,
+    "common": 46147,
+    "new_only": 0,
+    "ref_only": 0,
+    "changed_raw_scores": 0,
+    "changed_ranks": 0,
+    "top1_changed_days": 0,
+    "max_score_abs": 0.0
+  },
+  "replay": {
+    "archived_scores": {
+      "trades": 874,
+      "trade_delta_archive": 0,
+      "terminal_nav": 1754295.8218074911,
+      "nav_delta_archive_cny": 0.0,
+      "max_dd": -0.2062163662863894,
+      "dd_delta_archive": 0.0,
+      "market_gate_rejections": 1002,
+      "open_gap_rejections": 142
+    },
+    "rebuilt_scores": {
+      "trades": 874,
+      "trade_delta_archive": 0,
+      "terminal_nav": 1754295.8218074911,
+      "nav_delta_archive_cny": 0.0,
+      "max_dd": -0.2062163662863894,
+      "dd_delta_archive": 0.0,
+      "market_gate_rejections": 1002,
+      "open_gap_rejections": 142
+    }
+  },
+  "nav_max_abs_between_replays": 0.0,
+  "archived_replay_only_trade_events": 0,
+  "rebuilt_replay_only_trade_events": 0,
+  "rebuild_environment": "3.3.0",
+  "seed_model_artifacts": [
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2015_2017_to_2018.json",
+      "sha256": "b10f6ed65b02fa1f46659bce1255d01421b62d83d11c622d8e4318f76b5f5ef7"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2016_2018_to_2019.json",
+      "sha256": "19baef912929ab36566483b336a73d3513d902ed98448ad193e0c8f54620880f"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2017_2019_to_2020.json",
+      "sha256": "51576f5d63ba59fa523f58ecbfa913aa0a686091ff99fff8b30e3d600bcf2bca"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2018_2020_to_2021.json",
+      "sha256": "55fd62dc3efa551388a0a9a319205194d2d788a9a25f8a907a8ee43c0e709ce8"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2019_2021_to_2022.json",
+      "sha256": "aed78dbf6073dfb7e961253649411f584499fe467a0ad3ffcffa13103f0c9a9e"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2020_2022_to_2023.json",
+      "sha256": "a836d586b1a07332fd6d7af7102882a7639a5c6c1d280102d6edc56c5945f3fd"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2021_2023_to_2024.json",
+      "sha256": "b06223f4f9f2795ddab2baf157d0ff17b9a868aa832f560cd80012ce7cd92351"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2022_2024_to_2025.json",
+      "sha256": "18337025eb1f907822ec1f36db0a521b27e2f406cd8b22aa340a3c39088ecf8b"
+    },
+    {
+      "file": "private/legacy_refit/seed101/models/xgbranker_2023_2025_to_2026.json",
+      "sha256": "2b00baea2614767409b424cfaa14944762d4c90e5918805f328f03bab86408ea"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2015_2017_to_2018.json",
+      "sha256": "c91b4d8bc195dbd44be5e247c52079ecc71ec495aac7c12bdd52017d2b11d8ec"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2016_2018_to_2019.json",
+      "sha256": "d6c2c4736a06d63e27daf9f66b737778a7e7f030178eb2d4b8a3316de15743da"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2017_2019_to_2020.json",
+      "sha256": "0ecb4639550b1f8bdb08d91219e812bf9524a22c33bd094c9d5bc939da03f434"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2018_2020_to_2021.json",
+      "sha256": "6e599b44b71eb0a8e3349a2c66e86a4c01fdeb0a881a6c58b29a6b534d081356"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2019_2021_to_2022.json",
+      "sha256": "033f4e4527b6b98af8e481a5c5d85695f419acb998ff678bc821c4ab25aa5a7a"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2020_2022_to_2023.json",
+      "sha256": "b8abed0e65b6930a5cabf0b6476b922fdde8e94b9c1b0121d9bfbe04910ebc88"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2021_2023_to_2024.json",
+      "sha256": "702de8dd67753839a70b92d6f603f95210dfe24c9f357b8ea1e71ee1a8d70cdf"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2022_2024_to_2025.json",
+      "sha256": "5df477ae08a5a7ccf4a4480c9af1d8292c1bcb10760d9f66eba0818554cc6c82"
+    },
+    {
+      "file": "private/legacy_refit/seed17/models/xgbranker_2023_2025_to_2026.json",
+      "sha256": "9e657a475a2d0fe3ae0b65b456da8450d93a9cb3d4957fe4a3befa2b0f1b53f2"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2015_2017_to_2018.json",
+      "sha256": "c5b67e4b3a9efcbf67af513cc86afbb7ade8e3ae68df011589ccf54a9d0a9e1c"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2016_2018_to_2019.json",
+      "sha256": "cae7d610d55446dba39dd4f4cd97327ccd670a67db98ec83348316591c02b963"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2017_2019_to_2020.json",
+      "sha256": "072f96545fe7952c4ef63f0761655ba9bf828fb777b4b92374f0672686164e0f"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2018_2020_to_2021.json",
+      "sha256": "a8a82df1e40bdfc196ad08f8177333396697102ac8166e7e7252f40b3db7a6e7"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2019_2021_to_2022.json",
+      "sha256": "99f9ac3bb4697032206dc14e3fb41c1502183c0d842868532149625a3e3ff1fb"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2020_2022_to_2023.json",
+      "sha256": "7223a8dfc14bb56b2fa01fd855ef5bfa76d58de554a71591b37f3095ec741e26"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2021_2023_to_2024.json",
+      "sha256": "33d9c102f2722335eb70c458fa43147f1d7c43f416060873c9143c394a7afb53"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2022_2024_to_2025.json",
+      "sha256": "84900820a023061567026066488aa144e60cc6cadba18774989680e199a24d44"
+    },
+    {
+      "file": "private/legacy_refit/seed202/models/xgbranker_2023_2025_to_2026.json",
+      "sha256": "6971185575e12fb33979b7dafa17922e876f25275f0ea1a0a6b45f2a46996d2e"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2015_2017_to_2018.json",
+      "sha256": "b026fad94d9598858fed0c0fc3e995783f43721de8cfb5e70450d4b5d706a86e"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2016_2018_to_2019.json",
+      "sha256": "5ebb95f33c5c74d32a644e6a6ba35d90621398572a750a60af930848fdb27477"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2017_2019_to_2020.json",
+      "sha256": "d4abdb771aacb58705776bd9582483f9b556fb68740176df253145d3b6c68cd5"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2018_2020_to_2021.json",
+      "sha256": "a64dbeb8be39a70b10ac11de0bc78ee820ee135ca521ae96bcd165c98dc6805f"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2019_2021_to_2022.json",
+      "sha256": "a3fe6bc8a453ab56d524c50a8c7942af668bd9de143cade28d57dbfe7e20e473"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2020_2022_to_2023.json",
+      "sha256": "139eec5cffe54d3055dcbdb7d76eae6737344dc15e0b8aa8b1bb642cb02ea4b8"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2021_2023_to_2024.json",
+      "sha256": "161c3fa03d03957dd82e14c773ab84897a0e9cea325ed4cea5710beb3c199a2c"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2022_2024_to_2025.json",
+      "sha256": "4b9525eb1897ebbe6a68e1333bef5fb95b4aaa699a3df6c87d3f8e3f5d6ee1ca"
+    },
+    {
+      "file": "private/legacy_refit/seed42/models/xgbranker_2023_2025_to_2026.json",
+      "sha256": "399d680bbae661290e743ae38f91a11bd919eb01d7a80debac303c1cccff38dc"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2015_2017_to_2018.json",
+      "sha256": "cdb7ba1be26c0894cb42ce6f112856785d92516e23c28747e3e18afaee86cb62"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2016_2018_to_2019.json",
+      "sha256": "13c362d9a5c446a4904528e85796be09ec672deb22f81ebd46606071d01cb787"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2017_2019_to_2020.json",
+      "sha256": "4f975dab793d21959d2b2ea0d8ba83cb284b7dbad4868008107cb70b4244db51"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2018_2020_to_2021.json",
+      "sha256": "abe8c5d7c81ec164a51caabe91532872df51988a3cee036fed307f88b2dac192"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2019_2021_to_2022.json",
+      "sha256": "c2266fde107802364f2a92afef780b4358558d607895990fa459e82440e995d8"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2020_2022_to_2023.json",
+      "sha256": "9004a8547cdf0e814ba8beb1a39b1d9891b7b271d14ca02887abb92c3c437a5f"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2021_2023_to_2024.json",
+      "sha256": "0ff85d661d398cc591091eed59a0fb0da1ca1790551bc4ef5d59fdd69e6e2e4a"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2022_2024_to_2025.json",
+      "sha256": "57faf3b9091f35a14677980fc6bedc64b1ca1f6365c7465aa4941d9119feeff9"
+    },
+    {
+      "file": "private/legacy_refit/seed73/models/xgbranker_2023_2025_to_2026.json",
+      "sha256": "9775fb19616fcc4b17357ee682c57b942426ba0117c3bd2c51e0305291ee10cc"
+    }
+  ]
+}

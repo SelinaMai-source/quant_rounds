@@ -1,0 +1,51 @@
+{
+  "status": "COMPLETE",
+  "rows": 61759,
+  "migration": {
+    "round28": {
+      "reused_keys": 61759,
+      "recomputed_missing_keys": 0,
+      "source_sha256": "cc3cc5b2c4dc4c8fd1a4a8e688b3fbdce31e11f5b10f51595259431472da18e8"
+    },
+    "round29": {
+      "reused_keys": 61759,
+      "recomputed_missing_keys": 0,
+      "source_sha256": "179f6656e009365220a91e83df6fdce585ed87144b9cac5465595db493139da6"
+    }
+  },
+  "new_missing_reasons": {
+    "r30_chl20": {
+      "OK": 59533,
+      "FEWER_THAN_12_VALID_PAIRS": 2226
+    },
+    "r30_leader_oc_d": {
+      "OK": 60855,
+      "FEWER_THAN_3_VALID_LEADERS": 899,
+      "NO_PIT_INDUSTRY": 5
+    },
+    "r30_rskew_d": {
+      "OK": 61150,
+      "ZERO_RV": 582,
+      "DAILY_CLOSE_OR_OPEN_UNAVAILABLE_OR_MISMATCH": 27
+    }
+  },
+  "coverage": {
+    "pre_event_cto20": 0.9656730193170227,
+    "t1_profit_supply": 1.0,
+    "overhead_cost_mass": 0.9529461293090885,
+    "r29_lmsw_c2_252": 0.8530254699719879,
+    "r29_apl_beta60": 0.974319532375848,
+    "r29_pre_salience10": 0.9879531728169174,
+    "r29_pre_turnover_cv20": 0.9883093962013634,
+    "r30_chl20": 0.9639566702828738,
+    "r30_leader_oc_d": 0.9853624572936738,
+    "r30_rskew_d": 0.9901390890396541,
+    "r30_hash_noise_v1": 1.0
+  },
+  "input_component_sha": {
+    "daily_factors": "ad9728a4c9fb1c61f52cdaf46d3d939c7ad6f3f2a9dcb19f440cffb1046c74d7",
+    "minute_factors": "ddede5a55a5d6777ea9da5a26ee7f084ba2f83b579242a291c34d52caebd8fe9"
+  },
+  "sha256": "ce6b0f1b0436ff3ae5d9418411424f8104a57639ad59d8865dd36edf9a4bad4d",
+  "preregistration_sha256": "2641fad1fe0b931a889efaffc337c7d376d36299f83f32652bbb6c86b79ff6b9"
+}

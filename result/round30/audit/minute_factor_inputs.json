@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "timestamps": "Archived one-minute starts 09:30–11:29 and 13:00–14:59 Asia/Shanghai, closes map to next minute endpoint",
+  "last_morning_price": "11:29 bar close = 11:30 grid end; next return ends at 13:05",
+  "old_close_reference": "Every positive-coverage stock-day reconciled against authoritative D daily close (CNY/share)",
+  "coverage": 0.9901390890396541,
+  "states": {
+    "OK": 61150,
+    "ZERO_RV": 582,
+    "DAILY_CLOSE_OR_OPEN_UNAVAILABLE_OR_MISMATCH": 27
+  },
+  "source_partitions": 2876,
+  "sha256": "ddede5a55a5d6777ea9da5a26ee7f084ba2f83b579242a291c34d52caebd8fe9",
+  "recovery": {
+    "attempted_stock_days": 31,
+    "download_files": 25,
+    "remaining_sources": [],
+    "status": "RECOVERY_ATTEMPTED",
+    "download_completed_utc": "2026-12-03T21:56:05.700598+00:00",
+    "recovered_finite_stock_days": 4
+  }
+}

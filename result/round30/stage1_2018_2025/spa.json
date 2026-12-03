@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE",
+  "method": "Hansen SPA, studentized, circular blocks, negative net daily return loss",
+  "implementation": "arch.bootstrap.SPA",
+  "arch_version": "9.0.0",
+  "observed_statistic": -0.2862081439423572,
+  "alternatives": [
+    "R30_M_F1_ADD",
+    "R30_M_F2_ADD",
+    "R30_M_F3_ADD",
+    "R30_M_G1_ADD",
+    "R30_M_G2_ADD",
+    "R30_M_G3_ADD",
+    "R30_M_G4_ADD",
+    "R30_N1_CHL20_ADD",
+    "R30_N2_LEADER_OC_ADD",
+    "R30_N3_RSKEW_ADD"
+  ],
+  "n_alternatives": 10,
+  "daily_returns": 1941,
+  "p_values": {
+    "lower": 0.7554,
+    "consistent": 0.9766,
+    "upper": 0.9826
+  },
+  "replications": 5000,
+  "block_sessions": 20,
+  "seed": 17
+}

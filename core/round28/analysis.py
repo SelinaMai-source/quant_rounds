@@ -167,7 +167,7 @@ def sample_indices(n):
     return ((starts[:, :, None] + np.arange(block)) % n).reshape(draws, -1)[:, :n]
 
 
-def _metrics_by_resample(returns, index):
+def _metrics_by_resample(returns, index, calendar_years=None):
     sample = returns[index]
     n = sample.shape[1]
     mean = sample.mean(axis=1)
@@ -175,26 +175,27 @@ def _metrics_by_resample(returns, index):
     wealth = np.cumprod(1 + sample, axis=1)
     peak = np.maximum.accumulate(np.maximum(wealth, 1.0), axis=1)
     dd = (wealth / peak - 1).min(axis=1)
-    cagr = wealth[:, -1] ** (252/n) - 1
+    factor = 252 / n if calendar_years is None else 1 / calendar_years
+    cagr = wealth[:, -1] ** factor - 1
     ulcer = np.sqrt(np.mean(np.square(wealth / peak - 1), axis=1))
     return np.stack([mean, sharpe, cagr, dd, ulcer, wealth[:, -1] - 1], axis=1)
 
 
-def _boot_metrics(returns, index):
-    return np.concatenate([_metrics_by_resample(returns, portion) for portion in np.array_split(index, 25)])
+def _boot_metrics(returns, index, calendar_years=None):
+    return np.concatenate([_metrics_by_resample(returns, portion, calendar_years) for portion in np.array_split(index, 25)])
 
 
-def inference(curves, project, *, main=MAIN, baseline=E0):
+def inference(curves, project, *, main=MAIN, baseline=E0, calendar_years=None):
     candidates = list(main)[1:]
     returns = curves.loc[:, list(main)].pct_change().iloc[1:]
     if returns.isna().any().any():
         raise AssertionError("paired daily series must share the complete phase calendar")
     index = sample_indices(len(returns))
     base = returns[baseline].to_numpy()
-    boot_base = _boot_metrics(base, index)
+    boot_base = _boot_metrics(base, index, calendar_years)
     results = []
     for candidate in candidates:
-        sample = _boot_metrics(returns[candidate].to_numpy(), index)
+        sample = _boot_metrics(returns[candidate].to_numpy(), index, calendar_years)
         values = sample - boot_base
         raw = {"experiment": candidate, "replications": len(index), "block": BOOT["block_sessions"],
                "daily_returns": len(base), "method": "paired circular blocks, same indices for every variant"}

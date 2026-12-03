@@ -1,0 +1,172 @@
+{
+  "status": "VERIFIED_ARCHIVED_INPUTS",
+  "base_commit": "70ed5365c50f526b35cf29f4981ae8f445f82a69",
+  "trial": "fs00263",
+  "panel_paths": {
+    "training_panel": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_full44_2014warmup_2018oos_v1/training_panel.parquet",
+    "candidate_panel": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_full44_2014warmup_2018oos_v1/candidate_panel.parquet"
+  },
+  "archive": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1",
+  "model_params": {
+    "objective": "rank:ndcg",
+    "eval_metric": "ndcg@3",
+    "ndcg_exp_gain": true,
+    "n_estimators": 50,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_child_weight": 1.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "tree_method": "hist",
+    "n_jobs": 2,
+    "rank_n_bins": 5
+  },
+  "native_config": {
+    "initial_cash": 300000.0,
+    "sleeve_count": 2,
+    "sleeve_cash": 150000.0,
+    "top_k": 1,
+    "name_budget": 90000.0,
+    "name_budget_nav_fraction": 0.3,
+    "rank_name_budget_nav_fractions": null,
+    "cohort_cash_fraction": 1.0,
+    "lot_size": 100,
+    "costs": {
+      "slippage_bps": 12.3,
+      "commission_bps": 1.0,
+      "transfer_fee_bps": 0.1,
+      "sell_tax_bps": 5.0
+    },
+    "limit_up_tolerance": 0.005,
+    "market_up_ratio_min": 0.45,
+    "market_up_ratio_full_allocation_min": null,
+    "reduced_name_budget_nav_fraction": null,
+    "high_gap_threshold": null,
+    "high_gap_extra_entry_slippage_bps": 0.0,
+    "open_gap_min": -0.02,
+    "open_gap_max": 0.07,
+    "minimum_score": null,
+    "exit_mode": "close_from_d2",
+    "ma_window": 5,
+    "max_holding_sessions": 10
+  },
+  "seeds": [
+    {
+      "seed": 17,
+      "archived_models": 0,
+      "archive_prediction_sha256": "ead23a386cb69c399d83943b3c2fa0f96a6a235ffc2d66361509d6b6ef7c435e",
+      "training_report_sha256": "07fdbf91885f2e02098d08b530d5ebd6f624b2485f9e7f61cf99163578f57a20",
+      "archive_predictions": 46147,
+      "fold_count": 9
+    },
+    {
+      "seed": 42,
+      "archived_models": 0,
+      "archive_prediction_sha256": "db69b17530eb2569806c1705d5fb56172c5996eb2aa95d625c22fb8ade901646",
+      "training_report_sha256": "8a1a0014953855abb6b71de53e403cb431169e0fdc3bbe4c4bc4431f4bcb268a",
+      "archive_predictions": 46147,
+      "fold_count": 9
+    },
+    {
+      "seed": 73,
+      "archived_models": 0,
+      "archive_prediction_sha256": "0be847c1f511b51d43fefab389c16f4f138ee367cd77b9d65316f7b02a0cfa2d",
+      "training_report_sha256": "0cf69416a4303c8a144743af7f8a9d822642fe64b040faf7752b00403f539f48",
+      "archive_predictions": 46147,
+      "fold_count": 9
+    },
+    {
+      "seed": 101,
+      "archived_models": 0,
+      "archive_prediction_sha256": "e7566fe015b86beea8448ad64ba4ffd0fe9f87331fbcb159013e7ef667fb8488",
+      "training_report_sha256": "5639503bb628322969ad1bf875e28fe90d8dd5bee0225130688394c871814c47",
+      "archive_predictions": 46147,
+      "fold_count": 9
+    },
+    {
+      "seed": 202,
+      "archived_models": 0,
+      "archive_prediction_sha256": "6c101b7ed4dd53ed054a26e87e1f5d39f2b7a2a497b169ff9232ba05ba75652a",
+      "training_report_sha256": "4870776ff789ab739862b625831887d96599239f96989687f9e319b6df29b5a2",
+      "archive_predictions": 46147,
+      "fold_count": 9
+    }
+  ],
+  "xgboost": "3.3.0",
+  "zyquant": "2.0.10",
+  "archive_model_reuse": "No persisted models in seed directories; re-fit from hash-verified train panel",
+  "archive_execution_source": "native 30% dynamic NAV report, not the earlier static-90k search initialization manifest",
+  "source_files": [
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/search_manifest.json",
+      "sha256": "9392bfdd657302bde41ed11b6501a47f71c76a53b42d58b10e5174a6f737cd83"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/registry/trials.json",
+      "sha256": "1df618ff9ebab06b4389530e24a421f62fdc8c0a84fa8a1bb20d97043e365fef"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/ensembles/n50_d2/ensemble_rank_pct_5seed/fs00263/ensemble_report.json",
+      "sha256": "60053a4539d56da0ad5d6bd9c2b63dffaa47ac255e8d1c9d5b70440cb4f0fb92"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/backtests/n50_d2/ensemble_rank_pct_5seed/fs00263/top1_both_gates_nav30pct_v1/report.json",
+      "sha256": "b9162073af1b935a440f600cbae7046974dbadb9b17a5dc053cfb4758862392c"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/ensembles/n50_d2/ensemble_rank_pct_5seed/fs00263/predictions.parquet",
+      "sha256": "2582412aeb84033199a50c49a54140156b95abd756bd8b4a98a17d56b314acba"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed17/fs00263/training_report.json",
+      "sha256": "07fdbf91885f2e02098d08b530d5ebd6f624b2485f9e7f61cf99163578f57a20"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed17/fs00263/predictions.parquet",
+      "sha256": "ead23a386cb69c399d83943b3c2fa0f96a6a235ffc2d66361509d6b6ef7c435e"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed42/fs00263/training_report.json",
+      "sha256": "8a1a0014953855abb6b71de53e403cb431169e0fdc3bbe4c4bc4431f4bcb268a"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed42/fs00263/predictions.parquet",
+      "sha256": "db69b17530eb2569806c1705d5fb56172c5996eb2aa95d625c22fb8ade901646"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed73/fs00263/training_report.json",
+      "sha256": "0cf69416a4303c8a144743af7f8a9d822642fe64b040faf7752b00403f539f48"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed73/fs00263/predictions.parquet",
+      "sha256": "0be847c1f511b51d43fefab389c16f4f138ee367cd77b9d65316f7b02a0cfa2d"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed101/fs00263/training_report.json",
+      "sha256": "5639503bb628322969ad1bf875e28fe90d8dd5bee0225130688394c871814c47"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed101/fs00263/predictions.parquet",
+      "sha256": "e7566fe015b86beea8448ad64ba4ffd0fe9f87331fbcb159013e7ef667fb8488"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed202/fs00263/training_report.json",
+      "sha256": "4870776ff789ab739862b625831887d96599239f96989687f9e319b6df29b5a2"
+    },
+    {
+      "file": "/home/mxy/Stock/runs/first_board_factor_search_5000_v1/predictions/n50_d2/seed202/fs00263/predictions.parquet",
+      "sha256": "6c101b7ed4dd53ed054a26e87e1f5d39f2b7a2a497b169ff9232ba05ba75652a"
+    },
+    {
+      "file": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_full44_2014warmup_2018oos_v1/training_panel.parquet",
+      "sha256": "607130b558fe718608acc2188bd6f52dde70e89da866d4a228379f944b803ec8"
+    },
+    {
+      "file": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_full44_2014warmup_2018oos_v1/candidate_panel.parquet",
+      "sha256": "2f7084054d5dcccb9f1c33d2ac43b25ca4a208cc92064e8666edbec63d329b3b"
+    }
+  ],
+  "identity_sha256": "49939e34e387add7efcbf7bb3e66ddccade6f2c3fe00ceda0c41211c6788dff4"
+}
