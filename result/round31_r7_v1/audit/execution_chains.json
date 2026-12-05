@@ -1,0 +1,386 @@
+{
+  "R31_E0_R7V1": {
+    "data_version": "e4c6cc3fae5af349501ca59abfb1147b96f85ba9ea586fce1f9677cac3137bfc",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_P1_FIVE_ADD": {
+    "data_version": "85e51a382d560eb1d6ce7bd46acb4b02f3a94f80f0445c067ed6d43b1b847446",
+    "model_identity": "f3d724176053da149216b461eb97be4b9b9609dced83b88e0679baaf31f8dd60",
+    "risk_state_sha256": "51e7389dc0f11c8761a4a1433e92d4fbdb78bd7ce8489c935868d23e7b8c5562",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 158,
+        "1.0": 599
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_P1_SCORE05": {
+    "data_version": "85e51a382d560eb1d6ce7bd46acb4b02f3a94f80f0445c067ed6d43b1b847446",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "9939b51ccc6a255ffef0ff27214d434445863b5a5dc35449a19d1128f83514e7",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 78,
+        "0.5": 272,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_P2_FIVE_ADD": {
+    "data_version": "433ee16a899bcdf1c4ae7eb62d7cd088a83e828d5e25c976cecd7eb1d6b62b09",
+    "model_identity": "74f7b0876120e62a80895e85c842c9a985658b3b2e717dd6f0e8f270d285e24a",
+    "risk_state_sha256": "6b7a319e7a33691b89ec4977b5b7765bd21853e5c967da57baa9df47b25cd106",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_P2_SCORE05": {
+    "data_version": "433ee16a899bcdf1c4ae7eb62d7cd088a83e828d5e25c976cecd7eb1d6b62b09",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "fb6949ad5ec09ab5caeff46cbc474d18bdc03f8f44a2d212f5dfb7b53ff58548",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 78,
+        "0.5": 272,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_P3_FIVE_ADD": {
+    "data_version": "75db0243096e9b866825de46782aeab110d9f418352d403eb2c6fb74a29532cf",
+    "model_identity": "99def44fd91b3a1c613e541a86fa6b90e0e3a523c72963a452a90e9bedeb7168",
+    "risk_state_sha256": "b9a4a32ceba3b8d48a2d1b48182b2827a92a41a146043b5ebee0afb3ae7efe34",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_P3_SCORE05": {
+    "data_version": "75db0243096e9b866825de46782aeab110d9f418352d403eb2c6fb74a29532cf",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "4addaa90a931442c20c0b4c76d9cf3d34e349be77a6d211e1a3ab35d5ed02ca9",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 157,
+        "1.0": 600
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_RET60_FIVE_ADD": {
+    "data_version": "433ee16a899bcdf1c4ae7eb62d7cd088a83e828d5e25c976cecd7eb1d6b62b09",
+    "model_identity": "92234ac051ced81421652891b35cd52ad81361b3fd3f259700ea9fdee4c291a5",
+    "risk_state_sha256": "7ef788fc3de3d79412407c18b5019a04600246eebc53795b7778a2cb2a68a8a1",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_RET60_SCORE05": {
+    "data_version": "433ee16a899bcdf1c4ae7eb62d7cd088a83e828d5e25c976cecd7eb1d6b62b09",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "5e1007f9a194eb101f871be9e4eb9de32a80593ff06d5054cf1a6b8f1e10d251",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 78,
+        "0.5": 272,
+        "0.75": 158,
+        "1.0": 599
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_NOISE_FIVE_ADD": {
+    "data_version": "6320c753c1326c706a69f1dee51d4c66518c83187df1710a8214e8dec36d3a8e",
+    "model_identity": "853c3c517a89eba1a73454e0d58142501b6e4a17ce544c36abb45a3bfeb880cd",
+    "risk_state_sha256": "ac80732fc3e52ce7e516ea6dc45e6564aae9d9b2cea4cce8631225a5f07e15f2",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_NOISE_SCORE05": {
+    "data_version": "6320c753c1326c706a69f1dee51d4c66518c83187df1710a8214e8dec36d3a8e",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "63508861fa1f4a17343c22be9a3d218c8c1a7b6bce7bad0eba7c0629bb8ee5e4",
+    "modifier": "frozen clean_risk",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 30960
+  },
+  "R31_DIAG_E0_NO_CLEAN_RISK": {
+    "data_version": "e4c6cc3fae5af349501ca59abfb1147b96f85ba9ea586fce1f9677cac3137bfc",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "47fe6c5ecedf1799d29a0dc13f55eb0cbc8a016f4484268f9626bec7ddd93908",
+    "modifier": "unit multiplier from full pre-risk surface",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "alpha_rows": 40942,
+    "active_rows": 40942
+  }
+}

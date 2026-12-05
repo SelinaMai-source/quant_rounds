@@ -1,0 +1,177 @@
+{
+  "baseline_strategy_id": "R7_FS01122_DUAL90_10_CLEAN",
+  "baseline_experiment_id": "R31_E0_R7V1",
+  "parent": "701f7b9d4aa4937dad692c5cedd1ef290a847316",
+  "matrix": {
+    "R31_E0_R7V1": [
+      "E0",
+      "NATIVE"
+    ],
+    "R31_P1_FIVE_ADD": [
+      "P1",
+      "FIVE_ADD"
+    ],
+    "R31_P1_SCORE05": [
+      "P1",
+      "SCORE05"
+    ],
+    "R31_P2_FIVE_ADD": [
+      "P2",
+      "FIVE_ADD"
+    ],
+    "R31_P2_SCORE05": [
+      "P2",
+      "SCORE05"
+    ],
+    "R31_P3_FIVE_ADD": [
+      "P3",
+      "FIVE_ADD"
+    ],
+    "R31_P3_SCORE05": [
+      "P3",
+      "SCORE05"
+    ],
+    "R31_RET60_FIVE_ADD": [
+      "RET60",
+      "FIVE_ADD"
+    ],
+    "R31_RET60_SCORE05": [
+      "RET60",
+      "SCORE05"
+    ],
+    "R31_NOISE_FIVE_ADD": [
+      "NOISE",
+      "FIVE_ADD"
+    ],
+    "R31_NOISE_SCORE05": [
+      "NOISE",
+      "SCORE05"
+    ]
+  },
+  "diagnostic_only": "R31_DIAG_E0_NO_CLEAN_RISK",
+  "diagnostic_execution": [
+    "S0_R7_ORIGINAL"
+  ],
+  "definitions": {
+    "P1": "Net profit attributable to parent, contemporaneous CNY consolidated cumulative disclosures converted to quarters; 8 preceding seasonal deltas (through q-12) and ddof=1; frozen at first official report; available on next exchange session; linear age<20; zeros only from reconciled announcement coverage",
+    "P2": "D-61 and D-1 valid adjusted closes; exact exchange sessions; D-60..D-1 minimum 50 valid genuine adjacent returns. log(C[-1]/C[-61]); abs(R60)*(p_pos-p_neg). True traded zeros in denominator. RET60 shares exact mask",
+    "P3": "Official tick-rounded legal D limit, first touching minute; signed Corr(V_t,r_t+1)-Corr(r_t,V_t+1), exact common genuine neighboring pairs fully prior to touch with t-1 quote; no midday/overnight/missing joins; >=30 valid pairs and both variances nonzero",
+    "NOISE": "int(sha256('R31_NOISE_V1|YYYY-MM-DD|instrument_id')[:13],16)/16**13"
+  },
+  "economic_family": [
+    "R31_P1_FIVE_ADD",
+    "R31_P1_SCORE05",
+    "R31_P2_FIVE_ADD",
+    "R31_P2_SCORE05",
+    "R31_P3_FIVE_ADD",
+    "R31_P3_SCORE05"
+  ],
+  "economic_gate": {
+    "delta_sharpe_strictly_gt": 0.05,
+    "delta_calendar_cagr_gte": 0.01,
+    "relative_terminal_wealth_gte": 0.01,
+    "max_drawdown_worsens_lte": 0.02,
+    "filled_top1_identity_change": true,
+    "positive_relative_every_fee": true,
+    "positive_without_2024_2025": true
+  },
+  "hypothesis_direction": "positive",
+  "blocked_slots": "put untested slots in Holm as p=1; SPA reference slots use the identical E0 loss, with no candidate result claimed",
+  "statistical_controls": {
+    "P2": "intersection-union max(p versus E0, p versus matched RET60) before Holm",
+    "significance": 0.05,
+    "tests": "paired circular returns and Hansen SPA on formal slots",
+    "adoption": "both phase economics, six-slot Holm and SPA <=.05, lower paired daily return CI>0 vs E0 and matched RET60 for P2"
+  },
+  "statistics": {
+    "replications": 5000,
+    "block_sessions": 20,
+    "seed": 17
+  },
+  "score05": "0.05*((average rank-.5)/n-.5); neutral missing, n<5, all tied; never rerank original fusion",
+  "five": "original features, target, fit mask and contract; optional add native NaN; verified original Ten",
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    202
+  ],
+  "risk_thresholds": [
+    0.32333333333333336,
+    0.5993333333333334
+  ],
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "fees": {
+    "S0_R7_ORIGINAL": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "S3_HISTORICAL_STAMP_TAX": {
+      "historical_stamp_tax": true
+    }
+  },
+  "factors": {
+    "P1": "r31_sue_event20",
+    "P2": "r31_fip_signed60",
+    "P3": "r31_vr_leadlag_prelimit",
+    "RET60": "r31_ret60",
+    "NOISE": "r31_noise"
+  },
+  "controls": {
+    "P1": [
+      "report_age"
+    ],
+    "P2": [
+      "r31_ret60",
+      "g1_ret_5"
+    ],
+    "P3": [
+      "first_touch_minute",
+      "valid_pairs",
+      "g_prim_px_vol_corr"
+    ]
+  },
+  "source_lineage": "Inherited hash-verified R7 panels and market. FIP verified post-adjusted Hermes daily prices. Minute archives then named SDK recovery. Financial consolidated original disclosures vs confirmation actual dates plus PIT quarterly values. Physical source versions pinned per factor before its accounts.",
+  "baseline_input_hash": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "baseline_model_hashes": {
+    "five_base.parquet": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+    "five_F1.parquet": "893cc937dcfec4888bed831d99686c49936a6b4a91d440f17d6e0d81ba87d75c",
+    "five_F2.parquet": "6802e9d7bacf17313cb19dad9ac0d7baa89c3be9fa7e4ed9138681b93165defd",
+    "five_F3.parquet": "be68d2ca00b0e1cf676be8cb4aa204db27da4b613c4c34b4bb250a523a0b24e4",
+    "five_G1.parquet": "6b2dda04d903df3db95c868ef50d8fe12f4f53c4e024fec7b8c04066310533b6",
+    "five_G2.parquet": "a0087abe37840d446360dca32e228c532ab53b24ef58c29a4b6db279907b2c0c",
+    "five_G3.parquet": "c3691da3827b370d113bb9ae9e048315cef8e560a48fb9fc1f9884b810304549",
+    "five_G4.parquet": "9775d54d01822c2c09d68b21a08e8d327d10a30778d774dc73b66c27b223c15e",
+    "five_N1.parquet": "6ac44bd943046eba385536b19a71df4baff9b2050a80f835a4f29709f09f6f16",
+    "five_N2.parquet": "e9803c0450d25990d203631db90f486fa8740ab1cc172899417bb5e867650782",
+    "five_N3.parquet": "27673d61709bbbfc27383579c3e2cee1861f6c8f30c4557cf6f63d9a5d396126",
+    "five_NOISE.parquet": "6521e2d0119128d6e45de25bd73dacfe8bdfa105a24d27714f6a824f817f2176",
+    "ten_base.parquet": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108",
+    "ten_F1.parquet": "38b6b60586ace948ef01f3052e7910957ecf64ef94c6d7bc9ee1db1f000dd456",
+    "ten_F2.parquet": "9c563f80cbf0d2315f8b16dec22f0b55100630c4fd65797f6675548fe87f5fb9",
+    "ten_F3.parquet": "7ac7ac83b64e3a15ae0ea7d94a8f0afbdb4d12b5b062ce2444eec2e8d4d93c58",
+    "ten_G1.parquet": "0f8c6a76ae50c3ede843bc9d877aaee65a95b49cb59ed5d015005571c1ed8760",
+    "ten_G2.parquet": "d9390a622fed2a8ec444be17204a17c0b5f16927cdd3af6b01104d4be78f62c4",
+    "ten_G3.parquet": "4c7b3f9b7fdaea1fb7f8ae11229e7834b702a93ee9c70affc326398b01938663",
+    "ten_G4.parquet": "7d1f7d986fda9b24d9820946ebab45c49425e299deb35c31c2da81c9897b101d",
+    "ten_N1.parquet": "c5c62c73a215a173579816c9769bba7005d0ed7bb12f670278e370308f2b0813",
+    "ten_N2.parquet": "ab7152a1f7ebdf1e338382b9413164f099a18d81b3111d8e032406132e71e6bb",
+    "ten_N3.parquet": "9c9e27b06cbd347a51f5b9263f72103f1466369171ce7de277d93b66f7a0f26a",
+    "ten_NOISE.parquet": "2cb271f9cb535aef67072b2bbdfb96c2b2089137c7813b6918fcd3232a349935"
+  },
+  "novelty_sha256": "48bd09773c6b526b0243b6f528d03615615ae83f239f6aa75c538f90b219a832",
+  "sha256": "6c02e2e4ef751299b35694c0e6c014fe27504f1806d1e8f8cb9945f9c46449f7"
+}

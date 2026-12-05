@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE",
+  "accounts": {
+    "defined": 90,
+    "completed": 90,
+    "direct_engine_books": 90,
+    "diagnostic_books": 2,
+    "equivalence_references": 0,
+    "status_counts": {
+      "COMPLETE": 90
+    }
+  },
+  "models": {
+    "original_model_references_reused": 90,
+    "verified_original_scopes": {
+      "five_base.parquet": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+      "ten_base.parquet": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108"
+    },
+    "new_five_model_references": 225,
+    "actual_new_trainings": 225,
+    "new_ten_trainings": 0,
+    "five_seed_rank_invariance": true,
+    "five_seed_raw_score_paths_all_one": true
+  },
+  "promoted": [],
+  "local": [
+    "R31_P1_FIVE_ADD",
+    "R31_P2_FIVE_ADD",
+    "R31_P2_SCORE05"
+  ],
+  "blocked": [],
+  "r7_baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "report_sha256": "26abda7f1ac49ad30cdc6a811f257e688b6bc45019e45810e554bf919ff98af2",
+  "brief_sha256": "7e0d5a02c596c1b121be9e43a76af28a386abfed450f672c06b082df2dacfa4c"
+}

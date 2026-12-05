@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE",
+  "sha256": "74af37c24d5a7db35953bfc947164153f2c5801041523b068899fb80e38690e6",
+  "rows": 61759,
+  "first": "2015-01-05",
+  "last": "2026-11-30",
+  "finite": 59304,
+  "missing_reasons": {
+    "OK": 59304,
+    "MISSING_ENDPOINT": 1665,
+    "FEWER_THAN_50_VALID_RETURNS": 790
+  },
+  "same_mask_as_companion": true,
+  "data_source_fingerprints": [
+    "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+    "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704"
+  ],
+  "source": "Hermes daily_raw plus daily_post_adjusted; prior date raw preclose vs multiplier step tested",
+  "unit": "natural log returns; raw volume shares; raw close CNY"
+}

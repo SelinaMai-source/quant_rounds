@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "signal_end": "2026-06-01",
+  "seed_end": "2026-07-01",
+  "market_end": "2026-07-24",
+  "pre_gap_common_rows": 45256,
+  "gap_rows": 38003,
+  "risk_rows": 28607,
+  "exact_head_scores_gap_ranks_blend_and_risk": true,
+  "money_atol": 1e-08,
+  "relative_tolerance": 0,
+  "trades": 2158,
+  "final_asset": 8093822.742344557,
+  "max_drawdown": -0.25415996098636673,
+  "ledgers": {
+    "nav": {
+      "rows": 2076,
+      "sha256": "90ab3cf6f0068a293d06e02ab8219b10a97e795c46dca7d696e1d786b3273b4a",
+      "columns_verified": 5,
+      "max_numeric_abs": 0.0
+    },
+    "trades": {
+      "rows": 2158,
+      "sha256": "01d523a8923e09b8470e39bf12152b1b7db6971e3131271a208c24cca38f6048",
+      "columns_verified": 29,
+      "max_numeric_abs": 0.0
+    },
+    "costs": {
+      "rows": 4316,
+      "sha256": "64eac7b0aea46227f67d934654ad0e15f30895e353bfe1e8f011ca78085308a5",
+      "columns_verified": 10,
+      "max_numeric_abs": 0.0
+    },
+    "positions": {
+      "rows": 2544,
+      "sha256": "c2b9691c0eaa73b7f99134398c76c83e9107fbbd08964e9a2b0393520ff19565",
+      "columns_verified": 9,
+      "max_numeric_abs": 0.0
+    },
+    "cashflows": {
+      "rows": 0,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "columns_verified": 0,
+      "max_numeric_abs": 0.0
+    },
+    "sleeve_states": {
+      "rows": 4152,
+      "sha256": "763d6c90fd695d3058fde35e80dc5df7acbf7a06e7a8913097bda2e247068048",
+      "columns_verified": 8,
+      "max_numeric_abs": 0.0
+    },
+    "rejections": {
+      "rows": 702,
+      "sha256": "47cb24e1f7810952b99d0d1ff96695af81919b0e12531d09d4bff0cebf131e6e",
+      "columns_verified": 8,
+      "max_numeric_abs": 0.0
+    }
+  }
+}

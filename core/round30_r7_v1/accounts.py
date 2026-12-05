@@ -62,7 +62,7 @@ def prepare_states(root,fit,data):
                "model_open_feature_keeps_original_historical_values":True,"risk_denominator_full_candidate_pool":len(risk)})
 
 
-def _book(task):
+def _book(task, *, baseline=E0):
     stage,fee,code=task
     start,end=STAGES[stage]
     cfg=round7_fixed_sleeve_config()
@@ -104,8 +104,8 @@ def _book(task):
             write_parquet(b,frame)
             reader[b.name]={"rows":len(frame),"sha256":sha256_file(b),"bytes":b.stat().st_size}
     write_json(folder/"engine_report.json",output["report"])
-    row={**metrics,**IDENTITIES[code],"baseline_strategy_id":BASELINE_STRATEGY_ID,"baseline_experiment_id":E0,"experiment":code,
-         "experiment_id":code,"stage":stage,"fee":fee,"execution_identity":engine_identity,"primary_comparator_id":E0,
+    row={**metrics,**IDENTITIES[code],"baseline_strategy_id":BASELINE_STRATEGY_ID,"baseline_experiment_id":baseline,"experiment":code,
+         "experiment_id":code,"stage":stage,"fee":fee,"execution_identity":engine_identity,"primary_comparator_id":baseline,
          "book_key":key,"books":reader,"runtime_seconds":round(time.monotonic()-timer,3)}
     write_json(meta,row)
     print(stage,fee,code,f"{row['terminal_nav']:,.2f}",flush=True)

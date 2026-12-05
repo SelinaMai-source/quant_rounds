@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE",
+  "sha256": "4b69ed6da3fea4ba9927c4a16cdf8c1c248370f2a36da7135047101ab82f726c",
+  "rows": 61759,
+  "finite": 55990,
+  "nonzero_event": 14881,
+  "source_files": {
+    "income_versions": {
+      "file": "cache/income_versions.tsv",
+      "sha256": "4a221df72f71686472b6b86f33ed75450d237b8f4339910b7e99c6fb3108622a",
+      "rows": 669879,
+      "retained_rows": 669675,
+      "bytes": 97251218,
+      "source_query": "SELECT ID,PARTY_ID,TICKER_SYMBOL,EXCHANGE_CD,ACT_PUBTIME,PUBLISH_DATE,END_DATE_REP,END_DATE,REPORT_TYPE,FISCAL_PERIOD,MERGED_FLAG,CURRENCY_CD,N_INCOME_ATTR_P,UPDATE_TIME,_version,_is_deleted FROM hermes.vw_fdmt_is_new WHERE MERGED_FLAG='1' AND CURRENCY_CD='CNY' AND REPORT_TYPE IN ('Q1','S1','Q3','A') AND END_DATE>='2011-01-01' AND PUBLISH_DATE<='2026-11-30'",
+      "local_delivery_utc": "2026-12-05T17:41:19.249963+00:00"
+    },
+    "pit_single_quarter": {
+      "file": "cache/pit_single_quarter.tsv",
+      "sha256": "1631e55730fd0bdedf34094e9d30798330c8f9af78bce2a27256e98913e653a4",
+      "rows": 512383,
+      "retained_rows": 501097,
+      "bytes": 53660443,
+      "source_query": "SELECT ID,PARTY_ID,PUBLISH_DATE,END_DATE_REP,END_DATE,FISCAL_PERIOD,MERGED_FLAG,IS_CALC,N_INCOME_ATTR_P,UPDATE_TIME,_version,_is_deleted FROM hermes.fdmt_is_n_q_pit WHERE MERGED_FLAG='1' AND END_DATE>='2011-01-01' AND PUBLISH_DATE<='2026-11-30'",
+      "local_delivery_utc": "2026-12-05T17:40:43.081956+00:00"
+    },
+    "disclosures": {
+      "file": "cache/disclosures.tsv",
+      "sha256": "af28ae1353649a96795055e5f6cd7d5f4c45120e10c6a9dce19fec800b82b665",
+      "rows": 238945,
+      "retained_rows": 238850,
+      "bytes": 19399787,
+      "source_query": "SELECT ID,TICKER_SYMBOL,END_DATE,ACT_DATE,INTL_PUBLISH_DATE,UPDATE_TIME,_version,_is_deleted FROM hermes.equity_report_predisclo WHERE END_DATE>='2011-01-01' AND ACT_DATE<='2026-11-30'",
+      "local_delivery_utc": "2026-12-05T17:39:46.111648+00:00"
+    },
+    "issuer_listing": {
+      "file": "cache/issuer_listing.tsv",
+      "sha256": "3608cee87f6e5d50ef8e38c875277a5fef42b71c663114ecb8de6b84940909c4",
+      "rows": 172838,
+      "retained_rows": 166688,
+      "bytes": 11607181,
+      "source_query": "SELECT SECURITY_ID,PARTY_ID,TICKER_SYMBOL,EXCHANGE_CD,LIST_DATE,DELIST_DATE,ASSET_CLASS,_version,_is_deleted FROM hermes.md_security WHERE EXCHANGE_CD IN ('XSHG','XSHE','XBEI') AND LIST_DATE<='2026-11-30'",
+      "local_delivery_utc": "2026-12-05T17:39:26.905522+00:00"
+    }
+  },
+  "first_report_events_assessed": 228813,
+  "independent_single_quarter_confirmations": 221550,
+  "resolved_frozen_surprises": 169985,
+  "missing_public_event_candidate_rows": 73,
+  "status_rows": {
+    "CONFIRMED_NO_RECENT_REPORT": 41109,
+    "EVENT_OK": 14881,
+    "ANNOUNCEMENT_COVERAGE_UNKNOWN": 2698,
+    "INSUFFICIENT_12Q_HISTORY": 1723,
+    "PIT_QUARTER_UNVERIFIED": 1275,
+    "MISSING_OR_UNVERIFIED_FORMAL_REPORT": 73
+  },
+  "clock": "official ACT_DATE matched to original income PUBLISH_DATE, public stamp no later; next exchange session, strict",
+  "versions": "CNY consolidated first-report cumulative records with same-release PIT single-quarter agreement; subsequent official comparatives only after that publication; block conflicts and uncorroborated current quarter",
+  "zeros": "four consecutive official dates jointly verified through signal; current report >=20 exchange sessions old; source gaps remain unknown",
+  "unit": "CNY before standardized dimensionless output"
+}

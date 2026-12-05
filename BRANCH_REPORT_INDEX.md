@@ -1,4 +1,9 @@
 # baseline_v5 分支文件索引
+## Round31 · 同一 R7 的因子与风险诊断
+
+- [正式报告](result/round31_r7_v1/ROUND31_R7_V1_REPORT.md) · [会议简报](result/round31_r7_v1/BRIEF_FOR_MEETING.md)。
+- [更正后的 Round30](result/round30_r7_v1/ROUND30_R7_V1_REPORT.md) 是同一 R7 比较基准。历史轮次保留原策略身份与数值。
+
 
 ## 当前研究 · 更正后的 Round30
 

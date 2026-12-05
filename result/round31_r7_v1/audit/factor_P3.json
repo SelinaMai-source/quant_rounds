@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "sha256": "8bd334cde7060c97a0c790b4dae556d722cb7acc9e761da676997a176d8657e5",
+  "rows": 61759,
+  "finite": 41978,
+  "missing_reasons": {
+    "OK": 41978,
+    "EARLY_TOUCH": 19738,
+    "UNVERIFIED_MINUTE_QUOTES": 27,
+    "INSUFFICIENT_REAL_PAIRS": 12,
+    "ZERO_VARIANCE": 4
+  },
+  "previously_queried_vendor_mismatches": 27,
+  "recovery": {
+    "attempted_stock_days": 0,
+    "download_files": 0,
+    "status": "LOCAL_ARCHIVE_SUFFICIENT"
+  },
+  "source": "AmazingData archived minute-start OHLCV; Round27 and previous targeted recovery; official raw legal limit CNY",
+  "units": "minute volume shares as delivered, minute close CNY/share, time Asia/Shanghai",
+  "legal_limit_half_tick": 0.00500001
+}
