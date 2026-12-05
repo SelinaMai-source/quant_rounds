@@ -1,0 +1,220 @@
+{
+  "round": 33,
+  "branch": "round33_r7_v1",
+  "experiment_id_namespace": "R32 as frozen by user",
+  "parent": "b3b4a0db5a7712074c7ce0ed723c5b3b6a886af3",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "baseline_experiment": "R32_E0_R7V1",
+  "engine_sha256": "f940a0ae0e68cfebab30f166f550deef36af4c1db05f6eef510b41f579245200",
+  "ranker_sha256": "8345a5b58291cf0a6cad096085315e24cba86dcafd468114db9955d528a5b327",
+  "heads": {
+    "five": {
+      "name": "five",
+      "panel_dir": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_full44_plus_d1_open_gap_v1",
+      "features": [
+        "g_prim_px_vol_corr",
+        "fb_close_seal_streak_norm",
+        "fb_last30_amount_ratio",
+        "h5_last_first_limit_value_change_sym",
+        "h1_consistent_buy_ratio",
+        "h1_last15m_volume_ratio",
+        "h4_large_net_to_turnover",
+        "h4_retail_net_to_turnover",
+        "g0_amount_log",
+        "g0_amt_vs_5",
+        "g1_ret_5",
+        "g3_days_since_limit",
+        "ind_seal_rate_excess",
+        "d1_open_gap"
+      ],
+      "target": "label_e2_net",
+      "label_end_column": "next2_date",
+      "rank_n_bins": 5,
+      "eval_metric": "ndcg@1"
+    },
+    "ten": {
+      "name": "ten",
+      "panel_dir": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_fs01122_chain_label_v1",
+      "features": [
+        "g_prim_px_vol_corr",
+        "fb_close_seal_streak_norm",
+        "fb_last30_amount_ratio",
+        "h5_last_first_limit_value_change_sym",
+        "h1_consistent_buy_ratio",
+        "h1_last15m_volume_ratio",
+        "h4_large_net_to_turnover",
+        "h4_retail_net_to_turnover",
+        "g0_amt_vs_5",
+        "g1_ret_5",
+        "g3_days_since_limit",
+        "ind_seal_rate_excess",
+        "d1_open_gap"
+      ],
+      "target": "label_exit_rule_net",
+      "label_end_column": "actual_exit_date",
+      "rank_n_bins": 10,
+      "eval_metric": "ndcg@2"
+    }
+  },
+  "model_parameters": {
+    "objective": "rank:ndcg",
+    "eval_metric": null,
+    "ndcg_exp_gain": true,
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_child_weight": 1.0,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "tree_method": "hist",
+    "random_state": 17,
+    "n_jobs": 2
+  },
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    202
+  ],
+  "risk": [
+    0.32333333333333336,
+    0.5993333333333334,
+    0.45
+  ],
+  "native_wrapper": "c9c1689a4050bcc88de2f059eae1d3408cdea72bdae2825e868eae0cb6a15cdd",
+  "baseline_data": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "model_scopes": {
+    "five_base.parquet": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+    "ten_base.parquet": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108"
+  },
+  "market_aggregate_sha256": "0b8e2ccca9959c194f8a7a1375b71633572dd53ff7106e4bece3d0930ecd471f",
+  "inherited_financial_manifest_sha256": "890f2b2eb511122bcc1f6bdbd4730ae2805df3306d479690ee11209ebf447b2a",
+  "formulas": {
+    "Q1": "For latest formally released report, first exchange day strictly after date a, next day b. EAR2=prod(1+eligible stock returns)-prod(1+leave-self-out equal-weight historical A-share market returns) on a,b. D-b 1..20 active with no decay and positive direction. Most recent report with incomplete window is PENDING even if prior one was active. Unknown coverage, ambiguous report date, any suspended/missing quote/market return -> NaN. Verified no recent report -> zero. Do not use prior earnings numeric mask.",
+    "Q2": "Negative ratio of known batch scheduled share unlock on D+1..D+5 over effective D free float shares. Date-only release enters next exchange day. Apply then-public revisions, cancellation and exchange-effective calendar. Verified totals vs detail only once. True zero only from proven complete coverage; versions or share basis unknown -> NaN; block accounts if source fails audit."
+  },
+  "columns": {
+    "Q1": "r33_ear2_event20",
+    "Q2": "r33_announced_unlock_next5"
+  },
+  "market_selection": "verified historical A-shares excluding self; no current constituent backfill",
+  "thresholds": {
+    "delta_sharpe_strictly_gt": 0.05,
+    "delta_calendar_cagr_gte": 0.01,
+    "relative_terminal_wealth_gte": 0.01,
+    "max_drawdown_worsens_lte": 0.02,
+    "filled_top1_identity_change": true,
+    "positive_relative_every_fee": true,
+    "positive_without_2024_2025": true
+  },
+  "actual_trade_gate": "top1 or top2 actual fill stock/rank identity change; plan-only, shares-only or multiplier-only excluded",
+  "fixed_score": "R31 score05; same gap pool, average percentile; floor 5, tied and NaN neutral",
+  "stats": {
+    "replications": 5000,
+    "block_sessions": 20,
+    "seed": 17
+  },
+  "alpha": 0.05,
+  "Holm_family": [
+    "R32_Q1_FIVE_ADD",
+    "R32_Q1_SCORE05",
+    "R32_Q2_FIVE_ADD",
+    "R32_Q2_SCORE05"
+  ],
+  "blocked_p": 1,
+  "SPA_family": "actual new economic variants alone; every alternative compared with matched phase E0",
+  "promotion": "Both phase economic gates and Holm + SPA + positive paired lower bound, prospective validation only",
+  "blocked_source_policy": "Unknown PIT, settlement cash flow, market and disclosure stay missing. Q2 with failed source audit has no account",
+  "matrix": {
+    "R32_E0_R7V1": [
+      "E0",
+      "NATIVE"
+    ],
+    "R32_Q1_FIVE_ADD": [
+      "Q1",
+      "FIVE_ADD"
+    ],
+    "R32_Q1_SCORE05": [
+      "Q1",
+      "SCORE05"
+    ],
+    "R32_Q2_FIVE_ADD": [
+      "Q2",
+      "FIVE_ADD"
+    ],
+    "R32_Q2_SCORE05": [
+      "Q2",
+      "SCORE05"
+    ],
+    "R30R_N3_FIVE_ADD": [
+      "ARCHIVE",
+      "VERIFIED_REFERENCE"
+    ],
+    "R31_NOISE_FIVE_ADD": [
+      "ARCHIVE",
+      "VERIFIED_REFERENCE"
+    ],
+    "R31_NOISE_SCORE05": [
+      "ARCHIVE",
+      "VERIFIED_REFERENCE"
+    ]
+  },
+  "archive_refs": {
+    "R30R_N3_FIVE_ADD": "round30_r7_v1",
+    "R31_NOISE_FIVE_ADD": "round31_r7_v1",
+    "R31_NOISE_SCORE05": "round31_r7_v1"
+  },
+  "diagnostics": {
+    "R32_DIAG_CONST_HALF": [
+      0.5,
+      "all pre-risk dates"
+    ],
+    "R32_DIAG_ON_OFF_ONLY": [
+      1.0,
+      "original activity mask"
+    ],
+    "R32_DIAG_N3_RESTORE_REJECT_DATES": [
+      null,
+      [
+        "2026-04-08",
+        "2026-11-11"
+      ]
+    ],
+    "R31_DIAG_E0_NO_CLEAN_RISK": [
+      1.0,
+      "archive reference"
+    ]
+  },
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "fees": {
+    "S0_R7_ORIGINAL": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "S3_HISTORICAL_STAMP_TAX": {
+      "historical_stamp_tax": true
+    }
+  },
+  "novelty_sha256": "eb45ac3f360de085c1ebfd9424880251be68fb7a3fb6826ea31f0389d176124c",
+  "stage2": "previously reviewed extension",
+  "engine_assumption": "same daily open supplies R7 opening context and simulated buy reference; original execution limits and book marking",
+  "AUTO_PROMOTE": false,
+  "CURRENT_CHANGED": false,
+  "frozen_utc": "2026-12-05T21:03:33.468121+00:00",
+  "sha256": "4d11b2f42a3e916d7b1b930af142c9a7e35a4ec693142df2ebbbe2a697053b6a"
+}

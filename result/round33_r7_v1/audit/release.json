@@ -1,0 +1,69 @@
+{
+  "status": "COMPLETE_WITH_BLOCKED_Q2",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "models": {
+    "new_models": 45,
+    "verified_original_models": 90,
+    "archive_n3_five_models": 45,
+    "archive_noise_five_models": 45,
+    "new_training": [
+      {
+        "factor": "Q1",
+        "status": "COMPLETE",
+        "factor_sha256": "2137596ca5374edfe60673c8d34f6ff10e9d000dfd254ad6e5534644eaae2e0a",
+        "scope_sha256": "c36a8d69ba6e4ef1abe230e1f2e4ff8a3c4e6c1f513d3cb78a524ea0f103f305",
+        "model_identity": "be94488f7e9d37899921c5d5fd18ed4332aeb8d300227321157e4702db66f2f7",
+        "model_references": 45,
+        "actually_trained": 45,
+        "rank_invariance": true,
+        "all_one_path": true
+      }
+    ],
+    "Q2_missing_five_slots": 45,
+    "sue_models_refit": 0
+  },
+  "execution": {
+    "main_slots": 64,
+    "diagnostic_slots": 7,
+    "by_role": {
+      "BLOCKED_DATA": {
+        "diagnostic": 0,
+        "main": 16
+      },
+      "NATIVE_NEW": {
+        "diagnostic": 5,
+        "main": 24
+      },
+      "VERIFIED_REFERENCE": {
+        "diagnostic": 2,
+        "main": 24
+      }
+    },
+    "counts": {
+      "NATIVE_NEW": 29,
+      "VERIFIED_REFERENCE": 26,
+      "BLOCKED_DATA": 16
+    }
+  },
+  "decisions": [
+    {
+      "experiment": "R32_Q1_FIVE_ADD",
+      "decision": "NOT_SUPPORTED"
+    },
+    {
+      "experiment": "R32_Q1_SCORE05",
+      "decision": "NOT_SUPPORTED"
+    },
+    {
+      "experiment": "R32_Q2_FIVE_ADD",
+      "decision": "BLOCKED_DATA"
+    },
+    {
+      "experiment": "R32_Q2_SCORE05",
+      "decision": "BLOCKED_DATA"
+    }
+  ],
+  "report_sha256": "21a1d6175bb287e22666cc3d82777298ec7bb904e7e696ac1100df8dc51399e7",
+  "brief_sha256": "d6dbcf0806a343336951f30212c0698e446a5fd88aaf262b206e1c5bd440066f",
+  "promoted": []
+}

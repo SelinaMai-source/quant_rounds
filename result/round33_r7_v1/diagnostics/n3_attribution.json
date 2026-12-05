@@ -1,0 +1,93 @@
+{
+  "status": "COMPLETE",
+  "scope": "2026 S0; attribution uses original archived N3 prediction",
+  "rank_and_risk": {
+    "top1_plan_change_days": 0,
+    "top2_plan_changed_signals": [
+      "2026-01-09",
+      "2026-04-08",
+      "2026-10-08",
+      "2026-11-11"
+    ],
+    "four_dates_match": true,
+    "pre_risk_top1_change_days": 0,
+    "pre_risk_top2_change_days": 5,
+    "risk_multiplier_change_days": 0,
+    "risk_candidate_only_active": 0,
+    "risk_e0_only_active": 0,
+    "risk_multiplier_delta_mean": 0.0,
+    "pre_risk_extra_top2_dates": [
+      "2026-05-26"
+    ],
+    "pre_risk_extra_top2_e0_multiplier": [
+      0.0
+    ],
+    "top1_actual_change_days": 0,
+    "top2_actual_change_days": 4
+  },
+  "base_end": 300057.5270877236,
+  "n3_end": 303883.1061234256,
+  "actual_restore_end": 299852.16635398474,
+  "n3_delta": 3825.579035701987,
+  "restore_delta_vs_e0": -205.36073373886757,
+  "n3_minus_restore_native": 4030.9397694408544,
+  "exclusive_four_date_net": 3340.767565811396,
+  "common_quantity_cash_terminal_residual": 484.81146989059107,
+  "pairwise_lot_reconciliation": {
+    "delta_terminal_wealth_cny": 3825.579035701987,
+    "new_fills": 2,
+    "deleted_fills": 4,
+    "common_fills": 250,
+    "common_rank_changes": 0,
+    "common_quantity_changes": 16,
+    "common_exit_changes": 0,
+    "new_closed_pnl_cny": 2295.012836164803,
+    "deleted_closed_pnl_cny": -1045.7547296465928,
+    "quantity_effect_cny": 446.0,
+    "per_share_effect_cny": 0.0,
+    "fee_effect_cny": 8.697379890699994,
+    "slippage_effect_cny": 30.11409000000046,
+    "terminal_and_state_transition_cny": 0.0,
+    "raw_terminal_mark_pnl_difference_cny": 0.0,
+    "other_cash_cny": 0.0,
+    "reconciliation_error_cny": -1.0913936421275139e-10,
+    "new_equal_weight_net": 0.044028442436749624,
+    "deleted_equal_weight_net": -0.03352228545793046,
+    "common_candidate_equal_weight_net": 0.0027884169196953855,
+    "common_e0_equal_weight_net": 0.0027884169196953864,
+    "max_gain_lot_cny": 27503.911461101394,
+    "max_loss_lot_cny": -22284.750035880003,
+    "top5_changed_lots_signed_cny": 3244.5920300153957
+  },
+  "original_vs_restore_account_path_reconciliation": {
+    "delta_terminal_wealth_cny": 4030.9397694408544,
+    "new_fills": 0,
+    "deleted_fills": 2,
+    "common_fills": 252,
+    "common_rank_changes": 0,
+    "common_quantity_changes": 19,
+    "common_exit_changes": 0,
+    "new_closed_pnl_cny": 0.0,
+    "deleted_closed_pnl_cny": -4707.834904987201,
+    "quantity_effect_cny": -506.0000000000003,
+    "per_share_effect_cny": 0.0,
+    "fee_effect_cny": -44.56921554640002,
+    "slippage_effect_cny": -126.32592000000352,
+    "terminal_and_state_transition_cny": 0.0,
+    "raw_terminal_mark_pnl_difference_cny": 0.0,
+    "other_cash_cny": 0.0,
+    "reconciliation_error_cny": 5.6843418860808015e-11,
+    "new_equal_weight_net": null,
+    "deleted_equal_weight_net": -0.08047587475339713,
+    "common_candidate_equal_weight_net": 0.003115718709513278,
+    "common_e0_equal_weight_net": 0.003115718709513275,
+    "max_gain_lot_cny": 27503.911461101394,
+    "max_loss_lot_cny": -22284.750035880003,
+    "top5_changed_lots_signed_cny": 4707.834904987201
+  },
+  "restored_dates": [
+    "2026-04-08",
+    "2026-11-11"
+  ],
+  "qualification": "POST_HOC_ATTRIBUTION_ONLY"
+}

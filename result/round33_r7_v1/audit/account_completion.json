@@ -1,0 +1,23 @@
+{
+  "main_slots": 64,
+  "diagnostic_slots": 7,
+  "by_role": {
+    "BLOCKED_DATA": {
+      "diagnostic": 0,
+      "main": 16
+    },
+    "NATIVE_NEW": {
+      "diagnostic": 5,
+      "main": 24
+    },
+    "VERIFIED_REFERENCE": {
+      "diagnostic": 2,
+      "main": 24
+    }
+  },
+  "counts": {
+    "NATIVE_NEW": 29,
+    "VERIFIED_REFERENCE": 26,
+    "BLOCKED_DATA": 16
+  }
+}

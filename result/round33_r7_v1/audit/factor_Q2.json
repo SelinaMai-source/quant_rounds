@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED_DATA",
+  "reason": "Hermes first/latest dates diverge, older quantities and schedule are missing for most revised rows; point observations from public notices do not restore complete issuer-history coverage, revision/cancellation or event dedup. Prior authorized AmazingData lacks original version publication timestamps.",
+  "amazing_observed": {
+    "rows": 1201,
+    "fields": [
+      "sdk_code",
+      "level_1",
+      "MARKET_CODE",
+      "LIST_DATE",
+      "SHARE_RATIO",
+      "SHARE_LST_TYPE_NAME",
+      "SHARE_LST",
+      "SHARE_LST_IS_ANN",
+      "CLOSE_PRICE",
+      "SHARE_LST_MARKET_VALUE"
+    ],
+    "sha256": "790a51289df8215d51252840a262cb5452612f34336c1885522df0cd26b5ca5e"
+  },
+  "events_admitted": 0,
+  "completeness": "UNKNOWN",
+  "denominator_source": "Hermes equ_shares_change is historical effective share capital source; it cannot reconstruct an unknown scheduled numerator. No later float is used.",
+  "unit_policy": "shares, effective on D; batch totals and holder detail mutually exclusive",
+  "rows": 61759,
+  "finite": 0,
+  "sha256": "9bc80b81263bf211ad493f0e7c7fef0fb1e2310c100ed6efba474fee7c16817f"
+}

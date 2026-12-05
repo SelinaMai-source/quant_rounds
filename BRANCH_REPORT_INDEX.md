@@ -1,4 +1,9 @@
 # baseline_v5 分支文件索引
+## Round33 · 公告事件、N3 与 R7 风险归因
+
+- [正式报告](result/round33_r7_v1/ROUND32_R7_V1_REPORT.md) · [会议简报](result/round33_r7_v1/BRIEF_FOR_MEETING.md)。
+- 分支为 `round33_r7_v1`，从 Round31 指定提交出发。实验 ID 和报告文件名沿用本轮指定的 R32 命名。
+
 ## Round31 · 同一 R7 的因子与风险诊断
 
 - [正式报告](result/round31_r7_v1/ROUND31_R7_V1_REPORT.md) · [会议简报](result/round31_r7_v1/BRIEF_FOR_MEETING.md)。

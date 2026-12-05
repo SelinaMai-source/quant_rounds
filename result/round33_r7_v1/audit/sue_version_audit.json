@@ -1,0 +1,86 @@
+{
+  "status": "PIT_UNVERIFIED",
+  "source_version_counts": {
+    "income_versions": {
+      "rows": 669879,
+      "ids_with_multiple_physical_rows": 110,
+      "observed_field_changes": {
+        "PARTY_ID": 0,
+        "PUBLISH_DATE": 0,
+        "ACT_PUBTIME": 0,
+        "END_DATE_REP": 0,
+        "END_DATE": 0,
+        "N_INCOME_ATTR_P": 0,
+        "REPORT_TYPE": 0,
+        "UPDATE_TIME": 97,
+        "_is_deleted": 14
+      },
+      "active_to_deleted_ids": 14
+    },
+    "pit_single_quarter": {
+      "rows": 512383,
+      "ids_with_multiple_physical_rows": 11197,
+      "observed_field_changes": {
+        "PARTY_ID": 0,
+        "PUBLISH_DATE": 0,
+        "END_DATE_REP": 0,
+        "END_DATE": 0,
+        "N_INCOME_ATTR_P": 0,
+        "UPDATE_TIME": 157,
+        "_is_deleted": 9
+      },
+      "active_to_deleted_ids": 9
+    },
+    "disclosures": {
+      "rows": 238945,
+      "ids_with_multiple_physical_rows": 48,
+      "observed_field_changes": {
+        "TICKER_SYMBOL": 0,
+        "ACT_DATE": 0,
+        "END_DATE": 0,
+        "INTL_PUBLISH_DATE": 0,
+        "UPDATE_TIME": 4,
+        "_is_deleted": 44
+      },
+      "active_to_deleted_ids": 44
+    },
+    "issuer_listing": {
+      "rows": 172838,
+      "ids_with_multiple_physical_rows": 5909,
+      "observed_field_changes": {
+        "TICKER_SYMBOL": 99,
+        "PARTY_ID": 70,
+        "EXCHANGE_CD": 0,
+        "LIST_DATE": 0,
+        "DELIST_DATE": 1891,
+        "_is_deleted": 0
+      },
+      "active_to_deleted_ids": 0
+    }
+  },
+  "known_r31_primary_source_rows_touching_active_to_deleted_ids": 0,
+  "dependency_screen": "Potential issuer/date intersections only; physical tombstones do not themselves identify public revisions",
+  "original_filing_examples": [
+    {
+      "ticker": "600288",
+      "date": "2024-10-25",
+      "period": "2024-09-30",
+      "published_profit_cny": -6413842.21,
+      "matched_source_ids": [
+        1221309
+      ]
+    },
+    {
+      "ticker": "002413",
+      "date": "2022-04-15",
+      "period": "2021-12-31",
+      "published_profit_cny": -240755551.15,
+      "matched_source_ids": [
+        1015920
+      ]
+    }
+  ],
+  "affected_rerun": "No outcome-changing first-publication error proved; no speculative correction or account rerun",
+  "limitation": "Observed data does not demonstrate full historical version retention; timestamp changes and deletions alone do not establish public revision dates or future leakage.",
+  "control_use": "Exclude SUE from trusted EAR conditions"
+}

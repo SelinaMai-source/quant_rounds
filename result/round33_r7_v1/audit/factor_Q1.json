@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "sha256": "2137596ca5374edfe60673c8d34f6ff10e9d000dfd254ad6e5534644eaae2e0a",
+  "rows": 61759,
+  "finite": 57890,
+  "active_stock_days": 16433,
+  "verified_distinct_stock_report_events": 16433,
+  "status_counts": {
+    "NO_RECENT_EVENT": 41457,
+    "EAR_ACTIVE": 16433,
+    "PENDING": 2149,
+    "COVERAGE_UNKNOWN": 1474,
+    "WINDOW_STOCK_PAUSE_OR_PRICE": 140,
+    "REPORT_DATE_OR_ID_UNVERIFIED": 106
+  },
+  "report_rows": 238850,
+  "candidates_prior20_limit_present": 0,
+  "candidates_signal_observed_close_limit": 61759,
+  "market_hash": "0b8e2ccca9959c194f8a7a1375b71633572dd53ff7106e4bece3d0930ecd471f",
+  "report_policy": "Regulatory ACT_DATE equals same-issuer regular primary income publication date, with same/prior-evening recorded release time. Technical vendor time and profit values not used. Ambiguous same-period multi-date NO SIGNAL. Continuous verified most recent 4 periods and reporting deadline for verified non-event zero.",
+  "daily_price_filter": "Phase-independent warmup, no forward observations. Own stock trading and exact prior exchange-day adjacent post-close chain"
+}

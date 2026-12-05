@@ -1,0 +1,218 @@
+{
+  "R32_E0_R7V1": {
+    "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+    "hashes": {
+      "pre_risk_fused": "d3689e3c97fbcd6e8822add0faf3b17863cab6968c05af5f5126fd95db4971d1",
+      "daily_risk": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+      "signals": "c49a7a2a4e3de7e93513a431fbbb504b11cc8251c17089e93533e3225cd92c5a"
+    },
+    "risk": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "rows": 30960,
+    "policy": "original"
+  },
+  "R32_DIAG_CONST_HALF": {
+    "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "3e6a478ff3a7aed49a2156639243afc933639c18ce0f568dc7b2dab0a1c2b773",
+    "hashes": {
+      "pre_risk_fused": "d3689e3c97fbcd6e8822add0faf3b17863cab6968c05af5f5126fd95db4971d1",
+      "daily_risk": "3e6a478ff3a7aed49a2156639243afc933639c18ce0f568dc7b2dab0a1c2b773",
+      "signals": "54f4c8ab153be1df03bfaa6cb35bd0fce3cd0d6808c34716f55746fa5d773f74"
+    },
+    "risk": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "rows": 40942,
+    "policy": "CONST_HALF"
+  },
+  "R32_DIAG_ON_OFF_ONLY": {
+    "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "16a61f82cbaed9787617ea2d20aef6599069fae6f7a51d0f00a20e34a7ebdec7",
+    "hashes": {
+      "pre_risk_fused": "d3689e3c97fbcd6e8822add0faf3b17863cab6968c05af5f5126fd95db4971d1",
+      "daily_risk": "16a61f82cbaed9787617ea2d20aef6599069fae6f7a51d0f00a20e34a7ebdec7",
+      "signals": "db7bc80e752541896ec5b218af368aa8f348b1254248ad745f49e43c1c4857bd"
+    },
+    "risk": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "rows": 30960,
+    "policy": "E0_ON_OFF_ONLY"
+  },
+  "R32_DIAG_N3_RESTORE_REJECT_DATES": {
+    "data_version": "56019de02f8f4a4f774ab157af77cdbc8f67e161f1ba62096adcc8ce3a33df77",
+    "model_identity": "7b2535e104ad3fa83466b663646fb500c757294e1970fee025522b8fabaa4df8",
+    "risk_state_sha256": "d5f47b06dcca4a1e50cc592ac5884de7b8af15a3965f1f564c0617850230d86a",
+    "hashes": {
+      "pre_risk_fused": "4d52815b6543bddd26304921d345791d6638ceb1b904f9539fe4cb62ee91005c",
+      "daily_risk": "d5f47b06dcca4a1e50cc592ac5884de7b8af15a3965f1f564c0617850230d86a",
+      "signals": "2674122e0de1da99e6ef0efa4e4b1198a9ace854abd9831d36e8e366d16e304e"
+    },
+    "risk": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 78,
+        "0.5": 272,
+        "0.75": 158,
+        "1.0": 599
+      }
+    },
+    "rows": 30960,
+    "policy": "original"
+  },
+  "R32_Q1_FIVE_ADD": {
+    "data_version": "548bdd1201d3219257445155578732d75859db0dbd8b7d6590999e02fb247803",
+    "model_identity": "b593a7d82791bb1246d9536230e203350eaa5ecb8e33036670479b389832e315",
+    "risk_state_sha256": "ef2139cfafee9373f9c377d1857d67bedd1348c57b401a2f607d1ebce29a58fd",
+    "hashes": {
+      "pre_risk_fused": "a5d9e1cb8fc7f8d287e58dbec91fabcee9193b973f514030a628b984abfb84e2",
+      "daily_risk": "ef2139cfafee9373f9c377d1857d67bedd1348c57b401a2f607d1ebce29a58fd",
+      "signals": "b93e302728172f5a5ffda619c0ba68df2ababd46f39e927e3170e719a06da98d"
+    },
+    "risk": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 160,
+        "1.0": 597
+      }
+    },
+    "rows": 30960,
+    "policy": "original"
+  },
+  "R32_Q1_SCORE05": {
+    "data_version": "548bdd1201d3219257445155578732d75859db0dbd8b7d6590999e02fb247803",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "risk_state_sha256": "a487ab6131328e2e67c4409671702b2896efb534aeb44873a3f0200d6180358f",
+    "hashes": {
+      "pre_risk_fused": "c2667ff9718bf653e8b62d77092b4181e2db22121ee45c1bed3cab0071fd4264",
+      "daily_risk": "a487ab6131328e2e67c4409671702b2896efb534aeb44873a3f0200d6180358f",
+      "signals": "7fb4c4c8b2daca974fb7b89e588b2750145e3d0a2667963ce9bd711fd545e829"
+    },
+    "risk": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 158,
+        "1.0": 599
+      }
+    },
+    "rows": 30960,
+    "policy": "original"
+  }
+}
