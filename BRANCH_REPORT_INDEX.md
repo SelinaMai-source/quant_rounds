@@ -1,4 +1,9 @@
 # baseline_v5 分支文件索引
+## Round32 · R7 新因子与状态对照
+
+- [正式报告](result/round32_r7_v1/ROUND32_R7_V1_REPORT.md) · [会议简报](result/round32_r7_v1/BRIEF_FOR_MEETING.md)。
+- 固定 R7_FS01122_DUAL90_10_CLEAN，从 Round31 核验原生账本。检验同发行人可转债残差、已公告解禁压力与市场信息价格延迟。
+
 ## Round31 · 同一 R7 的因子与风险诊断
 
 - [正式报告](result/round31_r7_v1/ROUND31_R7_V1_REPORT.md) · [会议简报](result/round31_r7_v1/BRIEF_FOR_MEETING.md)。

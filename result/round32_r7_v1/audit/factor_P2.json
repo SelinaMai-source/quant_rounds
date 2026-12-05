@@ -1,0 +1,87 @@
+{
+  "status": "BLOCKED_PIT",
+  "reason": "Hermes physical tables expose a compacted latest-event archive; original versus latest dates diverge and first-version dates/quantities, delayed and cancelled versions and complete known no-event coverage cannot be reconstructed. Authorized AmazingData get_equity_restricted has final listing date, amount and announcement yes/no but no version timestamp. No configured Tushare account was detected.",
+  "stock_days": 61759,
+  "finite": 0,
+  "sha256": "cf4bccce5636d865c6b6b46a3a9a1d20ed68336fe20b11155a83efe6f92aa887",
+  "hermes": [
+    {
+      "source": "equ_float_sub",
+      "raw_hash": "69651568ad5d7cb8873d00b4813b580402bdbebbd83af3310d66354a2d8d63e2",
+      "rows": 13445,
+      "unique_record_ids": 13444,
+      "first_and_latest_disagree": 77,
+      "differing_date_rows_with_any_second_physical_record": 0,
+      "deleted": 2,
+      "publication_start": "2007-08-23",
+      "publication_end": "2026-12-02",
+      "first_date_missing": 11572
+    },
+    {
+      "source": "equ_float_excit_sub",
+      "raw_hash": "99a1633e93e7ae89eb0910281650cfd97c1a10f8b30d08ee4e3b8a9a98c63799",
+      "rows": 44846,
+      "unique_record_ids": 44826,
+      "first_and_latest_disagree": 4616,
+      "differing_date_rows_with_any_second_physical_record": 6,
+      "deleted": 657,
+      "publication_start": "2006-11-22",
+      "publication_end": "2026-12-04",
+      "first_date_missing": 36687
+    },
+    {
+      "source": "equ_shares_float",
+      "raw_hash": "e46438d84077d89f317714ccaf9bd784b2c208887aec23e2e64a53d09be9bc3a",
+      "rows": 47815,
+      "unique_record_ids": 47814,
+      "first_and_latest_disagree": 1768,
+      "differing_date_rows_with_any_second_physical_record": 0,
+      "deleted": 272,
+      "publication_start": "1996-07-08",
+      "publication_end": "2026-12-04",
+      "first_date_missing": 43686
+    },
+    {
+      "source": "equ_ipo_share_float",
+      "raw_hash": "c27806f42138e741af4aa9f602a4ecdef5a3a4a1a3778725ee5cea76363880a5",
+      "rows": 131196,
+      "unique_record_ids": 131015,
+      "first_and_latest_disagree": 3719,
+      "differing_date_rows_with_any_second_physical_record": 128,
+      "deleted": 9,
+      "publication_start": "2007-06-22",
+      "publication_end": "2026-12-04",
+      "first_date_missing": 124987
+    },
+    {
+      "source": "equ_reform_share_float",
+      "raw_hash": "d6079ab32a89690bef3d0939e36e3584756934d94b04ac8ab4607dae1c7fc83e",
+      "rows": 31051,
+      "unique_record_ids": 31051,
+      "first_and_latest_disagree": 26,
+      "differing_date_rows_with_any_second_physical_record": 0,
+      "deleted": 0,
+      "publication_start": "2026-01-30",
+      "publication_end": "2026-11-06",
+      "first_date_missing": 30997
+    }
+  ],
+  "amazing": {
+    "rows": 1201,
+    "fields": [
+      "sdk_code",
+      "level_1",
+      "MARKET_CODE",
+      "LIST_DATE",
+      "SHARE_RATIO",
+      "SHARE_LST_TYPE_NAME",
+      "SHARE_LST",
+      "SHARE_LST_IS_ANN",
+      "CLOSE_PRICE",
+      "SHARE_LST_MARKET_VALUE"
+    ],
+    "sha256": "790a51289df8215d51252840a262cb5452612f34336c1885522df0cd26b5ca5e"
+  },
+  "admitted_independent_events": 0,
+  "unknown_is_not_no_event": true
+}

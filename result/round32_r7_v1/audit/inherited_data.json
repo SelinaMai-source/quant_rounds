@@ -1,0 +1,54 @@
+{
+  "status": "VERIFIED",
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "materialized": {
+    "data/opening_quotes.parquet": "3e0d72dcb4556f2fa4723f98e59fa4e948ebc01e2f1401f842669f2c36a8e229",
+    "data/five_train.parquet": "b703db905d85e493c8f855ba7ea6ab64e036247268acf80f805ab06434e1f497",
+    "data/ten_candidates.parquet": "e04072f225f891732ced1a38bedff5c2ea746f6495b5830ff18e0173dfe1ede9",
+    "data/market.parquet": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+    "data/risk_panel.parquet": "d97f037e055546b4bb8b9b50efd0654607e3364488f431d8637d47483d3fd0d4",
+    "data/five_candidates.parquet": "745c69c507b88f5715d84e366ef22b0106ac568e83405f1a98d0125f0103ad98",
+    "data/context.parquet": "ddf361c5550c313c4c90d78b56e3b5d19d3b9cf39e98f1e179e80ff2e4760274",
+    "data/ten_train.parquet": "b14cbb103ad2f5667f58b8e20ca78931a0e57f93d3bc5f6e8cc4403df1ab639d"
+  },
+  "baseline_scopes": {
+    "five_base.parquet": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+    "ten_base.parquet": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108"
+  },
+  "prior_baseline_chain": {
+    "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+    "model_identity": "b75bb68e6da283c2b4b04735999445e2b16a631f21805d4fea859039a995b437",
+    "five_head": "base",
+    "ten_head": "base",
+    "risk_input_identity": "8e404284d8b94f1704725e8134a64df3d7af7d6855b74ed5b38aacc7ffbbf4a4",
+    "risk_state_sha256": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+    "rules": {
+      "development_period": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "style_low_quantile": 0.2,
+      "style_low_threshold": 0.32333333333333336,
+      "auction_high_quantile": 0.8,
+      "auction_high_threshold": 0.5993333333333334,
+      "breadth_min": 0.45,
+      "weak_style_multiplier": 0.75,
+      "auction_rescue_multiplier": 0.25,
+      "up_weak_multiplier": 0.5,
+      "active_days": 1315,
+      "all_days": 2157,
+      "multiplier_counts": {
+        "0.0": 842,
+        "0.25": 208,
+        "0.375": 79,
+        "0.5": 271,
+        "0.75": 159,
+        "1.0": 598
+      }
+    },
+    "eligible_rows": 40942,
+    "active_rows": 30960,
+    "fused_sha256": "d3689e3c97fbcd6e8822add0faf3b17863cab6968c05af5f5126fd95db4971d1"
+  },
+  "recorded_utc": "2026-12-05T17:56:17.773035+00:00"
+}

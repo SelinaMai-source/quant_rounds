@@ -1,0 +1,135 @@
+{
+  "parent": "b3b4a0db5a7712074c7ce0ed723c5b3b6a886af3",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "baseline_experiment": "R32_E0_R7V1",
+  "matrix": {
+    "R32_E0_R7V1": [
+      "E0",
+      "native"
+    ],
+    "R32_CB_RESIDUAL_TEN_ADD": [
+      "P1",
+      "numeric"
+    ],
+    "R32_UNLOCK_PRESSURE_TEN_ADD": [
+      "P2",
+      "numeric"
+    ],
+    "R32_PRICE_DELAY_TEN_ADD": [
+      "P3",
+      "numeric"
+    ],
+    "R32_CB_STATE_CONTROL": [
+      "P1",
+      "state"
+    ],
+    "R32_UNLOCK_STATE_CONTROL": [
+      "P2",
+      "state"
+    ],
+    "R32_DELAY_STATE_CONTROL": [
+      "P3",
+      "state"
+    ],
+    "R32_NOISE_TEN_ADD": [
+      "NOISE",
+      "numeric"
+    ]
+  },
+  "factors": {
+    "P1": "r32_cb_residual60",
+    "P2": "r32_announced_unlock_adv5",
+    "P3": "r32_price_delay120",
+    "NOISE": "r32_noise"
+  },
+  "states": {
+    "P1": [
+      "eligible_bond",
+      "bond_data_known",
+      "enough_bond_history",
+      "residual_available"
+    ],
+    "P2": [
+      "unlock_coverage",
+      "known_nearby_unlock"
+    ],
+    "P3": [
+      "delay_available"
+    ],
+    "NOISE": []
+  },
+  "definitions": {
+    "P1": "Ordinary same-issuer CB including historical redemption/delist, no EB. Highest causal D-20..D-1 average traded CNY amount with >=15 days, code ascending ties. D-60..D-1 OLS with intercept, stock and ex-issuer median bond simple returns; >=40 joint valid, >=20 market bonds, observed trading, verified coupons/preclose. D residual standardized by past SSE/(n-3), clip [-3,3]; NaN for missing quotes, weak sigma (<=1e-10), rank loss or condition number >1e8.",
+    "P2": "Date-only notices effective at 09:15 Shanghai the next exchange session; exact timestamps use actual proven availability at or before D+1 09:15. Latest then-effective event version only; dedup stable event key and check aggregate vs shareholder detail. Known D+1..D+5 shares divided by mean actual D-20..D-1 traded shares (>=15 days), log1p. Confirmed no-event can be zero; uncertain feed, revisions or share units remain NaN. Exclude cash dividend conversion; only proven share-base changes.",
+    "P3": "Fixed exchange sessions D-120..D-1, lag by full calendar 0..4. Stock simple return verified raw pre-close and adjacent post-adjustment link. Market equal-weight all historical genuinely traded A-share snapshot constituents each day, excluding target contemporaneously and at each lag. Nested OLS with intercept on same >=100 rows; SVD cond <=1e8; unrestricted R2 >=.05; endpoint correction only within 1e-10.",
+    "NOISE": "int(sha256('R32_NOISE_V1|YYYY-MM-DD|instrument_id')[:13],16)/16**13"
+  },
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    202
+  ],
+  "risk_thresholds": [
+    0.32333333333333336,
+    0.5993333333333334
+  ],
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "fees": {
+    "S0_R7_ORIGINAL": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "S3_HISTORICAL_STAMP_TAX": {
+      "historical_stamp_tax": true
+    }
+  },
+  "statistics": {
+    "replications": 5000,
+    "block_sessions": 20,
+    "seed": 17
+  },
+  "economic": {
+    "delta_sharpe_strictly_gt": 0.05,
+    "delta_calendar_cagr_gte": 0.01,
+    "relative_terminal_wealth_gte": 0.01,
+    "max_drawdown_worsens_lte": 0.02,
+    "filled_top1_identity_change": true,
+    "positive_relative_every_fee": true,
+    "positive_without_2024_2025": true
+  },
+  "alpha": 0.05,
+  "statistics_controls": "max(one-sided p vs E0, one-sided p vs own state model) prior to Holm over three slots; unavailable slots p=1. SPA only actually observed formal NAV series. Promotion also requires positive value vs state portfolio in both stages, multiple-test evidence and positive 95% paired return lower bound against both references.",
+  "intervention": "At least 1 completed or still-open actual fill-identity change in the phase; <5 differing fill identity days in either phase triggers INSUFFICIENT_EVIDENCE.",
+  "new_factor_deadline": "D+1 09:15 Asia/Shanghai",
+  "predictions": "Original masks, Ten adds state fields and conditional numeric value native NaN; Five unchanged",
+  "snapshots": [
+    "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+    "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704"
+  ],
+  "baseline_data": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "scope_hashes": {
+    "five_base.parquet": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+    "ten_base.parquet": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108"
+  },
+  "novelty": "534158038b9ed82431231df6ac61309ac9e7c5326bad576a188b3150bbeab808",
+  "auto_promote": false,
+  "design_source_hashes": {
+    "contract.py": "69e832ff68a2382ee7814eacbac3a33ba059991de081389a677a8f3408cd4130"
+  },
+  "frozen_utc": "2026-12-05T20:09:43.387862+00:00",
+  "sha256": "46192355509822539d79f543eab8232da001f5390d9cd62bc6c400e269aaa09c"
+}

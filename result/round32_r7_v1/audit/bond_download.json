@@ -1,0 +1,794 @@
+[
+  {
+    "source": "issuance",
+    "first": "110007.SH",
+    "last": "110046.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0000.parquet",
+    "sha256": "6a4c61d6fe2b61d88a8cacbc9a87c683af05171b6a78a6d8fcd591ab70676594"
+  },
+  {
+    "source": "suspend",
+    "first": "110007.SH",
+    "last": "110046.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0000.parquet",
+    "sha256": "d62ed62fe1d269b96f89864026f953536f4475ac7b8e9a9fb8bea48282040d53"
+  },
+  {
+    "source": "quotes",
+    "first": "110007.SH",
+    "last": "110046.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0000.parquet",
+    "sha256": "71ca29b58ea27e599f352cb5ea3204c51f6990d6c7aefa67620f8f11fe0aa6c0"
+  },
+  {
+    "source": "issuance",
+    "first": "110047.SH",
+    "last": "110079.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0032.parquet",
+    "sha256": "a84e363714ae19df0a46b1905ef13a644bfe28523af4402e518f0f7bf2f7f883"
+  },
+  {
+    "source": "suspend",
+    "first": "110047.SH",
+    "last": "110079.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0032.parquet",
+    "sha256": "1aaf3a5f118149b41dd8f6767b65e6e9d5d0189b2da1321b3532f9e29b4f02fb"
+  },
+  {
+    "source": "quotes",
+    "first": "110047.SH",
+    "last": "110079.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0032.parquet",
+    "sha256": "c2e2287e15aa6633005d14de36a3ed19c06504d303eefa82ecbc3aa8b12fd436"
+  },
+  {
+    "source": "issuance",
+    "first": "110080.SH",
+    "last": "110808.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0064.parquet",
+    "sha256": "6f6f9fa6a7f95cbd06e9ee5681d8370fe288813b3fe0b58755e8cb7cd2f4f1bf"
+  },
+  {
+    "source": "suspend",
+    "first": "110080.SH",
+    "last": "110808.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0064.parquet",
+    "sha256": "5452ec5074222666e0e511e257e917061bbd1b978da7beba208e3fccec823964"
+  },
+  {
+    "source": "quotes",
+    "first": "110080.SH",
+    "last": "110808.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0064.parquet",
+    "sha256": "4bbe5b4d999f5731f98340e24923b2387cb081e8f840de8c59d50867956c32a0"
+  },
+  {
+    "source": "issuance",
+    "first": "110810.SH",
+    "last": "111023.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0096.parquet",
+    "sha256": "9d3358d7556716c7d83265291c209a2237d9a2610553d4e9af4a6607edf6bf1f"
+  },
+  {
+    "source": "suspend",
+    "first": "110810.SH",
+    "last": "111023.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0096.parquet",
+    "sha256": "c0463081c7c5581c914300a3429725d0755cd01fd4951f07d47a90d2bec870e6"
+  },
+  {
+    "source": "quotes",
+    "first": "110810.SH",
+    "last": "111023.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0096.parquet",
+    "sha256": "3400ffeb917def573efc3fdd904d8010dbc21f1b8aca252def91888adb9e2b51"
+  },
+  {
+    "source": "issuance",
+    "first": "111024.SH",
+    "last": "113031.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0128.parquet",
+    "sha256": "52e288e82e858fa6baab96831200dc418755f02d142a35aa75006f2bcea6e07a"
+  },
+  {
+    "source": "suspend",
+    "first": "111024.SH",
+    "last": "113031.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0128.parquet",
+    "sha256": "d088335f94baafe860eba814e33748cd6ef492a5f61a6ec85f03e1fdb5fe56e4"
+  },
+  {
+    "source": "quotes",
+    "first": "111024.SH",
+    "last": "113031.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0128.parquet",
+    "sha256": "e366ea91135cd59ea86cbbf163a1c0598b0dee40d768bba62ef6cabd14756a33"
+  },
+  {
+    "source": "issuance",
+    "first": "113032.SH",
+    "last": "113063.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0160.parquet",
+    "sha256": "1a025281758bc29e1a59fc7d010f1fb84bc37270b7ff12eb28678d7abc99a85a"
+  },
+  {
+    "source": "suspend",
+    "first": "113032.SH",
+    "last": "113063.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0160.parquet",
+    "sha256": "f2d593a008262585f14f6ca6614f4c1e84cb49c059abb3ec24634bc2628a61dd"
+  },
+  {
+    "source": "quotes",
+    "first": "113032.SH",
+    "last": "113063.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0160.parquet",
+    "sha256": "04d5419412472ff4ee5f5782811bbbce1fc6a9d7323e0a7e5bb3111353611dc0"
+  },
+  {
+    "source": "issuance",
+    "first": "113064.SH",
+    "last": "113525.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0192.parquet",
+    "sha256": "1f376a00ea63c1ea982e61e3a2a57bd977c538c774477be2aeafbf1f6dc7bf70"
+  },
+  {
+    "source": "suspend",
+    "first": "113064.SH",
+    "last": "113525.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0192.parquet",
+    "sha256": "8dab7d30eb7344d1a7e196958d996eb29b2d83267d2a7d99420fe2ece942f698"
+  },
+  {
+    "source": "quotes",
+    "first": "113064.SH",
+    "last": "113525.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0192.parquet",
+    "sha256": "3db2f339e13449f0febe888fdb1300454660aa6d873c034dca6a7f55a9f8648f"
+  },
+  {
+    "source": "issuance",
+    "first": "113526.SH",
+    "last": "113557.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0224.parquet",
+    "sha256": "da5915c580240cda482f690b8d6bf9059814557aa48767b13beeacb1a87f65c7"
+  },
+  {
+    "source": "suspend",
+    "first": "113526.SH",
+    "last": "113557.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0224.parquet",
+    "sha256": "365b1ee840e0ced3136622fdae39130a5c03ef42d1d3fc147b2e10ed329c6385"
+  },
+  {
+    "source": "quotes",
+    "first": "113526.SH",
+    "last": "113557.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0224.parquet",
+    "sha256": "4c6d20c73fbdee043b0f224dc8ad1b6b6c794096d92e57edbfb2af2cc1968623"
+  },
+  {
+    "source": "issuance",
+    "first": "113558.SH",
+    "last": "113590.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0256.parquet",
+    "sha256": "63c7eadd7e7b8bf55b09bc404ef4a5af830a238d2be87e57bc8fdb359bfa1916"
+  },
+  {
+    "source": "suspend",
+    "first": "113558.SH",
+    "last": "113590.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0256.parquet",
+    "sha256": "b70dc08e0a62213c885a5a030e4715bbd7a137ff2ed76c4d7bf4aeacc00f3122"
+  },
+  {
+    "source": "quotes",
+    "first": "113558.SH",
+    "last": "113590.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0256.parquet",
+    "sha256": "fd24593858bea669e0100fbe4ebd78c105b66edab262f7ec5277d2afc4f354fc"
+  },
+  {
+    "source": "issuance",
+    "first": "113591.SH",
+    "last": "113624.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0288.parquet",
+    "sha256": "110e6a655d45410ddd24d8f95a32cff0269caad321cf85a0bab6da378e6f6ba3"
+  },
+  {
+    "source": "suspend",
+    "first": "113591.SH",
+    "last": "113624.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0288.parquet",
+    "sha256": "744fc193a19fdc1ff2948881530340f394bc144efe9ed58ec64782dab8a57705"
+  },
+  {
+    "source": "quotes",
+    "first": "113591.SH",
+    "last": "113624.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0288.parquet",
+    "sha256": "4c93e78b31cb111c28e67c42a61c193b54e439dcfe998fcb83537c8d951f6e41"
+  },
+  {
+    "source": "issuance",
+    "first": "113625.SH",
+    "last": "113657.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0320.parquet",
+    "sha256": "74439f8bcf9f5b62960cc7e704d534b6d1d4a8183694f000fcb8f0036752ee58"
+  },
+  {
+    "source": "suspend",
+    "first": "113625.SH",
+    "last": "113657.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0320.parquet",
+    "sha256": "ae1cf80466407c69dd0d16772ce338711ba06711cab36e98034fce85e5aad677"
+  },
+  {
+    "source": "quotes",
+    "first": "113625.SH",
+    "last": "113657.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0320.parquet",
+    "sha256": "bfffc8e918dbd413ab4c967d06f4c7b548b74a487d3af6212373b614e215790b"
+  },
+  {
+    "source": "issuance",
+    "first": "113658.SH",
+    "last": "113689.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0352.parquet",
+    "sha256": "08bec1c8d6b16dfbcfe79a071364595151adecdb7cc011cb9acb303e34168171"
+  },
+  {
+    "source": "suspend",
+    "first": "113658.SH",
+    "last": "113689.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0352.parquet",
+    "sha256": "2415a230afd66a1aca29206072b7c779dd648bff9ad56815775faf36c8e7ff04"
+  },
+  {
+    "source": "quotes",
+    "first": "113658.SH",
+    "last": "113689.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0352.parquet",
+    "sha256": "33ba0877dfe265816558bd7c23a3e131f9edad68a90b0198291be4da9d68349a"
+  },
+  {
+    "source": "issuance",
+    "first": "113690.SH",
+    "last": "118009.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0384.parquet",
+    "sha256": "168346af999e7dedcf8dd1a2702148df48a83617592d1805c35cfdb519fe7ea9"
+  },
+  {
+    "source": "suspend",
+    "first": "113690.SH",
+    "last": "118009.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0384.parquet",
+    "sha256": "38cc390dd6b728a5f8edbf3526d7cd4caf9f6d000b6086b5a05846c98ab84d31"
+  },
+  {
+    "source": "quotes",
+    "first": "113690.SH",
+    "last": "118009.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0384.parquet",
+    "sha256": "43eb738d4c9be55d82653c8a9abba377a0d56ae0a85fd0817dfbae1943e241a6"
+  },
+  {
+    "source": "issuance",
+    "first": "118010.SH",
+    "last": "118041.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0416.parquet",
+    "sha256": "e2d16f0ed32bdfed4297d64a5035ef786544759caabd37d5f2d898f1aa725780"
+  },
+  {
+    "source": "suspend",
+    "first": "118010.SH",
+    "last": "118041.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0416.parquet",
+    "sha256": "25035844ab8c46214781cc1fc2de2f98cbf70c2dfdba7168e04df73a778b2015"
+  },
+  {
+    "source": "quotes",
+    "first": "118010.SH",
+    "last": "118041.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0416.parquet",
+    "sha256": "d993e0523f61e7783e46ef55066a5cdb614f5a8c2a139f6da544800b2757ace8"
+  },
+  {
+    "source": "issuance",
+    "first": "118042.SH",
+    "last": "118074.SH",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0448.parquet",
+    "sha256": "dfbe34550ced56477c9c839682792e1001f40ab1bb9c6fa60ac8bcae21767cf0"
+  },
+  {
+    "source": "suspend",
+    "first": "118042.SH",
+    "last": "118074.SH",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0448.parquet",
+    "sha256": "6bb7ec2cecf131ad62a90ecd19194d17e90e4a889f0d31a2390a8db44ebcf65d"
+  },
+  {
+    "source": "quotes",
+    "first": "118042.SH",
+    "last": "118074.SH",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0448.parquet",
+    "sha256": "3b762886f519d84f7c2be01a79514db34c15965df6d17f2a0288ff27b1f12fe1"
+  },
+  {
+    "source": "issuance",
+    "first": "118075.SH",
+    "last": "123028.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0480.parquet",
+    "sha256": "acc9ef10cd95c53f7ebe5f095b24f8046dd24f2ee7db2b3427595c522c6893cc"
+  },
+  {
+    "source": "suspend",
+    "first": "118075.SH",
+    "last": "123028.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0480.parquet",
+    "sha256": "d4ef14e0fc82921e5cc1d36d43d456c27421d65f90286aae71e367509ed3e48f"
+  },
+  {
+    "source": "quotes",
+    "first": "118075.SH",
+    "last": "123028.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0480.parquet",
+    "sha256": "51703034b18dd28b7401e18b0ce54a7d1805baa52de4cbaad18cc4ba165c72b6"
+  },
+  {
+    "source": "issuance",
+    "first": "123029.SZ",
+    "last": "123060.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0512.parquet",
+    "sha256": "fd2849c974811610a377bdaef772737534351501f31c735471415f4babac6c8c"
+  },
+  {
+    "source": "suspend",
+    "first": "123029.SZ",
+    "last": "123060.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0512.parquet",
+    "sha256": "9996158f1f0a395d77e0fd03acc9a3998dad6a16f6abd8d357ac98c92d2e3ed9"
+  },
+  {
+    "source": "quotes",
+    "first": "123029.SZ",
+    "last": "123060.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0512.parquet",
+    "sha256": "8cb8fdd6664d664276f8e69877aed1bd9752db5853601eb6bdb013ebe6a841d1"
+  },
+  {
+    "source": "issuance",
+    "first": "123061.SZ",
+    "last": "123092.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0544.parquet",
+    "sha256": "5b6a11928f7c7e566b7cb826a639153d457cbecec39647f401d91c72f01e8f4e"
+  },
+  {
+    "source": "suspend",
+    "first": "123061.SZ",
+    "last": "123092.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0544.parquet",
+    "sha256": "bbca5a7e62de1f65c9ae4d3603b7a7ba2403807c39f8516347dd427ca65dccec"
+  },
+  {
+    "source": "quotes",
+    "first": "123061.SZ",
+    "last": "123092.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0544.parquet",
+    "sha256": "618f42eccb3ddb142a941454b4f0297192c3f594ff55cae12a1b0f30d6a25be0"
+  },
+  {
+    "source": "issuance",
+    "first": "123093.SZ",
+    "last": "123125.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0576.parquet",
+    "sha256": "0753ee718cc6d739887b1c9aa8c18239052c775b967faf0041ade960d1539527"
+  },
+  {
+    "source": "suspend",
+    "first": "123093.SZ",
+    "last": "123125.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0576.parquet",
+    "sha256": "694eb34f89c6ba109e37030e1630a81153fab88e70d7f096167a1077807e707b"
+  },
+  {
+    "source": "quotes",
+    "first": "123093.SZ",
+    "last": "123125.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0576.parquet",
+    "sha256": "0f263adfeaa2f59881c88e71408f8da98992f8f48f4ccf7a2e7dd3dc51828552"
+  },
+  {
+    "source": "issuance",
+    "first": "123126.SZ",
+    "last": "123157.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0608.parquet",
+    "sha256": "35864400423ccbff381e6e28d917ac20bc09748a176da3667c77224eda842e15"
+  },
+  {
+    "source": "suspend",
+    "first": "123126.SZ",
+    "last": "123157.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0608.parquet",
+    "sha256": "488b58ee70e541fbec15dcfe3a25e959021f5f79fee2e446f749725cadfd06aa"
+  },
+  {
+    "source": "quotes",
+    "first": "123126.SZ",
+    "last": "123157.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0608.parquet",
+    "sha256": "8397af3d1f28124748bb7767748ea50f5bce8053a6d2c624ce0f7fda6183d9ed"
+  },
+  {
+    "source": "issuance",
+    "first": "123158.SZ",
+    "last": "123189.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0640.parquet",
+    "sha256": "21f79a123646cb3f0042f67bfad0a048085ac888788bcaa99228b93b8769078a"
+  },
+  {
+    "source": "suspend",
+    "first": "123158.SZ",
+    "last": "123189.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0640.parquet",
+    "sha256": "eaeebe163a66919b6501cbe626979096cb934424d11551c1e311087cf76891cc"
+  },
+  {
+    "source": "quotes",
+    "first": "123158.SZ",
+    "last": "123189.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0640.parquet",
+    "sha256": "c03013de3c7c1f932fabf5eec36452e989d9119c3001ffeb54b598528612ff0c"
+  },
+  {
+    "source": "issuance",
+    "first": "123190.SZ",
+    "last": "123221.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0672.parquet",
+    "sha256": "45ca6e511e13fd80615ae66992ec5f671d09bace9e4743240965dcfc5d328275"
+  },
+  {
+    "source": "suspend",
+    "first": "123190.SZ",
+    "last": "123221.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0672.parquet",
+    "sha256": "7504a4085357cb45697ea132d624e27047b2d7c0e18d4916eece56f0d251a281"
+  },
+  {
+    "source": "quotes",
+    "first": "123190.SZ",
+    "last": "123221.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0672.parquet",
+    "sha256": "720b7d3ee4a6e4ddc1f2f0233c66bce1917bd5b6ec5a3d63c8b59ff7e84504a2"
+  },
+  {
+    "source": "issuance",
+    "first": "123222.SZ",
+    "last": "123253.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0704.parquet",
+    "sha256": "89967d981b75c863f4b2bad6d1596ac05b999d489071079dd04071c542675c72"
+  },
+  {
+    "source": "suspend",
+    "first": "123222.SZ",
+    "last": "123253.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0704.parquet",
+    "sha256": "eb1e2f5c6687d4975821703ca23224841ba7d63d693464cd247303f604cf1560"
+  },
+  {
+    "source": "quotes",
+    "first": "123222.SZ",
+    "last": "123253.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0704.parquet",
+    "sha256": "221165c97453437338183ba1d1f8be775a6dabc3744e716323ebd40de8d1b18f"
+  },
+  {
+    "source": "issuance",
+    "first": "123254.SZ",
+    "last": "123285.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0736.parquet",
+    "sha256": "7eac5c72569ffea243f0d2639676dbb98aaa446b4a81ba0af64333d500b7d602"
+  },
+  {
+    "source": "suspend",
+    "first": "123254.SZ",
+    "last": "123285.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0736.parquet",
+    "sha256": "ad205b4cf86a2f94ed4bd9a102ae29c19be23b6b6ae672ff7fbec004aef11823"
+  },
+  {
+    "source": "quotes",
+    "first": "123254.SZ",
+    "last": "123285.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0736.parquet",
+    "sha256": "aedc0f2edb530a8c0e6652405303ca6182e406e698f5e8701f99174f9ea4de9a"
+  },
+  {
+    "source": "issuance",
+    "first": "123286.SZ",
+    "last": "127024.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0768.parquet",
+    "sha256": "c948c6e5f33e7c5d8c8ee3f3cbca0506d1311fcd26348c8f32f045727e73787b"
+  },
+  {
+    "source": "suspend",
+    "first": "123286.SZ",
+    "last": "127024.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0768.parquet",
+    "sha256": "bcc666f58af3e450992a9366caa9d6f5bc5e1d6c0ff952dd31f1c5c4e7244b7a"
+  },
+  {
+    "source": "quotes",
+    "first": "123286.SZ",
+    "last": "127024.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0768.parquet",
+    "sha256": "5d4a7e2a52decbb7114a04128e3ba8ee8c241f4140c745d589b4b2ea729f6b4d"
+  },
+  {
+    "source": "issuance",
+    "first": "127025.SZ",
+    "last": "127056.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0800.parquet",
+    "sha256": "84af7ba1928fa05dd36e6d04abc769cb1a1ac72b51fd3704bb9d7f3db20ef773"
+  },
+  {
+    "source": "suspend",
+    "first": "127025.SZ",
+    "last": "127056.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0800.parquet",
+    "sha256": "ce8bdaa503dd472cb2738d083be2ce3f35503a2809e9ef4599e936ca838d875c"
+  },
+  {
+    "source": "quotes",
+    "first": "127025.SZ",
+    "last": "127056.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0800.parquet",
+    "sha256": "db627b44fc7ac2238905868c17c297f24405780c6c29f87c2c25a4a11011b008"
+  },
+  {
+    "source": "issuance",
+    "first": "127057.SZ",
+    "last": "127088.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0832.parquet",
+    "sha256": "0e115c0aa669b26ef042bc419a9ddab2fa94c742d7e873453af878122e0f4d22"
+  },
+  {
+    "source": "suspend",
+    "first": "127057.SZ",
+    "last": "127088.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0832.parquet",
+    "sha256": "49d6aba757bccab4ac370bfcba8af4e3e41da83bd551cfc96b90853b07e256af"
+  },
+  {
+    "source": "quotes",
+    "first": "127057.SZ",
+    "last": "127088.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0832.parquet",
+    "sha256": "24f33c5699788817b5b0051a9974135c00916be0d268331362a0842cac98646d"
+  },
+  {
+    "source": "issuance",
+    "first": "127089.SZ",
+    "last": "127120.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0864.parquet",
+    "sha256": "9e71bd05097be92a9c75c907a925252a5f8202dd0c12942e58284595bc01010e"
+  },
+  {
+    "source": "suspend",
+    "first": "127089.SZ",
+    "last": "127120.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0864.parquet",
+    "sha256": "f1d8b499162ad51edadf39b885da646f00c396923ad569a4b17495e8c245efcd"
+  },
+  {
+    "source": "quotes",
+    "first": "127089.SZ",
+    "last": "127120.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0864.parquet",
+    "sha256": "daec24905e05c39f267bbb4de1132d3ed9e28f58a99da5d925d507d6505be2a2"
+  },
+  {
+    "source": "issuance",
+    "first": "128001.SZ",
+    "last": "128033.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0896.parquet",
+    "sha256": "ad9ba7c194acbe97c18d1d2d4c623518e3a535248bed99b843ca432a9e04b242"
+  },
+  {
+    "source": "suspend",
+    "first": "128001.SZ",
+    "last": "128033.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0896.parquet",
+    "sha256": "398cba6199515d7a62cb4cc64080207f8e406413a277ef55fb02f5c3904a413c"
+  },
+  {
+    "source": "quotes",
+    "first": "128001.SZ",
+    "last": "128033.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0896.parquet",
+    "sha256": "7bc6d24cbc8c4ce2dd3b5484b5125e94428959934fcf245f42d66fe2bb301863"
+  },
+  {
+    "source": "issuance",
+    "first": "128034.SZ",
+    "last": "128065.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0928.parquet",
+    "sha256": "48d174f742e7b5bc4aaed112b0fe96af4da4734c94d6ac771e7d03b610ade4d5"
+  },
+  {
+    "source": "suspend",
+    "first": "128034.SZ",
+    "last": "128065.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0928.parquet",
+    "sha256": "7dfdd32cb053947bbc39df1b72516b9c0ef608252e23dfbf158e668ae0e2876d"
+  },
+  {
+    "source": "quotes",
+    "first": "128034.SZ",
+    "last": "128065.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0928.parquet",
+    "sha256": "88023aacbe7973334ac419dac448a4e942e5095024f6de6db0036e14db33b999"
+  },
+  {
+    "source": "issuance",
+    "first": "128066.SZ",
+    "last": "128097.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0960.parquet",
+    "sha256": "78503b330563ee4d0a39a6c2c81322edd787685cf5aee6c66027699c59987c96"
+  },
+  {
+    "source": "suspend",
+    "first": "128066.SZ",
+    "last": "128097.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0960.parquet",
+    "sha256": "c3b911dac5770a7445e1a62febe12f739d406665958dfe9f8ba5581bc4adcfd5"
+  },
+  {
+    "source": "quotes",
+    "first": "128066.SZ",
+    "last": "128097.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0960.parquet",
+    "sha256": "447e078dd003898e087d53f79c85a4b82a7271b1842dbc7dd2824e746affcc69"
+  },
+  {
+    "source": "issuance",
+    "first": "128098.SZ",
+    "last": "128129.SZ",
+    "codes": 32,
+    "file": "cache/bonds/issuance_0992.parquet",
+    "sha256": "103b4148fb5817fa5f9889bb1c453f341b2f4a738f73fed26532c4341dfe822c"
+  },
+  {
+    "source": "suspend",
+    "first": "128098.SZ",
+    "last": "128129.SZ",
+    "codes": 32,
+    "file": "cache/bonds/suspend_0992.parquet",
+    "sha256": "1ba44db3e619472dac8b7ca87c2aea010d915e21841c60f3bf6585c01b553d83"
+  },
+  {
+    "source": "quotes",
+    "first": "128098.SZ",
+    "last": "128129.SZ",
+    "codes": 32,
+    "file": "cache/bonds/quotes_0992.parquet",
+    "sha256": "293ccc5b8c0fb66469c4cc767a237e6e0c5081a58312608581ab37a3a8d9cdcd"
+  },
+  {
+    "source": "issuance",
+    "first": "128130.SZ",
+    "last": "128145.SZ",
+    "codes": 16,
+    "file": "cache/bonds/issuance_1024.parquet",
+    "sha256": "84acad3aca84a08a634c677f98f6f3d829bd19ebaeab691321b6d35107430f98"
+  },
+  {
+    "source": "suspend",
+    "first": "128130.SZ",
+    "last": "128145.SZ",
+    "codes": 16,
+    "file": "cache/bonds/suspend_1024.parquet",
+    "sha256": "db376a5b37454b5aed8f48c60e235c9e2d4f043723a0d1fbf585539c642966fa"
+  },
+  {
+    "source": "quotes",
+    "first": "128130.SZ",
+    "last": "128145.SZ",
+    "codes": 16,
+    "file": "cache/bonds/quotes_1024.parquet",
+    "sha256": "685e21786ec6b68daaec2eef8ce2ed42fd5afd82acb1febc873a169c72510e17"
+  }
+]

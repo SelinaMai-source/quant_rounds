@@ -1,0 +1,144 @@
+{
+  "P1": {
+    "status": "COMPLETE",
+    "sha256": "904eca60fda486ff58fc1b1ae982d0ae4475def3710acfde934637991eaf7ef9",
+    "stock_days": 61759,
+    "finite": 3129,
+    "issuers": 723,
+    "selected_bonds": 775,
+    "download_batches": 99,
+    "missing_download_batches": 0,
+    "raw_bond_quote_rows": 759852,
+    "suspend_event_rows": 5368,
+    "listing_codes": 1040,
+    "verified_issuer_mapping": 1040,
+    "issuer_mapped_with_annual_coupon_terms": 1023,
+    "delisted_mapped": 724,
+    "selected_bond_market_timing": "D-1 trailing selection, residual realized D at close",
+    "conflicting_quote_rows": 0,
+    "missing_causes": {
+      "NO_ELIGIBLE_BOND": 58203,
+      "OK": 3129,
+      "MISSING_CURRENT_MARKET": 174,
+      "HISTORY_SHORT": 151,
+      "PAST_BOND_AMOUNT_INSUFFICIENT_OR_MISSING": 102
+    },
+    "coupon_neighborhood_removed": 29066,
+    "unexplained_extreme_removed": 76,
+    "unit_or_ohlc_inconsistent": 8
+  },
+  "P2": {
+    "status": "BLOCKED_PIT",
+    "reason": "Hermes physical tables expose a compacted latest-event archive; original versus latest dates diverge and first-version dates/quantities, delayed and cancelled versions and complete known no-event coverage cannot be reconstructed. Authorized AmazingData get_equity_restricted has final listing date, amount and announcement yes/no but no version timestamp. No configured Tushare account was detected.",
+    "stock_days": 61759,
+    "finite": 0,
+    "sha256": "cf4bccce5636d865c6b6b46a3a9a1d20ed68336fe20b11155a83efe6f92aa887",
+    "hermes": [
+      {
+        "source": "equ_float_sub",
+        "raw_hash": "69651568ad5d7cb8873d00b4813b580402bdbebbd83af3310d66354a2d8d63e2",
+        "rows": 13445,
+        "unique_record_ids": 13444,
+        "first_and_latest_disagree": 77,
+        "differing_date_rows_with_any_second_physical_record": 0,
+        "deleted": 2,
+        "publication_start": "2007-08-23",
+        "publication_end": "2026-12-02",
+        "first_date_missing": 11572
+      },
+      {
+        "source": "equ_float_excit_sub",
+        "raw_hash": "99a1633e93e7ae89eb0910281650cfd97c1a10f8b30d08ee4e3b8a9a98c63799",
+        "rows": 44846,
+        "unique_record_ids": 44826,
+        "first_and_latest_disagree": 4616,
+        "differing_date_rows_with_any_second_physical_record": 6,
+        "deleted": 657,
+        "publication_start": "2006-11-22",
+        "publication_end": "2026-12-04",
+        "first_date_missing": 36687
+      },
+      {
+        "source": "equ_shares_float",
+        "raw_hash": "e46438d84077d89f317714ccaf9bd784b2c208887aec23e2e64a53d09be9bc3a",
+        "rows": 47815,
+        "unique_record_ids": 47814,
+        "first_and_latest_disagree": 1768,
+        "differing_date_rows_with_any_second_physical_record": 0,
+        "deleted": 272,
+        "publication_start": "1996-07-08",
+        "publication_end": "2026-12-04",
+        "first_date_missing": 43686
+      },
+      {
+        "source": "equ_ipo_share_float",
+        "raw_hash": "c27806f42138e741af4aa9f602a4ecdef5a3a4a1a3778725ee5cea76363880a5",
+        "rows": 131196,
+        "unique_record_ids": 131015,
+        "first_and_latest_disagree": 3719,
+        "differing_date_rows_with_any_second_physical_record": 128,
+        "deleted": 9,
+        "publication_start": "2007-06-22",
+        "publication_end": "2026-12-04",
+        "first_date_missing": 124987
+      },
+      {
+        "source": "equ_reform_share_float",
+        "raw_hash": "d6079ab32a89690bef3d0939e36e3584756934d94b04ac8ab4607dae1c7fc83e",
+        "rows": 31051,
+        "unique_record_ids": 31051,
+        "first_and_latest_disagree": 26,
+        "differing_date_rows_with_any_second_physical_record": 0,
+        "deleted": 0,
+        "publication_start": "2026-01-30",
+        "publication_end": "2026-11-06",
+        "first_date_missing": 30997
+      }
+    ],
+    "amazing": {
+      "rows": 1201,
+      "fields": [
+        "sdk_code",
+        "level_1",
+        "MARKET_CODE",
+        "LIST_DATE",
+        "SHARE_RATIO",
+        "SHARE_LST_TYPE_NAME",
+        "SHARE_LST",
+        "SHARE_LST_IS_ANN",
+        "CLOSE_PRICE",
+        "SHARE_LST_MARKET_VALUE"
+      ],
+      "sha256": "790a51289df8215d51252840a262cb5452612f34336c1885522df0cd26b5ca5e"
+    },
+    "admitted_independent_events": 0,
+    "unknown_is_not_no_event": true
+  },
+  "P3": {
+    "status": "COMPLETE",
+    "sha256": "7ad59aaafa524f03e43ea1021a4ed255555303f6a5f1d9e80270526a2d3901b2",
+    "market_input_sha256": "0b8e2ccca9959c194f8a7a1375b71633572dd53ff7106e4bece3d0930ecd471f",
+    "source_fingerprints": [
+      "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+      "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704"
+    ],
+    "raw_archive_manifest_sha256": "abef46ff03d57ca6772dd0117f000c1298dd5a2eb998882f9aae5c051d589ad1",
+    "raw_partitions_verified": 430,
+    "market_min": "2014-05-06",
+    "market_max": "2026-11-30",
+    "stock_days": 61759,
+    "finite": 57971,
+    "missing_causes": {
+      "OK": 57971,
+      "INSUFFICIENT_VALID": 3126,
+      "WEAK_FIT": 662
+    },
+    "source_assumptions": "D-1 final quotes available by D+1 09:15; no historical publication timestamps for archive.",
+    "candidate_shares": "raw volume actual shares, <=D-1; same-session prices CNY; adjusted simple returns"
+  },
+  "NOISE": {
+    "status": "COMPLETE",
+    "sha256": "e7ea250bb791aa5baef5ee9a4bf86e6d11bdbb9e6c6484c126a11486e16d541d",
+    "stock_days": 61759
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETE",
+  "sha256": "904eca60fda486ff58fc1b1ae982d0ae4475def3710acfde934637991eaf7ef9",
+  "stock_days": 61759,
+  "finite": 3129,
+  "issuers": 723,
+  "selected_bonds": 775,
+  "download_batches": 99,
+  "missing_download_batches": 0,
+  "raw_bond_quote_rows": 759852,
+  "suspend_event_rows": 5368,
+  "listing_codes": 1040,
+  "verified_issuer_mapping": 1040,
+  "issuer_mapped_with_annual_coupon_terms": 1023,
+  "delisted_mapped": 724,
+  "selected_bond_market_timing": "D-1 trailing selection, residual realized D at close",
+  "conflicting_quote_rows": 0,
+  "missing_causes": {
+    "NO_ELIGIBLE_BOND": 58203,
+    "OK": 3129,
+    "MISSING_CURRENT_MARKET": 174,
+    "HISTORY_SHORT": 151,
+    "PAST_BOND_AMOUNT_INSUFFICIENT_OR_MISSING": 102
+  },
+  "coupon_neighborhood_removed": 29066,
+  "unexplained_extreme_removed": 76,
+  "unit_or_ohlc_inconsistent": 8
+}
