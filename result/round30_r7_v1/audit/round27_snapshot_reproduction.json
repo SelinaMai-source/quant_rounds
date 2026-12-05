@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "ledger": {
+    "nav": {
+      "rows": 219,
+      "sha256": "56ade349ea598ff8109448b71f8f27ab8858448bd625ed48e486c1377fabd358",
+      "columns_verified": 5,
+      "max_numeric_abs": 0.0
+    },
+    "trades": {
+      "rows": 251,
+      "sha256": "aed3e949bebc3e050fa003a3d362d6074cadc8c778266e6b12eb984ca51ff882",
+      "columns_verified": 29,
+      "max_numeric_abs": 0.0
+    },
+    "costs": {
+      "rows": 503,
+      "sha256": "01c7df9cc2ae5a58dfbac817ca61baff89e9f18273b895964e7b1526b1ed795b",
+      "columns_verified": 10,
+      "max_numeric_abs": 0.0
+    },
+    "positions": {
+      "rows": 278,
+      "sha256": "26ae26380d82dd924c2cc780c82608ff7952f2e38f1a0fd96cf40ef5ea507d58",
+      "columns_verified": 9,
+      "max_numeric_abs": 0.0
+    },
+    "cashflows": {
+      "rows": 0,
+      "sha256": "2e836d6adff325aede8989ffcbc87094563445f1d0a4ba61dd92764ecca42844",
+      "columns_verified": 0,
+      "max_numeric_abs": 0.0
+    },
+    "sleeve_states": {
+      "rows": 438,
+      "sha256": "2a9f0d81e978acb137c7800b7e6eacbfec1441db84a7af42dccf01bd14e6bcb9",
+      "columns_verified": 8,
+      "max_numeric_abs": 0.0
+    },
+    "rejections": {
+      "rows": 53,
+      "sha256": "220e99cbf7809f70fc8aa69ecd7a0a3911b9b7e3f044ce310f1487975d6d76b6",
+      "columns_verified": 8,
+      "max_numeric_abs": 0.0
+    }
+  },
+  "input_version": "9b04c1187258ce186132d40e90572c84c6831a4ed61e39caa348bd40ae5f9be9",
+  "legacy_calibration_audit_only": true,
+  "score_rows": 4192,
+  "reference_asset": 297650.8741419557
+}

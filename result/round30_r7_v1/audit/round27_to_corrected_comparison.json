@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETE",
+  "old_asset": 297650.8741419557,
+  "new_asset": 300057.5270877236,
+  "delta_cny": 2406.6529457679135,
+  "max_abs_daily_delta_cny": 2406.6529457679135,
+  "legacy_terminal_positions": 1,
+  "corrected_terminal_positions": 3,
+  "trade_event_matches": {
+    "both": 251,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "signal_matches": {
+    "both": 4192,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "risk_multiplier_changed_common_signal_days": 0,
+  "known_changes": [
+    "verified open-only auction status and gap",
+    "original untruncated seed candidate sets through July 1",
+    "frozen threshold reuse",
+    "phase-end buy permission restricted to actual in-window D+1"
+  ]
+}

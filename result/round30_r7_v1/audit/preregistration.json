@@ -1,0 +1,426 @@
+{
+  "baseline_strategy_id": "R7_FS01122_DUAL90_10_CLEAN",
+  "baseline_experiment_id": "R30R_E0_R7V1",
+  "base_commit": "4fc49db8ed91174a3322bc2e54b3922624b73ae6",
+  "portfolio_aliases": {
+    "baseline_v1": "R7_FS01122_DUAL90_10_CLEAN",
+    "baseline_v2": "R4_E_top1_minus_median",
+    "baseline_v3": "R8_E02",
+    "baseline_v4": "R9_B03",
+    "baseline_v5": "R16_O01",
+    "r7_v1": "R7_FS01122_DUAL90_10_CLEAN"
+  },
+  "matrix": {
+    "R30R_E0_R7V1": [
+      "base",
+      "base"
+    ],
+    "R30R_F1_FIVE_ADD": [
+      "F1",
+      "base"
+    ],
+    "R30R_F1_TEN_ADD": [
+      "base",
+      "F1"
+    ],
+    "R30R_F1_BOTH_ADD": [
+      "F1",
+      "F1"
+    ],
+    "R30R_F2_FIVE_ADD": [
+      "F2",
+      "base"
+    ],
+    "R30R_F2_TEN_ADD": [
+      "base",
+      "F2"
+    ],
+    "R30R_F2_BOTH_ADD": [
+      "F2",
+      "F2"
+    ],
+    "R30R_F3_FIVE_ADD": [
+      "F3",
+      "base"
+    ],
+    "R30R_F3_TEN_ADD": [
+      "base",
+      "F3"
+    ],
+    "R30R_F3_BOTH_ADD": [
+      "F3",
+      "F3"
+    ],
+    "R30R_G1_FIVE_ADD": [
+      "G1",
+      "base"
+    ],
+    "R30R_G1_TEN_ADD": [
+      "base",
+      "G1"
+    ],
+    "R30R_G1_BOTH_ADD": [
+      "G1",
+      "G1"
+    ],
+    "R30R_G2_FIVE_ADD": [
+      "G2",
+      "base"
+    ],
+    "R30R_G2_TEN_ADD": [
+      "base",
+      "G2"
+    ],
+    "R30R_G2_BOTH_ADD": [
+      "G2",
+      "G2"
+    ],
+    "R30R_G3_FIVE_ADD": [
+      "G3",
+      "base"
+    ],
+    "R30R_G3_TEN_ADD": [
+      "base",
+      "G3"
+    ],
+    "R30R_G3_BOTH_ADD": [
+      "G3",
+      "G3"
+    ],
+    "R30R_G4_FIVE_ADD": [
+      "G4",
+      "base"
+    ],
+    "R30R_G4_TEN_ADD": [
+      "base",
+      "G4"
+    ],
+    "R30R_G4_BOTH_ADD": [
+      "G4",
+      "G4"
+    ],
+    "R30R_N1_FIVE_ADD": [
+      "N1",
+      "base"
+    ],
+    "R30R_N1_TEN_ADD": [
+      "base",
+      "N1"
+    ],
+    "R30R_N1_BOTH_ADD": [
+      "N1",
+      "N1"
+    ],
+    "R30R_N2_FIVE_ADD": [
+      "N2",
+      "base"
+    ],
+    "R30R_N2_TEN_ADD": [
+      "base",
+      "N2"
+    ],
+    "R30R_N2_BOTH_ADD": [
+      "N2",
+      "N2"
+    ],
+    "R30R_N3_FIVE_ADD": [
+      "N3",
+      "base"
+    ],
+    "R30R_N3_TEN_ADD": [
+      "base",
+      "N3"
+    ],
+    "R30R_N3_BOTH_ADD": [
+      "N3",
+      "N3"
+    ],
+    "R30R_NOISE_FIVE": [
+      "NOISE",
+      "base"
+    ],
+    "R30R_NOISE_TEN": [
+      "base",
+      "NOISE"
+    ],
+    "R30R_NOISE_BOTH": [
+      "NOISE",
+      "NOISE"
+    ]
+  },
+  "factors": {
+    "F1": "pre_event_cto20",
+    "F2": "t1_profit_supply",
+    "F3": "overhead_cost_mass",
+    "G1": "r29_lmsw_c2_252",
+    "G2": "r29_apl_beta60",
+    "G3": "r29_pre_salience10",
+    "G4": "r29_pre_turnover_cv20",
+    "N1": "r30_chl20",
+    "N2": "r30_leader_oc_d",
+    "N3": "r30_rskew_d"
+  },
+  "directions": {
+    "pre_event_cto20": 1,
+    "t1_profit_supply": -1,
+    "overhead_cost_mass": -1,
+    "r29_lmsw_c2_252": 1,
+    "r29_apl_beta60": -1,
+    "r29_pre_salience10": -1,
+    "r29_pre_turnover_cv20": -1,
+    "r30_chl20": -1,
+    "r30_leader_oc_d": 1,
+    "r30_rskew_d": -1
+  },
+  "fixed_new_definitions": {
+    "r30_chl20": {
+      "window": "D-20..D-1",
+      "pairs": "t=D-20..D-2",
+      "minimum_pairs": 12,
+      "formula": "mean(2*sqrt(max((c_t-eta_t)*(c_t-eta_(t+1)),0)))",
+      "price": "logged fully verified adjusted H/L/C, nonzero ranges, no raw limit-touch TICK_TOL=0.00500001"
+    },
+    "r30_leader_oc_d": {
+      "PIT": "known and effective industry, total CNY market cap, ST and listing at D-1",
+      "industry": "original SW L1 layer, historical published SW taxonomy and V2021 from its official effective date",
+      "leaders": "ceil(0.30*n), descending market cap then stock code, frozen at D-1",
+      "formula": "mean(log(close_D/open_D)) after excluding self, invalid, suspended, and limit-touched; n>=3; no refill"
+    },
+    "r30_rskew_d": {
+      "time": "Asia/Shanghai 48 five-minute periods from official daily open; start-time minute bars",
+      "formula": "sqrt(48)*sum(log(P[k]/P[k-1])**3)/(sum(log(P[k]/P[k-1])**2)**1.5)",
+      "validity": "exact 240 minute slots, positive prices, EOD close reconciliation, missing bar unknown, RV>0"
+    },
+    "r30_hash_noise_v1": "int(sha256('R30_NOISE_V1|YYYY-MM-DD|instrument_id').hexdigest()[:13],16)/16**13"
+  },
+  "formula_source_sha256": {
+    "core/round28/contract.py": "d36d4c0c7f8f66b3fdc7949faee418cb3d3a19b5aa408c3f3a65de671ae85c53",
+    "core/round28/factors.py": "fd765e7714eabe3e9bc49fd5f5520b5e73dc1c4815e4e45876d38f1fef27970f",
+    "core/round29/contract.py": "f30e07a39fb7f4322ecebd89063433911fc4d85db11e7cd86408cc9679fe9339",
+    "core/round29/factors.py": "df198dc9071111252c9cd4d16416ca698d244fcfb04da0ba1713484745a137b4",
+    "core/round30/contract.py": "0a9b83ec31e6cdcb355ea8740bcfa1115660c5501775b36c4112fe4a26330757",
+    "core/round30/daily.py": "2aa298d77ccd87d6c9eff425ee0e6fac2c686969b29050160da3e4391c23a18b",
+    "core/round30/minutes.py": "3f6e81b47050f29ec5a3091712cab54cfbd861700f71c30adee98b80932ee864",
+    "core/round30/factors.py": "9c37ff4ed041ee5769f3bd0cdeedcc4c3fce39e5135e9c4b02ed8233a27f914e"
+  },
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "heads": {
+    "five": {
+      "name": "five",
+      "panel_dir": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_full44_plus_d1_open_gap_v1",
+      "features": [
+        "g_prim_px_vol_corr",
+        "fb_close_seal_streak_norm",
+        "fb_last30_amount_ratio",
+        "h5_last_first_limit_value_change_sym",
+        "h1_consistent_buy_ratio",
+        "h1_last15m_volume_ratio",
+        "h4_large_net_to_turnover",
+        "h4_retail_net_to_turnover",
+        "g0_amount_log",
+        "g0_amt_vs_5",
+        "g1_ret_5",
+        "g3_days_since_limit",
+        "ind_seal_rate_excess",
+        "d1_open_gap"
+      ],
+      "target": "label_e2_net",
+      "label_end_column": "next2_date",
+      "rank_n_bins": 5,
+      "eval_metric": "ndcg@1"
+    },
+    "ten": {
+      "name": "ten",
+      "panel_dir": "/home/mxy/Stock/data/first_board_hermes/aligned_original_candidate_fs01122_chain_label_v1",
+      "features": [
+        "g_prim_px_vol_corr",
+        "fb_close_seal_streak_norm",
+        "fb_last30_amount_ratio",
+        "h5_last_first_limit_value_change_sym",
+        "h1_consistent_buy_ratio",
+        "h1_last15m_volume_ratio",
+        "h4_large_net_to_turnover",
+        "h4_retail_net_to_turnover",
+        "g0_amt_vs_5",
+        "g1_ret_5",
+        "g3_days_since_limit",
+        "ind_seal_rate_excess",
+        "d1_open_gap"
+      ],
+      "target": "label_exit_rule_net",
+      "label_end_column": "actual_exit_date",
+      "rank_n_bins": 10,
+      "eval_metric": "ndcg@2"
+    }
+  },
+  "parameters": {
+    "objective": "rank:ndcg",
+    "eval_metric": null,
+    "ndcg_exp_gain": true,
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "min_child_weight": 1.0,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "tree_method": "hist",
+    "random_state": 17,
+    "n_jobs": 2
+  },
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    202
+  ],
+  "fit": "Y−3..Y−1 matured before Y, original masks only, native optional NaN",
+  "risk": {
+    "style_low_threshold": 0.32333333333333336,
+    "auction_high_threshold": 0.5993333333333334,
+    "breadth_min": 0.45,
+    "style_top2_weights": [
+      0.75,
+      0.25
+    ],
+    "rule_source": "core/round7/risk.py",
+    "retains_warmup": true
+  },
+  "open": {
+    "floor": -0.01,
+    "source": "D+1 open / D+1 pre_close −1, no D+1 volume",
+    "ten_weight": 0.9
+  },
+  "execution": {
+    "initial_cash": 300000.0,
+    "sleeve_count": 2,
+    "sleeve_cash": 150000.0,
+    "top_k": 2,
+    "name_budget": 10000.0,
+    "name_budget_nav_fraction": null,
+    "rank_name_budget_nav_fractions": [
+      0.3,
+      0.1
+    ],
+    "cohort_cash_fraction": 1.0,
+    "lot_size": 100,
+    "costs": {
+      "slippage_bps": 12.3,
+      "commission_bps": 1.0,
+      "transfer_fee_bps": 0.1,
+      "sell_tax_bps": 5.0
+    },
+    "limit_up_tolerance": 0.005,
+    "market_up_ratio_min": null,
+    "market_up_ratio_full_allocation_min": null,
+    "reduced_name_budget_nav_fraction": null,
+    "high_gap_threshold": null,
+    "high_gap_extra_entry_slippage_bps": 0.0,
+    "open_gap_min": null,
+    "open_gap_max": null,
+    "minimum_score": null,
+    "exit_mode": "close_from_d2",
+    "ma_window": 5,
+    "max_holding_sessions": 10
+  },
+  "stages": {
+    "stage1_2018_2025": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2_2026_0101_1130": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "fees": {
+    "S0_R7_ORIGINAL": {},
+    "S1_BUY_PLUS_10BP": {
+      "buy_extra_slippage_bps": 10
+    },
+    "S2_BUY_PLUS_20BP": {
+      "buy_extra_slippage_bps": 20
+    },
+    "S3_HISTORICAL_STAMP_TAX": {
+      "historical_stamp_tax": true
+    }
+  },
+  "economic_gate": {
+    "delta_sharpe_strictly_gt": 0.05,
+    "delta_calendar_cagr_gte": 0.01,
+    "relative_terminal_wealth_gte": 0.01,
+    "max_drawdown_worsens_lte": 0.02,
+    "filled_top1_identity_change": true,
+    "positive_relative_every_fee": true,
+    "positive_without_2024_2025": true
+  },
+  "statistics": {
+    "replications": 5000,
+    "block_sessions": 20,
+    "seed": 17,
+    "family": [
+      "R30R_F1_FIVE_ADD",
+      "R30R_F1_TEN_ADD",
+      "R30R_F1_BOTH_ADD",
+      "R30R_F2_FIVE_ADD",
+      "R30R_F2_TEN_ADD",
+      "R30R_F2_BOTH_ADD",
+      "R30R_F3_FIVE_ADD",
+      "R30R_F3_TEN_ADD",
+      "R30R_F3_BOTH_ADD",
+      "R30R_G1_FIVE_ADD",
+      "R30R_G1_TEN_ADD",
+      "R30R_G1_BOTH_ADD",
+      "R30R_G2_FIVE_ADD",
+      "R30R_G2_TEN_ADD",
+      "R30R_G2_BOTH_ADD",
+      "R30R_G3_FIVE_ADD",
+      "R30R_G3_TEN_ADD",
+      "R30R_G3_BOTH_ADD",
+      "R30R_G4_FIVE_ADD",
+      "R30R_G4_TEN_ADD",
+      "R30R_G4_BOTH_ADD",
+      "R30R_N1_FIVE_ADD",
+      "R30R_N1_TEN_ADD",
+      "R30R_N1_BOTH_ADD",
+      "R30R_N2_FIVE_ADD",
+      "R30R_N2_TEN_ADD",
+      "R30R_N2_BOTH_ADD",
+      "R30R_N3_FIVE_ADD",
+      "R30R_N3_TEN_ADD",
+      "R30R_N3_BOTH_ADD"
+    ],
+    "noise_excluded": [
+      "R30R_NOISE_FIVE",
+      "R30R_NOISE_TEN",
+      "R30R_NOISE_BOTH"
+    ],
+    "single_sided_alpha": 0.05,
+    "adoption": "both economic gates AND positive two-sided 95% paired daily-return interval AND one-sided Holm and family SPA consistent p <= .05 for each phase"
+  },
+  "diagnostics": {
+    "risk_counterfactual": "both economic gates, substitute E0 daily multiplier before portfolio filtering; portfolio keeps own NAV",
+    "conditional_controls": {
+      "pre_gap": [
+        "e0_five",
+        "e0_ten"
+      ],
+      "eligible_gap": [
+        "e0_fused"
+      ]
+    },
+    "return_legs": [
+      "D close to D1 raw open",
+      "D1 open to executed exit",
+      "net realized or marked"
+    ]
+  },
+  "report_roles": {
+    "2026": "previously reviewed extension",
+    "production_changed": false,
+    "auto_promote": false
+  },
+  "sha256": "24132d9c323e3e5a4a6c27db3f0e2e3080f2afcc947c28d38812b87baeb13321"
+}

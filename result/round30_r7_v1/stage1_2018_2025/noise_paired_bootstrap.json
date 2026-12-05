@@ -1,0 +1,44 @@
+[
+  {
+    "experiment": "R30R_NOISE_FIVE",
+    "observed_delta_sharpe": -0.08488831189678647,
+    "observed_delta_return": -4.814967158313781,
+    "delta_sharpe_95": [
+      -0.26480925925013127,
+      0.08194254408257114
+    ],
+    "delta_return_95": [
+      -38.76974758916874,
+      3.583484105266184
+    ],
+    "draws": 5000
+  },
+  {
+    "experiment": "R30R_NOISE_TEN",
+    "observed_delta_sharpe": -0.3447059197609408,
+    "observed_delta_return": -12.287491046463556,
+    "delta_sharpe_95": [
+      -0.7740033304684262,
+      0.09825145357378616
+    ],
+    "delta_return_95": [
+      -97.50111752206558,
+      5.135177329031423
+    ],
+    "draws": 5000
+  },
+  {
+    "experiment": "R30R_NOISE_BOTH",
+    "observed_delta_sharpe": -0.3748429170455212,
+    "observed_delta_return": -13.478259683210453,
+    "delta_sharpe_95": [
+      -0.801512541803869,
+      0.05761294854603854
+    ],
+    "delta_return_95": [
+      -103.53004430775269,
+      2.865650587849668
+    ],
+    "draws": 5000
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "status": "VERIFIED",
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "materialized": {
+    "data/opening_quotes.parquet": "3e0d72dcb4556f2fa4723f98e59fa4e948ebc01e2f1401f842669f2c36a8e229",
+    "data/five_train.parquet": "b703db905d85e493c8f855ba7ea6ab64e036247268acf80f805ab06434e1f497",
+    "data/ten_candidates.parquet": "e04072f225f891732ced1a38bedff5c2ea746f6495b5830ff18e0173dfe1ede9",
+    "data/market.parquet": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+    "data/risk_panel.parquet": "d97f037e055546b4bb8b9b50efd0654607e3364488f431d8637d47483d3fd0d4",
+    "data/five_candidates.parquet": "745c69c507b88f5715d84e366ef22b0106ac568e83405f1a98d0125f0103ad98",
+    "data/context.parquet": "ddf361c5550c313c4c90d78b56e3b5d19d3b9cf39e98f1e179e80ff2e4760274",
+    "data/ten_train.parquet": "b14cbb103ad2f5667f58b8e20ca78931a0e57f93d3bc5f6e8cc4403df1ab639d",
+    "factors/factor_panel.parquet": "de454b6489282f4f692e8364b2690ee012d61c1907d475b736e121920edbf960"
+  },
+  "first_true_extension": "2026-07-02",
+  "extension_candidates": 2929,
+  "bridge_candidates": 794,
+  "archive_snapshot_fingerprint": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+  "extension_snapshot_fingerprint": "bc6dd90f9cff9c0f84be420a304aebf488369b0a25cb1c2abd4a76b687008704",
+  "prepared_manifest_sha256": "9b04c1187258ce186132d40e90572c84c6831a4ed61e39caa348bd40ae5f9be9",
+  "bridge_sha256": "3f6109d3cff6942a194f1cf6b655250474d28c38fd49e37e1ef9a122d9a4fcf0",
+  "market_dates": [
+    "2013-01-04",
+    "2026-11-30"
+  ],
+  "units": "OHLC CNY/share; amount and float/total cap CNY; volume shares; gaps and returns decimals",
+  "extension_feature_nonmissing": {
+    "g_prim_px_vol_corr": 2929,
+    "fb_close_seal_streak_norm": 2929,
+    "fb_last30_amount_ratio": 2929,
+    "h5_last_first_limit_value_change_sym": 2929,
+    "h1_consistent_buy_ratio": 2929,
+    "h1_last15m_volume_ratio": 2929,
+    "h4_large_net_to_turnover": 2929,
+    "h4_retail_net_to_turnover": 2929,
+    "g0_amount_log": 2929,
+    "g0_amt_vs_5": 2929,
+    "g1_ret_5": 2929,
+    "g3_days_since_limit": 2929,
+    "ind_seal_rate_excess": 2929,
+    "d1_open_gap": 2881
+  },
+  "r7_july24_first_last_seal": {
+    "rows": 15,
+    "nonmissing": 15
+  },
+  "opening_decision": "D+1 open/pre_close at open, no D+1 volume; old auction blockers independently reconstructed",
+  "release_gap_differences": 0,
+  "opening_blocker_differences_all_years": 4,
+  "opening_unavailable_counts": {
+    "ok": 2763,
+    "buy_open_limit_up": 118,
+    "D1_OUTSIDE_AVAILABLE_WINDOW": 44,
+    "missing_buy_open": 4
+  },
+  "removed_beyond_cutoff_next_open": 44,
+  "diagnostic_labels": {
+    "contract": "D+1 modeled open buy; first executable modeled close from D+2; limit-up close held",
+    "costs": {
+      "slippage_bps": 12.3,
+      "commission_bps": 1.0,
+      "transfer_fee_bps": 0.1,
+      "sell_tax_bps": 5.0
+    },
+    "rows": 2929,
+    "valid_labels": 2517,
+    "reasons": {
+      "ok": 2517,
+      "no_executable_exit_before_cutoff": 242,
+      "buy_open_limit_up": 118,
+      "missing_market_history": 44,
+      "sell_limit_up_hold": 4,
+      "buy_paused": 4
+    },
+    "delayed_exit_rows": 143,
+    "maximum_exit_signal_offset": 8
+  },
+  "factor_inputs": {
+    "key_rows": 61759,
+    "keys_recomputed": 0,
+    "cache_sha256": "ce6b0f1b0436ff3ae5d9418411424f8104a57639ad59d8865dd36edf9a4bad4d",
+    "sha256": "de454b6489282f4f692e8364b2690ee012d61c1907d475b736e121920edbf960",
+    "nonmissing": {
+      "pre_event_cto20": 59639,
+      "t1_profit_supply": 61759,
+      "overhead_cost_mass": 58853,
+      "r29_lmsw_c2_252": 52682,
+      "r29_apl_beta60": 60173,
+      "r29_pre_salience10": 61015,
+      "r29_pre_turnover_cv20": 61037,
+      "r30_chl20": 59533,
+      "r30_leader_oc_d": 60855,
+      "r30_rskew_d": 61150
+    },
+    "recovery": {},
+    "minute_cache_validation": {
+      "status": "COMPLETE",
+      "timestamps": "Archived one-minute starts 09:30–11:29 and 13:00–14:59 Asia/Shanghai, closes map to next minute endpoint",
+      "last_morning_price": "11:29 bar close = 11:30 grid end; next return ends at 13:05",
+      "old_close_reference": "Every positive-coverage stock-day reconciled against authoritative D daily close (CNY/share)",
+      "coverage": 0.9901390890396541,
+      "states": {
+        "OK": 61150,
+        "ZERO_RV": 582,
+        "DAILY_CLOSE_OR_OPEN_UNAVAILABLE_OR_MISMATCH": 27
+      },
+      "source_partitions": 2876,
+      "sha256": "ddede5a55a5d6777ea9da5a26ee7f084ba2f83b579242a291c34d52caebd8fe9",
+      "recovery": {
+        "attempted_stock_days": 31,
+        "download_files": 25,
+        "remaining_sources": [],
+        "status": "RECOVERY_ATTEMPTED",
+        "download_completed_utc": "2026-12-03T21:56:05.700598+00:00",
+        "recovered_finite_stock_days": 4
+      }
+    },
+    "new_factor_missing_reasons": {
+      "n1_status": {
+        "OK": 59533,
+        "FEWER_THAN_12_VALID_PAIRS": 2226
+      },
+      "n2_status": {
+        "OK": 60855,
+        "FEWER_THAN_3_VALID_LEADERS": 899,
+        "NO_PIT_INDUSTRY": 5
+      },
+      "n3_status": {
+        "OK": 61150,
+        "ZERO_RV": 582,
+        "DAILY_CLOSE_OR_OPEN_UNAVAILABLE_OR_MISMATCH": 27
+      }
+    }
+  },
+  "new_downloads": 0,
+  "tables": {
+    "seals": "Hermes daily_limit_events first_limit_value and last_limit_value, symmetric change",
+    "money": "Hermes daily_money_flow net_inflow_l, retail_net_inflow and turnover_value",
+    "stock": "Hermes mkt_equd, market rules, SW PIT industry, PCV, BCVP_15MIN; AmazingData minute bars"
+  },
+  "verified_utc": "2026-12-05T01:12:26.966662+00:00"
+}

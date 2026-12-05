@@ -109,8 +109,9 @@ def auction_and_style(panel: pd.DataFrame, config: ScoreConfig = ScoreConfig()) 
     return daily[["signal_date", "auction_score"]], grouped[["signal_date", "board", "style_score"]]
 
 
-def score_top2_days(predictions: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
-    auction, style = auction_and_style(panel)
+def score_top2_days(predictions: pd.DataFrame, panel: pd.DataFrame | None, *,
+                    shared_scores: tuple[pd.DataFrame, pd.DataFrame] | None = None) -> pd.DataFrame:
+    auction, style = shared_scores if shared_scores is not None else auction_and_style(panel)
     scored = predictions[[*KEYS, "score"]].merge(
         auction, on="signal_date", how="left", validate="many_to_one"
     )
@@ -136,7 +137,8 @@ def score_top2_days(predictions: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFr
     return pd.DataFrame(rows)
 
 
-def compute_daily_allocations(daily_scores: pd.DataFrame, market: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def compute_daily_allocations(daily_scores: pd.DataFrame, market: pd.DataFrame, *,
+                              frozen_thresholds: tuple[float, float] | None = None) -> tuple[pd.DataFrame, dict]:
     context = market.copy().sort_values("trade_date")
     context["signal_date"] = pd.to_datetime(context["trade_date"])
     context["up_count_ma20"] = pd.to_numeric(context["market_limit_count"], errors="coerce").rolling(
@@ -149,9 +151,12 @@ def compute_daily_allocations(daily_scores: pd.DataFrame, market: pd.DataFrame) 
         validate="one_to_one",
     )
     state["breadth_pass"] = state["market_up_ratio"].ge(0.45)
-    development = state.loc[state["signal_date"].between(DEV_START, DEV_END)]
-    style_low = float(development.loc[development["breadth_pass"], "style_score"].quantile(0.20))
-    auction_high = float(development.loc[~development["breadth_pass"], "auction_score"].quantile(0.80))
+    if frozen_thresholds is None:
+        development = state.loc[state["signal_date"].between(DEV_START, DEV_END)]
+        style_low = float(development.loc[development["breadth_pass"], "style_score"].quantile(0.20))
+        auction_high = float(development.loc[~development["breadth_pass"], "auction_score"].quantile(0.80))
+    else:
+        style_low, auction_high = frozen_thresholds
     if not np.isfinite(style_low) or not np.isfinite(auction_high):
         raise RuntimeError("development thresholds are not finite")
 

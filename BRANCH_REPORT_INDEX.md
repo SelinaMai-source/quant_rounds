@@ -1,5 +1,11 @@
 # baseline_v5 分支文件索引
 
+## 当前研究 · 更正后的 Round30
+
+- [原生 R7 v1 更正结果](result/round30_r7_v1/ROUND30_R7_V1_REPORT.md)，正式参考 R7_FS01122_DUAL90_10_CLEAN / R30R_E0_R7V1。使用双头 90/10、冻结 clean_risk 和 Top2 30%/10%。
+- [当前用户版本映射](configs/baselines/aliases.yaml)。独立历史策略线保留自己的别名。
+- [Round28](result/round28/ROUND28_REPORT.md)、[Round28.1](result/round28_1/ROUND28_1_REPORT.md) 和 [Round29](result/round29/ROUND29_REPORT.md) 的正式账户使用 v5 相关策略链。[原 Round30](result/round30/ROUND30_REPORT.md) 使用 R1_00_baseline / fs00263。这些历史结果不构成相对 R7 v1 的增量证据。
+
 ## 必读文档
 
 - `FINAL_BASELINE_V5.md` — 冻结身份与核验

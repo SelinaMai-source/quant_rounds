@@ -1,5 +1,11 @@
 # 一进二策略 — Agent 须知
 
+## 当前研究基准
+
+更正后的 Round30 唯一正式基准为 **R7_FS01122_DUAL90_10_CLEAN**，用户版本名为 baseline_v1 / r7_v1，实验 ID 为 R30R_E0_R7V1。使用 Five14/Ten13、90/10 预过滤融合、冻结的 clean_risk 和原 Top2 30%/10% 账户。分支 round30_r7_v1，代码入口 scripts/run_round30_r7_v1.py，产物目录 result/round30_r7_v1。完整别名见分支中的 configs/baselines/aliases.yaml。
+
+以下 fs00263 旧表的 baseline_v1 等别名属于独立历史命名空间。原 Round30 保留 R1_00_baseline / fs00263 的实际账户身份，Round28/28.1/29 保留 v5 相关链身份。
+
 工作范围只在本目录 `/home/mxy/Stock/课题/一进二策略`（实路径 `/data1/stock-mxy/课题/一进二策略`）。本课题目录（含 `core/`、`scripts/`、`result/`、`.cursor/`）**可写**。
 
 仍禁止写入 Stock 其余部分：`/home/mxy/Stock/src`、`/home/mxy/Stock/runs`、Stock 根下除本课题外的任何路径，以及其他课题。可只读 import `first_board_hermes`，可读 `runs/` / 快照 / 预测。

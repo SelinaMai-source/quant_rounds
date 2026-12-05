@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE",
+  "model_references": 1080,
+  "modes": {
+    "REUSED_VERIFIED_MODEL_AND_PREDICTION": 630,
+    "TRAINED": 360,
+    "REUSED_R7_ARCHIVE_MODEL_AND_PREDICTION": 80,
+    "REUSED_R7_ARCHIVE_PREDICTED_EXTENSION": 10
+  },
+  "resumed_groups": 0,
+  "groups": 216,
+  "rank_invariance_all_groups": true,
+  "all_groups_one_score_path": true,
+  "scopes": {
+    "five_base.parquet": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+    "five_F1.parquet": "893cc937dcfec4888bed831d99686c49936a6b4a91d440f17d6e0d81ba87d75c",
+    "five_F2.parquet": "6802e9d7bacf17313cb19dad9ac0d7baa89c3be9fa7e4ed9138681b93165defd",
+    "five_F3.parquet": "be68d2ca00b0e1cf676be8cb4aa204db27da4b613c4c34b4bb250a523a0b24e4",
+    "five_G1.parquet": "6b2dda04d903df3db95c868ef50d8fe12f4f53c4e024fec7b8c04066310533b6",
+    "five_G2.parquet": "a0087abe37840d446360dca32e228c532ab53b24ef58c29a4b6db279907b2c0c",
+    "five_G3.parquet": "c3691da3827b370d113bb9ae9e048315cef8e560a48fb9fc1f9884b810304549",
+    "five_G4.parquet": "9775d54d01822c2c09d68b21a08e8d327d10a30778d774dc73b66c27b223c15e",
+    "five_N1.parquet": "6ac44bd943046eba385536b19a71df4baff9b2050a80f835a4f29709f09f6f16",
+    "five_N2.parquet": "e9803c0450d25990d203631db90f486fa8740ab1cc172899417bb5e867650782",
+    "five_N3.parquet": "27673d61709bbbfc27383579c3e2cee1861f6c8f30c4557cf6f63d9a5d396126",
+    "five_NOISE.parquet": "6521e2d0119128d6e45de25bd73dacfe8bdfa105a24d27714f6a824f817f2176",
+    "ten_base.parquet": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108",
+    "ten_F1.parquet": "38b6b60586ace948ef01f3052e7910957ecf64ef94c6d7bc9ee1db1f000dd456",
+    "ten_F2.parquet": "9c563f80cbf0d2315f8b16dec22f0b55100630c4fd65797f6675548fe87f5fb9",
+    "ten_F3.parquet": "7ac7ac83b64e3a15ae0ea7d94a8f0afbdb4d12b5b062ce2444eec2e8d4d93c58",
+    "ten_G1.parquet": "0f8c6a76ae50c3ede843bc9d877aaee65a95b49cb59ed5d015005571c1ed8760",
+    "ten_G2.parquet": "d9390a622fed2a8ec444be17204a17c0b5f16927cdd3af6b01104d4be78f62c4",
+    "ten_G3.parquet": "4c7b3f9b7fdaea1fb7f8ae11229e7834b702a93ee9c70affc326398b01938663",
+    "ten_G4.parquet": "7d1f7d986fda9b24d9820946ebab45c49425e299deb35c31c2da81c9897b101d",
+    "ten_N1.parquet": "c5c62c73a215a173579816c9769bba7005d0ed7bb12f670278e370308f2b0813",
+    "ten_N2.parquet": "ab7152a1f7ebdf1e338382b9413164f099a18d81b3111d8e032406132e71e6bb",
+    "ten_N3.parquet": "9c9e27b06cbd347a51f5b9263f72103f1466369171ce7de277d93b66f7a0f26a",
+    "ten_NOISE.parquet": "2cb271f9cb535aef67072b2bbdfb96c2b2089137c7813b6918fcd3232a349935"
+  },
+  "registration_sha256": "24132d9c323e3e5a4a6c27db3f0e2e3080f2afcc947c28d38812b87baeb13321",
+  "factory_sha256": "8345a5b58291cf0a6cad096085315e24cba86dcafd468114db9955d528a5b327",
+  "new_additive_head_groups": 198
+}
