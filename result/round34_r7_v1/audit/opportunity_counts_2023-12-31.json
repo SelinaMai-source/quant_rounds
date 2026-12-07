@@ -1,0 +1,44 @@
+{
+  "reference_cny": 120000.0,
+  "cutoff": "2023-12-31",
+  "source_hashes": {
+    "top2_source_sha256": "d3689e3c97fbcd6e8822add0faf3b17863cab6968c05af5f5126fd95db4971d1",
+    "risk_source_sha256": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+    "market_sha256": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+    "cutoff": "2023-12-31",
+    "reference_cny": 120000.0,
+    "implementation_sha256": "556608153c99eaa2c0194a0a87626459ebca5b8f4eb663404b9b3d1e1a296d59"
+  },
+  "counts": [
+    {
+      "group": "E0_ZERO",
+      "status": "LEGAL_REJECTION",
+      "dates": 39
+    },
+    {
+      "group": "E0_ZERO",
+      "status": "VALID",
+      "dates": 531
+    },
+    {
+      "group": "E0_POSITIVE",
+      "status": "LEGAL_REJECTION",
+      "dates": 33
+    },
+    {
+      "group": "E0_POSITIVE",
+      "status": "PENDING",
+      "dates": 3
+    },
+    {
+      "group": "E0_POSITIVE",
+      "status": "VALID",
+      "dates": 848
+    },
+    {
+      "group": "nan",
+      "status": "NO_CANDIDATE",
+      "dates": 3
+    }
+  ]
+}
