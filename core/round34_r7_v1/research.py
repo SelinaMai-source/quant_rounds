@@ -1,4 +1,6 @@
 """Point-in-time R7 signals and development-only conditional metrics."""
+from itertools import combinations
+
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
@@ -113,13 +115,18 @@ def stock_fitness(values, targets, train, first, last, direction=None):
             "coverage": coverage(frame)}
 
 
-def timing_fitness(factor, values, opportunities, first, last, *, direction=None, threshold=None, controls=None):
+def _timing_slice(factor, opportunities, first, last):
     dates = opportunities.date.between(first, last)
-    eligible = opportunities.allocation_multiplier.gt(0) if factor.timing == "T1" else opportunities.allocation_multiplier.eq(0)
+    eligible = (opportunities.allocation_multiplier.gt(0) if factor.timing == "T1"
+                else opportunities.allocation_multiplier.eq(0))
     matured = opportunities.matured_at.lt(pd.Timestamp(last) + pd.Timedelta(days=1))
+    return opportunities.loc[dates & eligible & matured]
+
+
+def timing_fitness(factor, values, opportunities, first, last, *, direction=None, threshold=None, controls=None):
     target = "downside" if factor.timing == "T1" else "target"
-    frame = opportunities.loc[dates & eligible & matured].merge(values[["date", "value"]], on="date", how="left",
-                                                                 validate="one_to_one")
+    sample = _timing_slice(factor, opportunities, first, last)
+    frame = sample.merge(values[["date", "value"]], on="date", how="left", validate="one_to_one")
     known = frame.dropna(subset=["value", target]).copy()
     rho = known.value.corr(known[target], method="spearman") if known.value.nunique() > 1 and known[target].nunique() > 1 else np.nan
     if direction is None:
@@ -162,6 +169,55 @@ def timing_fitness(factor, values, opportunities, first, last, *, direction=None
             "spearman": float(rho) * direction if np.isfinite(rho) else None,
             "conditional_spearman": conditional, "redundancy": relation,
             "coverage": coverage(frame, keys=["date"])}
+
+
+
+def comparison_sample(factor, values, targets, opportunities, first, last, direction):
+    """Align the report sample to the same mature observations used for selection."""
+    if factor.kind == "TIMING_DAY":
+        key = ["date"]
+        target = "downside" if factor.timing == "T1" else "target"
+        dated = _timing_slice(factor, opportunities, first, last)
+        sample = dated.loc[dated[target].notna(), key]
+    else:
+        key = KEYS
+        sample = _stock_slice(targets, first, last)[key]
+    matched = sample.merge(values[key + ["value"]], on=key, validate="one_to_one")
+    matched["value"] *= direction
+    return matched.loc[np.isfinite(matched.value)]
+
+
+def shortlisted_similarity(rules, samples):
+    """Describe similarity between comparable finalists without using check-period data."""
+    output = []
+    for left, right in combinations(rules, 2):
+        left_timing = left.get("timing")
+        if left_timing != right.get("timing"):
+            continue
+        first, second = left["factor_id"], right["factor_id"]
+        keys = ["date"] if left_timing else KEYS
+        matched = samples[first].merge(samples[second], on=keys, suffixes=("_first", "_second"),
+                                       validate="one_to_one")
+
+        def spearman(frame, minimum):
+            a, b = frame.value_first, frame.value_second
+            if len(frame) < minimum or a.nunique() < 2 or b.nunique() < 2:
+                return None
+            value = a.corr(b, method="spearman")
+            return float(value) if np.isfinite(value) else None
+
+        daily = []
+        if not left_timing:
+            daily = [rho for _, group in matched.groupby("date")
+                     if (rho := spearman(group, 3)) is not None]
+        output.append({
+            "first": first, "second": second, "basis": left_timing or "eligible_stock_candidates",
+            "shared_rows": len(matched), "shared_dates": int(matched.date.nunique()),
+            "pooled_spearman": spearman(matched, 3),
+            "mean_daily_spearman": float(np.mean(daily)) if daily else None,
+            "daily_spearman_dates": len(daily),
+        })
+    return output
 
 
 def apply_timing(alpha, risk, values, rule):

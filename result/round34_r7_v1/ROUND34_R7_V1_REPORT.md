@@ -9,10 +9,12 @@
 
 第一阶段包含开发和筛选期，连续账户的子区间统计见 `baseline_subperiods.csv`。2026 是既往多轮已查看的历史延伸检验。年、月、费用压力、资金使用、拒单及期末未平仓数据见同目录 CSV。
 
-挖掘状态为 **BLOCKED_API**，实际候选数 0，冻结候选数 0。阻塞原因见 `audit/mining_status.json`。
+挖掘状态为 **BLOCKED_API_PRICING**，实际候选数 0，冻结候选数 0。阻塞原因见 `audit/mining_status.json`。
 
 独立机会标签使用 12 万元参考买入预算，截止 2023 年 12 月 31 日，保留合法拒单的现金，并区分无候选和未成熟。结果与原基线采用相同的开盘成交假设。
 
 当前没有模拟观察候选。
 
-续跑时在 CoAlpha 执行 `.venv/bin/python -m coalpha configure-llm` 后，从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。
+[研究参考与筛选诊断](../../configs/round34_r7_v1/research_reference.md)
+
+续跑时在 CoAlpha 用 `.venv/bin/python -m coalpha doctor --probe-api` 核验模型和计费，再从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。

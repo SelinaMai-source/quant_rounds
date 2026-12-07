@@ -95,7 +95,7 @@ def mine(repo, project, root, args):
     # Selection sees data only after the generation loop returns.
     selected_frames = research.inputs(root, sel_end)
     outcomes, control_train = research.stock_labels(root, sel_end)
-    qualified, decisions = [], []
+    qualified, decisions, samples = [], [], {}
     for row in rows:
         factor = Factor.from_dict(row)
         if not passes(row, factor, prereg):
@@ -113,6 +113,9 @@ def mine(repo, project, root, args):
                           "development": row.get("objective"), "selection": score})
         if allowed:
             qualified.append(row | {"selection": score})
+            samples[row["factor_id"]] = research.comparison_sample(
+                factor, values, outcomes, labels, sel_start, sel_end, row["direction"]
+            )
     ordered = sorted(qualified, key=lambda row: (-row["selection"]["objective"], row["factor_id"]))
     counts = Counter()
     frozen = []
@@ -127,6 +130,13 @@ def mine(repo, project, root, args):
     else:
         write_json(work / "partial_selection.json", frozen)
     write_json(root / "audit/factor_decisions.json", decisions)
+    dispositions = Counter((trial.get("operation", "other"), trial["status"]) for trial in trials)
+    write_json(root / "audit/selection_diagnostics.json", {
+        "selection_dates": [sel_start, sel_end], "search_status": status,
+        "shortlist_similarity": research.shortlisted_similarity(frozen, samples),
+        "operation_trial_counts": [{"operation": op, "status": outcome, "count": count}
+                                   for (op, outcome), count in sorted(dispositions.items())],
+    })
     write_json(state_path, {"status": status, "run_id": args.run_id, "candidate_count": len(rows),
                             "frozen_count": len(frozen) if status == "COMPLETE" else 0,
                             "provisional_count": len(frozen) if status != "COMPLETE" else 0,
@@ -190,7 +200,8 @@ def report(repo, project, root):
     keys = ("baseline_identity.json", "framework_commit.json", "audit/e0_parity.json",
             "audit/baseline_sources.json", "audit/baseline_signal_manifest.json",
             "audit/opportunity_counts_2023-12-31.json", "audit/mining_status.json",
-            "audit/factor_decisions.json", "audit/frozen_factors.json", "audit/decisions.json")
+            "audit/factor_decisions.json", "audit/frozen_factors.json", "audit/decisions.json",
+            "audit/selection_diagnostics.json")
     for key in keys:
         source = root / key
         if source.exists():
@@ -248,8 +259,9 @@ def report(repo, project, root):
         "保留合法拒单的现金，并区分无候选和未成熟。结果与原基线采用相同的开盘成交假设。", "",
         "模拟观察分类以 `audit/decisions.json` 为准。" if decisions else "当前没有模拟观察候选。",
         "",
-        "续跑时在 CoAlpha 执行 `.venv/bin/python -m coalpha configure-llm` 后，"
-        "从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "
+        "[研究参考与筛选诊断](../../configs/round34_r7_v1/research_reference.md)", "",
+        "续跑时在 CoAlpha 用 `.venv/bin/python -m coalpha doctor --probe-api` 核验模型和计费，"
+        "再从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "
         "python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。",
     ]
     write_text(dest / "ROUND34_R7_V1_REPORT.md", "\n".join(lines) + "\n")
