@@ -12,6 +12,8 @@ from core.round30_r7_v1.contract import COSTS, S0, STAGES
 from core.round34_r7_v1 import baseline, history, opportunity
 from core.stock_readonly import sha256_file
 
+FRAMEWORK_COMMIT = "6817561e732d064654243666bf8f9e5acb035a28"
+
 
 def framework(project):
     path = project / "CoAlpha"
@@ -19,14 +21,23 @@ def framework(project):
                                     text=True).splitlines()
     if Path(scope[0]).resolve() != path.resolve():
         raise ValueError("CoAlpha needs an independent git checkout")
-    code_ref = subprocess.check_output(["git", "-C", str(path), "rev-parse", "refs/tags/round34-compute"],
-                                       text=True).strip()
+    code_ref = FRAMEWORK_COMMIT
     changed = subprocess.check_output(["git", "-C", str(path), "diff", "--name-only", code_ref,
                                        "--", "src", "upstream", "configs"], text=True)
     if changed:
         raise ValueError("Framework implementation differs from its pinned computation commit")
     sys.path.insert(0, str(path / "src"))
     return path, code_ref
+
+
+def prepare_core(repo, root, workers):
+    from core.round34_r7_v1 import core_factors
+
+    baseline.require_parity(root)
+    config = read(repo / "configs/round34_r7_v1/core_combinations.json")
+    inherited = read(root / "audit/inherited_data.json")
+    outcomes = opportunity.prepare(root, inherited, workers, end=config["selection"][1])
+    return core_factors.prepare(repo, root, outcomes), outcomes
 
 
 def mine(repo, project, root, args):
@@ -36,13 +47,13 @@ def mine(repo, project, root, args):
     from coalpha.prompts import Prompts
     from coalpha.search import Search
     from coalpha.state import Blocked, digest, freeze
-    from core.round34_r7_v1 import research
+    from core.round34_r7_v1 import core_combinations, research
 
     baseline.require_parity(root)
     prereg = read(repo / "configs/round34_r7_v1/preregistration.json")
     memory = history.evidence(repo, project, root / "audit/historical_factor_memory.json")
     inherited = read(root / "audit/inherited_data.json")
-    labels = opportunity.prepare(root, inherited, args.workers)
+    core, labels = prepare_core(repo, root, args.workers)
     state_path = root / "audit/mining_status.json"
     receipts = {"repository": "https://github.com/SelinaMai-source/CoAlpha-Reproduction",
                 "commit": ref, "run_id": args.run_id, "mining_calls": 0, "used_for": ["CLI preflight"]}
@@ -55,22 +66,29 @@ def mine(repo, project, root, args):
                                 "candidate_count": 0, "account_variants": 0})
         write_json(root / "framework_commit.json", receipts)
         return
+    write_json(state_path, {"status": "RUNNING", "phase": "CORE_DEVELOPMENT_FORECASTS", "run_id": args.run_id,
+                            "model": client.config.model})
     start, end = prereg["development"]
     frames = research.inputs(root, end)
-    targets, training = research.stock_labels(root, end)
+    controls = tuple(dict.fromkeys(field for head in core["core_features"].values() for field in head))
+    forecasts, _, _ = core_combinations.core_forecasts(repo, root, core, pd.Timestamp(start).year,
+                                                        pd.Timestamp(end).year)
+    targets, training = research.stock_labels(root, end, scores=forecasts)
     config = read(path / "configs/profiles.json")["r7_incremental"]
     config |= {"max_trials": prereg["max_trials"], "run_identity": digest([
         ref, args.run_id, prereg, read(root / "audit/baseline_sources.json"), inherited["data_version"],
-        sha256_file(root / "audit/historical_factor_memory.json"),
-    ]), "model": client.config.model}
+        sha256_file(root / "audit/historical_factor_memory.json"), digest(core),
+    ]), "model": client.config.model, "generation_max_tokens": client.config.generation_max_tokens,
+        "generation_batch_size": client.config.generation_batch_size}
 
     def fitness(spec, values):
         if spec.kind == "TIMING_DAY":
             return research.timing_fitness(spec, values, labels.loc[labels.date.le(end)], start, end, controls=frames["day"])
-        return research.stock_fitness(values, targets, training, start, end)
+        return research.stock_fitness(values, targets, training, start, end, core_fields=controls)
 
     overview = (
         "Research the R7 candidate pool and its actual executable exit return. "
+        "The frozen core factor names are " + str(core["core_features"]) + ". Seek complementary information. "
         "Use stock or conditional stock for Ten exit-aligned rank improvement. "
         "Use date-only TIMING_DAY for fixed Top2 opportunity returns, with T1 for losses on risk-positive dates "
         "or T2 for opportunity on risk-zero dates. D+1 opening fields require clock=open. "
@@ -79,22 +97,32 @@ def mine(repo, project, root, args):
     permitted = frames | {"day": frames["day"].drop(columns=research.CONTROLS_DAY)}
     fields = sorted((set(permitted["stock"]) | set(permitted["day"])) - {"date", "instrument_id"})
     prompts = Prompts(path, fields, "R7 actual executable exit", overview)
-    work = root / "private/search" / args.run_id
+    protocol = digest([ref, client.config.model, config["generation_max_tokens"], config["generation_batch_size"]])
+    work = root / "private/search" / args.run_id / protocol[:16]
     search = Search(work, client, prompts, sandbox, permitted, fitness, config,
                     novelty=lambda spec, values: history.duplicate(memory, spec))
+    write_json(state_path, {"status": "RUNNING", "phase": "FACTOR_SEARCH", "run_id": args.run_id,
+                            "model": client.config.model, "checkpoint": work.name})
     rows, status = search.execute("r7_incremental")
     receipts |= {"mining_calls": client.ledger.summary()["r7"]["calls"], "used_for": ["R7 generation and review"]}
     write_json(root / "framework_commit.json", receipts)
     trials = search.all_trials()
     write_json(root / "audit/trial_ledger.json", trials)
+    mining = {"status": status, "run_id": args.run_id, "candidate_count": len(rows),
+              "reason": read(work / "status.json").get("reason", ""), "model": client.config.model,
+              "checkpoint": work.name,
+              "trial_outcomes": dict(Counter(row["status"] for row in trials)),
+              "budget": client.ledger.summary()["r7"]}
     if not rows and status != "COMPLETE":
-        write_json(state_path, {"status": status, "run_id": args.run_id, "candidate_count": 0})
+        write_json(state_path, mining)
         return
 
     sel_start, sel_end = prereg["selection"]
     # Selection sees data only after the generation loop returns.
     selected_frames = research.inputs(root, sel_end)
-    outcomes, control_train = research.stock_labels(root, sel_end)
+    forecasts, _, _ = core_combinations.core_forecasts(repo, root, core, pd.Timestamp(start).year,
+                                                        pd.Timestamp(sel_end).year)
+    outcomes, control_train = research.stock_labels(root, sel_end, scores=forecasts)
     qualified, decisions, samples = [], [], {}
     for row in rows:
         factor = Factor.from_dict(row)
@@ -107,7 +135,8 @@ def mine(repo, project, root, args):
             score = research.timing_fitness(factor, values, labels, sel_start, sel_end, direction=row["direction"],
                                             threshold=row["threshold"], controls=selected_frames["day"])
         else:
-            score = research.stock_fitness(values, outcomes, control_train, sel_start, sel_end, direction=row["direction"])
+            score = research.stock_fitness(values, outcomes, control_train, sel_start, sel_end,
+                                            direction=row["direction"], core_fields=controls)
         allowed = passes(score, factor, prereg)
         decisions.append({"factor_id": row["factor_id"], "decision": "ELIGIBLE" if allowed else "SELECTION_GATE",
                           "development": row.get("objective"), "selection": score})
@@ -137,10 +166,8 @@ def mine(repo, project, root, args):
         "operation_trial_counts": [{"operation": op, "status": outcome, "count": count}
                                    for (op, outcome), count in sorted(dispositions.items())],
     })
-    write_json(state_path, {"status": status, "run_id": args.run_id, "candidate_count": len(rows),
-                            "frozen_count": len(frozen) if status == "COMPLETE" else 0,
-                            "provisional_count": len(frozen) if status != "COMPLETE" else 0,
-                            "budget": client.ledger.summary()["r7"]})
+    write_json(state_path, mining | {"frozen_count": len(frozen) if status == "COMPLETE" else 0,
+                                     "provisional_count": len(frozen) if status != "COMPLETE" else 0})
 
 
 def passes(score, spec, prereg):
@@ -153,7 +180,7 @@ def evaluate(repo, project, root, args):
     path, ref = framework(project)
     from coalpha.factor import Sandbox
     from coalpha.state import Blocked, digest, freeze
-    from core.round34_r7_v1 import accounts, research
+    from core.round34_r7_v1 import accounts, core_combinations, research
 
     baseline.require_parity(root)
     evidence = root / "audit/frozen_factors.json"
@@ -166,6 +193,8 @@ def evaluate(repo, project, root, args):
                                                       "preregistration": read(root / "audit/preregistration.json")})
     runner = Sandbox(path)
     runner.probe()
+    core = read(root / "audit/core_factor_freeze.json")
+    core_combinations.evaluate(repo, root, core, rules, runner, args)
     result = {}
     for stage, (_, end) in STAGES.items():
         plans = accounts.account_plans(repo, root, rules, research.inputs(root, end), runner, stage) if rules else {}
@@ -189,7 +218,7 @@ def evaluate(repo, project, root, args):
 
 def report(repo, project, root):
     path, _ = framework(project)
-    from core.round34_r7_v1 import accounts
+    from core.round34_r7_v1 import accounts, core_combinations
 
     proof = baseline.require_parity(root)
     dest = repo / "result/round34_r7_v1"
@@ -201,7 +230,8 @@ def report(repo, project, root):
             "audit/baseline_sources.json", "audit/baseline_signal_manifest.json",
             "audit/opportunity_counts_2023-12-31.json", "audit/mining_status.json",
             "audit/factor_decisions.json", "audit/frozen_factors.json", "audit/decisions.json",
-            "audit/selection_diagnostics.json")
+            "audit/selection_diagnostics.json", "audit/baseline_single_factors.json", "audit/core_factor_freeze.json",
+            "audit/combination_selection.json", "audit/combination_decisions.json", "audit/primary_vs_core.json")
     for key in keys:
         source = root / key
         if source.exists():
@@ -243,6 +273,71 @@ def report(repo, project, root):
     stage_names = list(STAGES)
     a, b = [proof[name][S0] for name in stage_names]
     decisions = read(root / "audit/decisions.json") if (root / "audit/decisions.json").exists() else {}
+    combination_file = root / "audit/combination_selection.json"
+    combination = read(combination_file) if combination_file.exists() else {"matrix": {}, "primary": None}
+    combo_decisions_file = root / "audit/combination_decisions.json"
+    combo_decisions = read(combo_decisions_file) if combo_decisions_file.exists() else {}
+    core_file = root / "audit/core_factor_freeze.json"
+    core = read(core_file)["core_features"] if core_file.exists() else {}
+    combo_rows = []
+    for stage in stage_names:
+        source = root / f"audit/{stage}-core-combinations.json"
+        if not source.exists():
+            continue
+        book = read(source)
+        write_json(audit / source.name, book)
+        for name, fees in book.items():
+            for fee, row in fees.items():
+                period = row["periods"].get("historical_check")
+                combo_rows.append({
+                    "stage": stage, "fee": fee, "experiment": name, "new_factor_count": len(combination["matrix"].get(name, [])),
+                    "new_factors": " ".join(combination["matrix"].get(name, [])),
+                    "terminal_nav": row["account"]["terminal_nav"], "wealth_delta_vs_e0": row["wealth_delta"],
+                    "wealth_delta_vs_core": row["wealth_delta_vs_core"],
+                    "total_return": row["account"]["total_return"], "sharpe": row["account"]["sharpe"],
+                    "max_drawdown": row["account"]["max_dd"], "trades": row["account"]["completed_trades"],
+                    "historical_check_return": period["account"]["return"] if period else None,
+                    "historical_check_return_delta_vs_e0": period["account"]["return"] - period["e0"]["return"] if period else None,
+                    "decision": combo_decisions.get(name),
+                })
+    if combo_rows:
+        write_text(dest / "core_combinations_accounts.csv", pd.DataFrame(combo_rows).to_csv(index=False))
+    single_file = root / "audit/baseline_single_factors.json"
+    if single_file.exists():
+        rows = []
+        for head, records in read(single_file)["stock"].items():
+            for item in records:
+                for period in ("core_calibration", "core_confirmation", "development", "selection"):
+                    metrics = item[period]
+                    rows.append({"head": head, "factor": item["factor"], "status": item["status"], "period": period,
+                                 "direction": item["direction"], **{key: metrics[key] for key in (
+                                     "rank_ic", "ic", "rank_icir", "upper_minus_lower", "coverage", "valid_dates",
+                                 )}})
+        write_text(dest / "baseline_single_factor_metrics.csv", pd.DataFrame(rows).to_csv(index=False))
+    core_lines = []
+    if core:
+        core_lines = [
+            "## Baseline V1 单因子和核心组合", "",
+            "Five 14 项、Ten 13 项逐头使用各自原生标签和共同候选掩码，另诊断 7 项风险层字段。"
+            "用 2018–2019 年确定单因子方向，2020–2021 年核验方向稳定性，再按 RankIC、分组收益、"
+            "覆盖率和冗余门槛冻结核心输入。2022–2023 年保留为新增因子与组合筛选期。", "",
+            *[f"- {head.title()} 核心输入为 " + "、".join(f"`{field}`" for field in fields) + "。"
+              for head, fields in core.items()],
+            "", "[单因子汇总](baseline_single_factor_metrics.csv) · [逐年指标及风险层审计](audit/baseline_single_factors.json)",
+            "",
+        ]
+    if combo_rows:
+        chosen = combination["primary"]
+        core_lines += [
+            f"核心账户与候选组合均走 Stock 原生引擎。冻结的新因子组合共 {len(combination['matrix'])} 个。"
+            "组合按新增因子数量展开，择时信号对同类日期只触发一次原规则。", "",
+            "| 原始费用 | 核心账户终值（元） | 相对 E0（元） |", "|---|---:|---:|",
+            *[f"| {row['stage']} | {row['terminal_nav']:,.2f} | {row['wealth_delta_vs_e0']:+,.2f} |"
+              for row in combo_rows if row["experiment"] == core_combinations.CORE and row["fee"] == S0],
+            "", "[两阶段及四档费用组合总表](core_combinations_accounts.csv)", "",
+            f"筛选期预先选出的主组合为 `{chosen}`，结论为 `{combo_decisions.get(chosen, '待评估')}`。"
+            if chosen else "当前没有获得可进入正式组合检验的主组合。", "",
+        ]
     lines = [
         "# Round34 R7 Baseline V1 与 CogAlpha 增量研究", "",
         "唯一基准为 `R7_FS01122_DUAL90_10_CLEAN`。两个阶段独立以 30 万元空仓开账，"
@@ -252,9 +347,10 @@ def report(repo, project, root):
         f"| 第二阶段 | 2026-01-01 至 2026-11-30 | {b['terminal_nav']:,.2f} | {b['completed_trades']} |", "",
         "第一阶段包含开发和筛选期，连续账户的子区间统计见 `baseline_subperiods.csv`。"
         "2026 是既往多轮已查看的历史延伸检验。年、月、费用压力、资金使用、拒单及期末未平仓数据见同目录 CSV。", "",
+        *core_lines,
         f"挖掘状态为 **{state['status']}**，实际候选数 {state.get('candidate_count', 0)}，"
         f"冻结候选数 {state.get('frozen_count', 0)}。"
-        + (f"阻塞原因见 `audit/mining_status.json`。" if state.get("reason") else ""), "",
+        + (f"运行记录为 {state['reason']}。" if state.get("reason") else ""), "",
         f"独立机会标签使用 12 万元参考买入预算，截止 2023 年 12 月 31 日，"
         "保留合法拒单的现金，并区分无候选和未成熟。结果与原基线采用相同的开盘成交假设。", "",
         "模拟观察分类以 `audit/decisions.json` 为准。" if decisions else "当前没有模拟观察候选。",
@@ -270,9 +366,19 @@ def report(repo, project, root):
 def run(repo, project, root, args):
     if args.stage == "all" and not (root / "audit/e0_parity.json").exists():
         baseline.replay(repo, project, root, args.workers, args.resume)
+    if args.stage == "core":
+        framework(project)
+        prepare_core(repo, root, args.workers)
     if args.stage in {"mine", "all"}:
         mine(repo, project, root, args)
     if args.stage == "evaluate" or (args.stage == "all" and (root / "audit/frozen_factors.json").is_file()):
         evaluate(repo, project, root, args)
+    elif args.stage == "all":
+        from coalpha.factor import Sandbox
+        from core.round34_r7_v1 import core_combinations
+
+        core = read(root / "audit/core_factor_freeze.json")
+        runner = Sandbox(project / "CoAlpha")
+        core_combinations.evaluate(repo, root, core, [], runner, args, finalized=False)
     if args.stage in {"report", "all"}:
         report(repo, project, root)

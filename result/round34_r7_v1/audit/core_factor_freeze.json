@@ -1,0 +1,56 @@
+{
+  "core_features": {
+    "five": [
+      "d1_open_gap",
+      "fb_close_seal_streak_norm",
+      "g0_amount_log",
+      "h1_consistent_buy_ratio"
+    ],
+    "ten": [
+      "d1_open_gap",
+      "fb_close_seal_streak_norm",
+      "g_prim_px_vol_corr",
+      "h1_consistent_buy_ratio"
+    ]
+  },
+  "identity": {
+    "definition": {
+      "candidate_inference": "only the selection-period primary may qualify for paper observation",
+      "core_calibration": [
+        "2018-01-01",
+        "2019-12-31"
+      ],
+      "core_confirmation": [
+        "2020-01-01",
+        "2021-12-31"
+      ],
+      "development": [
+        "2018-01-01",
+        "2021-12-31"
+      ],
+      "evaluation": "enumerate every new-factor subset over fixed core features; all formal accounts use both registered stages and four fees",
+      "max_core_features_per_head": 4,
+      "min_coverage": 0.8,
+      "min_dates_per_period": 60,
+      "new_factor_universe": "all candidates in the frozen Round34 shortlist",
+      "per_head_label": {
+        "five": "label_e2_net",
+        "ten": "label_exit_rule_net"
+      },
+      "primary_selection": "maximum positive selection-period native excess over both the core account and E0, with fewer factors then experiment ID breaking ties",
+      "redundancy_max_absolute_daily_spearman": 0.8,
+      "selection": [
+        "2022-01-01",
+        "2023-12-31"
+      ],
+      "timing_union": "apply each T1/T2 allocation rule once per day if any corresponding frozen signal fires"
+    },
+    "five_panel_sha256": "745c69c507b88f5715d84e366ef22b0106ac568e83405f1a98d0125f0103ad98",
+    "five_predictions_sha256": "2693286e82613588366ffffd1d1b58e4adece725bd3c590d7bd30e0b2f8555b6",
+    "implementation_sha256": "2e9c4a241580adbe819d81021512a716d7ee4ee78e34e36146bb3cbfa3382744",
+    "opportunities_sha256": "18313a1670fd960c544a81bda0f0fd8424aff274758b4b5277f76c7317933d6c",
+    "risk_sha256": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+    "ten_panel_sha256": "e04072f225f891732ced1a38bedff5c2ea746f6495b5830ff18e0173dfe1ede9",
+    "ten_predictions_sha256": "15a544b4ad9be7e66d7f9776666664f18e510621662978a30a62634189146108"
+  }
+}

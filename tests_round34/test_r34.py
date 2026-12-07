@@ -73,3 +73,27 @@ def test_comparison_sample_excludes_late_labels_and_ineligible_days():
     sample = comparison_sample(factor, values, None, opportunities, "2023-12-28", "2023-12-31", -1)
     assert sample.date.to_list() == [dates[0]]
     assert sample.value.to_list() == [-2.]
+
+
+def test_combination_universe_covers_every_frozen_subset_and_is_order_independent():
+    from core.round34_r7_v1.core_combinations import universe
+
+    rules = [{"factor_id": field} for field in "abcd"]
+    matrix = universe(rules)
+    assert matrix == universe(rules[::-1])
+    assert len(matrix) == 15
+    assert [len(group) for group in matrix.values()] == [1] * 4 + [2] * 6 + [3] * 4 + [4]
+
+
+def test_combined_timing_uses_union_without_repeated_size_changes():
+    from core.round34_r7_v1.core_combinations import _timing
+
+    date = pd.date_range("2020-01-01", periods=4)
+    alpha = pd.DataFrame({"signal_date": date, "instrument_id": ["A"] * 4, "score": [.8] * 4})
+    risk = pd.DataFrame({"signal_date": date, "allocation_multiplier": [0., 1., .5, 0.]})
+    one = {"direction": 1, "threshold": 1, "timing": "T1"}
+    two = one | {"timing": "T2"}
+    signals = pd.DataFrame({"date": date, "value": [2., 2., 2., 0.]})
+    result = _timing(alpha, risk, [(one, signals), (one, signals), (two, signals), (two, signals)])
+    assert result.signal_date.to_list() == date[:3].to_list()
+    assert result.allocation_multiplier.to_list() == [.25, .5, .25]

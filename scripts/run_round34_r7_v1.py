@@ -14,7 +14,7 @@ sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("prepare", "baseline", "mine", "evaluate", "report", "all"),
+    parser.add_argument("--stage", choices=("prepare", "baseline", "core", "mine", "evaluate", "report", "all"),
                         default="all")
     parser.add_argument("--workers", type=int, choices=range(1, 17), default=4)
     parser.add_argument("--run-id", default="round34-r7-v1")

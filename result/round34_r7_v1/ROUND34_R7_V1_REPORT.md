@@ -9,7 +9,27 @@
 
 第一阶段包含开发和筛选期，连续账户的子区间统计见 `baseline_subperiods.csv`。2026 是既往多轮已查看的历史延伸检验。年、月、费用压力、资金使用、拒单及期末未平仓数据见同目录 CSV。
 
-挖掘状态为 **BLOCKED_API_PRICING**，实际候选数 0，冻结候选数 0。阻塞原因见 `audit/mining_status.json`。
+## Baseline V1 单因子和核心组合
+
+Five 14 项、Ten 13 项逐头使用各自原生标签和共同候选掩码，另诊断 7 项风险层字段。用 2018–2019 年确定单因子方向，2020–2021 年核验方向稳定性，再按 RankIC、分组收益、覆盖率和冗余门槛冻结核心输入。2022–2023 年保留为新增因子与组合筛选期。
+
+- Five 核心输入为 `d1_open_gap`、`fb_close_seal_streak_norm`、`g0_amount_log`、`h1_consistent_buy_ratio`。
+- Ten 核心输入为 `d1_open_gap`、`fb_close_seal_streak_norm`、`g_prim_px_vol_corr`、`h1_consistent_buy_ratio`。
+
+[单因子汇总](baseline_single_factor_metrics.csv) · [逐年指标及风险层审计](audit/baseline_single_factors.json)
+
+核心账户与候选组合均走 Stock 原生引擎。冻结的新因子组合共 0 个。组合按新增因子数量展开，择时信号对同类日期只触发一次原规则。
+
+| 原始费用 | 核心账户终值（元） | 相对 E0（元） |
+|---|---:|---:|
+| stage1_2018_2025 | 2,507,389.02 | -5,254,608.89 |
+| stage2_2026_0101_1130 | 291,256.58 | -8,800.94 |
+
+[两阶段及四档费用组合总表](core_combinations_accounts.csv)
+
+当前没有获得可进入正式组合检验的主组合。
+
+挖掘状态为 **RUNNING**，实际候选数 0，冻结候选数 0。
 
 独立机会标签使用 12 万元参考买入预算，截止 2023 年 12 月 31 日，保留合法拒单的现金，并区分无候选和未成熟。结果与原基线采用相同的开盘成交假设。
 

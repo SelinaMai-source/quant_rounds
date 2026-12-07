@@ -1,0 +1,16 @@
+{
+  "development": ["2018-01-01", "2021-12-31"],
+  "core_calibration": ["2018-01-01", "2019-12-31"],
+  "core_confirmation": ["2020-01-01", "2021-12-31"],
+  "selection": ["2022-01-01", "2023-12-31"],
+  "min_dates_per_period": 60,
+  "max_core_features_per_head": 4,
+  "min_coverage": 0.8,
+  "redundancy_max_absolute_daily_spearman": 0.8,
+  "per_head_label": {"five": "label_e2_net", "ten": "label_exit_rule_net"},
+  "primary_selection": "maximum positive selection-period native excess over both the core account and E0, with fewer factors then experiment ID breaking ties",
+  "timing_union": "apply each T1/T2 allocation rule once per day if any corresponding frozen signal fires",
+  "new_factor_universe": "all candidates in the frozen Round34 shortlist",
+  "evaluation": "enumerate every new-factor subset over fixed core features; all formal accounts use both registered stages and four fees",
+  "candidate_inference": "only the selection-period primary may qualify for paper observation"
+}

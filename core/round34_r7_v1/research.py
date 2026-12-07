@@ -48,7 +48,7 @@ def inputs(root, last):
     return {"stock": stock, "day": day}
 
 
-def stock_labels(root, last):
+def stock_labels(root, last, scores=None):
     end = pd.Timestamp(last)
     filters = [("trade_date", "<=", end)]
     ten = pd.read_parquet(root / "data/ten_candidates.parquet", filters=filters).rename(columns={"trade_date": "date"})
@@ -56,11 +56,16 @@ def stock_labels(root, last):
     five = pd.read_parquet(root / "data/five_candidates.parquet", columns=["trade_date", "instrument_id", "g0_amount_log"],
                            filters=filters).rename(columns={"trade_date": "date"})
     targets = ten.merge(five, on=KEYS, how="left", validate="one_to_one")
-    pre = pd.read_parquet(root / "private/strategies" / E0 / "pre_risk_fused.parquet",
-                          filters=[("signal_date", "<=", end)]).rename(columns={"signal_date": "date", "score": "score_fused"})
+    if scores is None:
+        scores = {"fused": pd.read_parquet(root / "private/strategies" / E0 / "pre_risk_fused.parquet",
+                                           filters=[("signal_date", "<=", end)])}
+        for head in ("five", "ten"):
+            scores[head] = pd.read_parquet(root / "private/scopes" / f"{head}_base.parquet",
+                                           filters=[("signal_date", "<=", end)])
+    pre = scores["fused"][["signal_date", "instrument_id", "score"]].rename(
+        columns={"signal_date": "date", "score": "score_fused"})
     for head in ("five", "ten"):
-        prediction = pd.read_parquet(root / "private/scopes" / f"{head}_base.parquet",
-                                     filters=[("signal_date", "<=", end)])
+        prediction = scores[head][["signal_date", "instrument_id", "score"]]
         pre = pre.merge(prediction.rename(columns={"signal_date": "date", "score": f"score_{head}"}),
                         on=KEYS, validate="one_to_one")
     targets = targets.merge(pre, on=KEYS, validate="one_to_one")
@@ -78,10 +83,10 @@ def _stock_slice(frame, first, last):
                      & frame.label_exit_rule_net.notna()]
 
 
-def stock_fitness(values, targets, train, first, last, direction=None):
+def stock_fitness(values, targets, train, first, last, direction=None, core_fields=FIVE_FEATURES):
     frame = _stock_slice(targets, first, last).merge(values, on=KEYS, how="left", validate="one_to_one")
     fitting = train.merge(values, on=KEYS, how="left", validate="one_to_one")
-    controls = list(FIVE_FEATURES) + SCORES
+    controls = list(core_fields) + SCORES
     frame = frame.replace([np.inf, -np.inf], np.nan)
     fitting = fitting.replace([np.inf, -np.inf], np.nan)
     results = []

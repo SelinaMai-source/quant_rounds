@@ -22,21 +22,21 @@ from core.round7.train import ensemble_rank_pct
 from core.stock_readonly import sha256_file
 
 
-def ten_added(repo, root, values, name, year_first, year_last):
-    head = TEN_HEAD
-    extra = "r34_" + name[:16]
-    fields = [*head.features, extra]
-    values = values.rename(columns={"date": "trade_date", "value": extra})
+def refit_head(repo, root, head, original_features, extra, name, year_first, year_last):
+    fields = [*original_features, *extra]
     original_fit, original_candidates = [
-        pd.read_parquet(root / f"data/ten_{kind}.parquet",
+        pd.read_parquet(root / f"data/{head.name}_{kind}.parquet",
                         filters=[("trade_date", "<", pd.Timestamp(year_last + 1, 1, 1))])
         for kind in ("train", "candidates")
     ]
-    fit_data, candidates = [frame.merge(values, on=KEYS, how="left", validate="one_to_one")
-                            for frame in (original_fit, original_candidates)]
+    fit_data, candidates = original_fit, original_candidates
+    if extra:
+        values = pd.concat(extra.values(), axis=1).reset_index()
+        fit_data, candidates = [frame.merge(values, on=KEYS, how="left", validate="one_to_one")
+                                for frame in (original_fit, original_candidates)]
     candidates = candidates.dropna(subset=list(head.features)).sort_values(KEYS)
-    proof = pd.read_csv(repo / "result/round30_r7_v1/audit/matched_masks.csv").query(
-        "head == 'ten' and variant == 'base'").set_index("year")
+    proof = pd.read_csv(repo / "result/round30_r7_v1/audit/matched_masks.csv")
+    proof = proof.loc[proof["head"].eq(head.name) & proof["variant"].eq("base")].set_index("year")
     ensembles, manifest = [], []
     for year in range(year_first, year_last + 1):
         fit = fit_panel(head, fit_data, year)
@@ -46,7 +46,7 @@ def ten_added(repo, root, values, name, year_first, year_last):
         assert fit[head.label_end_column].max() < pd.Timestamp(year, 1, 1)
         seeds = []
         for seed in SEEDS:
-            folder = root / "private/ten_models" / name / str(year) / str(seed)
+            folder = root / "private/r34_models" / head.name / name / str(year) / str(seed)
             model = folder / "models" / f"xgbranker_{year-3}_{year-1}_to_{year}.json"
             meta = folder / "identity.json"
             fit_id = digest([frame_digest(fit[KEYS + [head.target, head.label_end_column, *fields]]),
@@ -59,9 +59,9 @@ def ten_added(repo, root, values, name, year_first, year_last):
                     fit, forecast, folder, features=fields, config=ranker.RankerConfig(**params(head, seed)),
                     target=head.target, label_end_column=head.label_end_column,
                     first_prediction_year=year, last_prediction_year=year,
-                    required_features=head.features, native_nan_features=[extra])
+                    required_features=head.features, native_nan_features=list(extra))
                 if not matches_report(report, head, fields, seed, year, len(fit)):
-                    raise ValueError("Ten fit no longer matches the baseline mask")
+                    raise ValueError(f"{head.name} fit no longer matches the baseline mask")
                 write_json(meta, {"fit_id": fit_id, "sha256": sha256_file(model)})
             pred = pred[[*SIG, "score"]].copy()
             pd.testing.assert_frame_equal(pred[SIG].rename(columns={"signal_date": "trade_date"}).sort_values(KEYS)
@@ -72,6 +72,12 @@ def ten_added(repo, root, values, name, year_first, year_last):
                              "train_maturity": str(fit[head.label_end_column].max().date()), "features": fields})
         ensembles.append(ensemble_rank_pct(seeds))
     return order(pd.concat(ensembles, ignore_index=True)), manifest
+
+
+def ten_added(repo, root, values, name, year_first, year_last):
+    field = "r34_" + name[:16]
+    extra = {field: values.rename(columns={"date": "trade_date"}).set_index(KEYS).value.rename(field)}
+    return refit_head(repo, root, TEN_HEAD, TEN_HEAD.features, extra, name, year_first, year_last)
 
 
 def account_plans(repo, root, freeze, frames, sandbox, stage):
@@ -111,14 +117,14 @@ def account_plans(repo, root, freeze, frames, sandbox, stage):
     return output
 
 
-def run_stage(root, stage, plans, workers, resume):
+def run_stage(root, stage, plans, workers, resume, fees=COSTS):
     native.ROOT, native.RESUME = root, resume
     if native.MARKET is None:
         native.setup_market(root, read(root / "audit/inherited_data.json"))
     for code, (signals, identity) in plans.items():
         native.SIGNALS[code] = signals
         native.IDENTITIES[code] = identity
-    tasks = [(stage, fee, code) for fee in COSTS for code in plans]
+    tasks = [(stage, fee, code) for fee in fees for code in plans]
     if tasks:
         with ProcessPoolExecutor(min(workers, len(tasks)), mp_context=get_context("fork")) as pool:
             list(pool.map(partial(native._book, baseline=E0), tasks))
@@ -152,8 +158,8 @@ def _plans(a, b):
             "multiplier_changed_days": int(pair.loc[mult, "signal_date"].nunique())}
 
 
-def summarize(root, stage, code, fee):
-    base, case = (root / stage / "books" / fee / key for key in (E0, code))
+def summarize(root, stage, code, fee, comparator=E0):
+    base, case = (root / stage / "books" / fee / key for key in (comparator, code))
     a, b = (pd.read_parquet(folder / "nav.parquet") for folder in (base, case))
     pd.testing.assert_series_equal(a.trade_date, b.trade_date, check_exact=True)
     compare = b.daily_return - a.daily_return
