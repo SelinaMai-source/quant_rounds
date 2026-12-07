@@ -18,6 +18,10 @@ Five 14 项、Ten 13 项逐头使用各自原生标签和共同候选掩码，�
 
 [单因子汇总](baseline_single_factor_metrics.csv) · [逐年指标及风险层审计](audit/baseline_single_factors.json)
 
+2022–2023 年独立筛选账户各以 30 万元空仓开账。E0 终值 471,078.03 元，核心账户终值 442,922.35 元。
+
+[筛选期账户对照](audit/core_selection_control.json)
+
 核心账户走 Stock 原生引擎。冻结的新因子组合共 0 个。组合按新增因子数量展开，择时信号对同类日期只触发一次原规则。
 
 | 原始费用 | 核心账户终值（元） | 相对 E0（元） |

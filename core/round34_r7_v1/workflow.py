@@ -232,7 +232,8 @@ def report(repo, project, root):
             "audit/opportunity_counts_2023-12-31.json", "audit/mining_status.json",
             "audit/factor_decisions.json", "audit/frozen_factors.json", "audit/decisions.json",
             "audit/selection_diagnostics.json", "audit/baseline_single_factors.json", "audit/core_factor_freeze.json",
-            "audit/combination_selection.json", "audit/combination_decisions.json", "audit/primary_vs_core.json")
+            "audit/combination_selection.json", "audit/combination_decisions.json", "audit/primary_vs_core.json",
+            "audit/core_selection_control.json")
     for key in keys:
         source = root / key
         if source.exists():
@@ -337,6 +338,14 @@ def report(repo, project, root):
             "", "[单因子汇总](baseline_single_factor_metrics.csv) · [逐年指标及风险层审计](audit/baseline_single_factors.json)",
             "",
         ]
+        control = root / "audit/core_selection_control.json"
+        if control.exists():
+            sample = read(control)
+            core_lines += [
+                f"2022–2023 年独立筛选账户各以 30 万元空仓开账。E0 终值 {sample['e0_terminal_cny']:,.2f} 元，"
+                f"核心账户终值 {sample['core_terminal_cny']:,.2f} 元。",
+                "", "[筛选期账户对照](audit/core_selection_control.json)", "",
+            ]
     if combo_rows:
         chosen = combination["primary"]
         labels = dict(zip(stage_names, ("2018–2025", "2026 年 1–11 月"), strict=True))
@@ -381,17 +390,15 @@ def run(repo, project, root, args):
         baseline.replay(repo, project, root, args.workers, args.resume)
     if args.stage == "core":
         framework(project)
-        prepare_core(repo, root, args.workers)
     if args.stage in {"mine", "all"}:
         mine(repo, project, root, args)
     if args.stage == "evaluate" or (args.stage == "all" and (root / "audit/frozen_factors.json").is_file()):
         evaluate(repo, project, root, args)
-    elif args.stage == "all":
-        from coalpha.factor import Sandbox
+    elif args.stage in {"core", "all"}:
         from core.round34_r7_v1 import core_combinations
 
-        core = read(root / "audit/core_factor_freeze.json")
-        runner = Sandbox(project / "CoAlpha")
-        core_combinations.evaluate(repo, root, core, [], runner, args, finalized=False)
-    if args.stage in {"report", "all"}:
+        core = (prepare_core(repo, root, args.workers)[0] if args.stage == "core"
+                else read(root / "audit/core_factor_freeze.json"))
+        core_combinations.evaluate(repo, root, core, [], None, args, finalized=False)
+    if args.stage in {"core", "report", "all"}:
         report(repo, project, root)

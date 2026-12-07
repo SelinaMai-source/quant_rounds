@@ -101,7 +101,7 @@ def plans(repo, root, study, rules, matrix, bounds, stage, runner):
     return output
 
 
-def select_primary(repo, root, core, rules, matrix, runner, args):
+def select_primary(repo, root, core, rules, matrix, runner, args, *, finalized):
     from core.round30_r7_v1 import accounts as native
 
     bounds = core["identity"]["definition"]["selection"]
@@ -118,6 +118,11 @@ def select_primary(repo, root, core, rules, matrix, runner, args):
 
     cash = {code: read(root / SELECTION / "books" / S0 / code / "summary.json")["terminal_nav"]
             for code in selection}
+    freeze(root / "audit/core_selection_control.json",
+           {"bounds": bounds, "initial_cny": 300000, "fee": S0, "e0_terminal_cny": cash[E0],
+            "core_terminal_cny": cash[CORE], "core_delta_cny": cash[CORE] - cash[E0]})
+    if not finalized:
+        return None
     best = min(matrix, key=lambda code: (-cash[code], len(matrix[code]), code), default=None)
     primary = best if best and cash[best] > max(cash[E0], cash[CORE]) else None
     evidence = {"primary": primary, "end": bounds[1], "matrix": matrix, "s0_terminal_nav": cash}
@@ -137,7 +142,7 @@ def comparison_summary(root, stage, rows):
 
 def evaluate(repo, root, core, rules, runner, args, *, finalized=True):
     matrix = universe(rules)
-    primary = select_primary(repo, root, core, rules, matrix, runner, args) if finalized else None
+    primary = select_primary(repo, root, core, rules, matrix, runner, args, finalized=finalized)
     summaries = {}
     for stage, bounds in STAGES.items():
         jobs = plans(repo, root, core, rules, matrix, bounds, stage, runner)
