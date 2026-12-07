@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "agent": "market_cycle",
+    "factor_id": "25e7d9c621ae4f12b187aac7a6fc8a655341513d4ced67976ef787b99aeaa08a",
+    "operation": "initial",
+    "parents": [],
+    "seconds": 37.636218750849366,
+    "status": "INVALID_RESPONSE",
+    "template_version": "69387e2e227b031d7a76c1f7533a1c874efa96f1",
+    "trial": [
+      "r7",
+      0,
+      "market_cycle",
+      "batch",
+      2,
+      "parse"
+    ],
+    "checkpoint": "470809cfde24a50c"
+  },
+  {
+    "agent": "market_cycle",
+    "factor_id": "3b2321b6ba71aca3b2018dd5e525f0bdb340d8cd6926a71b0aeed6ba6e77d687",
+    "operation": "initial",
+    "parents": [],
+    "seconds": 32.64719024300575,
+    "status": "INVALID_RESPONSE",
+    "template_version": "69387e2e227b031d7a76c1f7533a1c874efa96f1",
+    "trial": [
+      "r7",
+      0,
+      "market_cycle",
+      "batch",
+      0,
+      "parse"
+    ],
+    "checkpoint": "470809cfde24a50c"
+  },
+  {
+    "agent": "volatility_regime",
+    "ast_hash": "70cb026f119266020d96c1c40daf12936aa8a2a61412f6f194954bdfa2234a73",
+    "candidate": {
+      "clock": "close",
+      "code": "def factor_vol_regime_durability_pressure_ewm_20_close(df):\n    \"\"\"Durable volatility-regime pressure with transition acceleration.\n\n    trn   = max(high-low, |high-close[-1]|, |low-close[-1]|) / |close|\n    e_f   = EWM(trn, span=5),  e_s = EWM(trn, span=20)\n    p     = (e_f - e_s) / (e_f + e_s + 1e-6)      in [-1, 1]\n    accel = p - p[-5]\n    dv    = |p - p[-1]|\n    vov   = EWM(dv, span=10)\n    dur   = 1 / (1 + 20 * vov)\n    score = -dur * (0.7 * p + 0.3 * accel)\n\n    Rationale: persistent low-volatility regimes carry a positive forward\n    drift (calm clustering), whilst persistent high-volatility regimes and\n    pre-transition volatility acceleration predict weak forward returns.\n    Durability (inverse vol-of-vol) down-weights noisy transitional states, so\n    the factor rewards calm, stable regimes and penalises emerging turbulence.\n    \"\"\"\n    df_copy = df.copy()\n    if isinstance(df_copy.index, pd.MultiIndex):\n        names = list(df_copy.index.names)\n        inst = 'instrument_id' if 'instrument_id' in names else names[-1]\n        glev = df_copy.index.get_level_values(inst)\n    else:\n        inst = None\n        glev = None\n\n    close = df_copy['close'].astype(float)\n    high = df_copy['high'].astype(float)\n    low = df_copy['low'].astype(float)\n\n    if inst is not None:\n        prev_close = close.groupby(glev).shift(1)\n    else:\n        prev_close = close.shift(1)\n\n    tr1 = (high - low).abs()\n    tr2 = (high - prev_close).abs().fillna(0.0)\n    tr3 = (low - prev_close).abs().fillna(0.0)\n    tr = np.maximum(tr1, np.maximum(tr2, tr3)) / (close.abs() + 1e-12)\n\n    if inst is not None:\n        e_fast = tr.groupby(glev).transform(lambda s: s.ewm(span=5, min_periods=5).mean())\n        e_slow = tr.groupby(glev).transform(lambda s: s.ewm(span=20, min_periods=20).mean())\n    else:\n        e_fast = tr.ewm(span=5, min_periods=5).mean()\n        e_slow = tr.ewm(span=20, min_periods=20).mean()\n\n    pressure = (e_fast - e_slow) / (e_fast + e_slow + 1e-6)\n\n    if inst is not None:\n        accel = pressure.groupby(glev).diff(5)\n        dp = pressure.groupby(glev).diff()\n        vov = dp.abs().groupby(glev).transform(lambda s: s.ewm(span=10, min_periods=5).mean())\n    else:\n        accel = pressure.diff(5)\n        dp = pressure.diff()\n        vov = dp.abs().ewm(span=10, min_periods=5).mean()\n\n    durability = 1.0 / (1.0 + 20.0 * vov)\n    score = -durability * (0.7 * pressure + 0.3 * accel)\n\n    score = score.replace([np.inf, -np.inf], np.nan)\n    score.name = 'factor_vol_regime_durability_pressure_ewm_20_close'\n    return score",
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "kind": "STOCK_CROSS_SECTIONAL",
+      "mechanism": "Normalized true range is smoothed with fast (span 5) and slow (span 20) EWM; their normalized difference p = (e_f-e_s)/(e_f+e_s+eps) encodes a smooth volatility state in [-1,1]. Regime acceleration accel = p - p.shift(5) detects emerging turbulence before it fully materialises, and durability dur = 1/(1+20*EWM(|dp|, span 10)) measures how stable the state is (low vol-of-vol = durable regime). Final score = -dur*(0.7*p + 0.3*accel): rewards persistent calm regimes (positive drift/vol premium) and penalises persistent turbulence or pre-transition volatility acceleration (weak forward returns).",
+      "timing": null,
+      "window": 20
+    },
+    "clock": "close",
+    "code": "def factor_vol_regime_durability_pressure_ewm_20_close(df):\n    \"\"\"Durable volatility-regime pressure with transition acceleration.\n\n    trn   = max(high-low, |high-close[-1]|, |low-close[-1]|) / |close|\n    e_f   = EWM(trn, span=5),  e_s = EWM(trn, span=20)\n    p     = (e_f - e_s) / (e_f + e_s + 1e-6)      in [-1, 1]\n    accel = p - p[-5]\n    dv    = |p - p[-1]|\n    vov   = EWM(dv, span=10)\n    dur   = 1 / (1 + 20 * vov)\n    score = -dur * (0.7 * p + 0.3 * accel)\n\n    Rationale: persistent low-volatility regimes carry a positive forward\n    drift (calm clustering), whilst persistent high-volatility regimes and\n    pre-transition volatility acceleration predict weak forward returns.\n    Durability (inverse vol-of-vol) down-weights noisy transitional states, so\n    the factor rewards calm, stable regimes and penalises emerging turbulence.\n    \"\"\"\n    df_copy = df.copy()\n    if isinstance(df_copy.index, pd.MultiIndex):\n        names = list(df_copy.index.names)\n        inst = 'instrument_id' if 'instrument_id' in names else names[-1]\n        glev = df_copy.index.get_level_values(inst)\n    else:\n        inst = None\n        glev = None\n\n    close = df_copy['close'].astype(float)\n    high = df_copy['high'].astype(float)\n    low = df_copy['low'].astype(float)\n\n    if inst is not None:\n        prev_close = close.groupby(glev).shift(1)\n    else:\n        prev_close = close.shift(1)\n\n    tr1 = (high - low).abs()\n    tr2 = (high - prev_close).abs().fillna(0.0)\n    tr3 = (low - prev_close).abs().fillna(0.0)\n    tr = np.maximum(tr1, np.maximum(tr2, tr3)) / (close.abs() + 1e-12)\n\n    if inst is not None:\n        e_fast = tr.groupby(glev).transform(lambda s: s.ewm(span=5, min_periods=5).mean())\n        e_slow = tr.groupby(glev).transform(lambda s: s.ewm(span=20, min_periods=20).mean())\n    else:\n        e_fast = tr.ewm(span=5, min_periods=5).mean()\n        e_slow = tr.ewm(span=20, min_periods=20).mean()\n\n    pressure = (e_fast - e_slow) / (e_fast + e_slow + 1e-6)\n\n    if inst is not None:\n        accel = pressure.groupby(glev).diff(5)\n        dp = pressure.groupby(glev).diff()\n        vov = dp.abs().groupby(glev).transform(lambda s: s.ewm(span=10, min_periods=5).mean())\n    else:\n        accel = pressure.diff(5)\n        dp = pressure.diff()\n        vov = dp.abs().ewm(span=10, min_periods=5).mean()\n\n    durability = 1.0 / (1.0 + 20.0 * vov)\n    score = -durability * (0.7 * pressure + 0.3 * accel)\n\n    score = score.replace([np.inf, -np.inf], np.nan)\n    score.name = 'factor_vol_regime_durability_pressure_ewm_20_close'\n    return score",
+    "code_hash": "af839a3da577eb6dd7f2646eea1ad99f815e730c73a476ef38b8a06e73dda8fc",
+    "factor_id": "5772ef47cd68b9eeece7f55d7c436cbaf68d18579bf035cf0faf507ad4549c96",
+    "fields": [
+      "close",
+      "high",
+      "low"
+    ],
+    "kind": "STOCK_CROSS_SECTIONAL",
+    "mechanism": "Normalized true range is smoothed with fast (span 5) and slow (span 20) EWM; their normalized difference p = (e_f-e_s)/(e_f+e_s+eps) encodes a smooth volatility state in [-1,1]. Regime acceleration accel = p - p.shift(5) detects emerging turbulence before it fully materialises, and durability dur = 1/(1+20*EWM(|dp|, span 10)) measures how stable the state is (low vol-of-vol = durable regime). Final score = -dur*(0.7*p + 0.3*accel): rewards persistent calm regimes (positive drift/vol premium) and penalises persistent turbulence or pre-transition volatility acceleration (weak forward returns).",
+    "model": "deepseek-v4-pro",
+    "operation": "initial",
+    "parents": [],
+    "prompt_request_hash": "6b28ff9155ecba9a213f3954cabd8d5eb3c1aeaf3f43ff664c2347b6d8943eae",
+    "reason": "Empty or truncated model response",
+    "status": "REPAIR_FAILED",
+    "template_version": "69387e2e227b031d7a76c1f7533a1c874efa96f1",
+    "timing": null,
+    "trial": [
+      "r7",
+      0,
+      "volatility_regime",
+      "batch",
+      0,
+      0
+    ],
+    "window": 20,
+    "checkpoint": "470809cfde24a50c"
+  },
+  {
+    "agent": "market_cycle",
+    "factor_id": "ee23b7b8ddc585047b9301de786cf739fc51d4ec39e277659cea5693d3360344",
+    "operation": "initial",
+    "parents": [],
+    "seconds": 39.8077059276402,
+    "status": "INVALID_RESPONSE",
+    "template_version": "69387e2e227b031d7a76c1f7533a1c874efa96f1",
+    "trial": [
+      "r7",
+      0,
+      "market_cycle",
+      "batch",
+      1,
+      "parse"
+    ],
+    "checkpoint": "470809cfde24a50c"
+  }
+]

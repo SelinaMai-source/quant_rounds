@@ -1,0 +1,26 @@
+[
+  {
+    "status": "API_RATE_LIMITED",
+    "reason": "Chat endpoint returned HTTP 429",
+    "candidates": 0,
+    "trial_states": {},
+    "checkpoint": "32f1425ed70b69d8"
+  },
+  {
+    "status": "BLOCKED_API",
+    "reason": "Chat endpoint returned HTTP 429 (request_rejected)",
+    "candidates": 0,
+    "trial_states": {
+      "INVALID_RESPONSE": 3,
+      "REPAIR_FAILED": 1
+    },
+    "checkpoint": "470809cfde24a50c"
+  },
+  {
+    "status": "BLOCKED_API",
+    "reason": "Chat endpoint returned HTTP 502 (upstream_error)",
+    "candidates": 0,
+    "trial_states": {},
+    "checkpoint": "."
+  }
+]

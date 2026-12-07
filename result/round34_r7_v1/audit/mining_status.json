@@ -1,7 +1,26 @@
 {
-  "status": "RUNNING",
-  "phase": "FACTOR_SEARCH",
+  "status": "API_RATE_LIMITED",
   "run_id": "round34-r7-v1",
+  "candidate_count": 0,
+  "reason": "Chat endpoint returned HTTP 429",
   "model": "deepseek-v4-pro",
-  "checkpoint": "470809cfde24a50c"
+  "checkpoint": "32f1425ed70b69d8",
+  "trial_outcomes": {},
+  "budget": {
+    "calls": 16,
+    "cost_cny": null,
+    "reserved_cny": 0.0,
+    "remaining_cny": null,
+    "unpriced_calls": 9,
+    "local_cap_enabled": false,
+    "input_tokens": 12100,
+    "output_tokens": 49641,
+    "elapsed_seconds": 264.057,
+    "states": {
+      "done": 9,
+      "rate_limited": 1,
+      "rejected": 5,
+      "unknown": 1
+    }
+  }
 }

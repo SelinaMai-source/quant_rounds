@@ -18,18 +18,20 @@ Five 14 项、Ten 13 项逐头使用各自原生标签和共同候选掩码，�
 
 [单因子汇总](baseline_single_factor_metrics.csv) · [逐年指标及风险层审计](audit/baseline_single_factors.json)
 
-核心账户与候选组合均走 Stock 原生引擎。冻结的新因子组合共 0 个。组合按新增因子数量展开，择时信号对同类日期只触发一次原规则。
+核心账户走 Stock 原生引擎。冻结的新因子组合共 0 个。组合按新增因子数量展开，择时信号对同类日期只触发一次原规则。
 
 | 原始费用 | 核心账户终值（元） | 相对 E0（元） |
 |---|---:|---:|
-| stage1_2018_2025 | 2,507,389.02 | -5,254,608.89 |
-| stage2_2026_0101_1130 | 291,256.58 | -8,800.94 |
+| 2018–2025 | 2,507,389.02 | -5,254,608.89 |
+| 2026 年 1–11 月 | 291,256.58 | -8,800.94 |
 
 [两阶段及四档费用组合总表](core_combinations_accounts.csv)
 
 当前没有获得可进入正式组合检验的主组合。
 
-挖掘状态为 **RUNNING**，实际候选数 0，冻结候选数 0。
+挖掘状态为 **API_RATE_LIMITED**，已记录候选定义 1 个，通过开发评估 0 个，冻结候选数 0。运行记录为 Chat endpoint returned HTTP 429。
+
+[挖掘检查点](audit/search_attempts.json) · [候选与失败记录](audit/trial_ledger.json)
 
 独立机会标签使用 12 万元参考买入预算，截止 2023 年 12 月 31 日，保留合法拒单的现金，并区分无候选和未成熟。结果与原基线采用相同的开盘成交假设。
 
@@ -37,4 +39,4 @@ Five 14 项、Ten 13 项逐头使用各自原生标签和共同候选掩码，�
 
 [研究参考与筛选诊断](../../configs/round34_r7_v1/research_reference.md)
 
-续跑时在 CoAlpha 用 `.venv/bin/python -m coalpha doctor --probe-api` 核验模型和计费，再从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。
+续跑时在 CoAlpha 用 `.venv/bin/python -m coalpha doctor --gateway-usage` 查看配置和网关用量，再从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。

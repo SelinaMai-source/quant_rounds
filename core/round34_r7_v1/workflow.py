@@ -12,7 +12,7 @@ from core.round30_r7_v1.contract import COSTS, S0, STAGES
 from core.round34_r7_v1 import baseline, history, opportunity
 from core.stock_readonly import sha256_file
 
-FRAMEWORK_COMMIT = "6817561e732d064654243666bf8f9e5acb035a28"
+FRAMEWORK_COMMIT = "4ce05c035cfd0d2d3f463b5b39f89db8f42d0ddd"
 
 
 def framework(project):
@@ -79,7 +79,7 @@ def mine(repo, project, root, args):
         ref, args.run_id, prereg, read(root / "audit/baseline_sources.json"), inherited["data_version"],
         sha256_file(root / "audit/historical_factor_memory.json"), digest(core),
     ]), "model": client.config.model, "generation_max_tokens": client.config.generation_max_tokens,
-        "generation_batch_size": client.config.generation_batch_size}
+        "generation_batch_size": client.config.generation_batch_size, "reasoning_effort": client.config.reasoning_effort}
 
     def fitness(spec, values):
         if spec.kind == "TIMING_DAY":
@@ -97,7 +97,8 @@ def mine(repo, project, root, args):
     permitted = frames | {"day": frames["day"].drop(columns=research.CONTROLS_DAY)}
     fields = sorted((set(permitted["stock"]) | set(permitted["day"])) - {"date", "instrument_id"})
     prompts = Prompts(path, fields, "R7 actual executable exit", overview)
-    protocol = digest([ref, client.config.model, config["generation_max_tokens"], config["generation_batch_size"]])
+    protocol = digest([ref, client.config.model, config["generation_max_tokens"],
+                       config["generation_batch_size"], config["reasoning_effort"]])
     work = root / "private/search" / args.run_id / protocol[:16]
     search = Search(work, client, prompts, sandbox, permitted, fitness, config,
                     novelty=lambda spec, values: history.duplicate(memory, spec))
@@ -241,8 +242,18 @@ def report(repo, project, root):
                {"sources": memory["sources"], "counts": dict(Counter(x["status"] for x in memory["memory"])),
                 "banned_mechanisms": memory["banned_mechanisms"], "r33_references": memory["r33_references"],
                 "private_memory_sha256": sha256_file(root / "audit/historical_factor_memory.json")})
-    trial_path = root / "audit/trial_ledger.json"
-    write_json(audit / "trial_ledger.json", read(trial_path) if trial_path.exists() else [])
+    run_root = root / "private/search" / state.get("run_id", "round34-r7-v1")
+    attempts, all_trials = [], []
+    for status_path in sorted(run_root.glob("**/status.json")):
+        checkpoint = str(status_path.parent.relative_to(run_root))
+        outcome = read(status_path)
+        trials = read(status_path.with_name("trial_ledger.json"))
+        all_trials.extend(row | {"checkpoint": checkpoint} for row in trials)
+        attempts.append({key: outcome[key] for key in ("status", "reason", "candidates", "trial_states")}
+                        | {"checkpoint": checkpoint})
+    write_json(audit / "trial_ledger.json", all_trials)
+    write_json(audit / "search_attempts.json", attempts)
+    parsed_count = sum(isinstance(row.get("candidate"), dict) for row in all_trials)
     rows, spans, calendar_periods = [], [], []
     for stage, fees in proof.items():
         for fee in fees:
@@ -328,11 +339,12 @@ def report(repo, project, root):
         ]
     if combo_rows:
         chosen = combination["primary"]
+        labels = dict(zip(stage_names, ("2018–2025", "2026 年 1–11 月"), strict=True))
         core_lines += [
-            f"核心账户与候选组合均走 Stock 原生引擎。冻结的新因子组合共 {len(combination['matrix'])} 个。"
+            f"核心账户走 Stock 原生引擎。冻结的新因子组合共 {len(combination['matrix'])} 个。"
             "组合按新增因子数量展开，择时信号对同类日期只触发一次原规则。", "",
             "| 原始费用 | 核心账户终值（元） | 相对 E0（元） |", "|---|---:|---:|",
-            *[f"| {row['stage']} | {row['terminal_nav']:,.2f} | {row['wealth_delta_vs_e0']:+,.2f} |"
+            *[f"| {labels[row['stage']]} | {row['terminal_nav']:,.2f} | {row['wealth_delta_vs_e0']:+,.2f} |"
               for row in combo_rows if row["experiment"] == core_combinations.CORE and row["fee"] == S0],
             "", "[两阶段及四档费用组合总表](core_combinations_accounts.csv)", "",
             f"筛选期预先选出的主组合为 `{chosen}`，结论为 `{combo_decisions.get(chosen, '待评估')}`。"
@@ -348,15 +360,16 @@ def report(repo, project, root):
         "第一阶段包含开发和筛选期，连续账户的子区间统计见 `baseline_subperiods.csv`。"
         "2026 是既往多轮已查看的历史延伸检验。年、月、费用压力、资金使用、拒单及期末未平仓数据见同目录 CSV。", "",
         *core_lines,
-        f"挖掘状态为 **{state['status']}**，实际候选数 {state.get('candidate_count', 0)}，"
+        f"挖掘状态为 **{state['status']}**，已记录候选定义 {parsed_count} 个，通过开发评估 {state.get('candidate_count', 0)} 个，"
         f"冻结候选数 {state.get('frozen_count', 0)}。"
         + (f"运行记录为 {state['reason']}。" if state.get("reason") else ""), "",
+        "[挖掘检查点](audit/search_attempts.json) · [候选与失败记录](audit/trial_ledger.json)", "",
         f"独立机会标签使用 12 万元参考买入预算，截止 2023 年 12 月 31 日，"
         "保留合法拒单的现金，并区分无候选和未成熟。结果与原基线采用相同的开盘成交假设。", "",
         "模拟观察分类以 `audit/decisions.json` 为准。" if decisions else "当前没有模拟观察候选。",
         "",
         "[研究参考与筛选诊断](../../configs/round34_r7_v1/research_reference.md)", "",
-        "续跑时在 CoAlpha 用 `.venv/bin/python -m coalpha doctor --probe-api` 核验模型和计费，"
+        "续跑时在 CoAlpha 用 `.venv/bin/python -m coalpha doctor --gateway-usage` 查看配置和网关用量，"
         "再从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "
         "python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。",
     ]
