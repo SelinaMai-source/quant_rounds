@@ -122,10 +122,15 @@ def mine(repo, project, root, args):
             continue
         counts[group] += 1
         frozen.append(row)
-    freeze(root / "audit/frozen_factors.json", frozen)
+    if status == "COMPLETE":
+        freeze(root / "audit/frozen_factors.json", frozen)
+    else:
+        write_json(work / "partial_selection.json", frozen)
     write_json(root / "audit/factor_decisions.json", decisions)
     write_json(state_path, {"status": status, "run_id": args.run_id, "candidate_count": len(rows),
-                            "frozen_count": len(frozen), "budget": client.ledger.summary()["r7"]})
+                            "frozen_count": len(frozen) if status == "COMPLETE" else 0,
+                            "provisional_count": len(frozen) if status != "COMPLETE" else 0,
+                            "budget": client.ledger.summary()["r7"]})
 
 
 def passes(score, spec, prereg):
