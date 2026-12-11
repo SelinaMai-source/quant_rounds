@@ -1,5 +1,6 @@
 """Coordinate Round34 without exposing evaluation data to the mining loop."""
 from collections import Counter
+from functools import partial
 from pathlib import Path
 import subprocess
 import sys
@@ -12,7 +13,7 @@ from core.round30_r7_v1.contract import COSTS, S0, STAGES
 from core.round34_r7_v1 import baseline, history, opportunity
 from core.stock_readonly import sha256_file
 
-FRAMEWORK_COMMIT = "25c982b04262a09d55ef05d21e912840e52f1ae3"
+FRAMEWORK_COMMIT = "e5fc3c1472936eeb6e33c43a6fc913c0813ef151"
 
 
 def framework(project):
@@ -47,7 +48,7 @@ def mine(repo, project, root, args, *, pilot=False):
     from coalpha.prompts import CONTRACT_VERSION, Prompts
     from coalpha.search import Search
     from coalpha.state import Blocked, digest, freeze
-    from core.round34_r7_v1 import accounts, research
+    from core.round34_r7_v1 import accounts, mining_search, research
 
     baseline.require_parity(root)
     prereg = read(repo / "configs/round34_r7_v1/preregistration.json")
@@ -56,12 +57,10 @@ def mine(repo, project, root, args, *, pilot=False):
     receipts = {"repository": "https://github.com/SelinaMai-source/CoAlpha-Reproduction",
                 "commit": ref, "run_id": args.run_id, "mining_calls": 0, "used_for": ["CLI preflight"]}
     try:
-        client = settings(path, "r7")
+        client = settings(path, "r7", role_cap=("COALPHA_R7_BUDGET_CNY", 20))
         if client.config.model != "deepseek-v4-pro":
             raise Blocked("MODEL_MISMATCH", "Round34 uses the configured deepseek-v4-pro model")
-        gateway = client.gateway_availability()
-        if gateway["status"] in {"NO_AVAILABLE_QUOTA", "API_KEY_REJECTED"}:
-            raise Blocked(gateway["status"], "The configured gateway reported no usable generation access")
+        gateway = client.gateway_usage_hint()
         sandbox = Sandbox(path)
         sandbox.probe()
     except Blocked as error:
@@ -76,7 +75,7 @@ def mine(repo, project, root, args, *, pilot=False):
     start, end = prereg["development"]
     frames = research.inputs(root, end)
     targets, training = research.stock_labels(root, end)
-    config = read(path / "configs/profiles.json")["r7_incremental"]
+    config = read(repo / "configs/round34_r7_v1/mining_profile.json")
     config |= {"max_trials": prereg["max_trials"], "run_identity": digest([
         ref, args.run_id, prereg, read(root / "audit/baseline_sources.json"), inherited["data_version"],
         sha256_file(root / "audit/historical_factor_memory.json"), sha256_file(Path(research.__file__)),
@@ -89,6 +88,8 @@ def mine(repo, project, root, args, *, pilot=False):
 
     def fitness(spec, values):
         if spec.kind == "TIMING_DAY":
+            if spec.timing not in {"T1", "T2"}:
+                raise ValueError("Timing factor must declare T1 or T2")
             return research.timing_fitness(spec, values, labels.loc[labels.date.le(end)], start, end, controls=frames["day"])
         return research.stock_fitness(values, targets, training, start, end)
 
@@ -112,7 +113,7 @@ def mine(repo, project, root, args, *, pilot=False):
                     novelty=lambda spec, values: history.duplicate(memory, spec))
     write_json(state_path, {"status": "RUNNING", "phase": "FACTOR_SEARCH", "run_id": args.run_id,
                             "model": client.config.model, "checkpoint": work.name})
-    rows, status = search.execute("r7_incremental")
+    rows, status = search.execute("r7_incremental", task=partial(mining_search.run, search))
     receipts |= {"mining_calls": client.ledger.summary()["r7"]["calls"], "used_for": ["R7 generation and review"]}
     write_json(root / "framework_commit.json", receipts)
     trials = search.all_trials()
@@ -122,6 +123,7 @@ def mine(repo, project, root, args, *, pilot=False):
               "checkpoint": work.name,
               "trial_outcomes": dict(Counter(row["status"] for row in trials)),
               "local_validated": len(list(search.gates.glob("*.json"))),
+              "gateway_usage_hint": gateway["status"],
               "budget": client.ledger.summary()["r7"]}
     if pilot:
         if status == "COMPLETE" and not rows:
