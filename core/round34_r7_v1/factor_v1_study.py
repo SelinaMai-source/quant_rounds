@@ -48,13 +48,16 @@ def archive(framework):
     return data["factors"], sha256(payload).hexdigest()
 
 
-def market_inputs(root, end):
+def market_inputs(root, end, *, market_path=None, heads=("ten",), first=None):
     dates = [("trade_date", "<=", pd.Timestamp(end))]
-    bars = pd.read_parquet(root / "data/market.parquet", columns=KEYS + OHLCV + ["paused"], filters=dates)
+    bars = pd.read_parquet(market_path or root / "data/market.parquet",
+                           columns=KEYS + OHLCV + ["paused"], filters=dates)
     bars = bars.loc[~bars.paused.fillna(True) & np.isfinite(bars[OHLCV]).all(axis=1), KEYS + OHLCV]
     bars = bars.rename(columns={"trade_date": "date"}).sort_values(research.KEYS).reset_index(drop=True)
-    keys = [pd.read_parquet(root / f"data/ten_{name}.parquet", columns=KEYS, filters=dates)
-            for name in ("train", "candidates")]
+    if first is not None:
+        dates.append(("trade_date", ">=", pd.Timestamp(first)))
+    keys = [pd.read_parquet(root / f"data/{head}_{name}.parquet", columns=KEYS, filters=dates)
+            for head in heads for name in ("train", "candidates")]
     needed = pd.concat(keys, ignore_index=True).drop_duplicates().rename(columns={"trade_date": "date"})
     return bars, needed
 
@@ -76,7 +79,7 @@ def relabel_instruments(frame):
     return dict(zip(instruments, instruments[::-1], strict=True))
 
 
-def _local_factor(framework, root, label, check, row):
+def _local_factor(framework, root, label, check, memory, row):
     key = row["factor_id"]
     evidence = root / "factor_audit" / label / f"{key}.json"
     output = evidence.with_suffix(".parquet")
@@ -85,7 +88,7 @@ def _local_factor(framework, root, label, check, row):
         if _audit_values_match(evidence.parent, saved, retry_market=not check):
             return saved
     spec = Factor.from_dict(row["definition"])
-    worker = Sandbox(framework, timeout=360, memory_gib=4 if check else 8)
+    worker = Sandbox(framework, timeout=360, memory_gib=memory)
     info = {"factor_id": key, "fields": list(spec.fields), "source_sha256": row["source_sha256"]}
     phase = "STATIC"
     try:
@@ -116,27 +119,34 @@ def _local_factor(framework, root, label, check, row):
     return info
 
 
-def compute_factors(framework, root, rows, label, end, workers, *, check):
+def compute_factors(framework, root, rows, label, end, workers, *, check,
+                    market_path=None, heads=("ten",), first=None):
     global _bars, _sample, _needed
     audit = root / "factor_audit" / label
     summary = audit / "summary.json"
     sources = {row["factor_id"]: row["source_sha256"] for row in rows}
-    freeze(audit / "identity.json", {
+    identity = {
         "end": end, "input_data_version": read(root / "audit/inherited_data.json")["data_version"],
         "framework_source": sha256_file(framework / "src/coalpha/factor.py"),
         "checked_on_development": check,
         "sources": sources,
-    })
+    }
+    memory = 4 if check else 8
+    max_workers = 8 if check else 4
+    if market_path is not None:
+        identity.update({"factor_market_sha256": sha256_file(market_path), "heads": list(heads), "first_key": first})
+        memory, max_workers = 12, 6
+    freeze(audit / "identity.json", identity)
     if summary.is_file():
         saved = read(summary)
         if {row["factor_id"]: row["source_sha256"] for row in saved} == sources and all(
             _audit_values_match(audit, row, retry_market=not check) for row in saved
         ):
             return saved
-    _bars, _needed = market_inputs(root, end)
+    _bars, _needed = market_inputs(root, end, market_path=market_path, heads=heads, first=first)
     _sample = validation_sample(_bars) if check else None
-    runner = partial(_local_factor, framework, root, label, check)
-    with ProcessPoolExecutor(min(workers, 8 if check else 4), mp_context=get_context("fork")) as pool:
+    runner = partial(_local_factor, framework, root, label, check, memory)
+    with ProcessPoolExecutor(min(workers, max_workers), mp_context=get_context("fork")) as pool:
         results = list(pool.map(runner, rows))
     _bars = _sample = _needed = None
     write_json(summary, results)

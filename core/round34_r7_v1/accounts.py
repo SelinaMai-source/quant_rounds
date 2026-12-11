@@ -22,7 +22,8 @@ from core.round7.train import ensemble_rank_pct
 from core.stock_readonly import sha256_file
 
 
-def refit_head(repo, root, head, original_features, extra, name, year_first, year_last):
+def refit_head(repo, root, head, original_features, extra, name, year_first, year_last,
+               *, evaluation_labels=True):
     fields = [*original_features, *extra]
     original_fit, original_candidates = [
         pd.read_parquet(root / f"data/{head.name}_{kind}.parquet",
@@ -35,6 +36,8 @@ def refit_head(repo, root, head, original_features, extra, name, year_first, yea
         fit_data, candidates = [frame.merge(values, on=KEYS, how="left", validate="one_to_one")
                                 for frame in (original_fit, original_candidates)]
     candidates = candidates.dropna(subset=list(head.features)).sort_values(KEYS)
+    if not evaluation_labels:
+        candidates[head.target] = np.nan
     proof = pd.read_csv(repo / "result/round30_r7_v1/audit/matched_masks.csv")
     proof = proof.loc[proof["head"].eq(head.name) & proof["variant"].eq("base")].set_index("year")
     ensembles, manifest = [], []

@@ -155,3 +155,22 @@ def test_factor_archive_sweep_freezes_unique_combinations_per_base(tmp_path):
         groups = {tuple(row["factors"]) for row in matrix.values() if row["base"] == base}
         assert len(groups) == 72
         assert set(combinations(sorted(ids), 2)) <= groups
+
+
+def test_dual_head_archive_routes_the_same_group_into_all_three_placements():
+    from core.round34_r7_v1.dual_head_study import _fold_map, build_design
+
+    group = ("factor_one", "factor_two")
+    adjustments = {("five", 2025, group): ["d1_open_gap"]}
+    design = build_design([group], adjustments)
+    assert {(trial["placement"], trial["mode"]) for trial in design.values()} == {
+        ("five", "full"), ("ten", "full"), ("both", "full"),
+        ("five", "adjusted"), ("both", "adjusted"),
+    }
+    folds = _fold_map(design, [2024, 2025], {"adjusted": adjustments})
+    full = {trial["placement"]: folds[code] for code, trial in design.items() if trial["mode"] == "full"}
+    assert full["both"] == full["five"] | full["ten"]
+    adjusted = next(folds[code]["five"] for code, trial in design.items()
+                    if trial["mode"] == "adjusted" and trial["placement"] == "both")
+    assert adjusted[0] == full["five"]["five"][0]
+    assert adjusted[1][2] == ("d1_open_gap",)
