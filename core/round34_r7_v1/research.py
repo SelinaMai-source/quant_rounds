@@ -26,9 +26,8 @@ def inputs(root, last):
                              filters=[("trade_date", "<=", last)]).rename(columns={"trade_date": "date"})
     risk = pd.read_parquet(root / "private/strategies" / E0 / "daily_risk.parquet",
                            filters=[("signal_date", "<=", last)]).rename(columns={"signal_date": "date"})
-    stock_path = root / "data/ten_candidates.parquet"
-    stock = pd.read_parquet(stock_path, filters=[("trade_date", "<=", last)]).rename(columns={"trade_date": "date"})
-    bars = quotes.loc[~quotes.paused.fillna(True)].sort_values(KEYS)
+    usable = ~quotes.paused.fillna(True) & quotes[OHLCV].notna().all(axis=1)
+    bars = quotes.loc[usable].sort_values(KEYS)
     raw_ret = bars.groupby("instrument_id", sort=False).close.pct_change(fill_method=None)
     cross = bars[["date", "close", "open", "volume"]].assign(ret=raw_ret)
     day = cross.groupby("date", sort=True).agg(
@@ -38,14 +37,43 @@ def inputs(root, last):
         market_turnover_proxy=("volume", "sum"),
     ).reset_index()
     day = day.merge(risk[["date", *CONTROLS_DAY]], on="date", how="left", validate="one_to_one")
-    stock = bars.loc[bars.instrument_id.isin(stock.instrument_id.unique()), KEYS + OHLCV].merge(
+    # Each date uses its observed tradable market. Restrict to the R7 opportunity
+    # set only when matching scores to archived candidate and training keys.
+    stock = bars[KEYS + OHLCV].merge(
         day[["date", "market_median_return", "market_dispersion", "market_down_tail"]],
         on="date", how="left", validate="many_to_one")
-    opening = pd.read_parquet(root / "data/risk_panel.parquet",
-                              filters=[("signal_date", "<=", last)],
-                              columns=["signal_date", "instrument_id", "d1_open_gap"]).rename(columns={"signal_date": "date"})
+    members = pd.read_parquet(root / "data/ten_candidates.parquet", columns=["trade_date", "instrument_id"],
+                              filters=[("trade_date", "<=", last)]).rename(columns={"trade_date": "date"})
+    stock["r7_candidate"] = pd.MultiIndex.from_frame(stock[KEYS]).isin(pd.MultiIndex.from_frame(members[KEYS]))
+    opening = pd.read_parquet(root / "data/opening_quotes.parquet",
+                              filters=[("entry_date", "<=", last)],
+                              columns=["trade_date", "instrument_id", "known_gap"]).rename(
+                                  columns={"trade_date": "date", "known_gap": "d1_open_gap"})
     stock = stock.merge(opening, on=KEYS, how="left", validate="one_to_one")
     return {"stock": stock, "day": day}
+
+
+def input_audit(root, development_end, selection_end):
+    short, long = (inputs(root, end) for end in (development_end, selection_end))
+    stable = {}
+    for name in short:
+        # The last signal can use the following session's opening information.
+        earlier = short[name].loc[short[name].date.lt(development_end)].reset_index(drop=True)
+        later = long[name].loc[long[name].date.lt(development_end)].reset_index(drop=True)
+        pd.testing.assert_frame_equal(earlier, later, check_exact=True)
+        stable[name] = len(earlier)
+    quotes = pd.read_parquet(root / "data/market.parquet", columns=["paused", *OHLCV],
+                             filters=[("trade_date", "<=", pd.Timestamp(selection_end))])
+    paused = quotes.paused.eq(True).fillna(False)
+    unknown = quotes.paused.isna() | quotes[OHLCV].isna().any(axis=1)
+    labels = pd.read_parquet(root / "data/ten_candidates.parquet", columns=["label_exit_rule_net", "actual_exit_date"],
+                             filters=[("trade_date", "<=", pd.Timestamp(selection_end))])
+    return {"development_end": development_end, "selection_end": selection_end,
+            "prefix_equal_rows": stable, "market_rows": len(quotes),
+            "matched_r7_stock_date_rows": int(long["stock"].r7_candidate.sum()),
+            "known_pauses": int(paused.sum()), "unavailable_quote_rows": int((~paused & unknown).sum()),
+            "ten_candidate_rows": len(labels), "ten_missing_exit_or_label": int(labels.isna().any(axis=1).sum()),
+            "ten_exits_after_cutoff": int(labels.actual_exit_date.gt(pd.Timestamp(selection_end)).sum())}
 
 
 def stock_labels(root, last, scores=None):

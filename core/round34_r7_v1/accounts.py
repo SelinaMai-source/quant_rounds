@@ -1,6 +1,7 @@
 """Ten-only integration, original timing account, and paired reporting."""
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+from itertools import combinations
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -12,11 +13,10 @@ from coalpha.fitness import moving_block_ci
 from core.round27.io import write_json, write_parquet
 from core.round28.train import frame_digest
 from core.round30_r7_v1 import accounts as native
-from core.round30_r7_v1.baseline import KEYS, SIG, apply_state, fit_panel, fuse, order, read, score_model
+from core.round30_r7_v1.baseline import KEYS, SIG, fit_panel, fuse, order, read, score_model
 from core.round30_r7_v1.contract import COSTS, S0, STAGES, digest
 from core.round30_r7_v1.models import matches_report, params
 from core.round34_r7_v1.baseline import E0
-from core.round34_r7_v1.research import apply_timing
 from core.round7.contract import SEEDS, TEN_HEAD
 from core.round7.train import ensemble_rank_pct
 from core.stock_readonly import sha256_file
@@ -74,47 +74,100 @@ def refit_head(repo, root, head, original_features, extra, name, year_first, yea
     return order(pd.concat(ensembles, ignore_index=True)), manifest
 
 
-def ten_added(repo, root, values, name, year_first, year_last):
-    field = "r34_" + name[:16]
-    extra = {field: values.rename(columns={"date": "trade_date"}).set_index(KEYS).value.rename(field)}
-    return refit_head(repo, root, TEN_HEAD, TEN_HEAD.features, extra, name, year_first, year_last)
+def rule_groups(rules, *, include_combinations=False):
+    groups = {}
+    ordered = sorted(rules, key=lambda rule: rule["factor_id"])
+    for rule in ordered:
+        name = f"R34_{rule['factor_id'][:12]}_{rule.get('timing') or 'TEN_ADD'}"
+        groups[name] = (rule,)
+    if include_combinations:
+        for size in range(2, len(ordered) + 1):
+            for group in combinations(ordered, size):
+                groups["R34_E0_ADD_" + digest([x["factor_id"] for x in group])[:16]] = group
+    return groups
 
 
-def account_plans(repo, root, freeze, frames, sandbox, stage):
-    start, end = STAGES[stage]
+def account_plans(repo, root, groups, frames, sandbox, stage, bounds=None):
+    start, end = bounds or STAGES[stage]
     year_first, year_last = pd.Timestamp(start).year, pd.Timestamp(end).year
-    five = pd.read_parquet(root / "private/scopes/five_base.parquet")
+    five = pd.read_parquet(root / "private/scopes/five_base.parquet", filters=[
+        ("signal_date", ">=", pd.Timestamp(year_first, 1, 1)), ("signal_date", "<", pd.Timestamp(year_last + 1, 1, 1)),
+    ])
     gaps = pd.read_parquet(root / "data/risk_panel.parquet", columns=[*SIG, "d1_open_gap"])
     archive = root / "private/strategies" / E0
     base = pd.read_parquet(archive / "pre_risk_fused.parquet").loc[lambda x: x.signal_date.between(start, end)]
     risk = pd.read_parquet(archive / "daily_risk.parquet")
     identity = read(root / "audit/baseline_signal_manifest.json")
     from coalpha.factor import Factor
+    from core.round34_r7_v1.core_combinations import _timing
 
-    output = {}
-    for rule in freeze:
-        tag = rule["factor_id"]
-        code = f"R34_{tag[:12]}_{rule.get('timing') or 'TEN_ADD'}"
+    indexed = {rule["factor_id"]: rule for group in groups.values() for rule in group}
+    stock, timing, forecasts, output = {}, {}, {}, {}
+    for tag, rule in indexed.items():
         factor = Factor.from_dict(rule)
         values = sandbox.compute(factor, frames["day" if factor.kind == "TIMING_DAY" else "stock"])
         if factor.kind == "TIMING_DAY":
-            plans = apply_timing(base, risk, values, rule)
-            manifest = []
+            timing[tag] = (rule, values)
         else:
-            ten, manifest = ten_added(repo, root, values.assign(value=values.value * rule["direction"]),
-                                      tag, year_first, year_last)
-            plans = apply_state(fuse(five.loc[five.signal_date.between(start, end)], ten, gaps), risk)
+            field = "r34_" + tag[:16]
+            raw = values.rename(columns={"date": "trade_date"}).set_index(KEYS).value
+            stock[tag] = (field, raw.mul(rule["direction"]).rename(field))
+
+    for code, group in groups.items():
+        members = [rule["factor_id"] for rule in group]
+        stock_keys = tuple(key for key in members if key in stock)
+        if stock_keys:
+            if stock_keys not in forecasts:
+                ten, manifest = refit_head(repo, root, TEN_HEAD, TEN_HEAD.features,
+                                           dict(stock[key] for key in stock_keys),
+                                           "e0-plus-" + digest(stock_keys)[:16], year_first, year_last)
+                forecasts[stock_keys] = (fuse(five, ten, gaps), manifest)
+            raw, manifest = forecasts[stock_keys]
+        else:
+            raw = base
+            manifest = []
+        plans = _timing(raw.loc[raw.signal_date.between(start, end)], risk,
+                        [timing[key] for key in members if key in timing])
         folder = root / "private/strategies" / code
         write_parquet(folder / f"{stage}-signals.parquet", plans)
         write_json(root / "audit" / f"{code}-{stage}-models.json", manifest)
         execution = {
             "model_identity": digest([identity["model_identity"], manifest]),
-            "data_version": digest([identity["data_version"], tag,
+            "data_version": digest([identity["data_version"], members,
                                     sha256_file(folder / f"{stage}-signals.parquet")]),
             "risk_state_sha256": identity["risk_state_sha256"],
         }
         output[code] = (plans, execution)
     return output
+
+
+def selection_accounts(repo, root, groups, frames, sandbox, args, bounds):
+    if not groups:
+        return {}
+    stage = "e0_native_selection"
+    plans = account_plans(repo, root, groups, frames, sandbox, stage, bounds)
+    base = pd.read_parquet(root / "private/strategies" / E0 / "signals.parquet",
+                           filters=[("signal_date", "<=", pd.Timestamp(bounds[1]))])
+    plans[E0] = (base, read(root / "audit/baseline_signal_manifest.json"))
+    stages = native.STAGES
+    native.STAGES = stages | {stage: bounds}
+    try:
+        run_stage(root, stage, plans, args.workers, args.resume, fees=(S0,))
+    finally:
+        native.STAGES = stages
+    books = root / stage / "books" / S0
+    baseline = read(books / E0 / "summary.json")["terminal_nav"]
+    scores = {}
+    for name in groups:
+        nav = read(books / name / "summary.json")["terminal_nav"]
+        scores[name] = {"e0_terminal_nav": baseline, "terminal_nav": nav, "wealth_delta": nav - baseline}
+    return scores
+
+
+def screen_against_e0(repo, root, rules, frames, sandbox, args, bounds):
+    groups = rule_groups(rules)
+    scores = selection_accounts(repo, root, groups, frames, sandbox, args, bounds)
+    return {group[0]["factor_id"]: scores[name] for name, group in groups.items()}
 
 
 def run_stage(root, stage, plans, workers, resume, fees=COSTS):

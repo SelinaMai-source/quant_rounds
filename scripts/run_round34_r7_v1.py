@@ -9,15 +9,17 @@ import sys
 REPO = Path(__file__).resolve().parents[1]
 PROJECT = REPO.parents[1]
 ROOT = PROJECT / "result/round34_r7_v1"
+REVISION = ROOT / "revision_20261211"
 sys.path[:0] = [str(REPO / "src"), str(REPO)]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("prepare", "baseline", "core", "mine", "evaluate", "report", "all"),
+    parser.add_argument("--stage", choices=("prepare", "baseline", "core", "input-audit", "ablation", "pilot",
+                                            "mine", "evaluate", "report", "all"),
                         default="all")
     parser.add_argument("--workers", type=int, choices=range(1, 17), default=4)
-    parser.add_argument("--run-id", default="round34-r7-v1")
+    parser.add_argument("--run-id", default="round34-r7-v2")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     (ROOT / "private").mkdir(parents=True, exist_ok=True)
@@ -33,7 +35,7 @@ def main():
         else:
             from core.round34_r7_v1 import workflow
 
-            workflow.run(REPO, PROJECT, ROOT, args)
+            workflow.run(REPO, PROJECT, ROOT, REVISION, args)
 
 
 if __name__ == "__main__":

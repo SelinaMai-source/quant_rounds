@@ -12,7 +12,7 @@ from core.round30_r7_v1.contract import COSTS, S0, STAGES
 from core.round34_r7_v1 import baseline, history, opportunity
 from core.stock_readonly import sha256_file
 
-FRAMEWORK_COMMIT = "4ce05c035cfd0d2d3f463b5b39f89db8f42d0ddd"
+FRAMEWORK_COMMIT = "25c982b04262a09d55ef05d21e912840e52f1ae3"
 
 
 def framework(project):
@@ -40,25 +40,28 @@ def prepare_core(repo, root, workers):
     return core_factors.prepare(repo, root, outcomes), outcomes
 
 
-def mine(repo, project, root, args):
+def mine(repo, project, root, args, *, pilot=False):
     path, ref = framework(project)
     from coalpha.factor import Factor, Sandbox
     from coalpha.llm import settings
-    from coalpha.prompts import Prompts
+    from coalpha.prompts import CONTRACT_VERSION, Prompts
     from coalpha.search import Search
     from coalpha.state import Blocked, digest, freeze
-    from core.round34_r7_v1 import core_combinations, research
+    from core.round34_r7_v1 import accounts, research
 
     baseline.require_parity(root)
     prereg = read(repo / "configs/round34_r7_v1/preregistration.json")
-    memory = history.evidence(repo, project, root / "audit/historical_factor_memory.json")
     inherited = read(root / "audit/inherited_data.json")
-    core, labels = prepare_core(repo, root, args.workers)
-    state_path = root / "audit/mining_status.json"
+    state_path = root / "audit" / ("pilot_status.json" if pilot else "mining_status.json")
     receipts = {"repository": "https://github.com/SelinaMai-source/CoAlpha-Reproduction",
                 "commit": ref, "run_id": args.run_id, "mining_calls": 0, "used_for": ["CLI preflight"]}
     try:
         client = settings(path, "r7")
+        if client.config.model != "deepseek-v4-pro":
+            raise Blocked("MODEL_MISMATCH", "Round34 uses the configured deepseek-v4-pro model")
+        gateway = client.gateway_availability()
+        if gateway["status"] in {"NO_AVAILABLE_QUOTA", "API_KEY_REJECTED"}:
+            raise Blocked(gateway["status"], "The configured gateway reported no usable generation access")
         sandbox = Sandbox(path)
         sandbox.probe()
     except Blocked as error:
@@ -66,30 +69,35 @@ def mine(repo, project, root, args):
                                 "candidate_count": 0, "account_variants": 0})
         write_json(root / "framework_commit.json", receipts)
         return
-    write_json(state_path, {"status": "RUNNING", "phase": "CORE_DEVELOPMENT_FORECASTS", "run_id": args.run_id,
+    write_json(state_path, {"status": "RUNNING", "phase": "E0_DEVELOPMENT_INPUTS", "run_id": args.run_id,
                             "model": client.config.model})
+    memory = history.evidence(repo, project, root / "audit/historical_factor_memory.json")
+    labels = opportunity.prepare(root, inherited, args.workers, end=prereg["selection"][1])
     start, end = prereg["development"]
     frames = research.inputs(root, end)
-    controls = tuple(dict.fromkeys(field for head in core["core_features"].values() for field in head))
-    forecasts, _, _ = core_combinations.core_forecasts(repo, root, core, pd.Timestamp(start).year,
-                                                        pd.Timestamp(end).year)
-    targets, training = research.stock_labels(root, end, scores=forecasts)
+    targets, training = research.stock_labels(root, end)
     config = read(path / "configs/profiles.json")["r7_incremental"]
     config |= {"max_trials": prereg["max_trials"], "run_identity": digest([
         ref, args.run_id, prereg, read(root / "audit/baseline_sources.json"), inherited["data_version"],
-        sha256_file(root / "audit/historical_factor_memory.json"), digest(core),
+        sha256_file(root / "audit/historical_factor_memory.json"), sha256_file(Path(research.__file__)),
+        CONTRACT_VERSION, pilot,
     ]), "model": client.config.model, "generation_max_tokens": client.config.generation_max_tokens,
-        "generation_batch_size": client.config.generation_batch_size, "reasoning_effort": client.config.reasoning_effort}
+        "generation_batch_size": client.config.generation_batch_size, "reasoning_effort": client.config.reasoning_effort,
+        "pilot": pilot, "json_mode": True}
+    if pilot:
+        config["diversified"] = False
 
     def fitness(spec, values):
         if spec.kind == "TIMING_DAY":
             return research.timing_fitness(spec, values, labels.loc[labels.date.le(end)], start, end, controls=frames["day"])
-        return research.stock_fitness(values, targets, training, start, end, core_fields=controls)
+        return research.stock_fitness(values, targets, training, start, end)
 
     overview = (
         "Research the R7 candidate pool and its actual executable exit return. "
-        "The frozen core factor names are " + str(core["core_features"]) + ". Seek complementary information. "
+        "Seek complementary information beyond the full archived Five and Ten rankers and E0 allocation. "
         "Use stock or conditional stock for Ten exit-aligned rank improvement. "
+        "For cross-sectional ranks or aggregates, mask to r7_candidate on that date and include r7_candidate "
+        "in fields. For rolling stock histories use the observed market bars without filtering to event days. "
         "Use date-only TIMING_DAY for fixed Top2 opportunity returns, with T1 for losses on risk-positive dates "
         "or T2 for opportunity on risk-zero dates. D+1 opening fields require clock=open. "
         "These already researched mechanisms are excluded: " + "; ".join(memory["banned_mechanisms"])
@@ -97,9 +105,9 @@ def mine(repo, project, root, args):
     permitted = frames | {"day": frames["day"].drop(columns=research.CONTROLS_DAY)}
     fields = sorted((set(permitted["stock"]) | set(permitted["day"])) - {"date", "instrument_id"})
     prompts = Prompts(path, fields, "R7 actual executable exit", overview)
-    protocol = digest([ref, client.config.model, config["generation_max_tokens"],
+    protocol = digest([config["run_identity"], client.config.model, config["generation_max_tokens"],
                        config["generation_batch_size"], config["reasoning_effort"]])
-    work = root / "private/search" / args.run_id / protocol[:16]
+    work = root / "private/search" / (args.run_id + "-pilot" if pilot else args.run_id) / protocol[:16]
     search = Search(work, client, prompts, sandbox, permitted, fitness, config,
                     novelty=lambda spec, values: history.duplicate(memory, spec))
     write_json(state_path, {"status": "RUNNING", "phase": "FACTOR_SEARCH", "run_id": args.run_id,
@@ -108,12 +116,18 @@ def mine(repo, project, root, args):
     receipts |= {"mining_calls": client.ledger.summary()["r7"]["calls"], "used_for": ["R7 generation and review"]}
     write_json(root / "framework_commit.json", receipts)
     trials = search.all_trials()
-    write_json(root / "audit/trial_ledger.json", trials)
+    write_json(root / "audit" / ("pilot_trials.json" if pilot else "trial_ledger.json"), trials)
     mining = {"status": status, "run_id": args.run_id, "candidate_count": len(rows),
               "reason": read(work / "status.json").get("reason", ""), "model": client.config.model,
               "checkpoint": work.name,
               "trial_outcomes": dict(Counter(row["status"] for row in trials)),
+              "local_validated": len(list(search.gates.glob("*.json"))),
               "budget": client.ledger.summary()["r7"]}
+    if pilot:
+        if status == "COMPLETE" and not rows:
+            mining["status"] = "PILOT_NO_EVALUATED_FACTOR"
+        write_json(state_path, mining)
+        return
     if not rows and status != "COMPLETE":
         write_json(state_path, mining)
         return
@@ -121,9 +135,7 @@ def mine(repo, project, root, args):
     sel_start, sel_end = prereg["selection"]
     # Selection sees data only after the generation loop returns.
     selected_frames = research.inputs(root, sel_end)
-    forecasts, _, _ = core_combinations.core_forecasts(repo, root, core, pd.Timestamp(start).year,
-                                                        pd.Timestamp(sel_end).year)
-    outcomes, control_train = research.stock_labels(root, sel_end, scores=forecasts)
+    outcomes, control_train = research.stock_labels(root, sel_end)
     qualified, decisions, samples = [], [], {}
     for row in rows:
         factor = Factor.from_dict(row)
@@ -137,7 +149,7 @@ def mine(repo, project, root, args):
                                             threshold=row["threshold"], controls=selected_frames["day"])
         else:
             score = research.stock_fitness(values, outcomes, control_train, sel_start, sel_end,
-                                            direction=row["direction"], core_fields=controls)
+                                            direction=row["direction"])
         allowed = passes(score, factor, prereg)
         decisions.append({"factor_id": row["factor_id"], "decision": "ELIGIBLE" if allowed else "SELECTION_GATE",
                           "development": row.get("objective"), "selection": score})
@@ -146,7 +158,15 @@ def mine(repo, project, root, args):
             samples[row["factor_id"]] = research.comparison_sample(
                 factor, values, outcomes, labels, sel_start, sel_end, row["direction"]
             )
-    ordered = sorted(qualified, key=lambda row: (-row["selection"]["objective"], row["factor_id"]))
+    e0_selection = accounts.screen_against_e0(repo, root, qualified, selected_frames, sandbox, args,
+                                              (sel_start, sel_end))
+    for decision in decisions:
+        if decision["factor_id"] in e0_selection:
+            native = e0_selection[decision["factor_id"]]
+            decision["native_e0_selection"] = native
+            decision["decision"] = "ELIGIBLE" if native["wealth_delta"] > 0 else "E0_NATIVE_GATE"
+    ordered = sorted((row for row in qualified if e0_selection[row["factor_id"]]["wealth_delta"] > 0),
+                     key=lambda row: (-e0_selection[row["factor_id"]]["wealth_delta"], row["factor_id"]))
     counts = Counter()
     frozen = []
     for row in ordered:
@@ -194,11 +214,20 @@ def evaluate(repo, project, root, args):
                                                       "preregistration": read(root / "audit/preregistration.json")})
     runner = Sandbox(path)
     runner.probe()
-    core = read(root / "audit/core_factor_freeze.json")
-    core_combinations.evaluate(repo, root, core, rules, runner, args)
+    prereg = read(root / "audit/preregistration.json")
+    groups = accounts.rule_groups(rules, include_combinations=True)
+    bounds = prereg["selection"]
+    selection = accounts.selection_accounts(repo, root, groups, research.inputs(root, bounds[1]),
+                                            runner, args, bounds) if groups else {}
+    eligible = [code for code, score in selection.items() if score["wealth_delta"] > 0]
+    primary = min(eligible, key=lambda code: (-selection[code]["wealth_delta"], len(groups[code]), code),
+                  default=None)
+    freeze(root / "audit/e0_combination_selection.json", {"primary": primary, "accounts": selection,
+                                                           "factor_ids": {code: [r["factor_id"] for r in group]
+                                                                          for code, group in groups.items()}})
     result = {}
     for stage, (_, end) in STAGES.items():
-        plans = accounts.account_plans(repo, root, rules, research.inputs(root, end), runner, stage) if rules else {}
+        plans = accounts.account_plans(repo, root, groups, research.inputs(root, end), runner, stage) if groups else {}
         accounts.run_stage(root, stage, plans, args.workers, args.resume)
         result[stage] = {code: {fee: accounts.summarize(root, stage, code, fee) for fee in COSTS}
                          for code in (baseline.E0, *plans)}
@@ -208,13 +237,16 @@ def evaluate(repo, project, root, args):
     for code in left:
         if code == baseline.E0:
             continue
-        verdict = accounts.verdict(left[code][S0], right[code][S0])
+        verdict = (accounts.verdict(left[code][S0], right[code][S0]) if code == primary
+                   else "EXPLORATORY")
         if verdict == "PAPER_TRADE_CANDIDATE" and any(
             book[code][fee]["wealth_delta"] <= 0 for fee in COSTS for book in (left, right)
         ):
             verdict = "INSUFFICIENT_EVIDENCE"
         decisions[code] = verdict
     write_json(root / "audit/decisions.json", decisions)
+    core = read(root / "audit/core_factor_freeze.json")
+    core_combinations.evaluate(repo, root, core, rules, runner, args)
 
 
 def report(repo, project, root):
@@ -382,23 +414,74 @@ def report(repo, project, root):
         "再从本检出运行 `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "
         "python3 scripts/run_round34_r7_v1.py --stage all --run-id round34-r7-v1 --resume`。",
     ]
+    if (dest / "revision_20261211/REPORT.md").exists():
+        lines[2:2] = ["[2026-12-11 完整 E0、输入时点与消融复核](revision_20261211/REPORT.md)", ""]
     write_text(dest / "ROUND34_R7_V1_REPORT.md", "\n".join(lines) + "\n")
 
 
-def run(repo, project, root, args):
+def revision_inputs(root, revision):
+    baseline.require_parity(root)
+    inputs = ["data", "private/scopes", f"private/strategies/{baseline.E0}"]
+    inputs.extend(f"audit/{name}.json" for name in (
+        "e0_parity", "core_factor_freeze", "baseline_sources", "baseline_signal_manifest", "inherited_data",
+        "preregistration", "opportunity_counts_2023-12-31",
+    ))
+    inputs.extend(f"private/opportunities-through-2023-12-31.{suffix}" for suffix in ("parquet", "json"))
+    inputs.extend(f"{stage}/books/{fee}/{baseline.E0}" for stage in STAGES for fee in COSTS)
+    for name in inputs:
+        old, new = root / name, revision / name
+        if not old.exists():
+            raise ValueError(f"Required original artifact is absent: {name}")
+        new.parent.mkdir(parents=True, exist_ok=True)
+        if not new.exists():
+            new.symlink_to(old.resolve(), target_is_directory=old.is_dir())
+        if not new.is_symlink() or new.resolve() != old.resolve():
+            raise ValueError(f"Revised study does not point to the original artifact: {name}")
+
+
+def run(repo, project, root, revision, args):
     if args.stage == "all" and not (root / "audit/e0_parity.json").exists():
         baseline.replay(repo, project, root, args.workers, args.resume)
     if args.stage == "core":
         framework(project)
-    if args.stage in {"mine", "all"}:
-        mine(repo, project, root, args)
-    if args.stage == "evaluate" or (args.stage == "all" and (root / "audit/frozen_factors.json").is_file()):
-        evaluate(repo, project, root, args)
-    elif args.stage in {"core", "all"}:
+        core = prepare_core(repo, root, args.workers)[0]
         from core.round34_r7_v1 import core_combinations
 
-        core = (prepare_core(repo, root, args.workers)[0] if args.stage == "core"
-                else read(root / "audit/core_factor_freeze.json"))
         core_combinations.evaluate(repo, root, core, [], None, args, finalized=False)
-    if args.stage in {"core", "report", "all"}:
         report(repo, project, root)
+        return
+    if args.stage == "report":
+        from core.round34_r7_v1 import revision_report
+
+        if revision.exists():
+            revision_report.publish(repo, revision)
+        report(repo, project, root)
+        return
+
+    framework(project)
+    revision_inputs(root, revision)
+    if args.stage in {"input-audit", "all"}:
+        from core.round34_r7_v1 import research
+
+        prereg = read(revision / "audit/preregistration.json")
+        write_json(revision / "audit/input_audit.json",
+                   research.input_audit(revision, prereg["development"][1], prereg["selection"][1]))
+    if args.stage in {"ablation", "all"}:
+        from core.round34_r7_v1 import ablation
+
+        ablation.run(repo, root, revision / "ablation", args.workers, args.resume)
+    if args.stage in {"pilot", "mine", "all"}:
+        mine(repo, project, revision, args, pilot=True)
+        pilot = read(revision / "audit/pilot_status.json")
+        if args.stage != "pilot":
+            if pilot["status"] == "COMPLETE" and pilot["candidate_count"]:
+                mine(repo, project, revision, args)
+            else:
+                write_json(revision / "audit/mining_status.json",
+                           {"status": "PILOT_BLOCKED", "pilot_status": pilot["status"],
+                            "reason": pilot.get("reason", ""), "run_id": args.run_id})
+    if args.stage == "evaluate" or (args.stage == "all" and (revision / "audit/frozen_factors.json").exists()):
+        evaluate(repo, project, revision, args)
+    from core.round34_r7_v1 import revision_report
+
+    revision_report.publish(repo, revision)

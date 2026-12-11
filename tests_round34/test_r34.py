@@ -97,3 +97,47 @@ def test_combined_timing_uses_union_without_repeated_size_changes():
     result = _timing(alpha, risk, [(one, signals), (one, signals), (two, signals), (two, signals)])
     assert result.signal_date.to_list() == date[:3].to_list()
     assert result.allocation_multiplier.to_list() == [.25, .5, .25]
+
+
+def test_pit_input_scope_and_next_open_are_prefix_stable(tmp_path):
+    from core.round34_r7_v1.baseline import E0
+    from core.round34_r7_v1.research import CONTROLS_DAY, inputs
+
+    dates = pd.bdate_range("2020-01-01", periods=4)
+    data = tmp_path / "data"
+    data.mkdir()
+    market = pd.DataFrame({"trade_date": dates.repeat(2), "instrument_id": ["A", "B"] * 4,
+                           "open": 10., "high": 10., "low": 10., "close": 10.,
+                           "volume": 100., "paused": False})
+    market.to_parquet(data / "market.parquet", index=False)
+    members = pd.DataFrame({"trade_date": dates[[0, 2]], "instrument_id": ["A", "B"]})
+    members.to_parquet(data / "ten_candidates.parquet", index=False)
+    members.assign(entry_date=dates[[1, 3]], known_gap=[.02, -.03]).to_parquet(
+        data / "opening_quotes.parquet", index=False)
+    origin = tmp_path / "private/strategies" / E0
+    origin.mkdir(parents=True)
+    pd.DataFrame({"signal_date": dates, **dict.fromkeys(CONTROLS_DAY, 1.)}).to_parquet(
+        origin / "daily_risk.parquet", index=False)
+    short, full = (inputs(tmp_path, end)["stock"] for end in (dates[2], dates[-1]))
+    pd.testing.assert_frame_equal(short.loc[short.date.lt(dates[2])], full.loc[full.date.lt(dates[2])])
+    early_b = full.loc[full.instrument_id.eq("B") & full.date.eq(dates[0])].iloc[0]
+    assert not early_b.r7_candidate
+    assert pd.isna(short.loc[short.instrument_id.eq("B") & short.date.eq(dates[2]), "d1_open_gap"].iloc[0])
+    assert full.loc[full.instrument_id.eq("B") & full.date.eq(dates[2]), "d1_open_gap"].iloc[0] == -.03
+
+
+def test_ablation_and_combination_matrix_keeps_baseline_inputs_distinct():
+    from core.round34_r7_v1.ablation import delay_signals, variants
+    from core.round34_r7_v1.accounts import rule_groups
+
+    designs = list(variants())
+    assert len(designs) == len({code for _, code, _ in designs}) == 35
+    assert all(set(fields) < set(head.features) for head, _, fields in designs)
+    rules = [{"factor_id": key * 16} for key in "abcd"]
+    assert len(rule_groups(rules)) == 4
+    assert len(rule_groups(rules, include_combinations=True)) == 15
+    days = pd.bdate_range("2020-01-01", periods=3)
+    signals = pd.DataFrame({"signal_date": days, "instrument_id": ["A", "B", "C"], "score": [1., 2., 3.]})
+    delayed = delay_signals(signals, days)
+    assert delayed.signal_date.tolist() == days[1:].tolist()
+    assert delayed.instrument_id.tolist() == ["A", "B"]
