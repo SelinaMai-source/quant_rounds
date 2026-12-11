@@ -16,7 +16,7 @@ sys.path[:0] = [str(REPO / "src"), str(REPO)]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("prepare", "baseline", "core", "input-audit", "ablation", "pilot",
-                                            "mine", "evaluate", "report", "all"),
+                                            "mine", "evaluate", "report", "factor-v1", "all"),
                         default="all")
     parser.add_argument("--workers", type=int, choices=range(1, 17), default=4)
     parser.add_argument("--run-id", default="round34-r7-v2")
@@ -32,6 +32,17 @@ def main():
             baseline.prepare(REPO, PROJECT, ROOT)
         elif args.stage == "baseline":
             baseline.replay(REPO, PROJECT, ROOT, args.workers, args.resume)
+        elif args.stage == "factor-v1":
+            from core.round34_r7_v1.workflow import framework, revision_inputs
+
+            path, ref = framework(PROJECT)
+            from coalpha.state import lock
+            from core.round34_r7_v1 import factor_v1_study
+
+            study = ROOT / "factor_v1_sweep"
+            with lock(study / "run.lock"):
+                revision_inputs(ROOT, study)
+                factor_v1_study.run(REPO, ROOT, study, path, ref, study / "report", args.workers, args.resume)
         else:
             from core.round34_r7_v1 import workflow
 

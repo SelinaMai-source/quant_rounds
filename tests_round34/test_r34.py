@@ -141,3 +141,17 @@ def test_ablation_and_combination_matrix_keeps_baseline_inputs_distinct():
     delayed = delay_signals(signals, days)
     assert delayed.signal_date.tolist() == days[1:].tolist()
     assert delayed.instrument_id.tolist() == ["A", "B"]
+
+
+def test_factor_archive_sweep_freezes_unique_combinations_per_base(tmp_path):
+    from itertools import combinations
+    from core.round34_r7_v1.factor_v1_study import BASES, frozen_design
+
+    ids = [f"candidate{i}" for i in range(10)]
+    matrix = frozen_design(tmp_path, ids)
+    assert matrix == frozen_design(tmp_path, ids[::-1])
+    assert len(matrix) == 144
+    for base in BASES:
+        groups = {tuple(row["factors"]) for row in matrix.values() if row["base"] == base}
+        assert len(groups) == 72
+        assert set(combinations(sorted(ids), 2)) <= groups
