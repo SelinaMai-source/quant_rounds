@@ -1,5 +1,6 @@
 """Identically keyed pre-score diagnostics and inherited source audit."""
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 
@@ -72,7 +73,10 @@ def completion_matrix(root):
 
 
 def old_registry(repo, legacy, root):
-    files=subprocess.check_output(["git","-C",str(repo),"ls-files","core","result","configs"],text=True).splitlines()
+    base=read(root/"audit/quant_fetch.json")["commit"]
+    git=["git","-C",str(repo)]
+    files=subprocess.check_output([*git,"ls-tree","-r","--name-only",base,"core","result","configs"],
+                                  text=True).splitlines()
     bank=[]
     for name in files:
         stem=Path(name).name
@@ -80,29 +84,27 @@ def old_registry(repo, legacy, root):
             continue
         if not (stem.endswith(".py") or any(k in stem.lower() for k in ("report","factor","novelty","rejected","trial"))):
             continue
-        f=repo/name
-        if f.is_file():
-            bank.append({"source":name,"sha256":sha256_file(f)})
+        blob=subprocess.check_output([*git,"show",f"{base}:{name}"])
+        bank.append({"source":name,"sha256":sha256(blob).hexdigest()})
     for old in (legacy/"audit/novelty_history.json",legacy/"novelty_audit.csv",legacy/"state_factor_registry.csv"):
         bank.append({"source":str(old.relative_to(legacy.parents[1])),"sha256":sha256_file(old)})
     co=legacy.parents[1]/"CoAlpha"
     archive="4d2b617ef0e76e5a053d5a6ef6c0322eceec38fa"
-    for name in ("factors/candidates.json",):
+    for name in ("factors/candidates_v1.json",):
         # The immutable published archive is indexed by its recorded ref when its object is unavailable locally.
         test=subprocess.run(["git","-C",str(co),"cat-file","-e",f"{archive}:{name}"],capture_output=True)
         if test.returncode==0:
-            import hashlib
             body=subprocess.check_output(["git","-C",str(co),"show",f"{archive}:{name}"])
-            bank.append({"source":f"CoAlpha 因子_v1 {archive}:{name}","sha256":hashlib.sha256(body).hexdigest()})
+            bank.append({"source":f"CoAlpha 因子_v1 {archive}:{name}","sha256":sha256(body).hexdigest()})
         else:
-            available = subprocess.check_output(["git","-C",str(co),"show",f"129178f:{name}"])
-            import hashlib
-            bank.append({"source":f"CoAlpha local reviewed {name}","sha256":hashlib.sha256(available).hexdigest()})
+            previous="factors/candidates.json"
+            available=subprocess.check_output(["git","-C",str(co),"show",f"129178f:{previous}"])
+            bank.append({"source":f"CoAlpha fallback local reviewed {previous}","sha256":sha256(available).hexdigest()})
     write_text(root/"old_attempt_registry.csv",pd.DataFrame(bank).to_csv(index=False))
     write_json(root/"audit/novelty_scope.json",{
         "indexed_artifacts":len(bank),"prior_memory":read(legacy/"audit/novelty_history.json")["banned_mechanisms"],
         "controls":["breadth", "price trend", "volatility", "limit continuation", "recent expert payoff"],
-        "v1_source_commit":archive,"same_formula_or_state_sign_never_counted":True,
+        "v1_source_commit":archive,"quant_source_commit":base,"same_formula_or_state_sign_never_counted":True,
     })
 
 
