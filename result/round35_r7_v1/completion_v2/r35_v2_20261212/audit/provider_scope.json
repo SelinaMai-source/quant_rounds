@@ -1,0 +1,18 @@
+{
+  "vendor_assets": 8,
+  "training_archives": "all E0 and E1 annual model predictions authenticated",
+  "analysis_archived_cutoff": "2026-11-30",
+  "post_cutoff_download_required_for_current_official_scopes": false,
+  "ranking_sensitivity": "BLOCKED_NO_MEASUREMENT_EVIDENCE",
+  "ranking_measurement_evidence": "UNAVAILABLE",
+  "needed_for_ranking": "point-in-time dual-source or original-revision pairs for the same model field",
+  "separate_statuses": [
+    "risk_cash",
+    "legal_rejection",
+    "missing_bar",
+    "pending_label"
+  ],
+  "szse_policy_source": "https://www.szse.cn/aboutus/trends/conference/t20200821_580925.html",
+  "availability": "previous close inputs, next open quotes used only after route decision",
+  "snapshot_vintage_policy": "filesystem mtime denotes the materialized archive, not a provider release timestamp"
+}

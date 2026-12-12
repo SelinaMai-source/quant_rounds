@@ -1,0 +1,55 @@
+{
+  "state_fields": {
+    "g_flow": {
+      "unit": "decimal price return",
+      "meaning": "high minus low opening gap groups formed by prior-close flow share; same matched events as p_flow",
+      "history": 60
+    },
+    "p_flow": {
+      "unit": "decimal net return",
+      "meaning": "high minus low post-entry net exit outcome from the same matured cohorts as g_flow",
+      "history": 60
+    },
+    "g_seal": {
+      "unit": "decimal price return",
+      "meaning": "high minus low opening gap groups formed by prior-close seal persistence; same matched events as p_seal",
+      "history": 60
+    },
+    "p_seal": {
+      "unit": "decimal net return",
+      "meaning": "high minus low post-entry net exit outcome from the same matured cohorts as g_seal",
+      "history": 60
+    },
+    "outside_reference_fraction": {
+      "unit": "fraction 0 to 1",
+      "meaning": "share of previous-close candidates outside the 5th to 95th percentile of the prior mature training reference for one expert's optional input",
+      "history": 1
+    },
+    "normalized_location_shift": {
+      "unit": "training interquartile ranges",
+      "meaning": "previous-close candidate median of the optional input minus training median, divided by the fixed training interquartile range",
+      "history": 1
+    }
+  },
+  "families": {
+    "flow_payoff": [
+      "g_flow",
+      "p_flow"
+    ],
+    "seal_payoff": [
+      "g_seal",
+      "p_seal"
+    ],
+    "input_stability": [
+      "outside_reference_fraction",
+      "normalized_location_shift"
+    ]
+  },
+  "target": "future 20 entry sessions average of expert B minus A native cash-adjusted net PnL / 120000 CNY",
+  "timestamp_zone": "Asia/Shanghai",
+  "availability": "previous exchange-session archived close or last matured underlying exit",
+  "raw_source": "Hermes archived daily bars, limits, money flow and archived minute feature inputs",
+  "corporate_actions": "use inherited native market snapshots and execution cashflow",
+  "case_normalization": "returns as decimals; price CNY/share and volume shares",
+  "training_reference": "frozen prior annual three-year fit before prediction year"
+}
