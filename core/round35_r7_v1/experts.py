@@ -162,7 +162,8 @@ def report_ablations(root, stages):
         for code, head, field in ablations():
             nav = pd.read_parquet(folder / code / 'nav.parquet')
             pd.testing.assert_series_equal(base_nav.trade_date, nav.trade_date, check_exact=True)
-            bins = [('ACCOUNT', f'{first}/{last}', first, last)]
+            bins = [('ACCOUNT', f'{first}/{last}', first, last)] if stage in STAGES else [
+                ('YEAR_CASH_RESET', first[:4], first, last)]
             if stage in STAGES:
                 if first == EXTENSION[0]:
                     bins.append(('YEAR_CASH_RESET', '2026', first, last))
@@ -176,7 +177,7 @@ def report_ablations(root, stages):
                                     'drop_minus_e0_cny': pair['wealth_delta'], **a})
             for kind, period, start, end in bins:
                 a, b = (accounts._span(table, start, end) for table in (base_nav, nav))
-                records.append({'stage': stage, 'type': kind if stage in STAGES else 'YEAR_CASH_RESET', 'period': period,
+                records.append({'stage': stage, 'type': kind, 'period': period,
                                 'head': head.name, 'field': field, 'fee': S0,
                                 'e0_return': a['return'], 'drop_return': b['return'],
                                 'retention_return': a['return'] - b['return'], 'drop_minus_e0': b['return'] - a['return'],
