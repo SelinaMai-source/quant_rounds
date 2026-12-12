@@ -283,7 +283,7 @@ def cards(legacy,root,development):
           trade or "交易变化需使用对应原生账本核对。",
           "逐年状态阈值仅取过去成熟数据。优先复核双向收益、原候选覆盖与实际成交变化。",""])
     name="development_mechanism_cards.md" if development else "mechanism_cards.md"
-    write_text(root/name,"\n".join(report)+"\n")
+    write_text(root/name,"\n".join(report).rstrip()+"\n")
 
 
 def run(legacy,root,development=True):
