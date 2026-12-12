@@ -37,7 +37,7 @@ def splice(experts, selected_dates):
                              ascending=[True, False, True]).reset_index(drop=True)
 
 
-def decide(state, feature, targets, frequency, first_live, *, identity, expert_training):
+def decide(state, feature, targets, frequency, first_live, *, identity, expert_training, edge_floor=EDGE_FLOOR):
     data = state[['date', 'signal_date', 'available_at']].merge(feature[['date', 'value']], on='date',
                                                                  how='left', validate='one_to_one')
     training = data.merge(targets, on='date', how='left', validate='one_to_one')
@@ -50,6 +50,7 @@ def decide(state, feature, targets, frequency, first_live, *, identity, expert_t
     last = {}
     rows = []
     for row, scheduled in zip(data.itertuples(index=False), switches(dates, frequency), strict=True):
+        previous = selected
         if row.date >= first_live and scheduled:
             gate = gates[row.date.year]
             cutoff = pd.Timestamp(row.date.year, 1, 1)
@@ -57,21 +58,25 @@ def decide(state, feature, targets, frequency, first_live, *, identity, expert_t
                 selected, reason = E0, 'INSUFFICIENT_TRAINING'
             elif not np.isfinite(row.value):
                 selected, reason = E0, 'STATE_UNAVAILABLE'
-            elif gate.choose_b(row.value, EDGE_FLOOR):
+            elif gate.choose_b(row.value, edge_floor):
                 selected, reason = E1, 'EXPECTED_EDGE'
             else:
-                selected, reason = E0, 'THRESHOLD_OR_EDGE'
+                selected = E0
+                reason = ('EDGE_GATE_BLOCKED' if row.value * gate.direction >= gate.threshold
+                          else 'STATE_NOT_TRIGGERED')
             last = {'last_decision_date': row.date, 'state_available_at': row.available_at,
                     'state_value': row.value, 'train_cutoff': cutoff,
                     'direction': gate.direction if gate else np.nan,
                     'threshold': gate.threshold if gate else np.nan,
                     'expected_edge': gate.expected_edge if gate else np.nan,
+                    'state_hit': bool(gate and np.isfinite(row.value) and row.value * gate.direction >= gate.threshold),
                     'label_end_time': gate.label_end_time if gate else None, 'decision_reason': reason}
         model_end = expert_training[selected].get(str(row.signal_date.year), '')
         rows.append({'entry_date': row.date, 'signal_date': row.signal_date,
                      'decision_time': row.date + pd.Timedelta(hours=9, minutes=15),
                      'available_at': last.get('state_available_at'), 'scheduled': bool(scheduled),
                      'frequency': frequency, 'expert_id': selected, 'source_hash': identity,
+                     'previous_expert': previous, 'actual_switch': previous != selected, 'edge_floor': edge_floor,
                      'model_train_end': model_end,
                      **(last or {'decision_reason': 'DEVELOPMENT_E0'})})
     return pd.DataFrame(rows)
@@ -101,7 +106,8 @@ class Replay:
                     maturity[str(year)] = max(maturity[str(year)], value)
         self.maturity = {E0: e0_maturity, E1: maturity}
         self.identity = {code: sha256_file(path) for code, path in zip((E0, E1), paths, strict=True)}
-        self.input_hash = sha256_file(root / 'private/state_inputs.parquet')
+        from core.round28.train import frame_digest
+        self.input_hash = frame_digest(state)
         self.signal_meta = read(root / 'audit/baseline_signal_manifest.json')
         for code, dates in ((E0, []), (E1, self.experts[E1].signal_date.unique())):
             expected = self.experts[code].reset_index(drop=True)
@@ -116,14 +122,14 @@ class Replay:
         return self._risk(self.experts[code], risk), self.signal_meta | {
             'model_identity': digest([self.identity[code], risk]), 'risk_path': risk}
 
-    def routed(self, state_id, feature, frequency, first_live, risk):
+    def routed(self, state_id, feature, frequency, first_live, risk, *, edge_floor=EDGE_FLOOR):
         fingerprint = digest([state_id, self.input_hash, self.identity])
         daily = decide(self.state, feature, self.targets, frequency, first_live,
-                      identity=fingerprint, expert_training=self.maturity)
+                      identity=fingerprint, expert_training=self.maturity, edge_floor=edge_floor)
         selected = daily.loc[daily.expert_id.eq(E1), 'signal_date']
         alpha = splice(self.experts, selected)
         return (self._risk(alpha, risk), self.signal_meta | {
-            'model_identity': digest([fingerprint, frequency, risk]), 'risk_path': risk}), daily
+            'model_identity': digest([fingerprint, frequency, risk, edge_floor]), 'risk_path': risk}), daily
 
     def books(self, stages, plans, fees=(S0,)):
         matrix = {name: {fee: tuple(plans) for fee in fees} for name in stages}

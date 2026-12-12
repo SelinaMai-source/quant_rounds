@@ -111,6 +111,11 @@ def _report(root, status, proxy, experiment, trials):
 
 
 def run(repo, root, framework, args):
+    done = root / 'private/development_state_outcomes.json'
+    if args.stage != 'pairs' and not done.is_file():
+        raise FileNotFoundError('Legacy replay requires the archived outcomes. Run new discovery with scripts/run_round35_completion.py.')
+    if args.stage == 'mine':
+        return
     freeze(root / 'audit/round35_protocol.json', {
         'development': DEVELOPMENT, 'pilot': PILOT, 'selection': SELECTION, 'review': REVIEW, 'extension': EXTENSION,
         'frequencies': FREQUENCIES, 'primary': 'monthly', 'horizon': HORIZON, 'oracle_floor': ORACLE_FLOOR,
@@ -125,15 +130,8 @@ def run(repo, root, framework, args):
     targets = pd.read_parquet(root / 'private/router_targets.parquet')
     replay = router.Replay(root, state, targets, args.workers, args.resume)
     controls = _controls(state)
-    done = root / 'private/development_state_outcomes.json'
-    if args.stage == 'evaluate' and done.is_file():
-        cache = read(done)
-        trials, outcomes, status = cache['trials'], cache['outcomes'], cache['status']
-    else:
-        trials, outcomes, status = mining.mine(repo, root, framework, replay, controls, pair['reconciliation'])
-        write_json(done, {'trials': trials, 'outcomes': outcomes, 'status': status})
-    if args.stage == 'mine':
-        return
+    cache = read(done)
+    trials, outcomes, status = cache['trials'], cache['outcomes'], cache['status']
     selection = mining.extend(root, framework, outcomes, state, SELECTION[1])
     passed, rows = router.screen(replay, selection, controls, development=False)
     write_text(root / 'selection_factor_accounts.csv', pd.DataFrame(rows).to_csv(index=False))
