@@ -1,0 +1,36 @@
+{
+  "source_sha256": {
+    "data/five_candidates.parquet": "745c69c507b88f5715d84e366ef22b0106ac568e83405f1a98d0125f0103ad98",
+    "data/ten_candidates.parquet": "e04072f225f891732ced1a38bedff5c2ea746f6495b5830ff18e0173dfe1ede9",
+    "data/opening_quotes.parquet": "3e0d72dcb4556f2fa4723f98e59fa4e948ebc01e2f1401f842669f2c36a8e229",
+    "data/five_train.parquet": "b703db905d85e493c8f855ba7ea6ab64e036247268acf80f805ab06434e1f497",
+    "private/matured_pairs.parquet": "63f02c1cd5cf5ac1c3866183394f8538fbd95233f749a0d42092f903abac99f8"
+  },
+  "panel_sha256": "6cb4ed5ed29d3b6274b163ffc348b95c608757a17266a93bb2f6b255a08b6de5",
+  "fields": [
+    "opening_spread",
+    "post_entry_spread",
+    "outside_reference_fraction",
+    "normalized_location_shift"
+  ],
+  "controls": [
+    "recent_edge",
+    "recent_sign",
+    "trend20",
+    "volatility20",
+    "ecology20"
+  ],
+  "close": "16:00 Asia/Shanghai after recorded trading-session close",
+  "opening_matching": "board rule × prior-window log amount tercile, common matured outcomes, same restriction on both groups",
+  "coverage": {
+    "opening_spread": 0.976399814900509,
+    "post_entry_spread": 0.976399814900509,
+    "outside_reference_fraction": 0.999537251272559,
+    "normalized_location_shift": 0.999537251272559,
+    "recent_edge": 0.971772327626099,
+    "recent_sign": 0.944007403979639,
+    "trend20": 1.0,
+    "volatility20": 1.0,
+    "ecology20": 0.99074502545118
+  }
+}

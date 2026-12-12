@@ -1,0 +1,16 @@
+{
+  "label_cutoff": "2026-11-30",
+  "samples": [
+    "SCORED",
+    "BUY_ELIGIBLE",
+    "TOP2",
+    "FILLED"
+  ],
+  "heads": {
+    "five": 14,
+    "ten": 13
+  },
+  "market_amount_policy": "raw close times reported volume, named proxy",
+  "date_zone": "Asia/Shanghai",
+  "liquidity_buckets": "same close candidate log-amount ranks, descriptive only"
+}

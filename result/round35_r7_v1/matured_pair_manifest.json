@@ -1,0 +1,41 @@
+{
+  "identity": "bc5ab942c976b5aeff101f1cd2c501c37e2c845f35ba5c3acbe962b536fd204a",
+  "pairs": 2161,
+  "matured_pairs": 2159,
+  "matured_targets": 2140,
+  "horizon": 20,
+  "reference_cny": 120000,
+  "status_counts": {
+    "e0_status": {
+      "VALID": 1277,
+      "RISK_CASH": 842,
+      "LEGAL_REJECTION": 35,
+      "NO_OPPORTUNITY": 3,
+      "OUTSIDE_PHASE_INITIAL_CASH": 2,
+      "PENDING": 2
+    },
+    "e1_status": {
+      "VALID": 1276,
+      "RISK_CASH": 842,
+      "LEGAL_REJECTION": 36,
+      "NO_OPPORTUNITY": 3,
+      "OUTSIDE_PHASE_INITIAL_CASH": 2,
+      "PENDING": 2
+    }
+  },
+  "pairs_sha256": "63f02c1cd5cf5ac1c3866183394f8538fbd95233f749a0d42092f903abac99f8",
+  "targets_sha256": "f8a6647df5ac5c538fcfe1bbcf7b79ea78d21cad1757e80c3be4368788635e82",
+  "reconciliation": {
+    "proxy_available_fraction": 1.0,
+    "nonzero_overlap_months": 31,
+    "monthly_spearman": 0.8577301119398548,
+    "monthly_sign_agreement": 0.9032258064516129,
+    "top2_change_agreement": 1.0,
+    "proxy_development_total": -0.23425233556561076,
+    "native_normalized_development_total": -0.06361330862533296,
+    "pilot_oracle_increment_per_opportunity": 0.0008016097700275938,
+    "oracle_floor": 0.0005,
+    "oracle_supports_expansion": true,
+    "proxy_pass": true
+  }
+}
