@@ -1,0 +1,14 @@
+{
+  "base": "e9f6db4306bff45562b285a7afb7c72acca80334",
+  "strategy": "R7_FS01122_DUAL90_10_CLEAN",
+  "capital_cny": 300000,
+  "years": [2018, 2026],
+  "risk": ["POLICY_RECOMPUTED", "E0_RISK_FIXED"],
+  "frozen_thresholds": [0.32333333333333336, 0.5993333333333334],
+  "ranking": "S0 retention net return on 2018–2025 continuous accounts; 2026 independent",
+  "correlation": {"period": ["2015-01-01", "2017-12-31"], "minimum_names": 8, "minimum_days": 30, "threshold": 0.8, "pair_budget": 5},
+  "statistics": {"seed": 36, "stationary_draws": 2000, "blocks": [10,20,40], "hac_lag": 20, "alternative": "two-sided", "family": "14 unique primary deletions within each phase"},
+  "permutations": {"seed": 36, "replicates": 20, "permutation_unit": "within trading day; common keys across heads; immovable rows retained and reported"},
+  "core_label": "positive on both phases and at least five historical years, positive S0 to S3 in both phases with recomputed risk, Holm < .05 and positive daily growth lower CI in the 2018–2025 phase",
+  "fees": ["S0_R7_ORIGINAL","S1_BUY_PLUS_10BP","S2_BUY_PLUS_20BP","S3_HISTORICAL_STAMP_TAX"]
+}

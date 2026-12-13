@@ -1,0 +1,32 @@
+{
+  "tested": 20,
+  "held_out_program_revision_base": "e9f6db4306bff45562b285a7afb7c72acca80334",
+  "published_artifacts": {
+    "Baseline_V1_Factor_Analysis.md": "62d060795141f5228cf892fdf7ccc283856b8ea0188496e0a9c318c0125daf2c",
+    "Baseline_V1_Verified_Legacy.md": "5151161598aa8caa2246b607ad4c76d6417aad0fbba06ae587ece53481b87620",
+    "accounts.csv": "cf377a60d18af79bfcabae2b194da74eea192c27747377eb4567fa0369eda9e3",
+    "audit_status.json": "75611f382e5233c15455f47a7f15c0a7646cda413d755e9e0b92c4e1ff9ed22f",
+    "continuous_periods.csv": "3381760baf9c58514d30a573b34ed329773c7bb4938cbe10b5167c70ae0a605c",
+    "correlations.csv": "0d00635167443a117e449aa3a2a7e61ea1609ab30d84c67bb37698b243fae855",
+    "e0_parity.json": "3f7a28b75e4f7b6c69a4ca548f2838e2a72e33109472863e2dccc1362244cd84",
+    "field_rankings.csv": "6c956432fc4b1585a9566d4ff346c9ef6bf25529f4976669be97a1fc9a1b8d6d",
+    "groups.json": "37baf220fae0e77f546f79a8b9c42570503953f04b1ff3c7bc5ff6911151ae3e",
+    "inference_validation.csv": "fc189459ee093d513f81c4a654365727d262d3c4a400449d2265bd168f145100",
+    "interactions.csv": "e6807125a1788aff2732757f3ffc9dbc29eb4a5236e4fac023d8d719636949d1",
+    "legacy_reused_accounts.csv": "6f9038706a911b47ce812ded62b0bdc5fdc80d1c0b7366e6a706f7532df96554",
+    "native_receipts.csv": "5e8dd57afcc4713ee536a61dcd1e96194fca0ef25af4949e16bcf6146241c476",
+    "paired_growth.csv": "ee95b4bcfd9e9adaafee7a11106156c63578a2e375ed3f7b75ea5ff8bcb7f015",
+    "permutation_replicates.csv": "8fafc7172456fd98460cb212532f7c3707a8aa5e085921d859fdca2ef20f2ece",
+    "permutation_summary.csv": "e8e08779a7e91bc94efd210f1657677e0076a001c2d5e4ff3fc3699d9ef8ac1e",
+    "prediction_status.json": "7f7607d791a57e29e221c5227b3ea6ae99961bce0ba55f8e8dcf96fb8ec5c9f9",
+    "protocol.json": "92e3b60a7dc6a9fe770c81cea1fc9b9a9dd5d956146d4f62ece8201944d595ee",
+    "raw_ic.csv": "bde333defdcaada961539d47d2c520dbf0b02f042a443673e47b010d44cc9d57",
+    "resource.json": "a6b3c3bba6e31d5bac2a4f53a98fffc6819ffe70e9c6bfcc4aca485c18075396",
+    "reuse_manifest.json": "cbc54ba6d55976fe9d0903a9f4cceb986369483b31fa626b5151558bc77ab73b",
+    "risk_paths.csv": "91772a4477e0d6e2f6d8a7c0c6fc8b2aba109ce3ec1ca207b2d5eef3f030f208",
+    "shap.csv": "357f286182bbd2b5a1edd8ea120747b406860328495b63792bcd3e16d9b95bd1",
+    "verified_year_cash_reset.csv": "fea389618b1abc4719da684a73eb3dba04ec4d446ea10e7255812613e85a2ee3"
+  },
+  "private_native_data_scope": "input, daily NAV, forecasts, individual orders/trades and private model files stay on server; receipt hashes are published",
+  "coalpha_runtime_used_only_as_pinned_legacy_import": "0afaceb135e8b0acd96b245e16cd9b096f77efa7"
+}

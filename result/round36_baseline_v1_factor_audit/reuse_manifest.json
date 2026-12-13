@@ -1,0 +1,1078 @@
+{
+  "original": {
+    "baseline_checks": 8,
+    "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+    "execution_sources": {
+      "core/local_executor.py": "241d9bb010a200e3a289bb92c857ba43d84f00aff09cf1878adcd5a278222aae",
+      "core/round30_r7_v1/contract.py": "2acf092a6fb1325831def37497d397df99cd54085890e3fcf8418b263497aebc",
+      "core/round7/contract.py": "1301375a49380fca14aa3fae66d940c482bbc060128f83b58979bddf21340f89",
+      "src/first_board_hermes/fixed_sleeve_backtest.py": "f940a0ae0e68cfebab30f166f550deef36af4c1db05f6eef510b41f579245200"
+    },
+    "forced_expert_checks": 16,
+    "reference_native_books_verified": 485,
+    "registered_ablations": 27,
+    "source_artifacts": {
+      "REPORT.md": "91d52325441c9320056f17833840dc9478fe1668d8d583d235db39f0a68622d8",
+      "REPRODUCE.md": "ae829a65986484d8b5803e6c536536a01ca581e23efdc4b81f5d14c74fd41279",
+      "audit/ablations_complete.json": "1e3399815cd9be8097a47688e82b548083c43081254eb18e69e3aa0e2b70d972",
+      "audit/e0_parity.json": "3f7a28b75e4f7b6c69a4ca548f2838e2a72e33109472863e2dccc1362244cd84",
+      "audit/forced_expert_parity.json": "241fd2de40a8301df67d6fbc61d3c943c8cb41da9fa69cbb612eda63345de247",
+      "audit/inherited_data.json": "dbee2b3d326bd9d3517ac7200651e37024c4f8ca96ee71d54c1f9ef30cdd6788",
+      "data/context.parquet": "ddf361c5550c313c4c90d78b56e3b5d19d3b9cf39e98f1e179e80ff2e4760274",
+      "data/five_candidates.parquet": "745c69c507b88f5715d84e366ef22b0106ac568e83405f1a98d0125f0103ad98",
+      "data/five_train.parquet": "b703db905d85e493c8f855ba7ea6ab64e036247268acf80f805ab06434e1f497",
+      "data/market.parquet": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+      "data/opening_quotes.parquet": "3e0d72dcb4556f2fa4723f98e59fa4e948ebc01e2f1401f842669f2c36a8e229",
+      "data/risk_panel.parquet": "d97f037e055546b4bb8b9b50efd0654607e3364488f431d8637d47483d3fd0d4",
+      "data/ten_candidates.parquet": "e04072f225f891732ced1a38bedff5c2ea746f6495b5830ff18e0173dfe1ede9",
+      "data/ten_train.parquet": "b14cbb103ad2f5667f58b8e20ca78931a0e57f93d3bc5f6e8cc4403df1ab639d",
+      "factor_head_ablation_returns.csv": "19708ae6c42ba9a51ea349df3a5436ff8d2e924a5b1bf1074ecb205a4d7dfad4",
+      "factor_state_ablation.csv": "b0ee7717333f925d0cc2bd87b0056b6340c52a673689a90a7615f9e860598f5e",
+      "frequency_comparison.csv": "3108f978cdc8eb1723cfb971f1b7d868bc98e2cea8b0ee32968c3e88f5e93cfb",
+      "private/experts/five_drop_h4_large_net_to_turnover/fused.parquet": "6955dd2d77eaeb13668809b952b115807ce513e929e450b12f96e9ea9b85e2cd",
+      "private/experts/five_drop_h4_large_net_to_turnover/training.json": "4d428f11de895d12c626fea64afa4e75d92b73a51c6b1d64d3b0ec60edaa7b34",
+      "private/matured_pairs.parquet": "63f02c1cd5cf5ac1c3866183394f8538fbd95233f749a0d42092f903abac99f8",
+      "private/router_targets.parquet": "f8a6647df5ac5c538fcfe1bbcf7b79ea78d21cad1757e80c3be4368788635e82",
+      "private/strategies/R34_E0_R7V1/daily_risk.parquet": "02eb91cb843860017dd672ac577a59c1a4b2518856c669214689d2a51ceb5f67",
+      "private/strategies/R34_E0_R7V1/pre_risk_fused.parquet": "d3689e3c97fbcd6e8822add0faf3b17863cab6968c05af5f5126fd95db4971d1",
+      "risk_only_reference.csv": "717886ad27b1a70be7440e880f617e49d9492c22db835d0a7f79236ce982c142"
+    },
+    "training_contract": [
+      "core/round7/contract.py",
+      "core/round30_r7_v1/contract.py"
+    ]
+  },
+  "verified_single_head": {
+    "five_drop_g_prim_px_vol_corr": {
+      "prediction": "f12ea7495679cc24cedf5e0aa6f72d0ed00b2d75bb0b22d7a50a6b5a7a0c35eb",
+      "receipt": "caa35b6f7c4090a7458e8feececeb50e8bffa227a32efb50ab57eb4c0d7122ae",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_fb_close_seal_streak_norm": {
+      "prediction": "26de01b329e567dd287e5872ee524ddd5c907e012a293407cec39e948c0e9ade",
+      "receipt": "d9f5938048bc989cfce095a68f9008fd69228d297bdc560216032241b5f8fa32",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_fb_last30_amount_ratio": {
+      "prediction": "b4c81980c495f3513e7862551c473fb915ac006d4def4bbebe443f663e3e3c74",
+      "receipt": "3fd6827af3c7f97e57086c0b22eef80f60ed04f5a37faf0aba74cc0ad94d6f08",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_h5_last_first_limit_value_change_sym": {
+      "prediction": "4a8b9141295798486c6b87244318746ec2ca949401d83961696a4c1b62a96c19",
+      "receipt": "3540cc8219e4aa614729404bc3086b12cbe3e4bc0b63d15e1ce1b62d402a3ce9",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_h1_consistent_buy_ratio": {
+      "prediction": "6636a145ed47f545d368076d674d3d6fea7368c584f542bab4da7a5658c6c536",
+      "receipt": "6332ee874c3fa07fee7df58d15a8a1e18e5cd85ed47a3e7a4028533456b53338",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_h1_last15m_volume_ratio": {
+      "prediction": "9393c555d976e79a7152b8ae6b6b24f59f97fcb2a3c2e1c7f365f89a199e70eb",
+      "receipt": "c41448d6b758595a9874cc096b3af54b9927225d0cf5f678ee581cf949b4d35a",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_h4_large_net_to_turnover": {
+      "prediction": "2895f8e8b83412e41b07831f0312685d75ea554c98e1b3c6b2a26d138a733b39",
+      "receipt": "4d428f11de895d12c626fea64afa4e75d92b73a51c6b1d64d3b0ec60edaa7b34",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_h4_retail_net_to_turnover": {
+      "prediction": "e87c173e27dd635e86908536515a8c87577e41c7068c541daf782b45c1627bff",
+      "receipt": "18d142814a9385f662f564983e80be888e20d77b2d3dd0093e1e0aba9c343832",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_g0_amount_log": {
+      "prediction": "709ff9db4db088dfdad9e0561f09ce198e250a7c4fff650aac27ee105f2f2bb1",
+      "receipt": "4ab97b4ab733e603a271d871efdd39890939772f666611fffdc1f18d807eccae",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_g0_amt_vs_5": {
+      "prediction": "bce22e11ce472e51cdb70934b5af894984fa84dd9bed38aaff1ead407f1c7611",
+      "receipt": "bfff13fc331e202a47f73ed9b3232710576bf739f97a975cabf41c764b7f7411",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_g1_ret_5": {
+      "prediction": "1230fac1b35adb9dbe20a1746970f0c3d8181bd2352e090f92b78e3f4e95ce78",
+      "receipt": "c71bfd680a88ef9d1b9ad220b68c1d923dad85406557987608c08e077367d137",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_g3_days_since_limit": {
+      "prediction": "677fa35e3e8ef1965e1589aaa96aa73a1d9c3f46747caa7cb5aa116a8e23aa39",
+      "receipt": "2e26b6c038adabefcda0cb5d6d84c540f7f5f0948093cafaff2fc39fa59d4f15",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_ind_seal_rate_excess": {
+      "prediction": "a8d29d80bd2ccd4798f84f42edd12c8379baa733e03f266b1bf0bbb5960a3af5",
+      "receipt": "d4250c9ec2c0ce1aae19c718d69fb4a072d0a5a42f370ccbe9a5d6049c2585ac",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "five_drop_d1_open_gap": {
+      "prediction": "a96230ccaf578484371804d71d8930a486045da444c7b7fde3a4488df2abf85c",
+      "receipt": "0cd1693b182b9bdac09b102923a5c8006a7fe9a934e46bb37dd07837da2f86a2",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_g_prim_px_vol_corr": {
+      "prediction": "1d1c03571a2b93e975d462a26f29188bfec265a73971d23efe68ef878b31666e",
+      "receipt": "38c88c40006130615c9926d923871f05e77104dc680f559fdd7747fc8ba74cb7",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_fb_close_seal_streak_norm": {
+      "prediction": "8f282feb2a8c4e6f93078e549ad1ba5e1bfbcac9347d23f74ca6373042fde4d5",
+      "receipt": "98cfb9a55bc82ebfd8199941307ce2c3d15c94e81d7ab626702484f550530367",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_fb_last30_amount_ratio": {
+      "prediction": "d732b8397066f87d0c898ed74c97d666ceadd86a54ccab7890bb4d848dcb90cd",
+      "receipt": "f17cf1c16a383951bb889751fd4629d964c0a6d10208179c2f7f854e7a3a0d73",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_h5_last_first_limit_value_change_sym": {
+      "prediction": "3e708e152baba1636425d89a934a691e2854a60ea00cd4bb8468e8cd75a30983",
+      "receipt": "578352f48aaebe0763d2c5826d53863bbc1511adfbdf94a131e916287eec356c",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_h1_consistent_buy_ratio": {
+      "prediction": "184f8c9e7fa6a592d184b38c10cab514b2256830dd7a137afb4232289e29f85c",
+      "receipt": "27da68808ecdb3e8d810f8c7be4c3d7fab46c069a0f7e6751a49f79de7e1bdf6",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_h1_last15m_volume_ratio": {
+      "prediction": "9adf620c37d659e896137c5d991d1a1afd5a7a9e9284a5f9c3a73a29e29adb96",
+      "receipt": "de9706e1d084d5c47a3aac6981f6cf756174e90f17e935f66bd65042e221d91e",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_h4_large_net_to_turnover": {
+      "prediction": "19e6b81a64446a44c8eceab882ab5a1449849df5e0a071f48fc1db9ab42d3889",
+      "receipt": "36c67bec48ab6e7929292df77763f61d6aac1398f9ca1d6e230537f042c4253b",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_h4_retail_net_to_turnover": {
+      "prediction": "6bcc69e38c2dbc302eed3d9ce9caba7d8171b8900dcfce3c5c92b85141960ef6",
+      "receipt": "dc9254ac528bf11e07692e3545ae623eab6e8c6b4ac2915983fe5f1a939f323e",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_g0_amt_vs_5": {
+      "prediction": "08527082c5053a649967eceb13491d632f0760ddc26d96611f595394f67a4413",
+      "receipt": "f48d9dd74965bd779795273085ec78091a371b671aaee2aeb285b9042173740c",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_g1_ret_5": {
+      "prediction": "0d98c3d20b359254f36f02759e07c23c0d5a487d9b09caa4015e6939c9bcf27e",
+      "receipt": "be3b75aa48478d66947539ed50f14937fc0480bee1c479f8a7304465753dfe27",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_g3_days_since_limit": {
+      "prediction": "026ab200cfe6b39612823fcf5e410143438b24803aea6537bcfb8a7e6ea7aee1",
+      "receipt": "b7649ef6012d12865d5332168d9f0bc615ebed9c2b94d876e052e6d6ab5136d0",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_ind_seal_rate_excess": {
+      "prediction": "402ec95df74541ed4d11bf1955213aac2933394e5fa0b62ba3a200c549a93023",
+      "receipt": "ec27f6321301b2b8bc26e08d924c5f7bf1022a5e6fa955dc6ad9a7da66066da6",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    },
+    "ten_drop_d1_open_gap": {
+      "prediction": "fac487fcd98e404b6b45643b8de5cd52be607db01f1c300eb8e7d4bb9701532c",
+      "receipt": "b1cf224b42649f6e8d7ce5d77a67297a7163ecfbb7c5ada876956c340feff219",
+      "models": 45,
+      "mode": "verified_reuse_original_complete_case"
+    }
+  },
+  "reused_books": [
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g_prim_px_vol_corr",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "f73481fd9b03d1403646500ad47689e26e558cc96b22435ff5aa6d1548cce595"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g_prim_px_vol_corr",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "3a76b77b88056d317da4be4fffdfd0da9288642932ee72dfc50e4a17df00d137"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_fb_close_seal_streak_norm",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "0d13c0f914f5b90de9ac53d2dfa0f502622a24c1fffebd1f1eb1cc3808317618"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_fb_close_seal_streak_norm",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "5ffa1c2ceae902e0d822dd35b9bc0c3797c5dc6e0be100692efdace9417da906"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_fb_last30_amount_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "cf773df299643fa5c015667fc8c45cf215eee3ef579b21a020a15f42fe8addb0"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_fb_last30_amount_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "acd09d3c0ed75bdc255b658943264e75d867bd2cd6865d4c462d9ebf4ed7f019"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h5_last_first_limit_value_change_sym",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "b9974f187e424e4855fea129d5bd4a49f48685e106898ffcec17f8b692b34e11"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h5_last_first_limit_value_change_sym",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "ed66bc346b1e87cc193802f5c9652c7fd4c8d1f7aad50abad986667689d1230d"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h1_consistent_buy_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "70dce3f7465e86c5c0027eb036e28d00e15d336f4fb77a8ba6bf997c82ba0549"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h1_consistent_buy_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "026cff817e5e23a40174fcbb810dcca39e77ace29b22e9d2d4b5763880866d50"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h1_last15m_volume_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "75043c9c2eecd41be5653d59ca9b6af10a632ea561d93a5f24983ec17698cc52"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h1_last15m_volume_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "b5f742a75784c447dd444a88d57b076a0d2fce4568e512a0a3c05a77054f2bce"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h4_large_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "868c002823e9ad589e2ab5980f149aa8086c7f2a06239ca08f440c0f4ffe5c8a"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h4_large_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "309454067cc9d64d1be289e4d9a9f103baa7415ab900ef9cab34ddb0f7a62799"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h4_retail_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "56ef390656fe2b45d52c7c93e2b1ce8c8000cd03072b4996762f656818191ecf"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_h4_retail_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "de6ba76e81464ee83ca80bbedd06fcdf4f308a4b4890474eceeefb8e58b7543d"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g0_amount_log",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "80207facad902c58f9bc5fb5110ae204c08fdfdc014179a3bbe9a2de9a5a4aa5"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g0_amount_log",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "d94e80a04fe24b4599036803526fbf07a6a3b05e3453c0cb7dd2a86cc45b42b7"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g0_amt_vs_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "bd38e9375ecefa34dfc0fc44b8d99629d5e45bd6b026fd172d9309e2955a8d06"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g0_amt_vs_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "10a5ba07ba4bdb8955541fd535958beaa8c73a1a9dd8c66f8eee5f667b079f54"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g1_ret_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "9d731f232f376cbf34459419fb6b7ae886819482b01285b686685e9d1cdc8667"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g1_ret_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "b6261b7d9ea8484ef7dec937f43c5090e7273481a9b26f149685ea3dc6032d16"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g3_days_since_limit",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "72e871d5a763fae70fdadd16e3f72258db5bc835fc83ebb208b8d9dc22a940f0"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_g3_days_since_limit",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "9f1774530bfca608ccd1abe99d247fea578c5e9dfe7567f5b01a48411f64eae0"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_ind_seal_rate_excess",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "8673babf3a7d22a92a6a5bed4a0e8c2da3b78555eecee150b84b7271448ddcf0"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_ind_seal_rate_excess",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "fa1a2749593394eb937354407f596844846e72d77098adb9e3ee64a25235894b"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_d1_open_gap",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "c0fb7d942d9019f3e362609302b67dc0d63f413db088052792dac85edc2aa552"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "five_drop_d1_open_gap",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "a93a0ee439de2f9b33702270d9c6c1c6e55f3af5455127b2b854e30d051eb160"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g_prim_px_vol_corr",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "ff5861ce4c3d4224cc86971485658ea2969174dc0ea385744b36528dff50dff6"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g_prim_px_vol_corr",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "12b76b879ffe05128349a4d60f018013367a8c1cf1357cdb6ed3710858031e1e"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_fb_close_seal_streak_norm",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "3fe094bd3087465a37e78a595902b85b762601dcef341d9e7b16bf04600779b8"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_fb_close_seal_streak_norm",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "0c6741270229960fdbe887f7589ef9b415fb088e115a454bda20a5f1e9f822ae"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_fb_last30_amount_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "8ce8bb45c6cd193f1335d1720e721c864ff7c9695f0316efa70cb5b557ddc166"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_fb_last30_amount_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "68fc9613d572dc7270c04c8e526c835cf2df70ca2f5c798ffcccf4c4297a39ac"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h5_last_first_limit_value_change_sym",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "1150872ca82b5211edf4063c4c5a155d52062a58b54f5c77408e2b52929933a9"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h5_last_first_limit_value_change_sym",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "4cb6d3bca2de7ca1517646f7d716cd886d25230b617d6288329172f2823bf221"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h1_consistent_buy_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "3dd1aded6625c8c89d6bd3d1064fc7ee6c6413553f0cd0a99b652188a08944c1"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h1_consistent_buy_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "4093e6a35844f68a11eb7b971441b91e26d66c0b440c2864778104b10312fd63"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h1_last15m_volume_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "3c074ef7d776b7cbfab306a1dc73e64e57669b436662920ac36ffeb999027032"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h1_last15m_volume_ratio",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "f5d165f2b9253bf19ff238911fd2dd31a4a5898c2d298d9aa1fa0df3ed3ee1ce"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h4_large_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "13b060984d1268fccf41f159e55c2ff166a47de8027af300816ef9dae88288ae"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h4_large_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "80b776738813845abe3ffc8ec901cd291d3edb116da9eaff0fa07b6611983b6a"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h4_retail_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "cb6f445053182e9fa9b48aeaca7313b173974e52ec3889ad90e1fdb79db6285b"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_h4_retail_net_to_turnover",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "b706ebad178868ae78386f9a5822debc987938c55574a48eda1bf3fb6583ef28"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g0_amt_vs_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "1c17060b3e324c8567d519022ae0a5c6a20e250d43eaeca5cba5b7b5c92fef61"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g0_amt_vs_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "e56ce7b368c44ee01c9bdb897e345d39ab129ade196625e58991971bcf6ba15a"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g1_ret_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "4b83516caaf40c45194af057b97a352c2393941d300244e37be2d6c4ce481373"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g1_ret_5",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "523223c9903dfa502b731106d3e8eba726af2d13b23cce5531143360bdac2323"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g3_days_since_limit",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "35b3d0ade1848b9bdcca87e586a0ccf0fdf6b1ddbe8575923c86d718fe98d084"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_g3_days_since_limit",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "0cf53e6f9ea7f4f1937c129de48a31cb9c792ccf312b6bc8ccda846eb9ba9aa5"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_ind_seal_rate_excess",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "00ae8aaf15c1f5bdb40d03d7f3524170e84244c001e8df4e63fef67a4a57bf28"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_ind_seal_rate_excess",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "4812882a8dd77894305a9d00fa95602394e9e7bc2d31e4f4bfd9786bf5b07378"
+    },
+    {
+      "stage": "stage1_2018_2025",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_d1_open_gap",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "28ec3fe9d540596e07f605134fdbf52699efed6c7950a4427b5aa5375dc32c8c"
+    },
+    {
+      "stage": "stage2_2026_0101_1130",
+      "fee": "S0_R7_ORIGINAL",
+      "code": "ten_drop_d1_open_gap",
+      "risk": "E0_RISK_FIXED",
+      "receipt": "2b14ddf0a4b74a8b7c5da86b7a9b8d694d483acfedabe71e8abd74fd6d7c1282"
+    }
+  ],
+  "baseline_replayed_books": 8,
+  "strategy": "R7_FS01122_DUAL90_10_CLEAN",
+  "extra_fit_heads": 8,
+  "input_mapping": {
+    "g0_amount_log BOTH": "five_drop_g0_amount_log"
+  },
+  "dependency_versions": {
+    "xgboost": "3.3.0",
+    "zyquant": "2.0.10"
+  },
+  "configurations": {
+    "R34_E0_R7V1": [],
+    "five_drop_g_prim_px_vol_corr": [
+      [
+        "five",
+        [
+          "g_prim_px_vol_corr"
+        ]
+      ]
+    ],
+    "five_drop_fb_close_seal_streak_norm": [
+      [
+        "five",
+        [
+          "fb_close_seal_streak_norm"
+        ]
+      ]
+    ],
+    "five_drop_fb_last30_amount_ratio": [
+      [
+        "five",
+        [
+          "fb_last30_amount_ratio"
+        ]
+      ]
+    ],
+    "five_drop_h5_last_first_limit_value_change_sym": [
+      [
+        "five",
+        [
+          "h5_last_first_limit_value_change_sym"
+        ]
+      ]
+    ],
+    "five_drop_h1_consistent_buy_ratio": [
+      [
+        "five",
+        [
+          "h1_consistent_buy_ratio"
+        ]
+      ]
+    ],
+    "five_drop_h1_last15m_volume_ratio": [
+      [
+        "five",
+        [
+          "h1_last15m_volume_ratio"
+        ]
+      ]
+    ],
+    "five_drop_h4_large_net_to_turnover": [
+      [
+        "five",
+        [
+          "h4_large_net_to_turnover"
+        ]
+      ]
+    ],
+    "five_drop_h4_retail_net_to_turnover": [
+      [
+        "five",
+        [
+          "h4_retail_net_to_turnover"
+        ]
+      ]
+    ],
+    "five_drop_g0_amount_log": [
+      [
+        "five",
+        [
+          "g0_amount_log"
+        ]
+      ]
+    ],
+    "five_drop_g0_amt_vs_5": [
+      [
+        "five",
+        [
+          "g0_amt_vs_5"
+        ]
+      ]
+    ],
+    "five_drop_g1_ret_5": [
+      [
+        "five",
+        [
+          "g1_ret_5"
+        ]
+      ]
+    ],
+    "five_drop_g3_days_since_limit": [
+      [
+        "five",
+        [
+          "g3_days_since_limit"
+        ]
+      ]
+    ],
+    "five_drop_ind_seal_rate_excess": [
+      [
+        "five",
+        [
+          "ind_seal_rate_excess"
+        ]
+      ]
+    ],
+    "five_drop_d1_open_gap": [
+      [
+        "five",
+        [
+          "d1_open_gap"
+        ]
+      ]
+    ],
+    "ten_drop_g_prim_px_vol_corr": [
+      [
+        "ten",
+        [
+          "g_prim_px_vol_corr"
+        ]
+      ]
+    ],
+    "ten_drop_fb_close_seal_streak_norm": [
+      [
+        "ten",
+        [
+          "fb_close_seal_streak_norm"
+        ]
+      ]
+    ],
+    "ten_drop_fb_last30_amount_ratio": [
+      [
+        "ten",
+        [
+          "fb_last30_amount_ratio"
+        ]
+      ]
+    ],
+    "ten_drop_h5_last_first_limit_value_change_sym": [
+      [
+        "ten",
+        [
+          "h5_last_first_limit_value_change_sym"
+        ]
+      ]
+    ],
+    "ten_drop_h1_consistent_buy_ratio": [
+      [
+        "ten",
+        [
+          "h1_consistent_buy_ratio"
+        ]
+      ]
+    ],
+    "ten_drop_h1_last15m_volume_ratio": [
+      [
+        "ten",
+        [
+          "h1_last15m_volume_ratio"
+        ]
+      ]
+    ],
+    "ten_drop_h4_large_net_to_turnover": [
+      [
+        "ten",
+        [
+          "h4_large_net_to_turnover"
+        ]
+      ]
+    ],
+    "ten_drop_h4_retail_net_to_turnover": [
+      [
+        "ten",
+        [
+          "h4_retail_net_to_turnover"
+        ]
+      ]
+    ],
+    "ten_drop_g0_amt_vs_5": [
+      [
+        "ten",
+        [
+          "g0_amt_vs_5"
+        ]
+      ]
+    ],
+    "ten_drop_g1_ret_5": [
+      [
+        "ten",
+        [
+          "g1_ret_5"
+        ]
+      ]
+    ],
+    "ten_drop_g3_days_since_limit": [
+      [
+        "ten",
+        [
+          "g3_days_since_limit"
+        ]
+      ]
+    ],
+    "ten_drop_ind_seal_rate_excess": [
+      [
+        "ten",
+        [
+          "ind_seal_rate_excess"
+        ]
+      ]
+    ],
+    "ten_drop_d1_open_gap": [
+      [
+        "ten",
+        [
+          "d1_open_gap"
+        ]
+      ]
+    ],
+    "both_drop_g_prim_px_vol_corr": [
+      [
+        "five",
+        [
+          "g_prim_px_vol_corr"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "g_prim_px_vol_corr"
+        ]
+      ]
+    ],
+    "both_drop_fb_close_seal_streak_norm": [
+      [
+        "five",
+        [
+          "fb_close_seal_streak_norm"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "fb_close_seal_streak_norm"
+        ]
+      ]
+    ],
+    "both_drop_fb_last30_amount_ratio": [
+      [
+        "five",
+        [
+          "fb_last30_amount_ratio"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "fb_last30_amount_ratio"
+        ]
+      ]
+    ],
+    "both_drop_h5_last_first_limit_value_change_sym": [
+      [
+        "five",
+        [
+          "h5_last_first_limit_value_change_sym"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h5_last_first_limit_value_change_sym"
+        ]
+      ]
+    ],
+    "both_drop_h1_consistent_buy_ratio": [
+      [
+        "five",
+        [
+          "h1_consistent_buy_ratio"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h1_consistent_buy_ratio"
+        ]
+      ]
+    ],
+    "both_drop_h1_last15m_volume_ratio": [
+      [
+        "five",
+        [
+          "h1_last15m_volume_ratio"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h1_last15m_volume_ratio"
+        ]
+      ]
+    ],
+    "both_drop_h4_large_net_to_turnover": [
+      [
+        "five",
+        [
+          "h4_large_net_to_turnover"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h4_large_net_to_turnover"
+        ]
+      ]
+    ],
+    "both_drop_h4_retail_net_to_turnover": [
+      [
+        "five",
+        [
+          "h4_retail_net_to_turnover"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h4_retail_net_to_turnover"
+        ]
+      ]
+    ],
+    "both_drop_g0_amt_vs_5": [
+      [
+        "five",
+        [
+          "g0_amt_vs_5"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "g0_amt_vs_5"
+        ]
+      ]
+    ],
+    "both_drop_g1_ret_5": [
+      [
+        "five",
+        [
+          "g1_ret_5"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "g1_ret_5"
+        ]
+      ]
+    ],
+    "both_drop_g3_days_since_limit": [
+      [
+        "five",
+        [
+          "g3_days_since_limit"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "g3_days_since_limit"
+        ]
+      ]
+    ],
+    "both_drop_ind_seal_rate_excess": [
+      [
+        "five",
+        [
+          "ind_seal_rate_excess"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "ind_seal_rate_excess"
+        ]
+      ]
+    ],
+    "both_drop_d1_open_gap": [
+      [
+        "five",
+        [
+          "d1_open_gap"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "d1_open_gap"
+        ]
+      ]
+    ],
+    "joint_drop_fb_close_seal_streak_norm_fb_last30_amount_ratio": [
+      [
+        "five",
+        [
+          "fb_close_seal_streak_norm",
+          "fb_last30_amount_ratio"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "fb_close_seal_streak_norm",
+          "fb_last30_amount_ratio"
+        ]
+      ]
+    ],
+    "joint_drop_h1_consistent_buy_ratio_g0_amount_log": [
+      [
+        "five",
+        [
+          "h1_consistent_buy_ratio",
+          "g0_amount_log"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h1_consistent_buy_ratio"
+        ]
+      ]
+    ],
+    "joint_drop_fb_close_seal_streak_norm_d1_open_gap": [
+      [
+        "five",
+        [
+          "fb_close_seal_streak_norm",
+          "d1_open_gap"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "fb_close_seal_streak_norm",
+          "d1_open_gap"
+        ]
+      ]
+    ],
+    "joint_drop_fb_last30_amount_ratio_d1_open_gap": [
+      [
+        "five",
+        [
+          "fb_last30_amount_ratio",
+          "d1_open_gap"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "fb_last30_amount_ratio",
+          "d1_open_gap"
+        ]
+      ]
+    ],
+    "joint_drop_h4_large_net_to_turnover_g0_amount_log": [
+      [
+        "five",
+        [
+          "h4_large_net_to_turnover",
+          "g0_amount_log"
+        ]
+      ],
+      [
+        "ten",
+        [
+          "h4_large_net_to_turnover"
+        ]
+      ]
+    ]
+  }
+}
