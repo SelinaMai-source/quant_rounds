@@ -7,7 +7,7 @@ def supplement():
     data=panel()
     rows=read(ROOT/'selection.json')
     rest=sorted(set(data)-set(rows['singles']))
-    assert len(rest)+len(rows['singles'])==len(data)
+    assert len(rest)+len(rows['singles'])==len(data.columns)
     configs={}
     overlay={}
     for i,h in enumerate(HEADS):
