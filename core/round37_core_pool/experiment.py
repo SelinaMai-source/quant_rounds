@@ -2,10 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from multiprocessing import get_context
-from pathlib import Path
-import subprocess
 import pandas as pd
-import numpy as np
 from core.round36_baseline_v1.native import (
     FIELDS,HEADS,SIG,E0,STAGES,COSTS,S0,THRESHOLDS,PRIMARY,sha256_file,digest,read,freeze,
     frame_digest,refit_head,fuse,scale,auction_and_style,write_parquet,write_json,bound_book,run_books)
@@ -76,7 +73,7 @@ def run(repo,root,spec,extra=None,overlay=None,workers=14):
     with lock(root/'private/run.lock'):
         version=prepare(root)
         policy={'pairs':spec,'version':version,'fees':list(COSTS),'years':STAGES,
-                'overlay':{k:frame_digest(v) for k,v in overlay.items()},
+                'overlay':{digest(k):frame_digest(v) for k,v in overlay.items()},
                 'extra':frame_digest(extra.reset_index()) if extra is not None else None,
                 'screen':'2018-25, positive excess in >=6 years, positive S0/S2 terminal excess, MDD <= E0 + 3pp',
                 'diagnostic':'2026 S0 and S2 positive excess, no tuning',
@@ -95,27 +92,44 @@ def run(repo,root,spec,extra=None,overlay=None,workers=14):
         manifest=read(root/'audit/baseline_signal_manifest.json')
         plans={}
         changes=[]
-        for code,pair in ({E0:BASE}|spec).items():
-            alpha=fuse(*(forecasts[i,v] for i,v in enumerate(pair)),panel[SIG+['d1_open_gap']])
-            signals,state,rules=scale(alpha,market,shared,frozen=True)
-            assert (rules['style_low_threshold'],rules['auction_high_threshold'])==THRESHOLDS
-            if code==E0:
-                for frame,file in [(alpha,'pre_risk_fused'),(state,'daily_risk'),(signals,'signals')]:
-                    pd.testing.assert_frame_equal(frame,pd.read_parquet(root/f'private/strategies/{E0}/{file}.parquet'),check_exact=True)
-                ref=top(alpha)
-                risk0=state.set_index('signal_date').allocation_multiplier
-                continue
-            now=top(alpha)
-            risk=state.set_index('signal_date').allocation_multiplier
-            assert ref.index.equals(now.index) and risk0.index.equals(risk.index)
-            for stage,(a,b) in STAGES.items():
-                changes.append(dict(code=code,stage=stage,eligible_days=len(ref.loc[a:b]),
-                    ordered_changes=int((ref!=now).loc[a:b].sum()),
-                    set_changes=int((ref.map(frozenset)!=now.map(frozenset)).loc[a:b].sum()),
-                    allocation_changes=int((risk0!=risk).loc[a:b].sum())))
-            plans[code]=(signals,manifest|{'model_identity':digest([pair,frame_digest(alpha)]),
-                     'risk_state_sha256':frame_digest(state),'risk_mode':PRIMARY})
+        global RISK_ARGS
+        RISK_ARGS=(forecasts,panel,market,shared,manifest)
+        alpha,state,signals=blend(BASE)
+        for frame,file in [(alpha,'pre_risk_fused'),(state,'daily_risk'),(signals,'signals')]:
+            pd.testing.assert_frame_equal(frame,pd.read_parquet(root/f'private/strategies/{E0}/{file}.parquet'),check_exact=True)
+        RISK_ARGS+=(top(alpha),state.set_index('signal_date').allocation_multiplier)
+        with ProcessPoolExecutor(workers,mp_context=get_context('fork')) as pool:
+            for code,value,rows in pool.map(state_plan,spec.items()):
+                plans[code]=value
+                changes.extend(rows)
+        RISK_ARGS=None
         pd.DataFrame(changes).to_csv(root/'changes.csv',index=False)
         print('native books',len(plans)*len(COSTS)*len(STAGES),flush=True)
         run_books(root,STAGES,plans,{stage:{fee:list(plans) for fee in COSTS} for stage in STAGES},workers,True)
         print('books finished',flush=True)
+
+
+RISK_ARGS=None
+def blend(pair):
+    forecasts,panel,market,shared=RISK_ARGS[:4]
+    alpha=fuse(*(forecasts[i,v] for i,v in enumerate(pair)),panel[SIG+['d1_open_gap']])
+    signals,state,rules=scale(alpha,market,shared,frozen=True)
+    assert (rules['style_low_threshold'],rules['auction_high_threshold'])==THRESHOLDS
+    return alpha,state,signals
+
+def state_plan(item):
+    code,pair=item
+    manifest,ref,risk0=RISK_ARGS[4:]
+    changes=[]
+    alpha,state,signals=blend(pair)
+    now=top(alpha)
+    risk=state.set_index('signal_date').allocation_multiplier
+    assert ref.index.equals(now.index) and risk0.index.equals(risk.index)
+    for stage,(a,b) in STAGES.items():
+        changes.append(dict(code=code,stage=stage,eligible_days=len(ref.loc[a:b]),
+            ordered_changes=int((ref!=now).loc[a:b].sum()),
+            set_changes=int((ref.map(frozenset)!=now.map(frozenset)).loc[a:b].sum()),
+            allocation_changes=int((risk0!=risk).loc[a:b].sum())))
+    value=(signals,manifest|{'model_identity':digest([pair,frame_digest(alpha)]),
+             'risk_state_sha256':frame_digest(state),'risk_mode':PRIMARY})
+    return code,value,changes
