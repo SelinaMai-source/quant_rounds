@@ -1,0 +1,22 @@
+{
+  "study": "R25 supplemental turnover concentration",
+  "status": "Exploratory only, selected after earlier work. Inspired by the TSC and HHI discussion supplied by the researcher. The original study's universe, portfolio and holding period are outside this test.",
+  "frozen_before_measurement": true,
+  "prior_commit": "f61e8a15dae0cead9cff258efedc15b380b12d60",
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "CHANGE_MAIN_DECISION": false,
+  "eligible_for_review": false,
+  "scope": {"warmup_start":"2017-01-01","start":"2018-01-01","end":"2023-12-31","no_holdout":true},
+  "data": "Independent exchange calendar, snapshot daily_raw and daily_valuation.turnover_rate exactly as supplied, available by the signal date in local exchange time. Check scale against volume divided by circulating shares when available. The formulas are invariant to any common positive unit multiplier. No reconstructed turnover. Compare original baseline data only after date filtering.",
+  "window": "Last 20 active observations through the signal close. An active session has non-paused status and positive volume. Exclude inactive sessions without filling calendar gaps. A missing, delayed, negative or nonfinite value invalidates its active window. Require a positive window sum and an observation on the signal date.",
+  "hypotheses": {
+    "HHI20": "Higher negative sum of squared daily turnover shares favors a less concentrated path.",
+    "TSC20": "Higher negative maximum over arithmetic mean turnover favors a smaller largest day.",
+    "RESID20": "OLS residual of within-day TSC20 percentile on a constant and HHI20 percentile may distinguish peak shape beyond concentration. Compute in the baseline candidate universe with at least three common names. Skip constant columns and numerically constant residuals."
+  },
+  "ranking": "Order the finite names by 0.90 times the same-day baseline score percentile plus 0.10 times the new signal percentile. Percentiles use average ranks and the original date cohort for baseline. Break ties by original score then identifier. Redistribute only the original finite names' score slots to preserve the full daily score distribution and each frozen slot multiplier. Preserve every missing name's score and original rank. If a missing name would move through a score tie leave the entire date unchanged. No changes to coverage, budget, thresholds or fees.",
+  "account": "Baseline V5 and three fixed alternatives. Native S0 fixed-sleeve account, ROUND7_FLAT_5BP and reference per-rank multipliers. Use only in-window quotes plus warmup. Do not append future sessions to complete the last entries. Check parity against the frozen historical NAV through at least the third-last session and report any deterministic boundary difference.",
+  "inference": "Primary family of three one-sided paired daily Sharpe changes, each vs same-window native baseline. Common circular blocks of 20 sessions, 5000 draws, seed 25117. Two-sided percentile intervals plus centered one-sided bootstrap p=(1+count(delta* - delta >= delta))/(5000+1), Holm family-wise adjusted p<=0.05 and positive point difference required for descriptive PASS. Intervals not jointly adjusted. Reused development data preclude confirmation.",
+  "diagnostics": "Input completeness and timestamps, daily TSC-HHI rank correlation, OLS orthogonality before re-ranking, re-ranked residual vs HHI and baseline correlations, score slot conservation, changed first and second names, completed transactions, years and paired annual differences. No new economic tests or tuning."
+}
