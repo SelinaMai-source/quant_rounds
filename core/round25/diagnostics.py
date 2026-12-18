@@ -307,6 +307,40 @@ def notes(screen):
             ),
         ]
     )
+    if len(gate):
+        lines.extend(
+            [
+                "",
+                "| 组别 | 标识前缀 | 有效日 | 最大相关绝对值 | 残差 RankIC | 校准后 | 正号年份 | 前二名差值 bp | 未过条件 |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---|",
+            ]
+        )
+        names = {
+            "correlation": "相关",
+            "residual": "残差",
+            "stability": "年度",
+            "top2": "前二名",
+        }
+        for row in gate.fillna({"failures": ""}).itertuples():
+            misses = "、".join(names[k] for k in row.failures.split("|") if k) or "无"
+            lines.append(
+                f"| {row.group} | `{row.factor_id[:12]}` | {row.residual_days} | {row.max_abs_spearman:.3f} | "
+                f"{row.mean_residual_rank_ic:.4f} | {row.calibrated_rank_ic:.4f} | {row.positive_year_share:.1%} | {10000 * row.top2_lift:+.1f} | {misses} |"
+            )
+        weaker = int(gate.top2_lift.lt(0).sum())
+        positive = int((gate.mean_residual_rank_ic.gt(0) & gate.calibrated_rank_ic.gt(0)).sum())
+        lines.extend(
+            [
+                "",
+                (
+                    f"共 {positive} 项在两种残差口径下均呈正相关，{weaker} 项的前二名净收益差值为负。"
+                    "残差相关反映全截面的排序，前二名检验只衡量极端名次。"
+                    "差值按同一个可成交子集分别取信号和基准分数最高的两名，比较等权已实现净收益的逐日均值。"
+                    "它未测量将信号追加到模型后的边际收益，也不能当作账户收益。"
+                    "没有通过开发期筛选的单信号不进入账户回测。"
+                ),
+            ]
+        )
     changes = json.loads((OUT / "technical_refit.json").read_text())
     meta = json.loads((OUT / "provenance.json").read_text())
     opening = meta["opening_exclusions_including_overlap"]

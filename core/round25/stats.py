@@ -545,7 +545,7 @@ def markdown(tables, decision, screen):
             "",
             (
                 "下表按 S0 同日净收益成对比较。使用 20 个交易日的循环块，固定种子 25017 重抽 5,000 次。"
-                "区间是逐方案的 95% 百分位区间，未对区间作联合校正。年化均值差见 [配对结果](paired_bootstrap.csv)。"
+                "区间是逐方案的 95% 百分位区间，未对区间作联合校正，只作诊断，不参与晋级。年化均值差见 [配对结果](paired_bootstrap.csv)。"
             ),
             "",
             "| 方案 | 全历史 ΔSharpe [95%] | 留出 ΔSharpe [95%] | 未过条件 | S1–S5 未过情景 |",
@@ -626,7 +626,7 @@ def markdown(tables, decision, screen):
                 f"{len(screen['passed']['risk'])} 项通过。仅用截至 2023 年末的可成交样本，要求相对 14 列的最大绝对平均日相关低于 0.50、"
                 "残差 RankIC 为正、年度正号率至少 75%、Top2 净收益增量为正。每组通过者等权合成为一个分位信号。"
                 "OOF 分位分数与收益率单位不同，直接相减得到的残差只作预注册筛选，不能证明统计正交。"
-                "外部信号的 2018–2023 年覆盖发现期，仅作描述，主要检验在其后。"
+                "外部信号的 2018–2023 年覆盖发现期，仅作描述。入选后才允许在其后检验。"
             ),
             (
                 "4. **经济门与压力。** 沿用 [R21.3 经济门明细](economic_gates.csv)，"
@@ -637,7 +637,7 @@ def markdown(tables, decision, screen):
             ),
             (
                 f"5. **多重检验。** M = {decision['n_trials']}，包含受阻方案、内折系数网格和两批发现尝试（含失败）。"
-                "对照与预定压力情景不重复计数。按 [Bailey 与 López de Prado 的 DSR](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) "
+                "生成尝试按逻辑提案及修复计数，包含未交付项。交付后的逐份核验、对照与预定压力情景不重复计数。按 [Bailey 与 López de Prado 的 DSR](https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf) "
                 "使用日 Sharpe、偏度及 Pearson 峰度，跨已运行候选的日 Sharpe 标准差下限为 1/√(T−1)。"
                 "使用登记总数近似独立试验数，相关方案可能使调整偏保守。DSR ≥ 0.95 为预注册条件。"
                 "它衡量策略相对于多重尝试门槛的绝对表现，不能单独证明相对 V5 的增量。"
@@ -652,12 +652,37 @@ def markdown(tables, decision, screen):
             ),
         ]
     )
+    annual = tables["yearly_performance"]
+    year_rows = annual[annual.scenario == "S0"].pivot(
+        index="code", columns="year", values="return"
+    )
+    report.extend(
+        [
+            "",
+            "## 逐年比较",
+            "",
+            "本表取自原生账户 S0，每年以当年每日净收益连乘。基准行给出收益率，其他行给出与基准的收益率差，单位为百分点。2026 年截至 7 月 24 日。仅供观察跨年稳定性。",
+            "",
+            "| 方案 | " + " | ".join(str(y) for y in year_rows.columns) + " |",
+            "|---|" + "---:|" * len(year_rows.columns),
+        ]
+    )
+    for row in summary.itertuples():
+        if row.code not in year_rows.index:
+            continue
+        values = year_rows.loc[row.code]
+        labels = (
+            [f"{v:.1%}" for v in values]
+            if row.code == REF
+            else [f"{100 * v:+.1f}" for v in values - year_rows.loc[REF]]
+        )
+        report.append(f"| {row.code} | " + " | ".join(labels) + " |")
     brief = [
         "# Round 25 最终裁决",
         "",
         f"**{decision['decision']}**",
         "",
-        f"{attempts} 个有效账户与冻结对照完成比较，{blocked} 个候选受阻，{passing} 个通过全部复核条件。",
+        f"{attempts} 个有效候选与冻结对照完成比较，{blocked} 个候选受阻，{passing} 个通过全部复核条件。",
         f"建议人工复核 {names}。" if names else "维持 baseline_v5（R16_O01）。",
         "生产配置保持不变，未自动升级。",
         "",
@@ -708,6 +733,24 @@ def main():
         f"{rep.ineligible_or_unknown} 个不满足研究可交易条件或状态未知，其中 {rep.positive_weight_ineligible_or_unknown} 个仓位系数为正。"
         "这些是意向名额，不代表实际成交。见 [各账户替补诊断](replacement_diagnostics.csv)。\n"
     )
+    folds = pd.read_csv(OUT / "fold_audit.csv")
+    internal = folds[folds["mode"] == "internal"]
+    equal_rows = internal.train_rows.eq(internal.kept_train_rows)
+    evidence_by_key = evidence.set_index(["code", "scenario"])
+    if equal_rows.all():
+        for field in ("sha256_top2", "nav_sha256"):
+            if not evidence_by_key.loc["B_BAG", field].equals(
+                evidence_by_key.loc["B_CLEAN", field]
+            ):
+                raise ValueError("Identical training sets produced different selections or NAV")
+        report += (
+            "\n## 训练清洗的实际影响\n\n"
+            f"两个原始预测头在内外折合计 {len(internal)} 次拟合中，"
+            "要求原始特征与成熟标签齐全并保留有效排序组后，进一步要求开盘可交易没有减少任何训练行。"
+            "因此 B_BAG 和 B_CLEAN 的七种情景均得到完全相同的前二名与净值指纹。"
+            "该对照无法识别清洗的独立效应。两种预注册方案仍分别计入尝试数。"
+            "详见 [训练行数](fold_audit.csv) 和 [账户凭据](account_evidence.csv)。\n"
+        )
     report += notes(screen)
     tables["multiple_testing_registry"] = update_registry(registry, decisions)
     for name, frame in tables.items():

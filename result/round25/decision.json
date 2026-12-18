@@ -1,0 +1,325 @@
+{
+  "decision": "KEEP_BASELINE_V5",
+  "baseline": "baseline_v5=R16_O01",
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "AUTO_PROMOTE": false,
+  "integrity_pass": true,
+  "ready_for_review": [],
+  "n_trials": 188,
+  "gate_id": "R21_3_ECONOMIC_MATERIALITY_V1",
+  "dsr_min": 0.95,
+  "candidates": {
+    "V5": {
+      "code": "V5",
+      "status": "REFERENCE",
+      "failed": [],
+      "gates": {}
+    },
+    "A_RACE": {
+      "code": "A_RACE",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "A_REGIME": {
+      "code": "A_REGIME",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "A_TRAP": {
+      "code": "A_TRAP",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": true,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "A_ALL": {
+      "code": "A_ALL",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "B_BAG": {
+      "code": "B_BAG",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "B_CLEAN": {
+      "code": "B_CLEAN",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "M1": {
+      "code": "M1",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "B_HUBER": {
+      "code": "B_HUBER",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "M2": {
+      "code": "M2",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "M3": {
+      "code": "M3",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": true,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "B_INNER": {
+      "code": "B_INNER",
+      "status": "FAIL",
+      "failed": [
+        "economic",
+        "holdout",
+        "dsr",
+        "stress"
+      ],
+      "failed_stress": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "gates": {
+        "economic": false,
+        "holdout": false,
+        "dsr": false,
+        "stress": false,
+        "integrity": true
+      }
+    },
+    "C_EXT_ONLY": {
+      "status": "BLOCKED",
+      "failed": [
+        "NO_EXTERNAL_PASS"
+      ]
+    },
+    "C_FULL": {
+      "status": "BLOCKED",
+      "failed": [
+        "NO_EXTERNAL_PASS"
+      ]
+    }
+  },
+  "sha256": {
+    "FINAL_DECISION.md": "55d7903dd60d24fc19d5cbb6ccf0acbd3acb9d0799d50574be8f5a1d2c18ecde",
+    "ROUND25_RESEARCH_REPORT.md": "c65f802e786a8b895f15f3d304ef0dc2d6231a5f114a07e5b1700d8753287186",
+    "account_evidence.csv": "49724b6eb7dbeb0c32ea61ee7b8f619d9232bb7f5fe0d23e062a009703acdf78",
+    "anchor_accounts.json": "a49ae2bcb137b1ed1effbb96a503043fc52a32d70586348611c4d0d25c307bfc",
+    "candidate_summary.csv": "c7e45b6458a6d66cf69b25c00af1a2d24a8b5c32ecab37af32701c9426c5793b",
+    "control_detail.csv": "b0364dff06ef4e94784838901ca2fd4197f7ea4436cee3eefa57cb512e44537a",
+    "controls.json": "d1781905b3b5cef330d0f88d3e8fbe2996cad02c9085d64c8d1fac14a5eedf96",
+    "deflated_sharpe.csv": "edd986637711c48b14cce1af8d7c7696d519c1b4a8a9da0ac81a2dc866233ae2",
+    "diagnostic_addendum.json": "996b14fdcf9e9da3c4cc2d2189baae5257ec85fbf2cadb6dc442e360a83854f1",
+    "economic_gates.csv": "d16090496982aac113de401649c94e5c9efebb4f1cf778e1b1a14c71069feb35",
+    "evidence_addendum.json": "9714d98b8c2db933f97942fefe5d32c6c0c217847bbc92f2cbf6fd74be44d3c5",
+    "execution_stress.csv": "a420fabc84c6f81d0801c44db10239dc39dc925f03fd15997ad8a44778165129",
+    "external_gate.csv": "731db9dd42dd4b8ff51650b67f775904d9b9377a7dcd8d5fc1152e969baa32f1",
+    "external_screen.json": "290efd2e54039531ae5a9b136aba975bf7547e8154f63a02986ff9fb5bf97aea",
+    "fold_audit.csv": "3caa475a8a0ef6c4cb7214fd92a37e8ae1af4fb43a03023019030ec3be46d0fa",
+    "frozen_manifest.json": "7f76a028951ba135d41a5dc932f3787a581cf8309f464c7cb822e6ebdf417e93",
+    "gap_attribution.json": "8877e4a80608516b0fefa0ae149442db76c3e443747d06f48d3805d1eb0b26a1",
+    "gap_diagnostics.csv": "9be2306157a79853f16cb229c4ea023760f743516eb7199dc0b9862bb6da428f",
+    "inner_selection.csv": "7046114b5f01540e65cca03fe7ebdadd3ab492a496f3387d43df235d9dbfa06e",
+    "internal_accounts.json": "7460d2aa3199a7b62d7401d99c78f63116b5ba52931eb160e89aaf2a348687c7",
+    "internal_model.json": "be01e04600529b400af8ee0b19435e20c5e1e6d441772c71b34551bd83a4fb5a",
+    "manual_overlap.csv": "7783f3c33b237264071ff23bc013881fa3509f287a10e67aed35fbef8ec56c13",
+    "multiple_testing_registry.csv": "38c43e048acb4468539927675c92d8ffa11c71abde12840c19c3d4caa75e4429",
+    "paired_bootstrap.csv": "e4adbebd4802374cf5dd4e209f32ba90b1bd13ca9e24bc98b35e4369f48ad5b4",
+    "provenance.json": "7cca46042870429698da946f180b93e8ff6cf8dbd2d24ebeec6941b2e5cab754",
+    "ranker_parity.json": "3d4db9d7f179db62380763a6936471a7ffd19ae6fcdcdb4bce978f11a77a91d7",
+    "replacement_diagnostics.csv": "b14a857fd121135c4bf627d782419b4b60f3dd3df1416b7e2b71c5b537f210ed",
+    "technical_addendum.json": "22651d7de1f3989d15bdd3a29e03a259fc6ca5bd6114fa953f6cf597827c7e62",
+    "technical_refit.json": "bff5e47e8371fa54ac47099c22faf86cee0257973a4ce71e6bf5e9682e6415b7",
+    "yearly_performance.csv": "d001b7130d8ae43016a950c58756ea0810466eb893eb5a96f987c50abbe5dc39"
+  }
+}
