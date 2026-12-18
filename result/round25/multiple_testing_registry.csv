@@ -1,30 +1,31 @@
 attempt,type,hypothesis,status,trials
-V5,reference,Exact frozen head replay and all seven account scenarios,PENDING,0
-A_RACE,design,"Same-session within-candidate rank and margin to second in seal, late volume, large flow and opening gap",PENDING,1
-A_REGIME,design,"Lag one market session after observation of conversion, average net, crash share, crowding and height, plus gap loss and seal conversion interactions",PENDING,1
-A_TRAP,design,Positive gap unsupported by industry seal or turnover,PENDING,1
-A_ALL,design,Union of all three handcrafted groups,PENDING,1
-B_BAG,design,Average five seeded rankers with row sample 0.85 and column sample 0.75,PENDING,1
-B_CLEAN,design,B_BAG plus drop untradeable openings in train,PENDING,1
-M1,design,B_CLEAN plus 1.5 year exponential half-life by ranking query,PENDING,1
-B_HUBER,design,50% original percentile and 50% pseudo-Huber regressor on asymmetric returns with negative returns multiplied by 1.5,PENDING,1
-M2,design,50% B_HUBER and 50% frozen LGBM ranker by daily percentiles,PENDING,1
-M3,design,Baseline percentile minus lambda times shallow E2 loss probability below -5%,PENDING,1
-B_INNER,design,"Select M1, M2 or M3 only using previous inner realized utility",PENDING,1
-C_EXT_ONLY,design,Append one equal-weight daily percentile per surviving external group to both baseline heads. BLOCKED if neither survives.,PENDING,1
-C_FULL,design,A_ALL plus surviving external signals plus B_INNER family selected and refit using the enlarged inputs. BLOCKED if neither survives.,PENDING,1
-M3_lambda_0,inner,Utility fit inside each fold only,PENDING,1
-M3_lambda_0.25,inner,Utility fit inside each fold only,PENDING,1
-M3_lambda_0.5,inner,Utility fit inside each fold only,PENDING,1
-M3_lambda_1,inner,Utility fit inside each fold only,PENDING,1
-C_FULL_lambda_0,inner,Utility fit inside each fold only,PENDING,1
-C_FULL_lambda_0.25,inner,Utility fit inside each fold only,PENDING,1
-C_FULL_lambda_0.5,inner,Utility fit inside each fold only,PENDING,1
-C_FULL_lambda_1,inner,Utility fit inside each fold only,PENDING,1
+V5,reference,Exact frozen head replay and all seven account scenarios,PENDING,0.0
+A_RACE,design,"Same-session within-candidate rank and margin to second in seal, late volume, large flow and opening gap",PENDING,1.0
+A_REGIME,design,"Lag one market session after observation of conversion, average net, crash share, crowding and height, plus gap loss and seal conversion interactions",PENDING,1.0
+A_TRAP,design,Positive gap unsupported by industry seal or turnover,PENDING,1.0
+A_ALL,design,Union of all three handcrafted groups,PENDING,1.0
+B_BAG,design,Average five seeded rankers with row sample 0.85 and column sample 0.75,PENDING,1.0
+B_CLEAN,design,B_BAG plus drop untradeable openings in train,PENDING,1.0
+M1,design,B_CLEAN plus 1.5 year exponential half-life by ranking query,PENDING,1.0
+B_HUBER,design,50% original percentile and 50% pseudo-Huber regressor on asymmetric returns with negative returns multiplied by 1.5,PENDING,1.0
+M2,design,50% B_HUBER and 50% frozen LGBM ranker by daily percentiles,PENDING,1.0
+M3,design,Baseline percentile minus lambda times shallow E2 loss probability below -5%,PENDING,1.0
+B_INNER,design,"Select M1, M2 or M3 only using previous inner realized utility",PENDING,1.0
+C_EXT_ONLY,design,Append one equal-weight daily percentile per surviving external group to both baseline heads. BLOCKED if neither survives.,PENDING,1.0
+C_FULL,design,A_ALL plus surviving external signals plus B_INNER family selected and refit using the enlarged inputs. BLOCKED if neither survives.,PENDING,1.0
+M3_lambda_0,inner,Utility fit inside each fold only,PENDING,1.0
+M3_lambda_0.25,inner,Utility fit inside each fold only,PENDING,1.0
+M3_lambda_0.5,inner,Utility fit inside each fold only,PENDING,1.0
+M3_lambda_1,inner,Utility fit inside each fold only,PENDING,1.0
+C_FULL_lambda_0,inner,Utility fit inside each fold only,PENDING,1.0
+C_FULL_lambda_0.25,inner,Utility fit inside each fold only,PENDING,1.0
+C_FULL_lambda_0.5,inner,Utility fit inside each fold only,PENDING,1.0
+C_FULL_lambda_1,inner,Utility fit inside each fold only,PENDING,1.0
 structure,external,"All discovery trials, failures included",PENDING,
 risk,external,"All discovery trials, failures included",PENDING,
-DIAG_GAP_FILL,diagnostic,Compare observed open-limit incidence in intended Top1/2 slots for gaps >= 7% vs lower. PASS if higher in high-gap group.,PENDING,0
-DIAG_GAP_TAIL,diagnostic,Compare non-opening-limit actual round trips closed by cutoff. PASS if higher frequency of net returns below -5% and worse average realized net return in high-gap positions.,PENDING,0
-DIAG_GAP_LOSS,diagnostic,"Test the claim of dominant losses by requiring over half of all gross negative completed-trade contributions, normalized to entry NAV, in gaps >=7% and a negative net contribution in this group.",PENDING,0
-DIAG_EXPOSURE,diagnostic,"S4 decreases aggregate deployed notional relative to entry capital. Pair accounts on signal keys, split exposure and realization, report non-overlap. Do not infer causation or market impact.",PENDING,0
-control,diagnostic,"Engineered inputs undergo all-missing, key-preserving shuffle, within-date permutation and future perturbation tests on development. No negative control is a strategy contender.",PENDING,0
+DIAG_GAP_FILL,diagnostic,Compare observed open-limit incidence in intended Top1/2 slots for gaps >= 7% vs lower. PASS if higher in high-gap group.,PASS,0.0
+DIAG_GAP_TAIL,diagnostic,Compare non-opening-limit actual round trips closed by cutoff. PASS if higher frequency of net returns below -5% and worse average realized net return in high-gap positions.,PASS,0.0
+DIAG_GAP_LOSS,diagnostic,"Test the claim of dominant losses by requiring over half of all gross negative completed-trade contributions, normalized to entry NAV, in gaps >=7% and a negative net contribution in this group.",FAIL,0.0
+DIAG_EXPOSURE,diagnostic,"S4 decreases aggregate deployed notional relative to entry capital. Pair accounts on signal keys, split exposure and realization, report non-overlap. Do not infer causation or market impact.",PASS,0.0
+control,diagnostic,"Engineered inputs undergo all-missing, key-preserving shuffle, within-date permutation and future perturbation tests on development. No negative control is a strategy contender.",PENDING,0.0
+DIAG_RACE_REDUNDANCY,diagnostic,"All eight rank or margin features remain perfectly rank correlated with their own source in development on eligible nonconstant common dates. Exposure audit only, never a model selection rule.",PENDING,0
