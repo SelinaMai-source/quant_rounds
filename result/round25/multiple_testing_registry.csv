@@ -39,3 +39,7 @@ CHECK_OLD_MATURITY,diagnostic,Prior inner validation allowed different dates per
 CHECK_COMMON_COHORT,diagnostic,Require the same pre-ranking cohort across all penalties and models. No selection across implementations.,PENDING,0
 CHECK_ALLNAN_PATHS,diagnostic,Real design paths must ignore training-empty additions and fail closed on missing required head inputs.,PENDING,0
 CHECK_REPLACEMENT,diagnostic,Quantify the residual opening constraints among archived S3R replacement slots without altering its procedure.,PENDING,0
+CHECK_CALENDAR,diagnostic,Verify independent trading calendar and known opening status exclusions.,PENDING,0
+CHECK_RECEIPTS,diagnostic,Match all account identities to predictions and configuration.,PENDING,0
+CHECK_SCREEN_FILTER,diagnostic,Enforce both signal and maturity date filters and quantify yearly coverage.,PENDING,0
+CHECK_ECONOMIC,diagnostic,Verify the historic gate against frozen numeric criteria and every flag.,PENDING,0
