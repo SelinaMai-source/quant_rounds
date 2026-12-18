@@ -23,3 +23,8 @@ C_FULL_lambda_0.5,inner,Utility fit inside each fold only,PENDING,1
 C_FULL_lambda_1,inner,Utility fit inside each fold only,PENDING,1
 structure,external,"All discovery trials, failures included",PENDING,
 risk,external,"All discovery trials, failures included",PENDING,
+DIAG_GAP_FILL,diagnostic,Compare observed open-limit incidence in intended Top1/2 slots for gaps >= 7% vs lower. PASS if higher in high-gap group.,PENDING,0
+DIAG_GAP_TAIL,diagnostic,Compare non-opening-limit actual round trips closed by cutoff. PASS if higher frequency of net returns below -5% and worse average realized net return in high-gap positions.,PENDING,0
+DIAG_GAP_LOSS,diagnostic,"Test the claim of dominant losses by requiring over half of all gross negative completed-trade contributions, normalized to entry NAV, in gaps >=7% and a negative net contribution in this group.",PENDING,0
+DIAG_EXPOSURE,diagnostic,"S4 decreases aggregate deployed notional relative to entry capital. Pair accounts on signal keys, split exposure and realization, report non-overlap. Do not infer causation or market impact.",PENDING,0
+control,diagnostic,"Engineered inputs undergo all-missing, key-preserving shuffle, within-date permutation and future perturbation tests on development. No negative control is a strategy contender.",PENDING,0
