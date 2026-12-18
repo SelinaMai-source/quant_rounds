@@ -1,0 +1,45 @@
+{
+  "prediction_sha256": "7cd9d403cf3b08598d7d260e79d8944973b13290550a327e462cee2c23a89a1d",
+  "keys": 38003,
+  "seeded_ranking_fraction": [
+    0.85,
+    0.75
+  ],
+  "lgbm": {
+    "objective": "lambdarank",
+    "learning_rate": 0.03,
+    "n_estimators": 200,
+    "num_leaves": 7,
+    "max_depth": 3,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 1.0,
+    "bagging_fraction": 1.0,
+    "verbosity": -1,
+    "seed": 17,
+    "n_jobs": 1
+  },
+  "ranker": {
+    "n_estimators": 100,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "min_child_weight": 1.0,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "tree_method": "hist",
+    "n_jobs": 1
+  },
+  "score_columns": [
+    "M1",
+    "A_RACE",
+    "A_REGIME",
+    "A_TRAP",
+    "A_ALL",
+    "B_BAG",
+    "B_CLEAN",
+    "B_HUBER",
+    "M2",
+    "M3",
+    "B_INNER",
+    "V5"
+  ]
+}

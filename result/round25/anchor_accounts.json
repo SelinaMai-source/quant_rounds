@@ -1,0 +1,90 @@
+[
+  {
+    "code": "V5",
+    "scenario": "S0",
+    "sha256_top2": "65952e2742576d782ef5b788d8b88452b8bd6508ba8ee0dbb60d6ee919cb602e",
+    "completed_trades": 1107,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": null,
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-09",
+    "nav_sha256": "a7aff1a597318b414c2c976928b6fa93010a009848e1bcf549a31e8edb87d537",
+    "top2_slots": 2096
+  },
+  {
+    "code": "V5",
+    "scenario": "S1",
+    "sha256_top2": "65952e2742576d782ef5b788d8b88452b8bd6508ba8ee0dbb60d6ee919cb602e",
+    "completed_trades": 1107,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": {
+      "buy_extra_slippage_bps": 10
+    },
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-09",
+    "nav_sha256": "f97cdf7c28902d3b35030ec793a68bbf53dccdbd21cd1f37af618d4011dea399",
+    "top2_slots": 2096
+  },
+  {
+    "code": "V5",
+    "scenario": "S2",
+    "sha256_top2": "65952e2742576d782ef5b788d8b88452b8bd6508ba8ee0dbb60d6ee919cb602e",
+    "completed_trades": 1107,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": {
+      "buy_extra_slippage_bps": 20
+    },
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-09",
+    "nav_sha256": "3dabe6ca5d6b8577ea479d6d8df1fb9519b7471daa3b2ae5bbc2dd1dbae43f79",
+    "top2_slots": 2096
+  },
+  {
+    "code": "V5",
+    "scenario": "S3",
+    "sha256_top2": "5d8a7857523d9b28dbdb42eb58524e2d1d8920c7f0d904a6e0329965550ca071",
+    "completed_trades": 1107,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": null,
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-09",
+    "nav_sha256": "b805f82f21dbe000975315099f7d211ca28c6bf306c46d7ba457323f0078d41a",
+    "top2_slots": 1790
+  },
+  {
+    "code": "V5",
+    "scenario": "S4",
+    "sha256_top2": "65952e2742576d782ef5b788d8b88452b8bd6508ba8ee0dbb60d6ee919cb602e",
+    "completed_trades": 1107,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": null,
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-09",
+    "nav_sha256": "c3779f120d54826e69e9cee8228630a36144d920198a9bae3ae0b59b780f4814",
+    "top2_slots": 2096
+  },
+  {
+    "code": "V5",
+    "scenario": "S5",
+    "sha256_top2": "50db592aa021cd6075d7890de78929eda62c34f7bf90fee2605d64fb9a283552",
+    "completed_trades": 1005,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": null,
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-01",
+    "nav_sha256": "700aa3576a22e8628fc41030a749bd6d9ac4f80f6b2d5fecc951a7eaf523513d",
+    "top2_slots": 1633
+  },
+  {
+    "code": "V5",
+    "scenario": "S3R",
+    "sha256_top2": "ccef7dd90f0fa17c2f180b919470a0db25c3b9f4ee9385e3cdd106414d293dae",
+    "completed_trades": 1360,
+    "fee_schedule": "ROUND7_FLAT_5BP",
+    "validation_hooks": null,
+    "last_signal": "2026-06-01",
+    "last_exit": "2026-06-09",
+    "nav_sha256": "d8b62925bb7296e453ac33cfbea52a4d18c1bbbd91b63f8bedb2d0f67a38574b",
+    "top2_slots": 2096
+  }
+]

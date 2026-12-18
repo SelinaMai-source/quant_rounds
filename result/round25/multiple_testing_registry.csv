@@ -27,5 +27,10 @@ DIAG_GAP_FILL,diagnostic,Compare observed open-limit incidence in intended Top1/
 DIAG_GAP_TAIL,diagnostic,Compare non-opening-limit actual round trips closed by cutoff. PASS if higher frequency of net returns below -5% and worse average realized net return in high-gap positions.,PASS,0.0
 DIAG_GAP_LOSS,diagnostic,"Test the claim of dominant losses by requiring over half of all gross negative completed-trade contributions, normalized to entry NAV, in gaps >=7% and a negative net contribution in this group.",FAIL,0.0
 DIAG_EXPOSURE,diagnostic,"S4 decreases aggregate deployed notional relative to entry capital. Pair accounts on signal keys, split exposure and realization, report non-overlap. Do not infer causation or market impact.",PASS,0.0
-control,diagnostic,"Engineered inputs undergo all-missing, key-preserving shuffle, within-date permutation and future perturbation tests on development. No negative control is a strategy contender.",PENDING,0.0
-DIAG_RACE_REDUNDANCY,diagnostic,"All eight rank or margin features remain perfectly rank correlated with their own source in development on eligible nonconstant common dates. Exposure audit only, never a model selection rule.",PENDING,0
+control,diagnostic,"Engineered inputs undergo all-missing, key-preserving shuffle, within-date permutation and future perturbation tests on development. No negative control is a strategy contender.",PASS,0.0
+DIAG_RACE_REDUNDANCY,diagnostic,"All eight rank or margin features remain perfectly rank correlated with their own source in development on eligible nonconstant common dates. Exposure audit only, never a model selection rule.",PASS,0.0
+CHECK_ARGUMENT_ORDER,diagnostic,First control harness invocation swapped year and test mode. Corrected argument order before scoring.,FAIL,0
+CHECK_PERMUTATION_UNIVERSE,diagnostic,Initial permutation included incomplete records and changed eligibility. Rerun preserved the original complete-case universe.,FAIL,0
+CHECK_SCREEN_INDEX,diagnostic,Initial development input check assumed key columns on an already indexed market table. Resolved before any external delivery.,FAIL,0
+CHECK_AUXILIARY_SCHEMA,diagnostic,Turnover was a separate input and absent from the reference 14. Explicitly read it for the prespecified trap measure.,FAIL,0
+CHECK_ARCHIVE_IMPORT,diagnostic,The archived package required shared historical modules. Recovered with the read-only installation and tested historical parity.,FAIL,0

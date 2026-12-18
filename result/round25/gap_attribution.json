@@ -1,0 +1,32 @@
+{
+  "development_only": true,
+  "cutoff": "2023-12-31",
+  "share_negative_contribution_gap7": 0.2625187377583922,
+  "matched_trades": 761,
+  "size_effect": -0.05408476662123264,
+  "return_effect": 2.31775697676367e-16,
+  "unmatched_effect": 0.0,
+  "change_normalized_contribution": -0.054084766621232516,
+  "accounts": {
+    "S0": {
+      "gross_deployed": 154.76670362857107,
+      "closed_names": 761,
+      "sharpe": 1.31294672105292,
+      "cagr": 0.2983350125410058,
+      "max_drawdown": -0.24056327715394388
+    },
+    "S4": {
+      "gross_deployed": 141.6216635950786,
+      "closed_names": 761,
+      "sharpe": 1.4501573378977333,
+      "cagr": 0.2959950655354997,
+      "max_drawdown": -0.21484063459459468
+    }
+  },
+  "diagnostics": {
+    "DIAG_GAP_FILL": true,
+    "DIAG_GAP_TAIL": true,
+    "DIAG_GAP_LOSS": false,
+    "DIAG_EXPOSURE": true
+  }
+}
