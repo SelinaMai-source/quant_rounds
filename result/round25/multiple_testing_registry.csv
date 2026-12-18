@@ -21,8 +21,8 @@ C_FULL_lambda_0,inner,Utility fit inside each fold only,PENDING,1.0
 C_FULL_lambda_0.25,inner,Utility fit inside each fold only,PENDING,1.0
 C_FULL_lambda_0.5,inner,Utility fit inside each fold only,PENDING,1.0
 C_FULL_lambda_1,inner,Utility fit inside each fold only,PENDING,1.0
-structure,external,"All discovery trials, failures included",PENDING,
-risk,external,"All discovery trials, failures included",PENDING,
+structure,external,"All discovery trials, failures included",FAIL,68.0
+risk,external,"All discovery trials, failures included",FAIL,99.0
 DIAG_GAP_FILL,diagnostic,Compare observed open-limit incidence in intended Top1/2 slots for gaps >= 7% vs lower. PASS if higher in high-gap group.,PASS,0.0
 DIAG_GAP_TAIL,diagnostic,Compare non-opening-limit actual round trips closed by cutoff. PASS if higher frequency of net returns below -5% and worse average realized net return in high-gap positions.,PASS,0.0
 DIAG_GAP_LOSS,diagnostic,"Test the claim of dominant losses by requiring over half of all gross negative completed-trade contributions, normalized to entry NAV, in gaps >=7% and a negative net contribution in this group.",FAIL,0.0
@@ -41,5 +41,11 @@ CHECK_ALLNAN_PATHS,diagnostic,Real design paths must ignore training-empty addit
 CHECK_REPLACEMENT,diagnostic,Quantify the residual opening constraints among archived S3R replacement slots without altering its procedure.,PENDING,0.0
 CHECK_CALENDAR,diagnostic,Verify independent trading calendar and known opening status exclusions.,PASS,0.0
 CHECK_RECEIPTS,diagnostic,Match all account identities to predictions and configuration.,PENDING,0.0
-CHECK_SCREEN_FILTER,diagnostic,Enforce both signal and maturity date filters and quantify yearly coverage.,PENDING,0.0
+CHECK_SCREEN_FILTER,diagnostic,Enforce both signal and maturity date filters and quantify yearly coverage.,PASS,0.0
 CHECK_ECONOMIC,diagnostic,Verify the historic gate against frozen numeric criteria and every flag.,PENDING,0.0
+screen_cd3ec38b57e47749cc285dafd907afed1acb6f744297d12aa2d14ad5138ddfd0,screen,structure development gate. top2,FAIL,0.0
+screen_64a134c3dc9e440950f57f01e41dae2634023c4feae21daad0d685affb1d7982,screen,risk development gate. correlation|top2,FAIL,0.0
+screen_1798b2ebeffe605652563adb09785fb2e862fe35c9af6b24450cfbbfcbb148fb,screen,risk development gate. correlation|stability|top2,FAIL,0.0
+screen_ea32c91ed086ce7a058a3a84e259107e70a9456180e999a0f8012d298f24ae54,screen,risk development gate. correlation|top2,FAIL,0.0
+screen_c5647e975726ca26d37aae972394c7fa6d24148ff2e1a6db33252f546ff9360f,screen,risk development gate. top2,FAIL,0.0
+screen_295ee00221cfbc70554fa2fc0eb96ca60a55f2357a74ea0f85df054327e37b31,screen,risk development gate. top2,FAIL,0.0
