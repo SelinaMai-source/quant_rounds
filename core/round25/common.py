@@ -86,3 +86,63 @@ def check_composite():
         or audit["screen_sha256"] != screen["screen_sha256"]
     ):
         raise ValueError("Unknown composite")
+
+
+def status(check):
+    """Mark a completed technical verification, preserving prior superseded receipts."""
+    path = OUT / "multiple_testing_registry.csv"
+    table = pd.read_csv(path).set_index("attempt", verify_integrity=True)
+    if check not in table.index or table.loc[check, "type"] != "diagnostic":
+        raise ValueError("Unregistered technical check")
+    table.loc[check, "status"] = "PASS"
+    table.to_csv(path)
+
+
+def research_signature():
+    configs = [
+        OUT / k
+        for k in (
+            "frozen_manifest.json",
+            "technical_addendum.json",
+            "evidence_addendum.json",
+            "provenance.json",
+        )
+    ]
+    code = [ROOT / "core/round25" / k for k in ("data.py", "features.py", "models.py")]
+    sources = {p.name: fingerprint(p) for p in configs + code}
+    meta = json.loads((OUT / "provenance.json").read_text())
+    for name in ("market", "height"):
+        if meta[name + "_sha256"] != fingerprint(PRIV / (name + ".parquet")):
+            raise ValueError("Market inputs changed")
+    return sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest()
+
+
+def binding(mode):
+    """Resolve the immutable sources independently for both producer and verifier."""
+    signature = research_signature()
+    args = {
+        "research_sha256": signature,
+        "execution_sha256": fingerprint(ROOT / "core/local_executor.py"),
+        "adapter_sha256": fingerprint(ROOT / "core/round25/accounts.py"),
+    }
+    if mode == "anchor":
+        return dict(args, prediction_sha256=fingerprint(E0 / "predictions.parquet"))
+    if mode not in ("internal", "external"):
+        raise ValueError("Invalid prediction source")
+    validate_screen()
+    if mode == "external":
+        check_composite()
+        args["composite_sha256"] = fingerprint(PRIV / "composite.parquet")
+    path = OUT / (mode + "_model.json")
+    receipt = json.loads(path.read_text())
+    source = fingerprint(PRIV / (mode + ".parquet"))
+    if receipt["prediction_sha256"] != source or receipt["research_sha256"] != signature:
+        raise ValueError("Old predictions or configuration")
+    if receipt.get("composite_sha256") != args.get("composite_sha256"):
+        raise ValueError("Unknown composite predictions")
+    return dict(
+        args,
+        prediction_sha256=source,
+        parameters_sha256=fingerprint(path),
+        selection_sha256=fingerprint(OUT / "external_screen.json"),
+    )

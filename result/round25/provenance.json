@@ -2,6 +2,28 @@
   "snapshot_id": "hermes-cn-a-2010-20260724-v7-all-features",
   "snapshot_fingerprint": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
   "trading_dates": 3291,
+  "calendar": {
+    "independent": "trade_calendar",
+    "exchanges": {
+      "XBEI": 1531,
+      "XSHE": 3291,
+      "XSHG": 3291
+    },
+    "missing": 0,
+    "extra": 0
+  },
+  "opening_exclusions_including_overlap": {
+    "paused": 364,
+    "pause_unknown": 1,
+    "limit_unknown_or_invalid": 1,
+    "open_unknown": 353,
+    "entry_disposition_known": 63695,
+    "old_mask_admitted": 60377,
+    "new_mask_admitted": 60365,
+    "newly_excluded": 12
+  },
+  "market_sha256": "044ae081397894bb9af6ace1e3665d0d6e4ef798067170f21594e367f405253e",
+  "height_sha256": "0ab3a3bd9bffb619c14a546b003880cd7b80408723cff3d25d9316eeaec281b9",
   "source_sha256": {
     "five_candidate.parquet": "b4905e71e05008b6cb905eec5fc956fbd92ed63e6b45250469966bf37c3ced81",
     "five_frozen.parquet": "8518ae7f32582dd42d068b0a7ff004b4a9a74970217eb86d5259645665213901",

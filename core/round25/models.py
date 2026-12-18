@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from hashlib import sha256
 from multiprocessing import get_context
 
 import lightgbm as lgb
@@ -13,7 +14,19 @@ from xgboost import XGBClassifier, XGBRanker, XGBRegressor
 from core.paths import SIGNAL_END
 from core.stock_readonly import ensure_stock_src_on_path
 
-from .common import HEADS, KEY, MAN, OUT, PRIV, check_composite, dump, fingerprint, frozen
+from .common import (
+    HEADS,
+    KEY,
+    MAN,
+    OUT,
+    PRIV,
+    check_composite,
+    dump,
+    fingerprint,
+    frozen,
+    research_signature,
+    status,
+)
 from .features import basic_panel, matrices
 
 BASE = {
@@ -137,36 +150,55 @@ def panels():
     p, e, x = matrices()
     # Only candidate-observable values are attached to either head.
     z = p[["d1_open_gap", "actual_exit_date", "label_exit_rule_net"]].join(
-        e[["tradable", "open_limit_up"]]
+        e[["tradable", "open_limit_up", "entry", "opening_known"]]
     )
     hist = {h.name: basic_panel(h.name + "_training").join(e[["tradable"]]) for h in HEADS}
     candidates = {h.name: basic_panel(h.name + "_candidate") for h in HEADS}
     return z, hist, candidates, x
 
 
-def utility(s, labels):
-    # Remove the right-censored tail by cohort before ranking, avoiding a
-    # realized-date-dependent replacement of a late exit with a faster exit.
-    frame = labels.reindex(s.index).assign(score=s).reset_index()
+def mature_cohort(inner, z, year):
+    """Lock the entire eligible field by day before reading any ranking."""
+    deadline = pd.Timestamp(year, 1, 1)
+    labels = z.reindex(inner.index)
+    known = labels.entry.lt(deadline) & labels.opening_known.eq(True)
+    mature = labels.actual_exit_date.lt(deadline) & np.isfinite(labels.label_exit_rule_net)
+    valid = known & (labels.tradable.eq(False) | (labels.tradable.eq(True) & mature))
+    keep = valid.fillna(False).groupby(level=0).transform("all")
+    labels = labels.loc[keep].sort_index()
+    dates = labels.index.get_level_values(0).unique()
+    if not len(dates):
+        raise ValueError("No complete inner cohort")
+    return labels, dates
+
+
+def utility(s, labels, dates):
+    scores = s.reindex(labels.index)
+    if not np.isfinite(scores).all():
+        raise ValueError("Missing inner score")
+    frame = labels.assign(score=scores).reset_index()
     frame = frame.sort_values(
         KEY[:1] + ["score", "instrument_id"], ascending=[True, False, True]
     )
     frame["r"] = frame.groupby("trade_date").cumcount()
     frame = frame[frame.r.lt(2)].copy()
     net = frame.label_exit_rule_net.where(frame.tradable, 0.0)
-    valid = net.notna().groupby(frame.trade_date).transform("all")
+    if not np.isfinite(net).all():
+        raise ValueError("Unresolved utility outcome")
     amount = net * np.where(frame.r.eq(0), 0.30, 0.10)
-    return float(amount[valid].groupby(frame.trade_date[valid]).sum().mean())
+    daily = amount.groupby(frame.trade_date).sum()
+    if not daily.index.equals(dates):
+        raise ValueError("Inner calendars differ")
+    return float(daily.mean())
 
 
 def decision(inner, z, year):
-    labels = z.reindex(inner.index).copy()
-    labels.loc[~labels.actual_exit_date.lt(pd.Timestamp(year, 1, 1)), "label_exit_rule_net"] = (
-        np.nan
-    )
-    costs = {b: utility(inner["base"] - b * inner.crash, labels) for b in MAN["lambda_grid"]}
+    labels, dates = mature_cohort(inner, z, year)
+    costs = {
+        b: utility(inner["base"] - b * inner.crash, labels, dates) for b in MAN["lambda_grid"]
+    }
     b = max(costs, key=costs.get)
-    values = {m: utility(inner[m], labels) for m in ("M1", "M2")}
+    values = {m: utility(inner[m], labels, dates) for m in ("M1", "M2")}
     values["M3"] = costs[b]
     if not np.isfinite([*values.values(), *costs.values()]).all():
         raise RuntimeError("No admissible inner utility")
@@ -175,6 +207,11 @@ def decision(inner, z, year):
         year=year,
         chosen=family,
         penalty=b,
+        raw_days=inner.index.get_level_values(0).nunique(),
+        common_days=len(dates),
+        common_rows=len(labels),
+        days_sha256=sha256(dates.asi8.tobytes()).hexdigest(),
+        **{f"days_{k}": len(dates) for k in (*values, *(f"lambda_{i}" for i in costs))},
         **values,
         **{f"lambda_{k}": v for k, v in costs.items()},
     )
@@ -192,10 +229,12 @@ def merge_heads(heads, z):
     return out
 
 
-def fold(year, inner=False, external=None, control=None):
+class EmptyHead(ValueError):
+    """Required predictors missing from every name in a prediction head."""
+
+
+def fold(year, inner=False, external=None, *, probe=None):
     z, history, candidates, added = panels()
-    if control is not None:
-        added = control
     expand = external is not None
     extra = added.join(external) if expand else added
     audit = []
@@ -212,28 +251,31 @@ def fold(year, inner=False, external=None, control=None):
         )
         day = test.index.get_level_values(0)
         test = test.loc[(day >= cut) & (day < end)].sort_index()
+        if test.empty:
+            raise EmptyHead(h.name)
         train = train.join(extra)
         test = test.join(extra)
         original = list(h.features)
-        cols = original + (list(extra) if expand else [])
+        if probe is not None:
+            # Perturb after the time split, before selecting any usable columns.
+            train.loc[:, list(extra)] = np.nan
+            test.loc[:, list(extra)] = probe
+        usable = [k for k in extra if train[k].notna().any()]
+        cols = original + (usable if expand else [])
         result = pd.DataFrame(index=test.index)
         q = Query(train, h, cut)
         result["base"] = q.rank(test, cols)
-        if control is not None:
-            result["perturbed"] = q.rank(test, original + list(extra))
-            if h.name == "five":
-                result["crash"] = 0.0
-            scores.append(result)
-            continue
         clean = Query(train.loc[train.tradable.eq(True)], h, cut)
         result["M1"] = clean.rank(test, cols, sample=True, decay=True)
         if not inner:
             if expand:
-                result["C_EXT_ONLY"] = q.rank(test, original + list(external))
+                result["C_EXT_ONLY"] = q.rank(
+                    test, original + [k for k in external if k in usable]
+                )
             else:
                 for name, prefix in VARS.items():
                     result[name] = q.rank(
-                        test, original + [k for k in extra if k.startswith(prefix)]
+                        test, original + [k for k in usable if k.startswith(prefix)]
                     )
                 result["B_BAG"] = q.rank(test, original, sample=True)
                 result["B_CLEAN"] = clean.rank(test, original, sample=True)
@@ -257,6 +299,8 @@ def fold(year, inner=False, external=None, control=None):
                 "latest_label": str(q.frame[h.label_end_column].max().date()),
                 "train_rows": len(q.frame),
                 "queries": len(q.days),
+                "usable_additions": len(usable),
+                "dropped_additions": len(extra.columns) - len(usable),
                 "kept_train_rows": len(clean.frame),
                 "test_rows": len(test),
                 "first_test": str(test.index.get_level_values(0).min().date()),
@@ -265,7 +309,7 @@ def fold(year, inner=False, external=None, control=None):
     return merge_heads(scores, z), audit
 
 
-def run_year(task):
+def run_year(task, *, probe=None):
     year, mode = task
     if mode == "external":
         external = pd.read_parquet(PRIV / "composite.parquet")
@@ -274,9 +318,9 @@ def run_year(task):
     else:
         external = None
     z = panels()[0]
-    inner, ia = fold(year, True, external)
+    inner, ia = fold(year, True, external, probe=probe)
     choose = decision(inner, z, year)
-    scores, oa = fold(year, False, external)
+    scores, oa = fold(year, False, external, probe=probe)
     scores["M3"] = scores["base"] - choose["penalty"] * scores.crash
     scores["B_INNER"] = scores[choose["chosen"]]
     if mode == "external":
@@ -333,6 +377,10 @@ def main():
         OUT / (args.mode + "_model.json"),
         {
             "prediction_sha256": fingerprint(fname),
+            "research_sha256": research_signature(),
+            "composite_sha256": fingerprint(PRIV / "composite.parquet")
+            if args.mode == "external"
+            else None,
             "keys": len(scores),
             "seeded_ranking_fraction": [0.85, 0.75],
             "lgbm": LIGHT,
@@ -340,3 +388,4 @@ def main():
             "score_columns": list(scores),
         },
     )
+    status("CHECK_COMMON_COHORT")

@@ -111,6 +111,8 @@ def test_decision_excludes_late_label():
             "actual_exit_date": pd.to_datetime(["2021-07-15"] * 3 + ["2022-01-05"] * 3),
             "tradable": True,
             "label_exit_rule_net": [-0.2, 0.03, 0.02, 1.0, 0.0, -0.3],
+            "entry": idx.get_level_values(0) + pd.offsets.BDay(),
+            "opening_known": True,
         },
         index=idx,
     )
@@ -326,3 +328,116 @@ def test_admitted_single_group_is_frozen_before_full_composite(monkeypatch, tmp_
     (tmp_path / "composite.parquet").write_bytes(b"bad")
     with pytest.raises(ValueError):
         common.check_composite()
+
+
+def test_known_opening_excludes_suspension_and_missing_limit():
+    from .data import eligibility
+
+    view = pd.DataFrame(
+        {"entry_aligned": [True] * 5, "open_limit_up": [False] * 5, "open_known": [True] * 5}
+    )
+    market = pd.DataFrame(
+        {
+            "limit_up": [12.0, 12.0, np.nan, 12.0, 0.0],
+            "paused": [True, False, False, None, False],
+        }
+    )
+    known, live, counts = eligibility(view, market)
+    assert known.tolist() == [True, True, False, False, False]
+    assert live.tolist() == [False, True, False, False, False]
+    assert counts["newly_excluded"] == 4
+
+
+def test_late_unselected_name_removes_whole_day_before_any_ranking():
+    dates = pd.to_datetime(["2021-08-02", "2021-12-29"])
+    idx = pd.MultiIndex.from_product([dates, list("ABC")], names=KEY)
+    v = np.tile([3.0, 2.0, 1.0], 2)
+    signals = pd.DataFrame({"base": v, "M1": v, "M2": -v, "crash": 0.1}, index=idx)
+    labels = pd.DataFrame(
+        {
+            "opening_known": True,
+            "entry": idx.get_level_values(0) + pd.offsets.BDay(),
+            "actual_exit_date": pd.to_datetime(
+                ["2021-08-04"] * 3 + ["2021-12-31", "2021-12-31", "2022-01-04"]
+            ),
+            "tradable": True,
+            "label_exit_rule_net": [0.1, 0.02, -0.2, 5.0, 8.0, 7.0],
+        },
+        index=idx,
+    )
+    a = decision(signals, labels, 2022)
+    assert a["raw_days"] == 2 and a["common_days"] == 1
+    assert all(v == 1 for k, v in a.items() if k.startswith("days_") and k != "days_sha256")
+    labels.loc[dates[1], "label_exit_rule_net"] = -10.0
+    assert a == decision(signals, labels, 2022)
+    labels.loc[(dates[1], "C"), "tradable"] = False
+    assert decision(signals, labels, 2022)["common_days"] == 2
+    labels.loc[(dates[1], "C"), "opening_known"] = False
+    assert decision(signals, labels, 2022)["common_days"] == 1
+
+
+def test_s3r_reports_blocked_replacements_without_changing_historical_slots():
+    from .accounts import replacement_audit
+
+    day = pd.Timestamp("2019-04-12")
+    frame = pd.DataFrame(
+        {
+            "signal_date": day,
+            "instrument_id": list("ABCD"),
+            "score": [4.0, 3.0, 2.0, 1.0],
+            "allocation_multiplier": [1.0, 1.0, 1.0, 0.0],
+        }
+    )
+    events = frame[SIG].assign(
+        open_limit_up=[True, True, True, False],
+        tradable=[False, False, False, False],
+        opening_known=[True, True, True, False],
+        gap=0.10,
+    )
+    assert list(scenarios(frame, events)["S3R"][0].instrument_id) == ["C", "D"]
+    audit = replacement_audit(frame, events)
+    assert audit["replacement_count"] == 2 and audit["opening_limit"] == 1
+    assert audit["positive_weight_ineligible_or_unknown"] == 1 and audit["status_unknown"] == 1
+
+
+def test_shared_guard_rejects_even_one_empty_original_head(monkeypatch):
+    from . import models
+
+    h = HEADS[0]
+    idx = pd.MultiIndex.from_product([[pd.Timestamp("2020-10-01")], list("XYZ")], names=KEY)
+    x = pd.DataFrame({c: np.nan for c in h.features}, index=idx)
+    monkeypatch.setattr(
+        models, "panels", lambda: (x, {h.name: x}, {h.name: x}, pd.DataFrame(index=idx))
+    )
+    monkeypatch.setattr(models, "split", lambda *a: (x, pd.Timestamp(2020, 1, 1)))
+    with pytest.raises(models.EmptyHead, match=h.name):
+        models.fold(2020)
+
+
+def test_external_label_filter_excludes_late_realizations_at_read(monkeypatch, tmp_path):
+    from . import screen
+
+    monkeypatch.setattr(screen, "DATA", tmp_path)
+    monkeypatch.setattr(screen, "PRIV", tmp_path)
+    monkeypatch.setattr(screen, "E0", tmp_path)
+    idx = pd.MultiIndex.from_product([[pd.Timestamp("2023-12-27")], list("AB")], names=KEY)
+    data = pd.DataFrame({c: [1.0, 2.0] for c in HEADS[0].features}, index=idx)
+    data.assign(
+        label_exit_rule_net=[0.1, 0.2],
+        actual_exit_date=pd.to_datetime(["2023-12-29", "2024-01-02"]),
+    ).reset_index().to_parquet(tmp_path / "five_candidate.parquet", index=False)
+    pd.DataFrame({"tradable": True}, index=idx).to_parquet(tmp_path / "market.parquet")
+    pd.DataFrame({"score": [0.5, 1.0]}, index=idx).reset_index().rename(
+        columns={"trade_date": "signal_date"}
+    ).to_parquet(tmp_path / "predictions.parquet", index=False)
+    reader = pd.read_parquet
+
+    def checked(path, **kwargs):
+        view = reader(path, **kwargs)
+        if path.name == "five_candidate.parquet":
+            assert len(view) == 1 and view.actual_exit_date.max() <= screen.CUT
+        return view
+
+    monkeypatch.setattr(pd, "read_parquet", checked)
+    kept = screen.inputs()
+    assert kept.index.tolist() == [idx[0]]

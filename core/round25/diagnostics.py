@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from .common import CUT, OUT, PRIV, SIG, dump
+from .common import CUT, OUT, PRIV, SIG, dump, fingerprint
 from .stats import nav_series, window
 
 
@@ -159,7 +159,46 @@ def overlap():
     return bool(len(race) == 8 and np.allclose(race.max_abs_mean_spearman, 1))
 
 
+def refit_audit():
+    """Compare technical identities only. Superseded scores never enter an account."""
+    source = PRIV / "internal_superseded.parquet"
+    choices = PRIV / "inner_selection_superseded.csv"
+    if not source.exists() and not choices.exists():
+        return
+    if (
+        fingerprint(source)
+        != "7cd9d403cf3b08598d7d260e79d8944973b13290550a327e462cee2c23a89a1d"
+        or fingerprint(choices)
+        != "4038ae6035d13ce6dbe0af9f569c378073fe0c097fb885ff32a7a30cc50b5437"
+    ):
+        raise ValueError("Unrecognized superseded score file")
+    old = pd.read_parquet(source)
+    current = pd.read_parquet(PRIV / "internal.parquet")
+    if not old.index.equals(current.index) or list(old) != list(current):
+        raise ValueError("Refit changed the frozen keys or candidate list")
+    prior = pd.read_csv(choices).set_index("year", verify_integrity=True)
+    new = pd.read_csv(OUT / "inner_selection.csv")
+    new = new[new["mode"] == "internal"].set_index("year", verify_integrity=True)
+    if not prior.index.equals(new.index):
+        raise ValueError("Wrong refit cohort")
+    report = {
+        "original_prediction_sha256": fingerprint(source),
+        "current_prediction_sha256": fingerprint(PRIV / "internal.parquet"),
+        "priority": "current only",
+        "folds": len(new),
+        "penalty_changes": int(new.penalty.ne(prior.penalty).sum()),
+        "family_changes": int(new.chosen.ne(prior.chosen).sum()),
+        "changed_key_counts": current.ne(old).sum().to_dict(),
+        "dropped_inner_dates": int((new.raw_days - new.common_days).sum()),
+        "min_common_days": int(new.common_days.min()),
+        "max_common_days": int(new.common_days.max()),
+        "obsolete_accounts_run": 0,
+    }
+    dump(OUT / "technical_refit.json", report)
+
+
 def main():
+    refit_audit()
     tests = attribution()
     tests["DIAG_RACE_REDUNDANCY"] = overlap()
     file = OUT / "multiple_testing_registry.csv"
@@ -237,7 +276,7 @@ def notes(screen):
             "",
             (
                 f"收到 {len(gate)} 个可审计的只读值文件。共 {screen['eligible']} 个有成熟标签的可成交开发期样本。"
-                "每个信号按有效键独立配对，截面至少有三只标的，年正号率分母固定为六年。"
+                "每个信号按有效键独立配对，截面至少有三只标的，年正号率分母固定为六年。逐年有效日数见 days_2018 至 days_2023。"
                 "收益减分位分数可能机械偏好与原分数负相关的变量。"
                 "另从 2019 年起，用各年前已成熟样本将分位分数线性映射到收益单位，"
                 "仅报告校准残差相关，未改变初筛。见 [逐项拒绝原因](external_gate.csv) 和 [冻结收据](external_screen.json)。"
@@ -249,7 +288,7 @@ def notes(screen):
     )
     for key in ("structure", "risk"):
         sub = gate[gate.group == key]
-        failures = sub.failures.fillna("").str.split("|", regex=False)
+        failures = sub.failures.astype("string").fillna("").str.split("|", regex=False)
         nums = [
             sum(reason in row for row in failures)
             for reason in ("correlation", "residual", "stability", "top2")
@@ -264,7 +303,40 @@ def notes(screen):
             "",
             (
                 "同一信号可触发多个拒绝条件。无交付文件的批次不推断筛选结果。"
-                "试验登记表中的辅助检查错误已单列，修正范围限于历史依赖导入、输入字段及检查程序，未增加模型。"
+                "试验登记表中的辅助检查错误已单列，技术修正均未增加模型。"
+            ),
+        ]
+    )
+    changes = json.loads((OUT / "technical_refit.json").read_text())
+    meta = json.loads((OUT / "provenance.json").read_text())
+    opening = meta["opening_exclusions_including_overlap"]
+    lines.extend(
+        [
+            "",
+            "## 候选账户启动前的修正与复核",
+            "",
+            (
+                f"行情日期与独立交易日历的 {meta['trading_dates']:,} 个交易日逐日一致。"
+                f"{meta['pre_filter_events']:,} 个事件中有 {opening['paused']} 个停牌、"
+                f"{opening['pause_unknown']} 个停牌状态未知、{opening['limit_unknown_or_invalid']} 个涨停价未知或无效。"
+                f"这些数量可以重叠。更新研究筛选后少纳入 {opening['newly_excluded']} 个事件。"
+                "原生执行器和历史压力掩码保持冻结。详见 [来源与缺失](provenance.json)。"
+            ),
+            "",
+            (
+                f"旧内折在各打分方案先选两名后再排除未成熟标签，可能比较了不同日期。"
+                f"修正后先要求同日所有入围者开盘状态明确，且其中可交易者均已实现净收益。"
+                f"{changes['folds']} 个内折共剔除 {changes['dropped_inner_dates']} 个日期，"
+                f"每折保留 {changes['min_common_days']}–{changes['max_common_days']} 个共同日期。"
+                f"模型选择变化 {changes['family_changes']} 次，惩罚系数变化 {changes['penalty_changes']} 次。"
+                "按预登记的技术修正确定性重算，旧预测未进候选账户。修正前后预测摘要相同。见 [技术核验](technical_refit.json)。"
+            ),
+            "",
+            (
+                "旧版全缺失对照只走共用排序器，覆盖不足。修正后逐头核验原始字段缺失时的实际阻断，"
+                "并逐方案重跑开发期的内外折。若新增列在训练期全为空，则剔除该列，"
+                "并要求即使仅在预测时注入极端数值也无法改变选择或分数。"
+                "详见 [检查范围](controls.json) 和 [按方案与年份的对照](control_detail.csv)。"
             ),
         ]
     )

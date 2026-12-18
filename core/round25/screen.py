@@ -100,7 +100,7 @@ def inputs():
     labels = pd.read_parquet(
         DATA / "five_candidate.parquet",
         columns=KEY + fields + ["label_exit_rule_net", "actual_exit_date"],
-        filters=past,
+        filters=past + [("actual_exit_date", "<=", CUT)],
     ).set_index(KEY, verify_integrity=True)
     states = pd.read_parquet(PRIV / "market.parquet", columns=["tradable"], filters=past)
     base = (
@@ -174,6 +174,7 @@ def inspect_one(group, key, dev, series):
         "positive_year_share": yearly.gt(0).mean(),
         "top2_lift": lift.mean(),
         **{f"ic_{y}": yearly[y] for y in YEARS},
+        **{f"days_{y}": int((residual.index.year == y).sum()) for y in YEARS},
     }
     checks = {
         "correlation": corrs.notna().all() and metrics["max_abs_spearman"] < 0.50,
@@ -262,6 +263,7 @@ def main():
             row["status"],
             0,
         ]
+    r.loc["CHECK_SCREEN_FILTER", "status"] = "PASS"
     r.to_csv(registry)
     if any(passed.values()):
         index = (

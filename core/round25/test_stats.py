@@ -166,15 +166,19 @@ def test_stress_evidence_cannot_swap_scenario_or_nav():
         "nav_sha256": "a" * 64,
         "validation_hooks": {"buy_extra_slippage_bps": 10},
         "fee_schedule": st.FEE,
+        "binding": {"source": "test"},
         "sha256_top2": "b" * 64,
     }
-    st.validate_receipt(receipt, "V5", "S1", "a" * 64)
+    expected = receipt["binding"]
+    st.validate_receipt(receipt, "V5", "S1", "a" * 64, expected)
     with pytest.raises(ValueError):
-        st.validate_receipt(receipt, "V5", "S1", "b" * 64)
+        st.validate_receipt(receipt, "V5", "S1", "a" * 64, {"source": "stale"})
     with pytest.raises(ValueError):
-        st.validate_receipt(receipt | {"scenario": "S2"}, "V5", "S2", "a" * 64)
+        st.validate_receipt(receipt, "V5", "S1", "b" * 64, expected)
     with pytest.raises(ValueError):
-        st.validate_receipt(receipt | {"sha256_top2": "na"}, "V5", "S1", "a" * 64)
+        st.validate_receipt(receipt | {"scenario": "S2"}, "V5", "S2", "a" * 64, expected)
+    with pytest.raises(ValueError):
+        st.validate_receipt(receipt | {"sha256_top2": "na"}, "V5", "S1", "a" * 64, expected)
 
 
 def test_reference_guard_checks_account_counts_and_final_nav():
@@ -185,3 +189,23 @@ def test_reference_guard_checks_account_counts_and_final_nav():
         st.check_anchor(control | {"nav_end": control["nav_end"] + 0.1}, receipt)
     with pytest.raises(ValueError):
         st.check_anchor(control, {"completed_trades": 1106})
+
+
+def test_real_economic_gate_thresholds_and_numeric_drift(monkeypatch):
+    from core.round22_3 import contract
+
+    st.check_gate_config(contract.ECONOMIC_MATERIALITY)
+    with pytest.raises(ValueError):
+        st.check_gate_config(contract.ECONOMIC_MATERIALITY | {"delta_cagr_min_abs": 0.0})
+    obs = st.MAN["baseline"] | {"cagr": 0.57, "sharpe": 2.0, "nav_end": 14000000.0}
+    kwargs = {"top_changed": True, "fee_same_direction": True, "not_only_year": True}
+    result = st.economic_gate(obs, **kwargs)
+    assert result["economically_material"]
+    assert not st.economic_gate(obs | {"max_drawdown": -0.27}, **kwargs)[
+        "economically_material"
+    ]
+    monkeypatch.setattr(
+        contract, "material_vs_v5", lambda *a, **k: result | {"delta_cagr": 0.0}
+    )
+    with pytest.raises(ValueError):
+        st.economic_gate(obs, **kwargs)

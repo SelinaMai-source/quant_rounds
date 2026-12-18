@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import kurtosis, norm, skew
 
-from .common import MAN, OUT, PRIV, dump, fingerprint, validate_screen
+from .common import MAN, OUT, PRIV, binding, dump, fingerprint, validate_screen
 
 REF = "V5"
 EXTERNAL = {"C_EXT_ONLY", "C_FULL"}
@@ -167,10 +167,12 @@ def load_registry(table, screen):
     return table, int(n.sum())
 
 
-def validate_receipt(receipt, code, scenario, nav_sha256):
+def validate_receipt(receipt, code, scenario, nav_sha256, expected):
     hooks = {"S1": {"buy_extra_slippage_bps": 10}, "S2": {"buy_extra_slippage_bps": 20}}
     if (
-        receipt.get("code") != code
+        receipt.get("binding") != expected
+        or not expected
+        or receipt.get("code") != code
         or receipt.get("scenario") != scenario
         or receipt.get("nav_sha256") != nav_sha256
         or receipt.get("fee_schedule") != FEE
@@ -189,13 +191,17 @@ def validate_receipt(receipt, code, scenario, nav_sha256):
 def load_accounts(codes):
     data, evidence = {}, []
     reference = None
+    identities = {}
     for code in codes:
+        mode = "anchor" if code == REF else ("external" if code in EXTERNAL else "internal")
+        if mode not in identities:
+            identities[mode] = binding(mode)
         for scenario in MAN["scenarios"]:
             directory = PRIV / "accounts" / code / scenario
             source, receipt_path = directory / "nav.parquet", directory / "summary.json"
             receipt = json.loads(receipt_path.read_text())
             digest = fingerprint(source)
-            validate_receipt(receipt, code, scenario, digest)
+            validate_receipt(receipt, code, scenario, digest, identities[mode])
             levels = nav_series(pd.read_parquet(source, columns=["trade_date", "total_asset"]))
             start, end = MAN["periods"]["outer"]
             levels = levels.loc[start:end]
@@ -209,6 +215,7 @@ def load_accounts(codes):
                 {
                     "code": code,
                     "scenario": scenario,
+                    **identities[mode],
                     "nav_sha256": digest,
                     "summary_sha256": fingerprint(receipt_path),
                     "sha256_top2": receipt.get("sha256_top2"),
@@ -233,6 +240,80 @@ def improves(candidate, base):
         candidate[k] is not None and base[k] is not None and candidate[k] > base[k]
         for k in ("sharpe", "cagr")
     )
+
+
+def check_gate_config(contract):
+    rules = {
+        "id": STAT["gate"],
+        "delta_cagr_min_abs": STAT["min_cagr_gain"],
+        "delta_sharpe_min": STAT["min_sharpe_gain"],
+        "nav_rel_min": STAT["min_nav_relative_gain"],
+        "maxdd_worse_max_abs": STAT["max_drawdown_slack"],
+        "v5_nav": MAN["baseline"]["nav_end"],
+        "top1_or_top2_change_gt_0": True,
+        "fee_corrected_direction_holds": True,
+        "not_only_2024_or_2025": True,
+    }
+    if any(contract.get(k) != v for k, v in rules.items()):
+        raise ValueError("Historical contract thresholds changed")
+
+
+def economic_gate(obs, *, top_changed, fee_same_direction, not_only_year):
+    from core.round22_3.contract import ECONOMIC_MATERIALITY, material_vs_v5
+
+    check_gate_config(ECONOMIC_MATERIALITY)
+    result = material_vs_v5(
+        obs,
+        top_changed=top_changed,
+        fee_same_direction=fee_same_direction,
+        not_only_year=not_only_year,
+    )
+    ref = MAN["baseline"]
+    diffs = {
+        "delta_cagr": obs["cagr"] - ref["cagr"],
+        "delta_sharpe": obs["sharpe"] - ref["sharpe"],
+        "delta_maxdd": obs["max_drawdown"] - ref["max_drawdown"],
+        "nav_rel": abs(obs["nav_end"] - ref["nav_end"]) / ref["nav_end"],
+    }
+    flags = {
+        "delta_cagr_ok": diffs["delta_cagr"] >= STAT["min_cagr_gain"],
+        "delta_sharpe_ok": diffs["delta_sharpe"] >= STAT["min_sharpe_gain"],
+        "nav_rel_ok": diffs["nav_rel"] >= STAT["min_nav_relative_gain"],
+        "maxdd_ok": diffs["delta_maxdd"] >= -STAT["max_drawdown_slack"],
+        "top_changed_ok": bool(top_changed),
+        "fee_direction_ok": bool(fee_same_direction),
+        "not_only_2024_or_2025": bool(not_only_year),
+    }
+    if (
+        flags != result["flags"]
+        or result["economically_material"] != all(flags.values())
+        or result["gate_id"] != STAT["gate"]
+        or any(
+            not math.isclose(result[k], v, abs_tol=1e-13, rel_tol=0.0) for k, v in diffs.items()
+        )
+    ):
+        raise ValueError("Independent economic check disagrees")
+    return result
+
+
+def replacements(codes, evidence):
+    from .accounts import replacement_audit
+
+    events = (
+        pd.read_parquet(PRIV / "market.parquet")
+        .reset_index()
+        .rename(columns={"trade_date": "signal_date"})
+    )
+    rows = []
+    for code in codes:
+        audit = replacement_audit(
+            pd.read_parquet(PRIV / "overlays" / (code + ".parquet")), events
+        )
+        row = evidence[(evidence.code == code) & (evidence.scenario == "S3R")]
+        if row.sha256_top2.item() != audit["selection_sha256"]:
+            raise ValueError("Replacement slots do not match executed account")
+        rows.append({"code": code, **audit})
+    return pd.DataFrame(rows)
 
 
 def verdicts(code, metrics, top_hashes, probability, controls_ok, gate):
@@ -586,8 +667,6 @@ def markdown(tables, decision, screen):
 
 
 def main():
-    from core.round22_3.contract import material_vs_v5
-
     screen = validate_screen()
     controls = json.loads((OUT / "controls.json").read_text())
     controls_ok = controls["passed"] is True
@@ -599,18 +678,36 @@ def main():
         ["code", "year"], verify_integrity=True
     )
     expected = pd.MultiIndex.from_product([codes, range(2018, 2024)])
-    checks = ["ALLNAN", "SHUFFLE", "within_session_permutation", "target_perturbation"]
+    checks = [
+        "ALLNAN",
+        "SHUFFLE",
+        "within_session_permutation",
+        "target_perturbation",
+        "shared_required_guard",
+        "test_only_injection",
+        "inner_null_invariance",
+    ]
     controls_ok = bool(
         controls_ok
         and len(detail) == len(expected) == controls["n_design_years"]
         and detail.reindex(expected)[checks].eq("PASS").all().all()
     )
     data, evidence = load_accounts(codes)
-    tables, decisions = calculate(codes, data, evidence, trials, controls_ok, material_vs_v5)
+    tables, decisions = calculate(codes, data, evidence, trials, controls_ok, economic_gate)
+    tables["replacement_diagnostics"] = replacements(codes, evidence)
+    registry.loc[["CHECK_RECEIPTS", "CHECK_REPLACEMENT", "CHECK_ECONOMIC"], "status"] = "PASS"
     record = decision_record(decisions, trials, controls_ok)
     report, brief = markdown(tables, record, screen)
     from .diagnostics import notes
 
+    rep = tables["replacement_diagnostics"].set_index("code").loc[REF]
+    report += (
+        "\n## 顺位替补的成交约束\n\n"
+        "S3R 沿用历史口径，只剔除原先前两名中的开盘涨停标的。替补进入名单后不再递归剔除，最终是否成交仍由执行器判断。"
+        f"基准出现 {rep.replacement_count} 个替补名额，其中 {rep.opening_limit} 个开盘涨停，"
+        f"{rep.ineligible_or_unknown} 个不满足研究可交易条件或状态未知，其中 {rep.positive_weight_ineligible_or_unknown} 个仓位系数为正。"
+        "这些是意向名额，不代表实际成交。见 [各账户替补诊断](replacement_diagnostics.csv)。\n"
+    )
     report += notes(screen)
     tables["multiple_testing_registry"] = update_registry(registry, decisions)
     for name, frame in tables.items():

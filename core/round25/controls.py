@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import models
-from .common import HEADS, OUT, PRIV, dump
+from .common import HEADS, OUT, PRIV, dump, status
 from .features import build_features, matrices
 
 
@@ -48,6 +48,61 @@ def scramble_base(frame, columns):
     return out
 
 
+def original_guard(year, panels, external):
+    z, history, candidates, added = panels
+    for h in HEADS:
+        missing = candidates.copy()
+        missing[h.name] = missing[h.name].assign(**{key: np.nan for key in h.features})
+        with patch.object(models, "panels", return_value=(z, history, missing, added)):
+            for inner in (True, False):
+                try:
+                    models.fold(year, inner, external)
+                except models.EmptyHead as exc:
+                    if exc.args != (h.name,):
+                        raise
+                else:
+                    raise ValueError("An all-missing required head emitted predictions")
+
+
+def null_paths(year, mode, data, expected):
+    # Both real inner selection and outer candidate prediction are rerun.
+    # Training never observes a non-null added value, even if one appears at test time.
+    with patch.object(models, "panels", return_value=data):
+        empty, choice, evidence = models.run_year((year, mode), probe=np.nan)
+        attack, second, checks = models.run_year((year, mode), probe=12345.0)
+    if (
+        choice != second
+        or len(evidence) != 4
+        or evidence != checks
+        or any(r["usable_additions"] or not r["dropped_additions"] for r in evidence)
+    ):
+        raise ValueError("Training-empty features changed the inner path")
+    pd.testing.assert_frame_equal(empty, attack, check_exact=True)
+    ref = pd.read_parquet(
+        PRIV / "internal.parquet",
+        filters=[
+            ("trade_date", ">=", pd.Timestamp(year, 1, 1)),
+            ("trade_date", "<", pd.Timestamp(year + 1, 1, 1)),
+        ],
+    )
+    choices = pd.read_csv(OUT / "inner_selection.csv")
+    base = choices[(choices.year == year) & (choices["mode"] == "internal")].iloc[0]
+    if any(choice[k] != base[k] for k in ("days_sha256", "penalty", "chosen", "common_days")):
+        raise ValueError("Null additions changed model choice")
+    names = {}
+    for col in expected:
+        key = (
+            "V5"
+            if col in ("refit", "C_EXT_ONLY") or col.startswith("A_")
+            else ("B_INNER" if col == "C_FULL" else col)
+        )
+        pd.testing.assert_series_equal(
+            empty[col], ref[key], check_exact=True, check_names=False
+        )
+        names[col] = key
+    return names
+
+
 def check(task):
     mode, year = task
     universe, history, candidates, added = models.panels()
@@ -58,16 +113,10 @@ def check(task):
     # Remove observation outcomes in the prediction year and overwrite
     # labels maturing after the training cutoff, independently of key order.
     z.loc[z.index.get_level_values(0).year >= year, "label_exit_rule_net"] = np.nan
-    null_empty = []
     for h in HEADS:
         for t in (hist[h.name], test[h.name]):
             t.loc[t[h.label_end_column].dt.year.ge(year), h.target] = 1.0e6
-        orig = list(h.features)
-        null_empty.append(test[h.name][orig].assign(**{c: np.nan for c in orig}).dropna().empty)
-    extra = mask(added)
     ext = mask(pd.read_parquet(PRIV / "composite.parquet")) if mode == "external" else None
-    if ext is not None:
-        extra = extra.join(ext)
     expected = pd.read_parquet(
         PRIV / (mode + ".parquet"),
         filters=[
@@ -106,13 +155,10 @@ def check(task):
             perturbed = outer[["C_EXT_ONLY"]].assign(C_FULL=outer[pick["chosen"]])
         else:
             perturbed, _, _ = models.run_year((year, mode))
-    collapsed, _ = models.fold(year, control=extra * np.nan)
-    pd.testing.assert_series_equal(
-        collapsed.base, collapsed.perturbed, check_exact=True, check_names=False
-    )
-    if not all(null_empty):
-        raise ValueError("Missing original fields must leave an empty candidate pool")
-    assert perturbed.index.equals(expected.index)
+    original_guard(year, data, ext)
+    matched = null_paths(year, mode, data, expected)
+    if not perturbed.index.equals(expected.index):
+        raise ValueError("Permutation changed eligibility")
     rows = []
     for col in expected:
         mismatch = float((perturbed[col] - expected[col]).abs().gt(1e-12).mean())
@@ -124,6 +170,10 @@ def check(task):
                 "code": "V5" if col == "refit" else col,
                 "keys": len(expected),
                 "ALLNAN": "PASS",
+                "allnan_reference": matched[col],
+                "shared_required_guard": "PASS",
+                "test_only_injection": "PASS",
+                "inner_null_invariance": "PASS",
                 "SHUFFLE": "PASS",
                 "within_session_permutation": "PASS",
                 "target_perturbation": "PASS",
@@ -156,13 +206,12 @@ def main():
             "passed": True,
             "n_design_years": len(table),
             "prefix_keys": prefix,
-            "ALLNAN": "All original fields missing yields no rows. All additions missing reproduces the refit ranking.",
+            "shared_required_guard": "Missing either original head blocks inner and outer prediction through the real eligibility guard.",
+            "ALLNAN": "Actual inner and outer fits with training-empty additions. Compare to the matching reference for each design. Injecting test-only values must have no effect.",
             "SHUFFLE": "Key-preserving reorder with held-out and immature label corruption leaves scores exactly unchanged.",
             "permutation": "Within-session feature permutation changes predictions. No performance threshold or selection.",
         },
     )
-    reg = OUT / "multiple_testing_registry.csv"
-    registry = pd.read_csv(reg)
-    registry.loc[registry.attempt.eq("control"), "status"] = "PASS"
-    registry.to_csv(reg, index=False)
+    status("control")
+    status("CHECK_ALLNAN_PATHS")
     print("PASS controls", len(table))

@@ -20,13 +20,13 @@ from .common import (
     OUT,
     PRIV,
     SIG,
-    check_composite,
+    binding,
     dump,
     fingerprint,
     frozen,
-    validate_screen,
 )
 
+_SOURCE = None
 _PREPARED = None
 _FRAMES = {}
 COLS = SIG + ["score", "allocation_multiplier"]
@@ -67,6 +67,32 @@ def scenarios(overlay, events):
         "S4": (s4[COLS], None),
         "S5": (e.loc[~e.gap.ge(0.09), COLS], None),
         "S3R": (replacement[COLS], None),
+    }
+
+
+def replacement_audit(frame, events):
+    """S3R removes blocked original slots once. Later reserve names are never re-screened."""
+    replacement = scenarios(frame, events)["S3R"][0]
+    top = top_keys(frame)
+    new = replacement[
+        ~pd.MultiIndex.from_frame(replacement[SIG]).isin(pd.MultiIndex.from_frame(top))
+    ]
+    entries = new.merge(events, how="left", on=SIG, validate="one_to_one")
+    active = entries.allocation_multiplier.gt(1e-6)
+    sealed = entries.open_limit_up.eq(True)
+    unknown = ~entries.opening_known.eq(True)
+    unavailable = ~entries.tradable.eq(True)
+    return {
+        "replacement_count": len(entries),
+        "replacement_positive_weight": int(active.sum()),
+        "opening_limit": int(sealed.sum()),
+        "positive_weight_opening_limit": int((active & sealed).sum()),
+        "status_unknown": int(unknown.sum()),
+        "ineligible_or_unknown": int(unavailable.sum()),
+        "positive_weight_ineligible_or_unknown": int((active & unavailable).sum()),
+        "selection_sha256": sha256(
+            top_keys(replacement).to_csv(index=False).encode()
+        ).hexdigest(),
     }
 
 
@@ -125,6 +151,7 @@ def run_native(task):
     trades = result["trades"]
     trades.to_parquet(dest / "trades.parquet", index=False)
     summary = {
+        "binding": _SOURCE,
         "code": code,
         "scenario": scenario,
         "sha256_top2": selection,
@@ -144,19 +171,17 @@ def run_native(task):
 def main():
     from core.replay_round7.inject import inject_round7_into_overlay_caches
 
-    global _PREPARED
+    global _PREPARED, _SOURCE
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["anchor", "internal", "external"], required=True)
     parser.add_argument("--jobs", type=int, default=8)
     args = parser.parse_args()
     if not 1 <= args.jobs <= 12:
         raise ValueError("Choose 1 to 12 workers")
+    _SOURCE = binding(args.mode)
     if args.mode == "anchor":
         df = frozen().rename(columns={"base": "V5"})
     else:
-        validate_screen()
-        if args.mode == "external":
-            check_composite()
         source = PRIV / (args.mode + ".parquet")
         meta = json.loads((OUT / (args.mode + "_model.json")).read_text())
         if fingerprint(source) != meta["prediction_sha256"]:
@@ -186,4 +211,6 @@ def main():
     jobs = [(c, s) for c in codes for s in MAN["scenarios"]]
     with ctx.Pool(min(len(jobs), args.jobs)) as pool:
         receipts = pool.map(run_native, jobs, chunksize=1)
+    if binding(args.mode) != _SOURCE:
+        raise RuntimeError("Account sources changed during replay")
     dump(OUT / (args.mode + "_accounts.json"), receipts)
