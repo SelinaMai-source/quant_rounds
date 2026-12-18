@@ -1,5 +1,6 @@
 code,type,trials,status
-V5,reference,0,PENDING
-HHI20,neighbor,1,PENDING
-TSC20,peak,1,PENDING
-RESID20,orthogonal,1,PENDING
+V5,reference,0,PASS
+HHI20,neighbor,1,FAIL
+TSC20,peak,1,FAIL
+RESID20,orthogonal,1,FAIL
+CHECK_SLOT_JOIN,diagnostic,0,FAIL
