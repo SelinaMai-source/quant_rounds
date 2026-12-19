@@ -1,0 +1,97 @@
+{
+  "ALLNAN": {
+    "baseline_tied_to_archived_nav_trades_costs": true,
+    "blank_model_parity_verified": true,
+    "domain": "29a84afb5a4712802b090c8f851a85aa2f745256e8355efe4bde40bee04623d7",
+    "forecast_label_access": false,
+    "prefix_verified_through": null,
+    "receipt_sha256": "9e83e674f28d24659f47844dd50eb2768886203adb39b5c7a9a4c163cbbdf523",
+    "registered_factors": [
+      "fb_open_count",
+      "ext_464a1a594ff43de4"
+    ],
+    "unique_seed_models": 90,
+    "verified_cash_accounts": 18
+  },
+  "FUTURE": {
+    "baseline_tied_to_archived_nav_trades_costs": true,
+    "blank_model_parity_verified": false,
+    "domain": "29a84afb5a4712802b090c8f851a85aa2f745256e8355efe4bde40bee04623d7",
+    "forecast_label_access": false,
+    "prefix_verified_through": "2023-12-29",
+    "receipt_sha256": "0ea3491d32d3f25b8f37312fde55ab511a200ac76a2b76ad39b7536b7d6e8810",
+    "registered_factors": [
+      "fb_open_count",
+      "ext_464a1a594ff43de4"
+    ],
+    "unique_seed_models": 180,
+    "verified_cash_accounts": 18
+  },
+  "S0": {
+    "baseline_tied_to_archived_nav_trades_costs": true,
+    "blank_model_parity_verified": false,
+    "domain": "29a84afb5a4712802b090c8f851a85aa2f745256e8355efe4bde40bee04623d7",
+    "forecast_label_access": false,
+    "prefix_verified_through": null,
+    "receipt_sha256": "b2fa3b29e6829012dc21679caa9f20c92645b0e057395b21d9c5873ad0119028",
+    "registered_factors": [
+      "fb_open_count",
+      "ext_464a1a594ff43de4"
+    ],
+    "unique_seed_models": 180,
+    "verified_cash_accounts": 144
+  },
+  "SHUFFLE": {
+    "baseline_tied_to_archived_nav_trades_costs": true,
+    "blank_model_parity_verified": false,
+    "domain": "29a84afb5a4712802b090c8f851a85aa2f745256e8355efe4bde40bee04623d7",
+    "forecast_label_access": false,
+    "prefix_verified_through": null,
+    "receipt_sha256": "0e4626245b3ff25c1c5c7532840a32fa8081683e19ee79ffded84b8aeda64e24",
+    "registered_factors": [
+      "fb_open_count",
+      "ext_464a1a594ff43de4"
+    ],
+    "unique_seed_models": 180,
+    "verified_cash_accounts": 18
+  },
+  "full_panel_sha256": "cb2b95a0ccc119725077801fa0bb55ffa31092382481ced741be08e9f9a8f5b8",
+  "overlap": {
+    "2018": {
+      "candidate_keys": 3241,
+      "matched": 3241
+    },
+    "2019": {
+      "candidate_keys": 4711,
+      "matched": 4711
+    },
+    "2020": {
+      "candidate_keys": 5863,
+      "matched": 5863
+    },
+    "2021": {
+      "candidate_keys": 5749,
+      "matched": 5749
+    },
+    "2022": {
+      "candidate_keys": 5600,
+      "matched": 5600
+    },
+    "2023": {
+      "candidate_keys": 4027,
+      "matched": 4027
+    },
+    "2024": {
+      "candidate_keys": 6792,
+      "matched": 6792
+    },
+    "2025": {
+      "candidate_keys": 6584,
+      "matched": 6584
+    },
+    "2026": {
+      "candidate_keys": 4147,
+      "matched": 4147
+    }
+  }
+}

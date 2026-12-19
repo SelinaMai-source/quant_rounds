@@ -1,0 +1,39 @@
+{
+  "periods": {
+    "stage1": [
+      2018,
+      2025
+    ],
+    "stage2": [
+      2026,
+      2026
+    ],
+    "dev": [
+      2018,
+      2023
+    ],
+    "holdout": [
+      2024,
+      2025
+    ]
+  },
+  "partial_year_end": "2026-07-24",
+  "family_size": 229,
+  "untested_per_phase_assigned_one": 221,
+  "holm_size_each_endpoint": 458,
+  "primary": "One-sided Bartlett HAC(20) test of mean daily log growth difference above zero.",
+  "supplement": "Right-tail centered bootstrap of annual Sharpe difference with add-one correction. Undefined draws count against rejection.",
+  "holm": "Joint across both S0 phase tests. Separate family for each endpoint. No adjusted claim on nested slices.",
+  "sampling": {
+    "scheme": "paired circular blocks",
+    "sessions": 20,
+    "draws": 5000,
+    "seed": 44017,
+    "interval": "95% equal-tailed percentiles",
+    "minimum_p_sharpe": 0.0001999600079984003,
+    "minimum_p_sharpe_holm": 0.09158168366326734
+  },
+  "dsr": "Absolute daily Sharpe adjusted for skew and Pearson kurtosis. Approximate independent-trial threshold using family_size and within-period S0 sample dispersion including R7, floored at one null standard error. It does not test outperformance.",
+  "metrics": "R38 reported Sharpe includes day one at zero for cash starts. Calendar-day CAGR uses 365.25. Carry slices retain the first daily return and start at previous close. Positive max_dd is loss magnitude. Exit-day wins count strictly positive closed net P&L.",
+  "resets": "S0 independent cash starts. The partial year uses stage two. Ties within 1e-11 absolute return."
+}

@@ -1,0 +1,210 @@
+{
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "admitted": [
+    "fb_open_count",
+    "ext_464a1a594ff43de4"
+  ],
+  "candidates": [
+    "fb_open_count",
+    "fb_after_seal_amt_ratio",
+    "fb_close_to_vwap",
+    "ind_seal_time_rank",
+    "ind_has_high_board",
+    "chip_overhang_60d",
+    "pre_limit_vcp_ratio",
+    "flow_xl_l_spread",
+    "flow_open_share",
+    "flow_close_share",
+    "ext_464a1a594ff43de4",
+    "ext_cd14d55cc4b2e087",
+    "ext_a24fd114f518af1a",
+    "ext_ed9826a294e9008e",
+    "ext_1efc1551df21adb1",
+    "ext_1322ce061f06a7ea"
+  ],
+  "composites": [],
+  "controls": {
+    "ALLNAN": "empty added column including fit",
+    "FUTURE": "perturb every observed suffix after 2023-12-29",
+    "SHUFFLE": "permute observed values per date and feature",
+    "seed": 44191
+  },
+  "development": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "development_overlap": {
+    "2018": {
+      "candidate_keys": 3241,
+      "matched": 3241
+    },
+    "2019": {
+      "candidate_keys": 4711,
+      "matched": 4711
+    },
+    "2020": {
+      "candidate_keys": 5863,
+      "matched": 5863
+    },
+    "2021": {
+      "candidate_keys": 5749,
+      "matched": 5749
+    },
+    "2022": {
+      "candidate_keys": 5600,
+      "matched": 5600
+    },
+    "2023": {
+      "candidate_keys": 4027,
+      "matched": 4027
+    }
+  },
+  "fees": "ROUND7_FLAT_5BP",
+  "gate": {
+    "diagnostics": "Raw partial and oriented annual RankIC for both heads, no post hoc filters.",
+    "evaluation": "Ten realized net, ranks 1..5 before risk. Pool all unequal outcome pairs. Forecast ties score half. Missing histories and flat dates abstain. Fixed 90/10 weighted normalized residuals. Ranks 2 vs 3 reported separately.",
+    "head_pair_win_gt": 0.5,
+    "maturity": "Signal before Dec 29 with opening known. Exit no later than Dec 29. Missing years never count as positive.",
+    "max_abs_daily_mean_spearman_lt": 0.65,
+    "orientation": "3 prior calendar years, mature labels only. Per-head centered ranks, projection lstsq rcond 1e-10, slope denominator +0.01N.",
+    "positive_years_gte": 4
+  },
+  "inference": {
+    "decision": "Require higher Sharpe and CAGR in each stage, growth Holm <0.05 and DSR >=0.95 in both, no lower Sharpe at S1-S3, at least 5 of 8 annual wins and a positive extension delta. Otherwise retain reference.",
+    "family_size": 229,
+    "holm_size": 458,
+    "interpretation": "Upstream transports, all initial/repaired definitions, screens, planned four-way entries, controls and reference counted conservatively. Repeated stress scenarios and slices are diagnostics.",
+    "primary": "One-sided HAC(20) mean paired log growth, Holm across both stages. Centered Sharpe bootstrap Holm separate.",
+    "secondary": "Circular paired 20-session blocks, 5000 draws, seed 44017. Annual cash resets. Absolute DSR with daily Sharpe dispersion floored at 1/sqrt(n-1).",
+    "untested_p": 1
+  },
+  "inputs": {
+    "data_source_inventory.json": "e5be60ad4e5dc77b1a248e2aa0a55b9b5d9720ea71a827e759dc3aabee2d3147",
+    "feature_correlations.csv": "844a66256e90a64ae071806d675d290a714503a724f1b0009154d8a085c03a8d",
+    "features_dev.parquet": "5985d1b21b42d3cc9a6fc31bc1fa8864744ea79be7e7387ab6c0104688bf3e83",
+    "head_years.csv": "26a93d053648af222a39e09823a83836cb1339284713ef5d506f437ed2024cc9",
+    "multiple_testing_registry.csv": "88cb8d1f870334b298d7c6ef63bc6b22fe4af4efecdec33755f06d3ebd2d4fe8",
+    "residual_ic.csv": "85b0918464bcc0ca5e64b89afea0e26ff7918d5c4bf1aa76e51cba6b159f5a74",
+    "screening.csv": "a6f82cabb94b601ef6044ae81cd265ea2d43c6e7ea97ed60cbdb8bb241726700"
+  },
+  "logic": {
+    "features.py": "8bd57a8484a416b4e53ffc814b02e76b89c8a75c12e5d98835e5f62aba64b8fa",
+    "native.py": "8cc8a0544490fbdf9a3a0cf3567418dc82b118f19625b25fe19194a82b3a6b60",
+    "run.py": "54827d47d3a637adda5aba66fa0b8254115ddf9c3e94a64941b662ffc9d21db1",
+    "screen.py": "421d692128183f98fd9b6fcfac2d87fabab8eafcae299e4031bb817165505736",
+    "stats.py": "045cfbd6a5f01564a8d2a7c60788600e9f6a437163eb671a70aeb30ab3732fdb"
+  },
+  "methods": [
+    "FIVE_ADD",
+    "TEN_ADD",
+    "BOTH_ADD",
+    "RESID_LINEAR"
+  ],
+  "original_features": {
+    "five": [
+      "g_prim_px_vol_corr",
+      "fb_close_seal_streak_norm",
+      "fb_last30_amount_ratio",
+      "h5_last_first_limit_value_change_sym",
+      "h1_consistent_buy_ratio",
+      "h1_last15m_volume_ratio",
+      "h4_large_net_to_turnover",
+      "h4_retail_net_to_turnover",
+      "g0_amount_log",
+      "g0_amt_vs_5",
+      "g1_ret_5",
+      "g3_days_since_limit",
+      "ind_seal_rate_excess",
+      "d1_open_gap"
+    ],
+    "ten": [
+      "g_prim_px_vol_corr",
+      "fb_close_seal_streak_norm",
+      "fb_last30_amount_ratio",
+      "h5_last_first_limit_value_change_sym",
+      "h1_consistent_buy_ratio",
+      "h1_last15m_volume_ratio",
+      "h4_large_net_to_turnover",
+      "h4_retail_net_to_turnover",
+      "g0_amt_vs_5",
+      "g1_ret_5",
+      "g3_days_since_limit",
+      "ind_seal_rate_excess",
+      "d1_open_gap"
+    ]
+  },
+  "reference": "R7_FS01122_DUAL90_10_CLEAN",
+  "residual": "Per-head daily std(ddof=1) to 0.02 clipped +/-0.06 on eligible keys. Missing values contribute zero.",
+  "seeds": [
+    17,
+    42,
+    73,
+    101,
+    202
+  ],
+  "stages": {
+    "reset_2018": [
+      "2018-01-01",
+      "2018-12-31"
+    ],
+    "reset_2019": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "reset_2020": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "reset_2021": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "reset_2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "reset_2023": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "reset_2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "reset_2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "stage1": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2": [
+      "2026-01-01",
+      "2026-07-24"
+    ]
+  },
+  "stress": {
+    "S0": "S0_R7_ORIGINAL",
+    "S1": "S1_BUY_PLUS_10BP",
+    "S2": "S2_BUY_PLUS_20BP",
+    "S3": "S3_HISTORICAL_STAMP_TAX"
+  },
+  "ten_weight": 0.9,
+  "thresholds": [
+    0.32333333333333336,
+    0.5993333333333334
+  ],
+  "top2": [
+    0.3,
+    0.1
+  ],
+  "upstream": {
+    "candidate_attempts": 42,
+    "frozen_digest": "c7907177adec15e13a372a4a7f4c53ace5ebd7942e3dbf4b706ba4188050626d",
+    "manifest_sha256": "042c8e330bfa0ad703bc7be508f252cdd624e4826a9905a025c8db6b2b5e1463",
+    "slots": 28,
+    "transport_attempts": 82
+  }
+}

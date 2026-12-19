@@ -1,0 +1,1069 @@
+{
+  "audit_window": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "timezone": "Asia/Shanghai",
+  "development_keys": [
+    {
+      "year": 2018,
+      "candidates": 3241,
+      "candidate_days": 243,
+      "before_next_open_denominator": 3241
+    },
+    {
+      "year": 2019,
+      "candidates": 4711,
+      "candidate_days": 244,
+      "before_next_open_denominator": 4711
+    },
+    {
+      "year": 2020,
+      "candidates": 5863,
+      "candidate_days": 243,
+      "before_next_open_denominator": 5863
+    },
+    {
+      "year": 2021,
+      "candidates": 5749,
+      "candidate_days": 243,
+      "before_next_open_denominator": 5749
+    },
+    {
+      "year": 2022,
+      "candidates": 5600,
+      "candidate_days": 242,
+      "before_next_open_denominator": 5600
+    },
+    {
+      "year": 2023,
+      "candidates": 4027,
+      "candidate_days": 242,
+      "before_next_open_denominator": 4002
+    }
+  ],
+  "keys_total": {
+    "candidates": 29191,
+    "candidate_days": 1457,
+    "before_next_open_denominator": 29166
+  },
+  "snapshot_fingerprint": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c",
+  "coverage_protocol": "Only keys, source fields and source clocks in development. Outside it only manifests and footer counts. No labels or performance data.",
+  "official_client_visible_at": "DATA_UNAVAILABLE",
+  "availability_policy": "A source update is a snapshot as-of constraint and not a client timestamp. Require dated availability and local update on the trading day for newly considered end-of-day flows.",
+  "baseline_features": [
+    "g_prim_px_vol_corr",
+    "fb_close_seal_streak_norm",
+    "fb_last30_amount_ratio",
+    "h5_last_first_limit_value_change_sym",
+    "h1_consistent_buy_ratio",
+    "h1_last15m_volume_ratio",
+    "h4_large_net_to_turnover",
+    "h4_retail_net_to_turnover",
+    "g0_amount_log",
+    "g0_amt_vs_5",
+    "g1_ret_5",
+    "g3_days_since_limit",
+    "ind_seal_rate_excess",
+    "d1_open_gap"
+  ],
+  "daily": {
+    "daily_money_flow": {
+      "years": [
+        {
+          "year": 2018,
+          "candidates": 3241,
+          "dated": 3241,
+          "updated": 3241,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0,
+          "flow_xl_l_spread": 0,
+          "flow_open_share": 0,
+          "flow_close_share": 0
+        },
+        {
+          "year": 2019,
+          "candidates": 4711,
+          "dated": 4711,
+          "updated": 4711,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0,
+          "flow_xl_l_spread": 0,
+          "flow_open_share": 0,
+          "flow_close_share": 0
+        },
+        {
+          "year": 2020,
+          "candidates": 5863,
+          "dated": 5863,
+          "updated": 5863,
+          "same_date": 402,
+          "by_close": 0,
+          "by_eod": 402,
+          "by_next_0925": 1039,
+          "date_rule_mismatches": 0,
+          "flow_xl_l_spread": 402,
+          "flow_open_share": 402,
+          "flow_close_share": 402
+        },
+        {
+          "year": 2021,
+          "candidates": 5749,
+          "dated": 5749,
+          "updated": 5749,
+          "same_date": 1871,
+          "by_close": 0,
+          "by_eod": 1871,
+          "by_next_0925": 5747,
+          "date_rule_mismatches": 0,
+          "flow_xl_l_spread": 1871,
+          "flow_open_share": 1871,
+          "flow_close_share": 1871
+        },
+        {
+          "year": 2022,
+          "candidates": 5600,
+          "dated": 5600,
+          "updated": 5600,
+          "same_date": 5417,
+          "by_close": 0,
+          "by_eod": 5417,
+          "by_next_0925": 5600,
+          "date_rule_mismatches": 0,
+          "flow_xl_l_spread": 5417,
+          "flow_open_share": 5417,
+          "flow_close_share": 5417
+        },
+        {
+          "year": 2023,
+          "candidates": 4027,
+          "dated": 4027,
+          "updated": 4027,
+          "same_date": 4027,
+          "by_close": 0,
+          "by_eod": 4027,
+          "by_next_0925": 4002,
+          "date_rule_mismatches": 0,
+          "flow_xl_l_spread": 4027,
+          "flow_open_share": 4027,
+          "flow_close_share": 4027
+        }
+      ],
+      "total": {
+        "candidates": 29191,
+        "dated": 29191,
+        "updated": 29191,
+        "same_date": 11717,
+        "by_close": 0,
+        "by_eod": 11717,
+        "by_next_0925": 16388,
+        "date_rule_mismatches": 0,
+        "flow_xl_l_spread": 11717,
+        "flow_open_share": 11717,
+        "flow_close_share": 11717
+      },
+      "fields": {
+        "net_inflow_l": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "net_inflow_xl": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "net_in_open": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "net_in_close": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "turnover_value": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "net_inflow_s": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "net_inflow_m": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "retail_net_inflow": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "main_net_inflow": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "inflow_xl": {
+          "finite": 29191,
+          "eod": 11717
+        },
+        "outflow_xl": {
+          "finite": 29191,
+          "eod": 11717
+        }
+      },
+      "clock": "available_at=max(trade_date,source_updated_at_Asia/Shanghai_date)",
+      "manifest": {
+        "start_date": "2014-01-02",
+        "end_date": "2026-07-24",
+        "rows": 12092055,
+        "source_table": "mkt_equ_mf_new"
+      },
+      "status": "LIMITED_EOD_PIT"
+    },
+    "daily_margin": {
+      "years": [
+        {
+          "year": 2018,
+          "candidates": 3241,
+          "dated": 726,
+          "updated": 726,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 70,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2019,
+          "candidates": 4711,
+          "dated": 1419,
+          "updated": 1419,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 139,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2020,
+          "candidates": 5863,
+          "dated": 2594,
+          "updated": 2594,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 213,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2021,
+          "candidates": 5749,
+          "dated": 2682,
+          "updated": 2682,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 271,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2022,
+          "candidates": 5600,
+          "dated": 2351,
+          "updated": 2351,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 255,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2023,
+          "candidates": 4027,
+          "dated": 2143,
+          "updated": 2143,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 196,
+          "date_rule_mismatches": 0
+        }
+      ],
+      "total": {
+        "candidates": 29191,
+        "dated": 11915,
+        "updated": 11915,
+        "same_date": 0,
+        "by_close": 0,
+        "by_eod": 0,
+        "by_next_0925": 1144,
+        "date_rule_mismatches": 0
+      },
+      "fields": {
+        "financing_balance": {
+          "finite": 11915,
+          "eod": 0
+        },
+        "financing_buy_value": {
+          "finite": 11915,
+          "eod": 0
+        },
+        "financing_repayment_value": {
+          "finite": 11915,
+          "eod": 0
+        },
+        "securities_lending_balance_volume": {
+          "finite": 11915,
+          "eod": 0
+        },
+        "securities_lending_sell_volume": {
+          "finite": 11915,
+          "eod": 0
+        },
+        "securities_lending_balance_value": {
+          "finite": 11915,
+          "eod": 0
+        },
+        "margin_balance": {
+          "finite": 11915,
+          "eod": 0
+        }
+      },
+      "clock": "available_at=max(trade_date,source_updated_at_Asia/Shanghai_date)",
+      "manifest": {
+        "start_date": "2010-03-31",
+        "end_date": "2026-07-24",
+        "rows": 6214181,
+        "source_table": "fst_detail"
+      },
+      "status": "DATA_UNAVAILABLE"
+    },
+    "daily_limit_events": {
+      "years": [
+        {
+          "year": 2018,
+          "candidates": 3241,
+          "dated": 3241,
+          "updated": 3241,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2019,
+          "candidates": 4711,
+          "dated": 4711,
+          "updated": 4711,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2020,
+          "candidates": 5863,
+          "dated": 5863,
+          "updated": 5863,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2021,
+          "candidates": 5749,
+          "dated": 5749,
+          "updated": 5749,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2022,
+          "candidates": 5600,
+          "dated": 5600,
+          "updated": 5600,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2023,
+          "candidates": 4027,
+          "dated": 4027,
+          "updated": 4027,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 1469,
+          "date_rule_mismatches": 0
+        }
+      ],
+      "total": {
+        "candidates": 29191,
+        "dated": 29191,
+        "updated": 29191,
+        "same_date": 0,
+        "by_close": 0,
+        "by_eod": 0,
+        "by_next_0925": 1469,
+        "date_rule_mismatches": 0
+      },
+      "fields": {
+        "first_limit_value": {
+          "finite": 29191,
+          "eod": 0
+        },
+        "last_limit_value": {
+          "finite": 29191,
+          "eod": 0
+        },
+        "close_limit_value": {
+          "finite": 29190,
+          "eod": 0
+        },
+        "max_limit_value": {
+          "finite": 29191,
+          "eod": 0
+        },
+        "close_limit_volume": {
+          "finite": 29190,
+          "eod": 0
+        },
+        "first_limit_time_seconds": {
+          "finite": 29191,
+          "eod": 0
+        },
+        "last_limit_time_seconds": {
+          "finite": 29191,
+          "eod": 0
+        }
+      },
+      "clock": "available_at=max(trade_date,source_updated_at_Asia/Shanghai_date)",
+      "manifest": {
+        "start_date": "2010-01-04",
+        "end_date": "2026-07-24",
+        "rows": 541031,
+        "source_table": "mkt_limit_ind"
+      },
+      "status": "DATA_UNAVAILABLE"
+    },
+    "daily_intraday_factors": {
+      "years": [
+        {
+          "year": 2018,
+          "candidates": 3241,
+          "dated": 3240,
+          "updated": 3240,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2019,
+          "candidates": 4711,
+          "dated": 4710,
+          "updated": 4710,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2020,
+          "candidates": 5863,
+          "dated": 5862,
+          "updated": 5862,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2021,
+          "candidates": 5749,
+          "dated": 5749,
+          "updated": 5749,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2022,
+          "candidates": 5600,
+          "dated": 5600,
+          "updated": 5600,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        },
+        {
+          "year": 2023,
+          "candidates": 4027,
+          "dated": 4026,
+          "updated": 4026,
+          "same_date": 0,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 0
+        }
+      ],
+      "total": {
+        "candidates": 29191,
+        "dated": 29187,
+        "updated": 29187,
+        "same_date": 0,
+        "by_close": 0,
+        "by_eod": 0,
+        "by_next_0925": 0,
+        "date_rule_mismatches": 0
+      },
+      "fields": {
+        "hour1_turnover_rate": {
+          "finite": 29113,
+          "eod": 0
+        },
+        "overnight_turnover_rate": {
+          "finite": 29113,
+          "eod": 0
+        },
+        "average_trade_inflow_ratio": {
+          "finite": 29113,
+          "eod": 0
+        },
+        "average_trade_net_inflow_ratio": {
+          "finite": 29113,
+          "eod": 0
+        },
+        "price_volume_corr": {
+          "finite": 29112,
+          "eod": 0
+        },
+        "buy_illiquidity": {
+          "finite": 29061,
+          "eod": 0
+        },
+        "volume_weighted_entropy": {
+          "finite": 29113,
+          "eod": 0
+        }
+      },
+      "clock": "available_at=max(trade_date,source_updated_at_Asia/Shanghai_date)",
+      "manifest": {
+        "start_date": "2011-01-04",
+        "end_date": "2026-07-24",
+        "rows": 13865908,
+        "source_table": "equ_h2l_factor_t2"
+      },
+      "status": "DATA_UNAVAILABLE"
+    },
+    "daily_valuation": {
+      "years": [
+        {
+          "year": 2018,
+          "candidates": 3241,
+          "dated": 3241,
+          "updated": 3241,
+          "same_date": 3241,
+          "by_close": 0,
+          "by_eod": 0,
+          "by_next_0925": 0,
+          "date_rule_mismatches": 3241
+        },
+        {
+          "year": 2019,
+          "candidates": 4711,
+          "dated": 4711,
+          "updated": 4711,
+          "same_date": 4711,
+          "by_close": 0,
+          "by_eod": 318,
+          "by_next_0925": 325,
+          "date_rule_mismatches": 4393
+        },
+        {
+          "year": 2020,
+          "candidates": 5863,
+          "dated": 5863,
+          "updated": 5863,
+          "same_date": 5863,
+          "by_close": 0,
+          "by_eod": 4002,
+          "by_next_0925": 4087,
+          "date_rule_mismatches": 1861
+        },
+        {
+          "year": 2021,
+          "candidates": 5749,
+          "dated": 5749,
+          "updated": 5749,
+          "same_date": 5749,
+          "by_close": 0,
+          "by_eod": 4615,
+          "by_next_0925": 4759,
+          "date_rule_mismatches": 1134
+        },
+        {
+          "year": 2022,
+          "candidates": 5600,
+          "dated": 5600,
+          "updated": 5600,
+          "same_date": 5600,
+          "by_close": 0,
+          "by_eod": 4643,
+          "by_next_0925": 4691,
+          "date_rule_mismatches": 957
+        },
+        {
+          "year": 2023,
+          "candidates": 4027,
+          "dated": 4027,
+          "updated": 4027,
+          "same_date": 4027,
+          "by_close": 0,
+          "by_eod": 3352,
+          "by_next_0925": 3346,
+          "date_rule_mismatches": 675
+        }
+      ],
+      "total": {
+        "candidates": 29191,
+        "dated": 29191,
+        "updated": 29191,
+        "same_date": 29191,
+        "by_close": 0,
+        "by_eod": 16930,
+        "by_next_0925": 17208,
+        "date_rule_mismatches": 12261
+      },
+      "fields": {
+        "circulating_market_cap": {
+          "finite": 29191,
+          "eod": 16930
+        },
+        "free_float_market_cap": {
+          "finite": 29191,
+          "eod": 16930
+        },
+        "turnover_rate": {
+          "finite": 29191,
+          "eod": 16930
+        }
+      },
+      "clock": "available_at=trade_date does not prove publication",
+      "manifest": {},
+      "status": "DATA_UNAVAILABLE"
+    }
+  },
+  "minute": {
+    "scope": "All traded A-share close-limit events, not a full-market minute panel",
+    "manifest": [
+      {
+        "start_date": "2013-01-04",
+        "end_date": "2021-12-31",
+        "fingerprint": "bf37fa0b4c04558d497c153aa6e184c3419a7e005eb9ac83cd253ec743181005",
+        "selection_policy": "all traded A-share stocks with close >= limit_up - 1e-4",
+        "minute_rows": 33657610,
+        "selection_rows": 140240,
+        "approved_close_exception_count": 161
+      },
+      {
+        "start_date": "2022-01-01",
+        "end_date": "2026-07-24",
+        "fingerprint": "17343d899e15680821f2dcb13e3290210fe7f54c8e7630d9ffc0e614497e33ff",
+        "selection_policy": "all traded A-share stocks with close >= limit_up - 1e-4",
+        "minute_rows": 19479964,
+        "selection_rows": 81158,
+        "approved_close_exception_count": 1
+      }
+    ],
+    "years": [
+      {
+        "year": 2018,
+        "days": 243,
+        "events": 11484,
+        "minute_rows": 2756160,
+        "end_stamped": 2756160,
+        "complete_events": 11484,
+        "valid_events": 11484,
+        "candidates": 3241,
+        "candidate_rows": 777840,
+        "matched": 3241,
+        "complete_candidates": 3241,
+        "valid_candidates": 3241,
+        "market_keys": 817103,
+        "market_names": 3570,
+        "close_limit_keys": 11491
+      },
+      {
+        "year": 2019,
+        "days": 244,
+        "events": 16022,
+        "minute_rows": 3845280,
+        "end_stamped": 3845280,
+        "complete_events": 16022,
+        "valid_events": 16022,
+        "candidates": 4711,
+        "candidate_rows": 1130640,
+        "matched": 4711,
+        "complete_candidates": 4711,
+        "valid_candidates": 4711,
+        "market_keys": 884863,
+        "market_names": 3766,
+        "close_limit_keys": 16022
+      },
+      {
+        "year": 2020,
+        "days": 243,
+        "events": 19700,
+        "minute_rows": 4728000,
+        "end_stamped": 4728000,
+        "complete_events": 19700,
+        "valid_events": 19700,
+        "candidates": 5863,
+        "candidate_rows": 1407120,
+        "matched": 5863,
+        "complete_candidates": 5863,
+        "valid_candidates": 5863,
+        "market_keys": 949576,
+        "market_names": 4195,
+        "close_limit_keys": 19700
+      },
+      {
+        "year": 2021,
+        "days": 243,
+        "events": 20907,
+        "minute_rows": 5017690,
+        "end_stamped": 5017685,
+        "complete_events": 20902,
+        "valid_events": 20902,
+        "candidates": 5749,
+        "candidate_rows": 1379760,
+        "matched": 5749,
+        "complete_candidates": 5749,
+        "valid_candidates": 5749,
+        "market_keys": 1073148,
+        "market_names": 4701,
+        "close_limit_keys": 20915
+      },
+      {
+        "year": 2022,
+        "days": 242,
+        "events": 18490,
+        "minute_rows": 4437646,
+        "end_stamped": 4437623,
+        "complete_events": 18467,
+        "valid_events": 18467,
+        "candidates": 5600,
+        "candidate_rows": 1344000,
+        "matched": 5600,
+        "complete_candidates": 5600,
+        "valid_candidates": 5600,
+        "market_keys": 1171037,
+        "market_names": 5109,
+        "close_limit_keys": 18490
+      },
+      {
+        "year": 2023,
+        "days": 242,
+        "events": 10667,
+        "minute_rows": 2560414,
+        "end_stamped": 2560247,
+        "complete_events": 10500,
+        "valid_events": 10500,
+        "candidates": 4027,
+        "candidate_rows": 966480,
+        "matched": 4027,
+        "complete_candidates": 4027,
+        "valid_candidates": 4027,
+        "market_keys": 1258501,
+        "market_names": 5380,
+        "close_limit_keys": 10667
+      }
+    ],
+    "total": {
+      "days": 1457,
+      "events": 97270,
+      "minute_rows": 23345190,
+      "end_stamped": 23344995,
+      "complete_events": 97075,
+      "valid_events": 97075,
+      "candidates": 29191,
+      "candidate_rows": 7005840,
+      "matched": 29191,
+      "complete_candidates": 29191,
+      "valid_candidates": 29191,
+      "market_keys": 6154228,
+      "close_limit_keys": 97285
+    },
+    "selection_check": {
+      "unmaterialized": 0,
+      "outside_selection": 0,
+      "outside_close_limit": 0,
+      "missing_close_limit": 15
+    },
+    "status": "PIT_CLOSE_EVENT_ONLY",
+    "client_receipt": "DATA_UNAVAILABLE",
+    "grid": "Asia/Shanghai 09:30–11:29 and 13:00–14:59 at one-minute spacing. Each final bar must end by the recorded event clock at 15:00.",
+    "fields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount",
+      "bar_time",
+      "event_available_at"
+    ]
+  },
+  "alternative_minute": {
+    "status": "DATA_UNAVAILABLE",
+    "years": [
+      {
+        "year": 2017,
+        "files": 3464,
+        "minute_rows": 178292880,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2018,
+        "files": 3568,
+        "minute_rows": 195968160,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2019,
+        "files": 3765,
+        "minute_rows": 212256480,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2020,
+        "files": 4153,
+        "minute_rows": 226972560,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2021,
+        "files": 4618,
+        "minute_rows": 254068800,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2022,
+        "files": 11,
+        "minute_rows": 637440,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2023,
+        "files": 11,
+        "minute_rows": 636480,
+        "files_with_visibility_clock": 0
+      },
+      {
+        "year": 2024,
+        "files": 10,
+        "minute_rows": 580800,
+        "files_with_visibility_clock": 0
+      }
+    ],
+    "reason": "No uniform visibility timestamp or stable cross-sectional scope."
+  },
+  "microstructure": {
+    "status": "DATA_UNAVAILABLE",
+    "rows_with_update": 29186,
+    "update_date_not_later": 0,
+    "h1_auction_volume_ratio": 29112,
+    "h1_consistent_sell_ratio": 29112,
+    "h4_smart_money_price": 29186,
+    "h4_volume_order_imbalance": 29112,
+    "h4_informed_buy_close_ratio": 29186,
+    "fb_touch_count": 29186,
+    "reason": "Only an unzoned source update string. No individual publication timestamp or raw order ledger."
+  },
+  "other": {
+    "classifications": {
+      "industry_membership": [
+        "SW_L1:SW",
+        "SW_L1:V2021"
+      ],
+      "universe_membership": [
+        "CN_ALL_A"
+      ]
+    },
+    "additional_archive_footers": {
+      "holder_num": {
+        "consolidated_files": 1,
+        "rows": 507743
+      },
+      "block_trading": {
+        "consolidated_files": 1,
+        "rows": 314397
+      },
+      "long_hu_bang": {
+        "consolidated_files": 0,
+        "rows": 0
+      },
+      "margin_detail": {
+        "consolidated_files": 0,
+        "rows": 0
+      }
+    },
+    "long_hu_bang": "DATA_UNAVAILABLE",
+    "concept_membership": "DATA_UNAVAILABLE",
+    "order_ledger": "DATA_UNAVAILABLE",
+    "strict_release_of_official_auction": "DATA_UNAVAILABLE",
+    "notes": "No dated concept change ledger, verified seat publication feed or order stream in the audited directories. Industry classification, block trades and auction snapshots are different datasets."
+  },
+  "sdk": {
+    "package": "1.1.7",
+    "calls": 6,
+    "manual_sha256": "8d2f671828140e1e16007beef218dc92d34bc81b9288afdcea8f6814cbbd8cd9",
+    "methods": {
+      "query_kline": {
+        "manual_section": "3.5.4.2",
+        "documented": true,
+        "name_in_installed_query_api": true
+      },
+      "query_snapshot": {
+        "manual_section": "3.5.4.1",
+        "documented": true,
+        "name_in_installed_query_api": true
+      },
+      "get_margin_detail": {
+        "manual_section": "3.5.8.2",
+        "documented": true,
+        "name_in_installed_query_api": true
+      },
+      "get_long_hu_bang": {
+        "manual_section": "3.5.9.1",
+        "documented": true,
+        "name_in_installed_query_api": true
+      },
+      "get_block_trading": {
+        "manual_section": "3.5.9.2",
+        "documented": true,
+        "name_in_installed_query_api": true
+      }
+    },
+    "client_receipt": "DATA_UNAVAILABLE",
+    "historical_entitlement": "SAMPLED_ONLY",
+    "limitations": "Function names and date parameters do not prove server coverage, entitlement or historical delivery.",
+    "probe": {
+      "connection": "OK",
+      "samples": [
+        {
+          "date": 20180323,
+          "symbols": 3,
+          "method": "get_long_hu_bang",
+          "status": "OK",
+          "rows": 8,
+          "fields": [
+            "BUY_AMOUNT",
+            "FLOW_MARK",
+            "MARKET_CODE",
+            "REASON_TYPE",
+            "SELL_AMOUNT",
+            "TOTAL_AMOUNT",
+            "TRADER_NAME",
+            "TRADE_DATE"
+          ],
+          "column_count": 12,
+          "timestamp_like_fields": 0
+        },
+        {
+          "date": 20180323,
+          "symbols": 3,
+          "method": "get_margin_detail",
+          "status": "OK",
+          "rows": 2,
+          "fields": [
+            "BORROW_MONEY_BALANCE",
+            "MARGIN_TRADE_BALANCE",
+            "MARKET_CODE",
+            "PURCH_WITH_BORROW_MONEY",
+            "SALES_OF_BORROWED_SEC",
+            "SEC_LENDING_BALANCE",
+            "TRADE_DATE"
+          ],
+          "column_count": 10,
+          "timestamp_like_fields": 0
+        },
+        {
+          "date": 20220401,
+          "symbols": 3,
+          "method": "get_long_hu_bang",
+          "status": "EMPTY"
+        },
+        {
+          "date": 20220401,
+          "symbols": 3,
+          "method": "get_margin_detail",
+          "status": "OK",
+          "rows": 2,
+          "fields": [
+            "BORROW_MONEY_BALANCE",
+            "MARGIN_TRADE_BALANCE",
+            "MARKET_CODE",
+            "PURCH_WITH_BORROW_MONEY",
+            "SALES_OF_BORROWED_SEC",
+            "SEC_LENDING_BALANCE",
+            "TRADE_DATE"
+          ],
+          "column_count": 10,
+          "timestamp_like_fields": 0
+        },
+        {
+          "date": 20231024,
+          "symbols": 3,
+          "method": "get_long_hu_bang",
+          "status": "EMPTY"
+        },
+        {
+          "date": 20231024,
+          "symbols": 3,
+          "method": "get_margin_detail",
+          "status": "OK",
+          "rows": 2,
+          "fields": [
+            "BORROW_MONEY_BALANCE",
+            "MARGIN_TRADE_BALANCE",
+            "MARKET_CODE",
+            "PURCH_WITH_BORROW_MONEY",
+            "SALES_OF_BORROWED_SEC",
+            "SEC_LENDING_BALANCE",
+            "TRADE_DATE"
+          ],
+          "column_count": 10,
+          "timestamp_like_fields": 0
+        }
+      ]
+    }
+  },
+  "versions": {
+    "duckdb": "1.5.4",
+    "pyarrow": "24.0.0",
+    "zyquant": "2.0.10"
+  }
+}
