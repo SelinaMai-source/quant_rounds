@@ -128,3 +128,66 @@ def test_paired_concentration_is_not_a_resimulated_path():
     output = concentration(a, a * 0)
     assert output["excluding_top3_days"] == pytest.approx(np.log(0.9))
     assert output["strongest_year"] == 2022
+
+
+def test_report_revision_does_not_change_admission_or_any_boundary_value():
+    from .run import check_summary
+
+    old = pd.DataFrame(
+        {
+            "factor": ["a"],
+            "five_residual_rank_ic": [np.nan],
+            "gate": ["PASS"],
+            "head_win": [0.51],
+        }
+    )
+    new = old.assign(five_residual_rank_ic=[0.03])
+    check_summary(old, new)
+    with pytest.raises(AssertionError):
+        check_summary(old, new.assign(head_win=[0.52]))
+
+
+def test_reported_ic_aggregates_match_frozen_head_details():
+    from .screen import OUT
+
+    detail = pd.read_csv(OUT / "residual_ic.csv")
+    summary = pd.read_csv(OUT / "screening_verified.csv").set_index("factor")
+    for (factor, head), rows in detail.groupby(["factor", "head"]):
+        assert list(rows.year) == list(range(2018, 2024))
+        for field in ("residual_rank_ic", "oriented_rank_ic"):
+            key = f"{head}_{field}"
+            expect = rows[field].mean()
+            if pd.notna(expect):
+                assert summary.loc[factor, key] == pytest.approx(expect)
+            else:
+                assert pd.isna(summary.loc[factor, key])
+            assert summary.loc[factor, key + "_wins"] == rows[field].gt(0).sum()
+
+
+def test_released_gates_and_holm_values():
+    from .report import tests
+    from .run import LOCK, REGISTRY, verify_revision
+    from .screen import OUT, sha
+
+    lock = json.loads(LOCK.read_bytes())
+    registered = pd.read_csv(REGISTRY)
+    assert len(registered) == lock["inference"]["family_size"]
+    assert lock["inputs"][REGISTRY.name] == sha(REGISTRY)
+    assert len(verify_revision(lock)) == 5
+    comparison = pd.read_csv(OUT / "paired.csv")
+    metrics = pd.read_csv(OUT / "metrics.csv")
+    decision = json.loads((OUT / "decision.json").read_bytes())
+    assert not decision["AUTO_PROMOTE"] and not decision["PRODUCTION_CONFIG_CHANGED"]
+    assert decision["frozen_sha256"] == sha(LOCK)
+    for name, verdict in decision["experiments"].items():
+        summary = comparison[comparison.code == name].set_index("period")
+        stress = metrics[
+            (metrics.code == name)
+            & metrics.period.isin(["stage1", "stage2"])
+            & (metrics.fee != "S0")
+        ]
+        assert verdict["criteria"] == tests(
+            summary.loc["stage1"], summary.loc["stage2"], stress
+        )
+        assert verdict["passed"] == all(verdict["criteria"].values())
+        assert (summary.loc[["stage1", "stage2"], "holm_size"] == 2 * len(registered)).all()

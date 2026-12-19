@@ -51,13 +51,40 @@ def trial_register(screen, info):
     return df
 
 
+# Original immutable registration. The revision only repairs display columns.
+ORIGINAL = "d72f88a35e37e26eec7440f66b87506217517c6c453817a6431dd429e6d30a71"
+REVISION = OUT / "summary_revision.json"
+
+
+def check_summary(before, after):
+    keys = [c for c in before if "_rank_ic" not in c]
+    require(list(before) == list(after), "Schema changed")
+    pd.testing.assert_frame_equal(before[keys], after[keys], check_exact=True)
+
+
+def verify_revision(lock):
+    amendment = json.loads(REVISION.read_bytes())
+    require(sha(LOCK) == amendment["original_sha256"] == ORIGINAL, "Changed contract")
+    require(
+        sha(OUT / "screening_verified.csv") == amendment["summary_sha256"], "Changed summary"
+    )
+    check_summary(
+        pd.read_csv(OUT / "screening.csv"), pd.read_csv(OUT / "screening_verified.csv")
+    )
+    require(set(amendment["logic"]) == {"screen.py", "run.py"}, "Unexpected logic change")
+    return lock["logic"] | amendment["logic"]
+
+
 def freeze(folder):
     dev, info = factors(folder, PREFIX)
     screens = diagnostics(dev)
     screened = screens["screening"]
     eligible = screened.loc[screened.gate == "PASS", "factor"].tolist()
     register = trial_register(screened, info)
+    original = LOCK.exists() and sha(LOCK) == ORIGINAL
     for key, table in screens.items():
+        if original and key == "screening":
+            key = "screening_verified"
         seal(OUT / (key + ".csv"), table.to_csv(index=False, float_format="%.15g").encode())
     seal(REGISTRY, register.to_csv(index=False).encode())
     doc = {
@@ -124,6 +151,27 @@ def freeze(folder):
         "PRODUCTION_CONFIG_CHANGED": False,
         "AUTO_PROMOTE": False,
     }
+    if original:
+        registered = json.loads(LOCK.read_bytes())
+        patch = {k: doc["logic"][k] for k in ("screen.py", "run.py")}
+        require(
+            registered | {"logic": registered["logic"] | patch} == json.loads(json.dumps(doc)),
+            "Outside summary revision",
+        )
+        check_summary(
+            pd.read_csv(OUT / "screening.csv"), pd.read_csv(OUT / "screening_verified.csv")
+        )
+        amendment = {
+            "original_sha256": ORIGINAL,
+            "original_commit": "87bcce7816c4ea59131acd0356df4f544439656b",
+            "summary_sha256": sha(OUT / "screening_verified.csv"),
+            "logic": patch,
+            "reason": "Use the head column by key to aggregate the locked annual IC file. All non-IC fields, gates, hypotheses and inputs must match exactly.",
+        }
+        seal(REVISION, (json.dumps(amendment, indent=2, sort_keys=True) + "\n").encode())
+        verify_revision(registered)
+        print("Verified summary", sha(REVISION), eligible, flush=True)
+        return
     seal(
         LOCK,
         (
@@ -162,7 +210,8 @@ def accounts(folder, workers):
     for k, value in lock["inputs"].items():
         root = WORK if k.endswith(".parquet") else OUT
         require(sha(root / k) == value, "Frozen inputs changed")
-    for k, value in lock["logic"].items():
+    logic = verify_revision(lock) if sha(LOCK) == ORIGINAL else lock["logic"]
+    for k, value in logic.items():
         require(sha(Path(__file__).with_name(k)) == value, "Registered logic changed")
     raw, transfer = factors(folder, CUT)
     dev, _ = factors(folder, PREFIX)

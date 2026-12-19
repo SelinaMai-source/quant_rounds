@@ -347,7 +347,7 @@ def diagnostics(raw):
             "boundary_pairs": pair[k].count(),
         }
         for h in HEADS:
-            block = detail.loc[(detail.head == h) & (detail.factor == k)]
+            block = detail.loc[(detail["head"] == h) & (detail.factor == k)]
             for n in ["residual_rank_ic", "oriented_rank_ic"]:
                 summary[h + "_" + n] = block[n].mean()
                 summary[h + "_" + n + "_wins"] = int(block[n].gt(0).sum())

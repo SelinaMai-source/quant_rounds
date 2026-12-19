@@ -1,0 +1,110 @@
+{
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "admitted": [
+    "fb_open_count",
+    "ext_464a1a594ff43de4"
+  ],
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "decision": "RETAIN_R7",
+  "experiments": {
+    "ext_464a1a594ff43de4__BOTH_ADD": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    },
+    "ext_464a1a594ff43de4__FIVE_ADD": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    },
+    "ext_464a1a594ff43de4__RESID_LINEAR": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    },
+    "ext_464a1a594ff43de4__TEN_ADD": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    },
+    "fb_open_count__BOTH_ADD": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    },
+    "fb_open_count__FIVE_ADD": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    },
+    "fb_open_count__RESID_LINEAR": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": true,
+        "higher_sharpe_and_cagr": true,
+        "holm_growth": false,
+        "stress": true
+      },
+      "passed": false
+    },
+    "fb_open_count__TEN_ADD": {
+      "criteria": {
+        "annual_resets": false,
+        "dsr": false,
+        "extension": false,
+        "higher_sharpe_and_cagr": false,
+        "holm_growth": false,
+        "stress": false
+      },
+      "passed": false
+    }
+  },
+  "frozen_sha256": "d72f88a35e37e26eec7440f66b87506217517c6c453817a6431dd429e6d30a71",
+  "native_accounts": {
+    "ALLNAN": 18,
+    "FUTURE": 18,
+    "S0": 144,
+    "SHUFFLE": 18
+  },
+  "promoted": [],
+  "registered": 229,
+  "total_accounts": 198
+}
