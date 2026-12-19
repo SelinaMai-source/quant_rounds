@@ -1,0 +1,9 @@
+code,status,eligible_for_review,economic_pass,holdout_pass,stress_pass,dsr_pass,S1_pass,S2_pass,S3_pass,S4_pass,S5_pass,economic_sharpe,economic_cagr,economic_drawdown,economic_nav,economic_outside,failed,failed_economic,failed_stress
+R7_REF,REFERENCE,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,,,
+P1_W05,FAIL,True,False,False,False,False,False,False,False,False,False,False,False,True,False,True,economic|holdout|stress|dsr,sharpe|cagr|nav,S1|S2|S3|S4|S5
+P1_W10,FAIL,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,economic|holdout|stress|dsr,sharpe|cagr|drawdown|nav|outside,S1|S2|S3|S4|S5
+P2_HALF,FAIL,True,False,True,False,False,True,True,True,True,False,False,True,True,True,True,economic|stress|dsr,sharpe,S5
+P2_SKIP,FAIL,True,False,True,False,False,True,True,True,False,False,False,False,True,True,False,economic|stress|dsr,sharpe|cagr|outside,S4|S5
+SLEEVE_B_ONLY,FAIL,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,economic|holdout|stress|dsr,sharpe|cagr|drawdown|nav|outside,S1|S2|S3|S4|S5
+P3_80_20,FAIL,True,False,False,False,False,False,False,False,False,False,False,False,True,False,False,economic|holdout|stress|dsr,sharpe|cagr|nav|outside,S1|S2|S3|S4|S5
+P3_70_30,FAIL,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,economic|holdout|stress|dsr,sharpe|cagr|drawdown|nav|outside,S1|S2|S3|S4|S5

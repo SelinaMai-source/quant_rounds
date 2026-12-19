@@ -1,0 +1,130 @@
+{
+  "scope": "Post-hoc fixed-lot attribution only. Excluded from selection and promotion.",
+  "method": "Original fills and exits. Same net cost, proceeds and close marks per share. Rank 1 and untriggered Rank 2 locked. Triggered Rank 2 half rounded down to 100 shares or omitted.",
+  "funding": "Two independent sleeves with 150000 each. Debit all purchases at open before any close sales. Gaps measured on the unmodified prescribed path. No borrowing, transfers or resizing. Suppress performance if any sleeve has a deficit.",
+  "tolerance": 1e-06,
+  "days": 2076,
+  "baseline_fills": 2158,
+  "start": "2018-01-02",
+  "end": "2026-07-24",
+  "cases": {
+    "R7_REF": {
+      "self_financing": true,
+      "sleeves": {
+        "0": {
+          "deficit_days": 0,
+          "first_deficit_date": null,
+          "max_deficit": 0.0,
+          "max_deficit_date": null,
+          "min_cash_after_open_buys": 236.60517723241355
+        },
+        "1": {
+          "deficit_days": 0,
+          "first_deficit_date": null,
+          "max_deficit": 0.0,
+          "max_deficit_date": null,
+          "min_cash_after_open_buys": 151.73384292784613
+        }
+      },
+      "worst_sleeve_by_day": {
+        "deficit_days": 0,
+        "first_deficit_date": null,
+        "max_deficit": 0.0,
+        "max_deficit_date": null,
+        "min_cash_after_open_buys": 151.73384292784613
+      },
+      "max_combined_deficit_no_netting": 0.0,
+      "performance": {
+        "sharpe": 1.6684780129023085,
+        "cagr": 0.46980280179436673,
+        "max_drawdown": -0.25415996098636684,
+        "terminal_asset": 8093822.742344552
+      },
+      "unchanged_rank1_fills": 1060,
+      "unchanged_rank2_fills": 1098,
+      "changed_rank2_fills": 0,
+      "dropped_rank2_fills": 0,
+      "max_abs_daily_error": {
+        "sleeve_cash": 3.725290298461914e-09,
+        "sleeve_market_value": 0.0,
+        "sleeve_equity": 3.725290298461914e-09,
+        "cash": 7.450580596923828e-09,
+        "market_value": 0.0,
+        "total_asset": 7.450580596923828e-09
+      },
+      "same_sleeve_open_buy_close_sell_days": 104
+    },
+    "P2_HALF": {
+      "self_financing": false,
+      "sleeves": {
+        "0": {
+          "deficit_days": 14,
+          "first_deficit_date": "2024-02-26",
+          "max_deficit": 52921.362142170314,
+          "max_deficit_date": "2025-07-23",
+          "min_cash_after_open_buys": -52921.362142170314
+        },
+        "1": {
+          "deficit_days": 15,
+          "first_deficit_date": "2019-07-31",
+          "max_deficit": 2449.931995622188,
+          "max_deficit_date": "2021-11-18",
+          "min_cash_after_open_buys": -2449.931995622188
+        }
+      },
+      "worst_sleeve_by_day": {
+        "deficit_days": 29,
+        "first_deficit_date": "2019-07-31",
+        "max_deficit": 52921.362142170314,
+        "max_deficit_date": "2025-07-23",
+        "min_cash_after_open_buys": -52921.362142170314
+      },
+      "max_combined_deficit_no_netting": 52921.362142170314,
+      "performance": null,
+      "unchanged_rank1_fills": 1060,
+      "unchanged_rank2_fills": 848,
+      "changed_rank2_fills": 250,
+      "dropped_rank2_fills": 2
+    },
+    "P2_SKIP": {
+      "self_financing": false,
+      "sleeves": {
+        "0": {
+          "deficit_days": 27,
+          "first_deficit_date": "2023-06-08",
+          "max_deficit": 130029.77050536918,
+          "max_deficit_date": "2025-07-23",
+          "min_cash_after_open_buys": -130029.77050536918
+        },
+        "1": {
+          "deficit_days": 70,
+          "first_deficit_date": "2019-01-16",
+          "max_deficit": 20264.33857747697,
+          "max_deficit_date": "2024-01-02",
+          "min_cash_after_open_buys": -20264.33857747697
+        }
+      },
+      "worst_sleeve_by_day": {
+        "deficit_days": 95,
+        "first_deficit_date": "2019-01-16",
+        "max_deficit": 130029.77050536918,
+        "max_deficit_date": "2025-07-23",
+        "min_cash_after_open_buys": -130029.77050536918
+      },
+      "max_combined_deficit_no_netting": 130029.77050536918,
+      "performance": null,
+      "unchanged_rank1_fills": 1060,
+      "unchanged_rank2_fills": 891,
+      "changed_rank2_fills": 207,
+      "dropped_rank2_fills": 207
+    }
+  },
+  "sha256": {
+    "trades": "01d523a8923e09b8470e39bf12152b1b7db6971e3131271a208c24cca38f6048",
+    "positions": "c2b9691c0eaa73b7f99134398c76c83e9107fbbd08964e9a2b0393520ff19565",
+    "nav": "90ab3cf6f0068a293d06e02ab8219b10a97e795c46dca7d696e1d786b3273b4a",
+    "sleeve_states": "763d6c90fd695d3058fde35e80dc5df7acbf7a06e7a8913097bda2e247068048",
+    "orders": "24ff1173035dd22ce128e664c5a100113747e1378f46dc44afe401a6c386c083",
+    "target": "a38b7d9e6de344ded09d0b45801b41fd58387b55d930767524fa769e4c93d853"
+  }
+}

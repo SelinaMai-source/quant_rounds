@@ -1,0 +1,27 @@
+{
+  "code": "R7_REF",
+  "scenario": "S0",
+  "group": "accounts",
+  "completed_trades": 2158,
+  "orders": 2474,
+  "active_days": 1238,
+  "nav_days": 2076,
+  "fee_schedule": "ROUND7_FLAT_5BP",
+  "validation_hooks": null,
+  "label_check": {
+    "status": "exact",
+    "trades_checked": 2158,
+    "missing_labels": 0,
+    "exit_date_mismatches": 0,
+    "return_max_abs_error": 8.881784197001252e-16,
+    "tolerance": 1e-12
+  },
+  "accounting_pass": true,
+  "asset_identity_max_abs": 9.313225746154785e-10,
+  "terminal_positions": 0,
+  "nav_sha256": "460d7907596d67b53b7aad4de6d76eea76ff238551a35c38b57a5f55abd30012",
+  "trades_sha256": "01d523a8923e09b8470e39bf12152b1b7db6971e3131271a208c24cca38f6048",
+  "orders_sha256": "24ff1173035dd22ce128e664c5a100113747e1378f46dc44afe401a6c386c083",
+  "exact_nav": true,
+  "exact_trades": true
+}

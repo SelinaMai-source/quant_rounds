@@ -1,0 +1,97 @@
+{
+  "development": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "eligible": 23163,
+  "eligible_days": 1452,
+  "direction": "Higher values rank first. No sign adjustment.",
+  "residual": "label_exit_rule_net minus pre-risk OOF score",
+  "diagnostic_only": true,
+  "signals": {
+    "cd3ec38b": {
+      "direction": 1,
+      "matched": 23126,
+      "residual_days": 1430,
+      "max_abs_spearman": 0.4837534804551821,
+      "worst_feature": "g1_ret_5",
+      "features_measured": 14,
+      "mean_residual_rank_ic": 0.10983333507516546,
+      "annual_residual_rank_ic": {
+        "2018": 0.0036016081220166447,
+        "2019": 0.00737302807303367,
+        "2020": 0.12719218621287745,
+        "2021": 0.09106657359970756,
+        "2022": 0.19195665624358757,
+        "2023": 0.23179107768266818
+      },
+      "positive_years": 6,
+      "positive_year_share": 1.0,
+      "correlation_below_half": true,
+      "positive_in_at_least_five_years": true,
+      "top2_lift": -0.006246888132451992
+    },
+    "c5647e97": {
+      "direction": 1,
+      "matched": 23126,
+      "residual_days": 1430,
+      "max_abs_spearman": 0.3291416170994461,
+      "worst_feature": "g1_ret_5",
+      "features_measured": 14,
+      "mean_residual_rank_ic": 0.09622840128041948,
+      "annual_residual_rank_ic": {
+        "2018": 0.02271748550202082,
+        "2019": 0.07518962747270491,
+        "2020": 0.13352378998191447,
+        "2021": 0.11631066633562948,
+        "2022": 0.09555584426283259,
+        "2023": 0.1295970655324395
+      },
+      "positive_years": 6,
+      "positive_year_share": 1.0,
+      "correlation_below_half": true,
+      "positive_in_at_least_five_years": true,
+      "top2_lift": -0.004401933912643509,
+      "tail": {
+        "event": "label_exit_rule_net < -0.05",
+        "days": 1430,
+        "mixed_days": 1245,
+        "safety_auc": 0.5425352960222856,
+        "universe_tail_rate": 0.24517974710662604,
+        "top2_tail_rate": 0.20279720279720279,
+        "top2_avoidance_lift": 0.04238254430942328
+      }
+    },
+    "295ee002": {
+      "direction": 1,
+      "matched": 23126,
+      "residual_days": 1430,
+      "max_abs_spearman": 0.28681214759416024,
+      "worst_feature": "g1_ret_5",
+      "features_measured": 14,
+      "mean_residual_rank_ic": 0.05957133572981768,
+      "annual_residual_rank_ic": {
+        "2018": 0.04285553701837284,
+        "2019": -0.024115201290945996,
+        "2020": 0.09575785260828794,
+        "2021": 0.037388999184567596,
+        "2022": 0.09525750629415758,
+        "2023": 0.1091556896164984
+      },
+      "positive_years": 5,
+      "positive_year_share": 0.8333333333333334,
+      "correlation_below_half": true,
+      "positive_in_at_least_five_years": true,
+      "top2_lift": -0.006575418039863112,
+      "tail": {
+        "event": "label_exit_rule_net < -0.05",
+        "days": 1430,
+        "mixed_days": 1245,
+        "safety_auc": 0.5389438483481616,
+        "universe_tail_rate": 0.24517974710662604,
+        "top2_tail_rate": 0.22272727272727272,
+        "top2_avoidance_lift": 0.022452474379353358
+      }
+    }
+  }
+}
