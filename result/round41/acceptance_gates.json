@@ -1,0 +1,73 @@
+{
+  "baseline": "R7_REF",
+  "code": "P2_SMOOTH",
+  "status": "FAIL",
+  "decision": "KEEP_BASELINE_V1",
+  "ready_for_review": [],
+  "gates": {
+    "economic": false,
+    "holdout": true,
+    "stress": false,
+    "dsr": true
+  },
+  "economic": {
+    "sharpe": false,
+    "cagr": false,
+    "drawdown": true,
+    "nav": true,
+    "outside": true
+  },
+  "stress": {
+    "S1": true,
+    "S2": true,
+    "S3": true,
+    "S4": true,
+    "S5": false
+  },
+  "failed": [
+    "economic",
+    "stress"
+  ],
+  "failed_stress": [
+    "S5"
+  ],
+  "failed_economic": [
+    "sharpe",
+    "cagr"
+  ],
+  "dsr_5": 0.9999993860872882,
+  "dsr_188": 0.985653185379988,
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "integrity_pass": true,
+  "allowed": [
+    "R7_REF",
+    "P2_SMOOTH"
+  ],
+  "development_daily_sr_std": 0.0032619272624876735,
+  "development_gate_sha256": "4c69e31d32903c268579b56d6f785a8b4885a1b54501ea38985ff75c3b1f8466",
+  "acceptance_lock_sha256": "944656b6dff9472b7906efcb246a5c7be8387443d3283cf3a732a37f4cd80111",
+  "acceptance_receipts_sha256": "d81951e22aa8f18b8a6e0184ac100b89cc9b5ed091be81c16ccdcfaf65a9be84",
+  "fresh_validation": false,
+  "periods": {
+    "full": [
+      "2018-01-02",
+      "2026-07-24"
+    ],
+    "dev": [
+      "2018-01-02",
+      "2023-12-29"
+    ],
+    "holdout": [
+      "2024-01-01",
+      "2026-07-24"
+    ]
+  },
+  "dsr_method": "Full S0 DSR uses frozen five-design daily Sharpe dispersion. The 188-trial sensitivity adds a null standard error floor. Other periods and stresses are descriptive.",
+  "interval": "Paired circular blocks of 20 trading days, 5000 draws, seed 41017. Pointwise 95% interval.",
+  "tables_sha256": {
+    "acceptance_metrics.csv": "7862e7befd2d4fd51534010c8ed69784bb358a0d24becf6ee70628566884f0f1",
+    "acceptance_yearly.csv": "5481fd0fa58595911416e4e2daf7aace5336e33a582f4a62c02e5bd319c42b49",
+    "acceptance_paired.csv": "75e80f9f33e1f131f10d75f234549b69104c10cb30693c16fd55d0b57b74be20"
+  }
+}

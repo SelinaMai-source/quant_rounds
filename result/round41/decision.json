@@ -1,0 +1,63 @@
+{
+  "decision": "KEEP_BASELINE_V1",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "development_eligible": [
+    "P2_SMOOTH"
+  ],
+  "historical_acceptance": "FAIL",
+  "failed": [
+    "economic",
+    "stress"
+  ],
+  "failed_economic": [
+    "sharpe",
+    "cagr"
+  ],
+  "failed_stress": [
+    "S5"
+  ],
+  "holdout_data_used_for_tuning": false,
+  "fresh_validation": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "AUTO_PROMOTE": false,
+  "rank1_order_count": 1238,
+  "unchanged_rank1_targets": true,
+  "same_filled_names_dates_prices": true,
+  "terminal_nav_gain": 431694.6130783288,
+  "scope": "Development diagnostics and one frozen historical evaluation. No live orders or new data.",
+  "evidence_sha256": {
+    "acceptance_gates.json": "4024f8737f398dfe2c7b56e815f21e50642def6546cf140a8f22ca81ab5f8231",
+    "acceptance_lock.json": "944656b6dff9472b7906efcb246a5c7be8387443d3283cf3a732a37f4cd80111",
+    "acceptance_metrics.csv": "7862e7befd2d4fd51534010c8ed69784bb358a0d24becf6ee70628566884f0f1",
+    "acceptance_paired.csv": "75e80f9f33e1f131f10d75f234549b69104c10cb30693c16fd55d0b57b74be20",
+    "acceptance_receipts.json": "d81951e22aa8f18b8a6e0184ac100b89cc9b5ed091be81c16ccdcfaf65a9be84",
+    "acceptance_yearly.csv": "5481fd0fa58595911416e4e2daf7aace5336e33a582f4a62c02e5bd319c42b49",
+    "anchor.json": "b7b0ec641d8a2c488cfb09eb33b9a1a89f85fb814c6b5600542faaeed132492b",
+    "auction_audit.json": "b0af2eede410c0c8b4ddb34c9c493781e70ff046a639eec2e4256ac6cfb0715e",
+    "availability.csv": "249e33fcddf0fc81ee5990a7745630f1d89ac942edd02db44278d0d5f1e85de0",
+    "correlations.csv": "6c4d25e51470d7e6348fba5c531df6f6f09a78396bb3397fffd14a696e5a187a",
+    "daily_audit.json": "f22fb6dc65ea04c2d09d9e93ec1bb41a4d447fa10a784dc7aad4ebd19efe5a8b",
+    "development_gate.json": "4c69e31d32903c268579b56d6f785a8b4885a1b54501ea38985ff75c3b1f8466",
+    "dsr.csv": "c958c7341a878c277d7b825896c6e4b5581af3e95fa2bcde66f604c1163d578e",
+    "forensic_protocol.json": "49b9d54e8e652c7115f822641830136b76a35dc85413bfbae24a7922c5a26920",
+    "forward_lock.json": "5db2c91a7d5649dfa120d88cbdf8d778986392a5bec909006280acfc9ee5dfd8",
+    "frozen_manifest.json": "ec4f5ff9258f4799c07e0359e85c8d91de1f5b72e8479adbed0242f8e57bbacc",
+    "hits.csv": "2e328f9594db2b68b400d4d9c725635f5438ba3650bd93f6c2f8ccaed0f3beb2",
+    "hits_by_year.csv": "122ad99c0b2fc3f70ba900361ce0760372ea7241f5a5a19cdedcd9621ef64363",
+    "margin_folds.json": "831642c0041fe2868607cdc2a227dd4315c5e675b42ae0de79a82b99ba591b78",
+    "matched_fills.csv": "fbef04ed3ab6ea9a36f7e35f6711c2e6e53de038c03f74ae5a6b9d93fa8ec315",
+    "metrics.csv": "fc0273326cb72aa19ee5a64ce396a6746707459b08d0ab9ae7b893a3444f9b48",
+    "multiple_testing_registry.csv": "fe3e54d85303ec06e472ca4c75a81724f3bb77e24ee88a20ac6d63306bfc3000",
+    "native_receipts.json": "648c651e48e1e5d1b92758bc239010155e0d49768d5dda1e5c4bb66511867012",
+    "ordering.csv": "cffdca6318a2c73d393e75be30b359c193bc69d8914afb21e8194ecfeeec633c",
+    "paired.csv": "91eafd79989f479852aab401a98d22ed8f6895fd60b84796a2c0f6555f48dc0a",
+    "reference_audit.json": "533fafcb575dd0ca764c03e296a02d9645d143d1f8824020f1e858719e906830",
+    "sector_audit.json": "e3c31d093d92935c2935e0d83c3d9f2845d99b047fecb59a27a09a36f70f8f42",
+    "stats.json": "4f1c3a93b18f0f2b944297993ed087ec22a3537213d9bf8034d3234e7506adf5",
+    "tail_audit.json": "3b0caf14a448c85ef988abd20c2df27a959ec3076cd0f0fbb11c89979289ec3a",
+    "tail_buckets.csv": "461270b766ee07e9d63aae5793715bf464fe3d37bd8883650e7f9a9c42199da4",
+    "tail_comparison.csv": "c0e645a085fc033bf64080a191e9dbacf7af21fac7c9016df609eef5031401a0",
+    "warmup_corr.csv": "c5e35629a79875bfe523350f7614da7f1488e92019d4438ebb27c27b4b142985",
+    "yearly.csv": "d1fe0910ed48791f4364b3cde54bb72c4f78c4399ab104170526039c52216d23"
+  }
+}

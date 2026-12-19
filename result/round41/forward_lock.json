@@ -1,0 +1,15 @@
+{
+  "control": "P2_HALF",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "origin_commit": "710ce7cefead3dc2639b7a8b5f75db3ec6fa4acf",
+  "rule": "core/round40/target.py",
+  "rule_sha256": "13b8708bf2d0c623bc9301939c9bf398234384d9bcba4e082b5601baa01f1d52",
+  "history_through": "2023-12-29",
+  "reference_data_end": "2026-07-24",
+  "historical_cutoff_q75": 0.8076923076923077,
+  "on_trigger": "Strictly greater, halve rank 2 target only. No replacement. Keep rank 1 and all original costs.",
+  "prospective_status": "PENDING_NEW_OBSERVATIONS",
+  "scope": "After July 2026 distinguish older unseen archives from genuinely prospective signals logged before execution. Do not count a backfill as a live forward test. No subsequent observations evaluated here.",
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false
+}
