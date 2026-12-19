@@ -1,0 +1,49 @@
+{
+  "registered_verified_books": 1724,
+  "fixed_risk_and_identity_paths": 179,
+  "manifest_sha256": "65643a7f56e76fb517416bf1ebbfcc7edc6fa1b33573683a038840eae65934f1",
+  "execution_domain": "fa02711f0411f9deeef6c1025cd5794e402ccfd5b96abdcb23055583147ea5e7",
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "R44_real_and_first_shuffle_daily_exact": true,
+  "controls": {
+    "RESID_LINEAR": {
+      "ALLNAN_both_stages_exact": true,
+      "future_prefix_scores_risk_daily_exact": true,
+      "prefix_days": 1457,
+      "distinct_shuffles": 50
+    },
+    "R45_HF_W05": {
+      "ALLNAN_both_stages_exact": true,
+      "future_prefix_scores_risk_daily_exact": true,
+      "prefix_days": 1457,
+      "distinct_shuffles": 10
+    },
+    "R45_HF_W10": {
+      "ALLNAN_both_stages_exact": true,
+      "future_prefix_scores_risk_daily_exact": true,
+      "prefix_days": 1457,
+      "distinct_shuffles": 10
+    }
+  },
+  "modules": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "accounts.py": "30fa31c1239dd3418acb0f6d7bf70cf50ae4e2c1dbf2ce69c02fd118cb192e3d",
+    "attribution.py": "277aa487f0f7df11c01f1a11daa0895ba5f6d004f8e6b6caaea3737b80af8999",
+    "concentration.py": "aad2e6b567087ea9a79cc3c3eeb8ecc04e819e799e031a273dfab03bcee77af2",
+    "hf.py": "df8a51a3f18432e9e7fe7516ef26673063ea86f36fca37a6ef19dece88849d79",
+    "plot.py": "2656676b3b577619ccc262769915c9323b309723d413b21ab3436136baedc44d",
+    "protocol.py": "e10743ad4a1f7a3d93b58a1da89515ffcf4b91e006e2593eea98200f45d92631",
+    "report.py": "b745621ab69bc4f71f5650b0667eb4a834549ede252f1a2e3bb44616df6a6d10",
+    "run.py": "fd3083237507b48b628368232b18462206fdc25d5eeb47db4df831aeac97b690",
+    "signals.py": "6e9c0fb6e337970dd0833c2226e0df855229876f1850b0c473957a15c3e69057",
+    "statistics.py": "cfcef1df6ab94df4efaeaebf5f8f62f8b71b3a44ec40112d5083cfe97248488e",
+    "test_accounts.py": "c08f5c52b4b09ed2025777cccd9c62943fc2c3aae00ac508869b2af48af2af3e",
+    "test_attribution.py": "4951d933ee90d857a0c4b7d7fa408e45c43233f1576fb5e7e9c9bb82fcfd2292",
+    "test_concentration.py": "c909bd15da69ebc2d46ca5b34aa345adddb95755cfc1a3cc83b79fb964edd91b",
+    "test_hf.py": "55abeab58a78f05ebf6f717c790ac1529b8964c9f97467b07c591bbc09e18cde",
+    "test_report.py": "96eb196f22fdb75cfdb8cfea022c1abb4ab1ffad7db56357af0e1a5a0b1411de",
+    "test_signals.py": "91115d4bc321f13900b6b7e9a3d41cb0aae443ef6a37878f4746579e3c1965a7",
+    "test_statistics.py": "0aa42df5f620b806f1aa99d701e37e7c7d30a0af5171cb9113db66ef94ee99ef",
+    "verify.py": "67a6c3ef7073c2e99978dc439089935d222dbaf67a9f08cb3364d9b7b25abe22"
+  }
+}

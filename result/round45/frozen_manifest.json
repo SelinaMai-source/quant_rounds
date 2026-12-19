@@ -1,0 +1,212 @@
+{
+  "AUTO_PROMOTE": false,
+  "LLM_CALLS": 0,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "attribution": {
+    "alternate": "Also replay only exact fused R7 ties ordered by corrected fusion. Ordinal control must reproduce R7 value for value.",
+    "dates": "2025 carry and reset, 2026 fresh partial year, whole stage 1. Compare same paths for all 50 nulls.",
+    "order": "B=R7. T=break only exact ties within each raw head by the corresponding corrected score, then fuse original weights. F=full corrected order. Both use B daily sizing. N=full native. Report T-B, F-T, N-F on arithmetic returns. Conditional decomposition, interactions allocated to later steps."
+  },
+  "book_schedule": "Full: all fees both stages plus S0 annual resets. Diagnostic: S0 both stages and reset_2025. Control: S0 both stages.",
+  "books": 1724,
+  "carry_slices": {
+    "dev": [
+      2018,
+      2023
+    ],
+    "holdout": [
+      2024,
+      2025
+    ]
+  },
+  "controls": "ALLNAN exact R7 NAV. FUTURE modifies inputs after 2023-12-29 by -1.73*x+0.91, refit and compare prefixes. Check shuffled distributions.",
+  "coverage_2018_on": {
+    "ext_464a1a594ff43de4": 1.0,
+    "ext_cd14d55cc4b2e087": 1.0,
+    "fb_after_seal_amt_ratio": 0.9999785931412425,
+    "fb_close_to_vwap": 1.0,
+    "fb_open_count": 0.9999785931412425,
+    "ind_has_high_board": 0.9981161964293359,
+    "ind_seal_time_rank": 0.9772659159994862
+  },
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "external_sha256": {
+    "464a1a594ff43de4": "d0c0d401606bd0e7b5e69d8612e8a1f86767b82aa7cf0de504882283063d0b76",
+    "cd14d55cc4b2e087": "a102579ac1035b127457d002ef9e49c08376ea5a81a7ff1e32fde24750c2be52"
+  },
+  "features": [
+    "fb_open_count",
+    "fb_after_seal_amt_ratio",
+    "fb_close_to_vwap",
+    "ind_seal_time_rank",
+    "ind_has_high_board",
+    "ext_464a1a594ff43de4",
+    "ext_cd14d55cc4b2e087"
+  ],
+  "fees": "ROUND7_FLAT_5BP",
+  "frozen_heads": "Archived Ten13 and Five14 scores, original masks, eligibility and native tie policy.",
+  "inference": {
+    "bootstrap": {
+      "circular_block": 20,
+      "draws": 5000,
+      "seed": 44017
+    },
+    "decision": "For each HF require positive Sharpe and CAGR increments, growth Holm p<0.05 and DSR>=0.95 both stages, no S1-S3 Sharpe loss, at least 5/8 reset wins, positive 2026 increment. Also require both native and fixed Sharpe above null median both stages. No automatic promotion. Ten nulls cannot establish 5% randomization significance.",
+    "dsr": "Absolute DSR as R44, report additional +229 prior trials.",
+    "family": 73,
+    "holm": 146,
+    "padded_trials": 302,
+    "permutations": "Percent strictly lower Sharpe, worst tied rank, p=(1+#null>=observed)/(1+n). No reselection.",
+    "primary": "S0 daily paired log growth HAC(20), one-sided Holm across both stages and all 73 non-reference full codes. Separate Holm on centered paired Sharpe bootstrap."
+  },
+  "local_sha256": "cb2b95a0ccc119725077801fa0bb55ffa31092382481ced741be08e9f9a8f5b8",
+  "manifest_sha256": "042c8e330bfa0ad703bc7be508f252cdd624e4826a9905a025c8db6b2b5e1463",
+  "parent": "8146efbae6da7622d391a4994aa1ead656246a3e",
+  "prior_observation": "Both stages previously inspected. No untouched out-of-sample claim.",
+  "reference": "R7_FS01122_DUAL90_10_CLEAN",
+  "registry_sha256": "051156a783ecf088209eca4c76609c6442684b18e9aacd8bb3ad1cdeb6755546",
+  "residual": {
+    "column": "fb_open_count",
+    "protocol": "R44 screen.fold + native._overlay for each head. Refit after permuting all finite daily values including historical training. Seed 44191 repeats the earlier control.",
+    "seeds": [
+      44191,
+      45002,
+      45003,
+      45004,
+      45005,
+      45006,
+      45007,
+      45008,
+      45009,
+      45010,
+      45011,
+      45012,
+      45013,
+      45014,
+      45015,
+      45016,
+      45017,
+      45018,
+      45019,
+      45020,
+      45021,
+      45022,
+      45023,
+      45024,
+      45025,
+      45026,
+      45027,
+      45028,
+      45029,
+      45030,
+      45031,
+      45032,
+      45033,
+      45034,
+      45035,
+      45036,
+      45037,
+      45038,
+      45039,
+      45040,
+      45041,
+      45042,
+      45043,
+      45044,
+      45045,
+      45046,
+      45047,
+      45048,
+      45049,
+      45050
+    ]
+  },
+  "stages": {
+    "reset_2018": [
+      "2018-01-01",
+      "2018-12-31"
+    ],
+    "reset_2019": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "reset_2020": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "reset_2021": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "reset_2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "reset_2023": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "reset_2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "reset_2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "stage1": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2": [
+      "2026-01-01",
+      "2026-07-24"
+    ]
+  },
+  "stress": {
+    "S0": "S0_R7_ORIGINAL",
+    "S1": "S1_BUY_PLUS_10BP",
+    "S2": "S2_BUY_PLUS_20BP",
+    "S3": "S3_HISTORICAL_STAMP_TAX"
+  },
+  "third_head": {
+    "blend": "Daily average-tie percentiles after original eligibility. Ten/Five/HF weights 85/10/5 and 80/10/10. All missing reverts exactly to base.",
+    "columns": [
+      "fb_open_count",
+      "fb_after_seal_amt_ratio",
+      "fb_close_to_vwap",
+      "ind_seal_time_rank",
+      "ind_has_high_board",
+      "ext_464a1a594ff43de4",
+      "ext_cd14d55cc4b2e087"
+    ],
+    "max_depth": 2,
+    "null_seeds": [
+      45101,
+      45102,
+      45103,
+      45104,
+      45105,
+      45106,
+      45107,
+      45108,
+      45109,
+      45110
+    ],
+    "rolling_years": 3,
+    "seeds": [
+      17,
+      42,
+      73,
+      101,
+      202
+    ],
+    "shuffle": "Permute eligible daily HF scores before blending. Shared seeds across weights.",
+    "target": "label_exit_rule_net",
+    "training": "Ten mature rows before Jan 1, no 2026 labels. Earlier missing inputs stay missing. Five seed ensemble ranks.",
+    "weights": {
+      "R45_HF_W05": 0.05,
+      "R45_HF_W10": 0.1
+    }
+  }
+}

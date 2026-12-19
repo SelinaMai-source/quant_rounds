@@ -1,0 +1,50 @@
+{
+  "periods": {
+    "stage1": [
+      2018,
+      2025
+    ],
+    "stage2": [
+      2026,
+      2026
+    ],
+    "dev": [
+      2018,
+      2023
+    ],
+    "holdout": [
+      2024,
+      2025
+    ]
+  },
+  "partial_year_end": "2026-07-24",
+  "daily_books": 1330,
+  "nulls": {
+    "RESID_LINEAR": 50,
+    "R45_HF_W05": 10,
+    "R45_HF_W10": 10
+  },
+  "family_size": 73,
+  "holm_size_each_endpoint": 146,
+  "earlier_trials_per_phase": 229,
+  "family_size_padded": 302,
+  "holm_size_padded_each_endpoint": 604,
+  "primary": "One-sided Bartlett HAC(20) for positive mean paired daily log growth.",
+  "supplement": "Centered upper-tail bootstrap for annual Sharpe differences. Count undefined draws against rejection and add one.",
+  "holm": "Separate endpoints across both phases at S0. Sensitivity pads each phase with earlier p-values of one. Other fees, carry slices, fixed-risk paths and permutation summaries are diagnostic.",
+  "sampling": {
+    "scheme": "paired circular blocks",
+    "sessions": 20,
+    "draws": 5000,
+    "seed": 44017,
+    "interval": "95% equal-tailed percentiles",
+    "minimum_p_sharpe": 0.0001999600079984003,
+    "minimum_p_sharpe_holm": 0.029194161167766446,
+    "minimum_p_sharpe_holm_padded": 0.12077584483103379
+  },
+  "dsr": "Absolute daily Sharpe adjusted for skew and Pearson kurtosis. S0 dispersion includes the reference and native books and is floored at one null standard error. Sensitivity raises only the trial count. Neither DSR tests relative improvement.",
+  "metrics": "Cash starts include day one at zero. CAGR uses 365.25 calendar days. Carry slices retain the first return from the prior close. Positive drawdown is a loss magnitude. Trades and net wins count by exit date.",
+  "resets": "Independent S0 cash starts through 2025. Stage two is a separate partial-year cash start. Reset ties use 1e-11 absolute return tolerance.",
+  "permutation": "Sharpe versus corresponding S0 shuffles, separately by risk policy. Percentile is 100 times the strictly lower null fraction. Worst tied rank is 1 plus the number of nulls at least as high. Upper one-sided randomization p is rank divided by one plus the null count. Undefined Sharpe invalidates the comparison. IQR uses linear quantiles.",
+  "counterfactual": "Native minus reference equals fixed minus reference plus native minus fixed in net return points. The latter captures all downstream path changes from recomputing risk. Annual rows use continuous books. Ties are not identified by this identity."
+}
