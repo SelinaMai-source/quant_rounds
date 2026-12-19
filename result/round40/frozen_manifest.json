@@ -1,0 +1,108 @@
+{
+  "registered_utc": "2026-12-19T07:27:40.242063+00:00",
+  "parent_commit": "44a9c3b59fa57e01b8b918b3601613b6aade1e4b",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "reference": {
+    "sharpe_zero_rate": 1.6684780129023091,
+    "annualized_return": 0.46980280179436673,
+    "max_drawdown": -0.25415996098636673,
+    "completed_trades": 2158,
+    "trade_win_rate": 0.4453197405004634
+  },
+  "periods": {
+    "full": [
+      "2018-01-02",
+      "2026-07-24"
+    ],
+    "dev": [
+      "2018-01-02",
+      "2023-12-29"
+    ],
+    "holdout": [
+      "2024-01-01",
+      "2026-07-24"
+    ]
+  },
+  "signal_end": "2026-06-01",
+  "scenarios": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "codes": [
+    "R7_REF",
+    "P1_W05",
+    "P1_W10",
+    "P2_HALF",
+    "P2_SKIP",
+    "SLEEVE_B_ONLY",
+    "P3_80_20",
+    "P3_70_30"
+  ],
+  "fees": "ROUND7_FLAT_5BP",
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "retrain": false,
+  "historically_observed_holdout": true,
+  "registry_sha256": "642a068fc4682a08bd1a93de151d31a45b74c956fd1fa79859928545818978ff",
+  "sha256": {
+    "core/local_executor.py": "241d9bb010a200e3a289bb92c857ba43d84f00aff09cf1878adcd5a278222aae",
+    "core/stock_readonly.py": "71351233f769fd79cf4cf294eb85094b88e8f657e5ee06f308ff828d99cb1ae7",
+    "core/round7/__init__.py": "72538e8710a74655f458ab3c28caf58e1899fcecca6a0348cbceadc28825ff11",
+    "core/round7/audit.py": "f5e3925058e1589cdd5a2315725109a23a523235b33442ca850835c162f2cf12",
+    "core/round7/blend.py": "0e32bf57611aa2ef94edf6805b4c205f9bddefad0c95d82da4e21b8037517808",
+    "core/round7/contract.py": "1301375a49380fca14aa3fae66d940c482bbc060128f83b58979bddf21340f89",
+    "core/round7/risk.py": "aa88ff4253e4c1bcc30a410855ed96151b9e5ffacde1980fd4e68846ae9dcbef",
+    "core/round7/runner.py": "9205c894e999fef67fa214781ffab1c9c8248066a7d47f37463070ae0ff1a769",
+    "core/round7/test_round7.py": "894ae9f4cf350ca3c86005414c26c6202d803a69b508bc9ed3d13cdc61d8c122",
+    "core/round7/train.py": "581f8f1fa8b1ba3b5fda289fc2cb02fdbf61d88362a876d731b54df8fb2b50cc",
+    "result/round7/conclusion.json": "9bc92f8d064301485eb2b2d2d738c41ffaba65770579e8a8d1a0d0efad62248b",
+    "result/round7/predictions/clean_risk/predictions.parquet": "5313ddea618ad66da5d622e1820153a6adf50e9568be962bc460ca979cdf88bf",
+    "result/round7/predictions/clean_risk/report.json": "9b3386d6e9d5fec1c59aff598f642042cddb9dd2e534f3eb345dd3639e192960",
+    "result/round7/predictions/dual90_10_gap_floor/predictions.parquet": "da06334c5113afc3c9671e477b25e07540ac89625902da6c79b135ec01860f4e",
+    "result/round7/R7_FS01122_DUAL90_10_CLEAN/nav.parquet": "90ab3cf6f0068a293d06e02ab8219b10a97e795c46dca7d696e1d786b3273b4a",
+    "result/round7/R7_FS01122_DUAL90_10_CLEAN/trades.parquet": "01d523a8923e09b8470e39bf12152b1b7db6971e3131271a208c24cca38f6048",
+    "result/round7/R7_FS01122_DUAL90_10_CLEAN/report.json": "b3fbccbf98d85f6b9e8774e5b76d9e33c6e0cee827d078ca7bfffa40acd4881e",
+    "result/round7/models/five/predictions.parquet": "8518ae7f32582dd42d068b0a7ff004b4a9a74970217eb86d5259645665213901",
+    "result/round7/models/ten/predictions.parquet": "19416b410c58458c123ac7a11da3a734ff20d24d2504a8e24460503a2fc1c97b",
+    "stock_executor": "b97e9bb3756c50c93eb8380699c82341f6f11baef550b7f41ba4b77295432a93",
+    "market_context": "bf1010d8bbfbbfb575002c571b31608982ceef4ba0a3844c9bd5b2e6d67bea9c",
+    "candidate_panel": "e3087779cdfb25549f267a49e1ba20fa9ea3ac5dc47a1ef5267a063277d233b3"
+  },
+  "external": {
+    "cd3ec38b": {
+      "factor_id": "cd3ec38b57e47749cc285dafd907afed1acb6f744297d12aa2d14ad5138ddfd0",
+      "sha256": "35e80a8ebb5e88e86cb245322a1a0f028b12a812934748ffaacb87d0f1af0c67",
+      "direction": 1,
+      "manifest_sha256": "be1ea34a38cae1a1647ef484522ba58d9ab4a9781cacfb3822a8df7bc9ad7c04"
+    },
+    "c5647e97": {
+      "factor_id": "c5647e975726ca26d37aae972394c7fa6d24148ff2e1a6db33252f546ff9360f",
+      "sha256": "9fec3baee11f439ef7573d4c0115f737011f39d038e9c394333c0c9e20779c5e",
+      "direction": 1,
+      "manifest_sha256": "ab77a046218bd4b3c2e45f19e06a42f93d48f8f85cab89dbdbf64c2feb61df75"
+    },
+    "295ee002": {
+      "factor_id": "295ee00221cfbc70554fa2fc0eb96ca60a55f2357a74ea0f85df054327e37b31",
+      "sha256": "08c464378fff5d5c9ad5747578755974480b0b65305829f7a96cbe5626e7453c",
+      "direction": 1,
+      "manifest_sha256": "ab77a046218bd4b3c2e45f19e06a42f93d48f8f85cab89dbdbf64c2feb61df75"
+    }
+  },
+  "selection": "User-specified 3 positive signals. Verify max absolute mean daily rank corr < .50 and positive residual IC in at least 5 development years. No holdout tuning.",
+  "P1": "On D+1 auction-eligible R7 names, mean of three ascending average pct ranks, R7 pct rank weights 95/90%, external 5/10%. Reorder eligible slots only. Missing and untradable names retain slots. Tie by id. Recalculate clean risk at locked thresholds per ranking.",
+  "P2": "Original top two only. Preserve #1 selection and NAV weight exactly. No replacement. Inverse percentile of each risk input, equal mean, complete pairs only. Previous 252 mature development second slots, minimum 60. Actual exit strictly before signal date, through 2023-12-29. Freeze in holdout. Linear q75 and q80, strict exceedance, half or omit respectively. No additional gap condition. Audit realized cash and lot effects separately.",
+  "B": "Full day-D candidate panel, only complete three-signal rows, equal ascending average pct rank, top two using id ties. No learned scores, gap filter or auction risk. Native 30/10 with unit multiplier. Per-date complete feed outage routes to R7 for availability control only.",
+  "P3": "Capital-level linked daily returns. Monthly reset before first session from prior close, weights 80/20 and 70/30, drift within month. Same initial 300000, no transfer friction beyond leg costs. Trade statistics aggregate both leg exit records including overlaps.",
+  "execution": "S0 native. S1/S2 add 10/20 bp to buys. S3 reject opening limits. S4 halve target on gap >=7%. S5 reject gap >=9%. No replacement or promotion. If #1 blocked keep #2 budget by multiplying surviving weight by 1/3. Gaps D+1 open over D close minus one.",
+  "controls": "S0 native all six legs plus both capital blends. ALLNAN full daily NAV equality. SHUFFLE joint within-date permutation, seed 40018, no change to training, timing or date marginals. Future perturbation must leave pre-2024 orders unchanged. No optimization against placebo returns.",
+  "statistics": "252 day sample Sharpe, 365.25 calendar CAGR. Paired circular blocks of 20 sessions, 5000 draws, seed 40017. DSR cross-sectional daily Sharpe dispersion for 8 registered trials including reference and B. 188 sensitivity only. Controls and stress are fixed diagnostics.",
+  "gates": "Full Sharpe gain >=0.05, CAGR gain >=0.01, relative terminal NAV gain >=0.01, drawdown deterioration <=0.02, cumulative return advantage outside 2024 and 2025. Holdout and each S1..5 must improve both Sharpe and CAGR. Stress DD slack 0.02. DSR8 >=0.95. B diagnostic only. No automatic promotion.",
+  "snapshot": {
+    "snapshot_id": "hermes-cn-a-2010-20260724-v7-all-features",
+    "snapshot_fingerprint": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c"
+  }
+}
