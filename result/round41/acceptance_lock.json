@@ -1,0 +1,23 @@
+{
+  "sealed_utc": "2026-12-19T11:05:11.597390+00:00",
+  "allowed": [
+    "R7_REF",
+    "P2_SMOOTH"
+  ],
+  "development_gate_sha256": "4c69e31d32903c268579b56d6f785a8b4885a1b54501ea38985ff75c3b1f8466",
+  "development_daily_sr_std": 0.0032619272624876735,
+  "full": [
+    "2018-01-02",
+    "2026-07-24"
+  ],
+  "holdout": [
+    "2024-01-01",
+    "2026-07-24"
+  ],
+  "last_signal": "2026-06-01",
+  "rules": "One pass through full and holdout. Risk CDF stays at the last 252 mature development second slots. Only the prior 20 trading days of realized high-turnover exits roll forward. No future or same-day labels. No refit or threshold change. Require exact S0 development NAV prefixes for both.",
+  "gates": "Use the prior economic contract. Full gains Sharpe >=0.05, CAGR >=0.01, terminal NAV >=1%, drawdown slack 0.02, positive excess cumulative gain excluding 2024/25. Sharpe and CAGR must improve in holdout and S1-S5, stress drawdown slack 0.02. DSR5 >=0.95 using locked dev dispersion; 188 sensitivity only. Paired 20 sessions, 5000 draws, seed 41017.",
+  "fresh_validation": false,
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false
+}

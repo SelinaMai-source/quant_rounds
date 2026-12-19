@@ -1,0 +1,49 @@
+{
+  "integrity_pass": true,
+  "period": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "scope": "Development-only diagnostics. No eligibility decision.",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "native_accounts": 30,
+  "winning_years": {
+    "R7_REF": 0,
+    "P2_HALF": 2,
+    "P2_COND": 3,
+    "P2_SMOOTH": 4,
+    "MARGIN": 0
+  },
+  "roles": {
+    "reference": "R7_REF",
+    "frozen_control": "P2_HALF",
+    "candidates": [
+      "P2_COND",
+      "P2_SMOOTH"
+    ],
+    "research_control": "MARGIN"
+  },
+  "valuation": "Mark open positions at the cutoff. Include them in equity, count only completed exits in trade statistics.",
+  "comparison": "All changes use R7 under identical stress. Annual gains use the prior year-end marked equity, with strict positive differences counted as wins.",
+  "bootstrap": {
+    "method": "Paired circular blocks. Pointwise 95% interval, S0 only.",
+    "draws": 5000,
+    "block": 20,
+    "seed": 41017
+  },
+  "dsr": "S0 daily Sharpe across 5 preregistered designs. Use sample dispersion, skew and Pearson kurtosis. Sensitivity 188 floors dispersion at one null standard error.",
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "stats_sha256": "fafc4aeb4666e532942da7f2879d0255f963e8f409e09431ec482cb0eb559e6b",
+  "receipts_sha256": {
+    "native_receipts.json": "648c651e48e1e5d1b92758bc239010155e0d49768d5dda1e5c4bb66511867012",
+    "anchor.json": "b7b0ec641d8a2c488cfb09eb33b9a1a89f85fb814c6b5600542faaeed132492b",
+    "reference_audit.json": "533fafcb575dd0ca764c03e296a02d9645d143d1f8824020f1e858719e906830"
+  },
+  "tables_sha256": {
+    "metrics.csv": "fc0273326cb72aa19ee5a64ce396a6746707459b08d0ab9ae7b893a3444f9b48",
+    "yearly.csv": "d1fe0910ed48791f4364b3cde54bb72c4f78c4399ab104170526039c52216d23",
+    "paired.csv": "91eafd79989f479852aab401a98d22ed8f6895fd60b84796a2c0f6555f48dc0a",
+    "dsr.csv": "c958c7341a878c277d7b825896c6e4b5581af3e95fa2bcde66f604c1163d578e"
+  }
+}
