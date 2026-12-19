@@ -1,0 +1,24 @@
+{
+  "spec": "5a12a073b504621c1918790200ffd9b74bf2959a475bbfcfc7db2cc37a0b1484",
+  "inputs": {
+    "independent_gate.json": "2f5dde1188559ad8fa47efca5ec8742f0913c35eedfcd9ece8fa9fac03c1207c",
+    "auction_gate.json": "ab268800adbdf17b2666cddf7ed4933303cb7c800f1b47ae6e0f28be56a28926",
+    "opening_native.json": "223aada37f9984920864100f64aa7422daa62b923bd9b8198342444b5dcd9b4f",
+    "auction_decision_tails.csv": "7730ba02808df865d39a81fef39b2af678469404ba62402f0fae0eb5a49de595",
+    "auction_decision_quintiles.csv": "3840d512a4c5b161851c5801a49ff2a16e4a369ece93a2eabee4da51061ce758",
+    "dev_R43_B1_LONG_DROP5_receipt.json": "c649c6931bdc4e2c88b47d2de87f8fc7222002b58bbd3a2fae4b72ff9354cd02",
+    "dev_R43_B2_HEDGED_DROP5_receipt.json": "cbc1914025646354b5d1dac369bbfcb1620b87b6ef8a4d697c3886b296f5094b"
+  },
+  "eligible": [
+    "R43_B1_LONG_DROP5",
+    "R43_B2_HEDGED_DROP5"
+  ],
+  "mix_source": "R43_B1_LONG_DROP5",
+  "code": {
+    "auction.py": "836168165b94920fad265a19ea2faccb94163c07e6e1a1355d357c71858a5901",
+    "buffer.py": "8ff8b023244bbc66c757b3ab2ee78618a7d3be6f49009134cd05104277592d21",
+    "hedge.py": "2ee64383124b1866753ed3bf94ce4ddd62a4cd9fee06fb16d461cd31a261a068",
+    "acceptance.py": "4d3f5488633efecab847ee77cf13ba75db01b124f1ade3ce5d68748dbbfd1eca"
+  },
+  "utc": "2026-12-19T12:59:52.399050+00:00"
+}

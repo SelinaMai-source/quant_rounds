@@ -1,0 +1,25 @@
+{
+  "registered": "5a12a073b504621c1918790200ffd9b74bf2959a475bbfcfc7db2cc37a0b1484",
+  "plans": {
+    "R43_B1_LONG_DROP5": {
+      "sharpe": 0.8540151092103637,
+      "net_pnl": 379605.5411196789,
+      "passed": true
+    },
+    "R43_B2_HEDGED_DROP5": {
+      "sharpe": 1.2551395738119246,
+      "net_pnl": 310405.8844073082,
+      "passed": true
+    }
+  },
+  "eligible": [
+    "R43_B1_LONG_DROP5",
+    "R43_B2_HEDGED_DROP5"
+  ],
+  "mix_source": "R43_B1_LONG_DROP5",
+  "status": "ADMITTED",
+  "evidence": {
+    "dev_R43_B1_LONG_DROP5_receipt.json": "c649c6931bdc4e2c88b47d2de87f8fc7222002b58bbd3a2fae4b72ff9354cd02",
+    "dev_R43_B2_HEDGED_DROP5_receipt.json": "cbc1914025646354b5d1dac369bbfcb1620b87b6ef8a4d697c3886b296f5094b"
+  }
+}
