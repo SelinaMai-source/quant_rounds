@@ -1,0 +1,18 @@
+{
+ "phase":"Development-only forensic audit before registering the two policies",
+ "reference":"R7_FS01122_DUAL90_10_CLEAN",
+ "frozen_overlay":"P2_HALF as defined in the previous commit's target.py. Unchanged for prospective monitoring.",
+ "window":["2018-01-02","2023-12-29"],
+ "prediction_cut":"2023-12-28",
+ "data_policy":"Apply physical time predicates. Ignore unexited labels. Bound cash and prices at the last development close. Only hashes may cover whole source files.",
+ "sample":"Original second-slot orders meeting frozen HALF rule, filled in R7 and realized through period end. Reconcile 187 expected hits. Resolve endpoint differences explicitly.",
+ "tails":"Smallest and largest ceil(20% of n) realized net returns. Stable tie-break by date and instrument. No new optimization by return percentile.",
+ "primary":["d1_open_gap","ind_seal_rate_excess","g3_days_since_limit","recent_loss_rate"],
+ "recent_loss_rate":"Fraction below -5% net in the full candidate population of realized exits over the prior 20 market days (strictly before signal).",
+ "high_turnover_state":"Prior 20 exchange sessions of realized exits among upper turnover quartile of original daily candidate events. Signal-day turnover uses cross-sectional ranks. No labels from the current day.",
+ "diagnostics":"Compare medians, signed probability of superiority, two-sided Mann-Whitney with Holm correction. Check robustness by year. Auxiliary measures are exploratory.",
+ "account_gate":"At least 4 of 6 calendar-year returns strictly above R7 AND negative arithmetic mean of original net returns on actual affected realized rank-two trades. Only surviving policies may advance. Never open a failed policy's later period.",
+ "auxiliary":"A single base_margin study on new features in the development period only. No baseline refit and no evidence for promotion.",
+ "AUTO_PROMOTE":false,
+ "PRODUCTION_CONFIG_CHANGED":false
+}

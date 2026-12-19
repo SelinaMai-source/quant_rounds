@@ -1,0 +1,115 @@
+{
+  "development": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "warmup_start": "2017-12-01",
+  "rows": 29191,
+  "days": 1457,
+  "candidate_population": "All unfiltered first-board candidate keys in the native Ten panel.",
+  "feature_source": "Unadjusted daily prices, exchange sessions and historical industry memberships from the v7 snapshot. Intraday snapshots contain minute bars for closing limit-ups.",
+  "industry": "SW L1 legacy before 2021-12-13 and V2021 from that session. known_at <= D and effective_from <= D < effective_to. Open intervals are right-censored at development end.",
+  "point_in_time_limit": "Event-availability reconstruction in a later vendor snapshot. Original publication vintages and subsequent revisions cannot be independently verified.",
+  "clock": "First three columns at D close. Industry gap excess only after the D+1 opening auction. No subsequent labels or observations beyond the development cutoff.",
+  "definitions": {
+    "fb_first_seal_min": "Minute proxy, not an exact exchange seal timestamp. First close within half a tick of the upper limit on a complete 240-minute grid. Elapsed trading minutes exclude lunch. Zero when both opening price and first minute close are at the limit.",
+    "ind_seal_time_rank": "Ascending average percentile within all active market closes at the upper limit in this D industry. Includes the stock. Missing when any industry member lacks a proxy or the day has an unresolved industry.",
+    "ind_has_high_board": "Other security in the same D industry closing at the limit in both adjacent exchange sessions. Unknown negatives withheld when a consecutive-limit name lacks membership.",
+    "ind_d1_gap_excess": "D+1 open / D+1 pre-close minus one, less its D industry first-board cohort mean, including itself. At least two known finite positive openings and reference prices with trading not suspended. No daily volume, execution or gap filter. Unknown membership prevents ambiguous averages."
+  },
+  "daily_limit_events": {
+    "events_available_by_cutoff": 141825,
+    "events_available_by_D": 0,
+    "events_after_D": 141825,
+    "raw_minutes_over_240": 26513,
+    "wall_clock_formula_matches": 141825,
+    "after_close_seconds": 124,
+    "comparison_rows": 97003,
+    "median_absolute_trading_minutes_difference": 0.5,
+    "within_one_minute_share": 0.8676226508458501,
+    "usage": "Timing cross-check only on events visible by development end. Late event stamps never enter the signal."
+  },
+  "minutes": {
+    "regular_rows": 23344800,
+    "outside_regular_slots": 390,
+    "unavailable_at_close": 0,
+    "incomplete_grids": 0,
+    "absent_sessions": 0,
+    "market_limit_closes": 97285,
+    "missing_minute_proxies": 16,
+    "complete_market_timing": false,
+    "sessions_with_incomplete_timing": 13,
+    "known_industry_groups": 28880,
+    "fully_rankable_groups": 28644,
+    "complete_peer_group_indicator": "ind_seal_time_rank is finite only for complete groups with identifiable industry membership."
+  },
+  "industry_missing_market": 13,
+  "industry_missing_candidates": 1,
+  "candidate_limit_keys_missing": 0,
+  "high_board_market_rows": 26396,
+  "observed_auction_gaps": 29099,
+  "no_bounded_next_session": 25,
+  "annual_coverage": {
+    "2018": {
+      "rows": 3241,
+      "fb_first_seal_min": 3241,
+      "ind_seal_time_rank": 3146,
+      "ind_has_high_board": 3213,
+      "ind_d1_gap_excess": 1960
+    },
+    "2019": {
+      "rows": 4711,
+      "fb_first_seal_min": 4711,
+      "ind_seal_time_rank": 4711,
+      "ind_has_high_board": 4711,
+      "ind_d1_gap_excess": 3301
+    },
+    "2020": {
+      "rows": 5863,
+      "fb_first_seal_min": 5863,
+      "ind_seal_time_rank": 5863,
+      "ind_has_high_board": 5863,
+      "ind_d1_gap_excess": 4328
+    },
+    "2021": {
+      "rows": 5749,
+      "fb_first_seal_min": 5749,
+      "ind_seal_time_rank": 5733,
+      "ind_has_high_board": 5749,
+      "ind_d1_gap_excess": 4170
+    },
+    "2022": {
+      "rows": 5600,
+      "fb_first_seal_min": 5600,
+      "ind_seal_time_rank": 5574,
+      "ind_has_high_board": 5600,
+      "ind_d1_gap_excess": 3955
+    },
+    "2023": {
+      "rows": 4027,
+      "fb_first_seal_min": 4027,
+      "ind_seal_time_rank": 3925,
+      "ind_has_high_board": 4010,
+      "ind_d1_gap_excess": 2596
+    }
+  },
+  "coverage": {
+    "fb_first_seal_min": {
+      "count": 29191,
+      "share": 1.0
+    },
+    "ind_seal_time_rank": {
+      "count": 28952,
+      "share": 0.9918125449624884
+    },
+    "ind_has_high_board": {
+      "count": 29146,
+      "share": 0.9984584289678325
+    },
+    "ind_d1_gap_excess": {
+      "count": 20310,
+      "share": 0.6957623925182419
+    }
+  },
+  "sha256": "aa2956325fb4f6e6b148c834d68b532fd5af6693a00f2b972fd9a706c0c390e5"
+}

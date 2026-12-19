@@ -1,0 +1,103 @@
+{
+  "sources": [
+    "candidate_panel",
+    "daily_raw",
+    "daily_post_adjusted",
+    "trade_calendar"
+  ],
+  "candidate_columns": [
+    "trade_date",
+    "instrument_id"
+  ],
+  "source_window": [
+    "2017-01-03",
+    "2023-12-29"
+  ],
+  "signal_window": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "calendar": "Identical XSHG and XSHE sessions",
+  "sessions_including_warmup": 1701,
+  "rows": 29191,
+  "names": 4397,
+  "signal_days": 1457,
+  "units": {
+    "universe": "All available bar rows for candidate names, including warm-up",
+    "rows": 6468404,
+    "paused": 106780,
+    "paused_nonzero_volume_or_amount": 85,
+    "traded_positive_amount_and_volume": 6361624,
+    "amount_per_share_in_low_high_half_tick": 6361624,
+    "amount_per_share_times_100_in_low_high_half_tick": 0,
+    "amount_per_share_div_100_in_low_high_half_tick": 0,
+    "invalid_or_missing_adjusted_close_identity": 0
+  },
+  "window_counts_including_repeated_events": {
+    "missing_current_bars": 0,
+    "chip_windows_with_pauses": 1043,
+    "chip_windows_missing_bars": 12,
+    "vcp_windows_with_pauses": 332,
+    "premium_event_instances": 65304,
+    "premium_usable_instances": 65069,
+    "premium_windows_without_usable_event": 10397
+  },
+  "daily_definitions": {
+    "fb_close_to_vwap": "D close / (CNY amount / volume in shares) - 1. VWAP within low-high plus half tick.",
+    "chip_overhang_60d": "D-60..D-1 amount fraction above D limit price. Compare VWAP and upper limit times their own cumulative adjustment factors. Exclude halted amounts even if nonzero. Missing history or invalid active VWAP voids the window.",
+    "pre_limit_vcp_ratio": "Sample std(close / ex-reference - 1) over D-5..D-1 divided by D-20..D-1. Require full active history and positive denominator.",
+    "hist_limit_premium_120d": "Mean next-session open / ex-reference - 1 after traded limit closes within D-120..D-1. Half-tick tolerance. No delayed opening substitute. At least one usable event. No current event."
+  },
+  "quality": "A trade requires unpaused status and positive volume and amount. Daily price continuity requires own-date post-adjusted close identity and adjacent ex-reference agreement within 0.3%. No labels, forward adjustment or imputation.",
+  "valid": {
+    "fb_close_to_vwap": 29191,
+    "chip_overhang_60d": 29176,
+    "pre_limit_vcp_ratio": 28859,
+    "hist_limit_premium_120d": 18794
+  },
+  "valid_by_year": {
+    "2018": {
+      "keys": 3241,
+      "fb_close_to_vwap": 3241,
+      "chip_overhang_60d": 3235,
+      "pre_limit_vcp_ratio": 3048,
+      "hist_limit_premium_120d": 1836
+    },
+    "2019": {
+      "keys": 4711,
+      "fb_close_to_vwap": 4711,
+      "chip_overhang_60d": 4709,
+      "pre_limit_vcp_ratio": 4679,
+      "hist_limit_premium_120d": 3178
+    },
+    "2020": {
+      "keys": 5863,
+      "fb_close_to_vwap": 5863,
+      "chip_overhang_60d": 5860,
+      "pre_limit_vcp_ratio": 5823,
+      "hist_limit_premium_120d": 3972
+    },
+    "2021": {
+      "keys": 5749,
+      "fb_close_to_vwap": 5749,
+      "chip_overhang_60d": 5747,
+      "pre_limit_vcp_ratio": 5720,
+      "hist_limit_premium_120d": 3638
+    },
+    "2022": {
+      "keys": 5600,
+      "fb_close_to_vwap": 5600,
+      "chip_overhang_60d": 5598,
+      "pre_limit_vcp_ratio": 5575,
+      "hist_limit_premium_120d": 3913
+    },
+    "2023": {
+      "keys": 4027,
+      "fb_close_to_vwap": 4027,
+      "chip_overhang_60d": 4027,
+      "pre_limit_vcp_ratio": 4014,
+      "hist_limit_premium_120d": 2257
+    }
+  },
+  "output_sha256": "09043e6cd22e556f1a3d476a3158f600c1d8064d1c4606d6380e13b7dd83510c"
+}

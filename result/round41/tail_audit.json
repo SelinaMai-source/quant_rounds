@@ -1,0 +1,31 @@
+{
+  "n": 187,
+  "top_cutoff": 0.06859626075111902,
+  "bottom_cutoff": -0.06951164774552732,
+  "over_20pct": 12,
+  "over_50pct": 1,
+  "under_minus5pct": 58,
+  "mean_excluding_above20": -0.01503251161606506,
+  "fraction_of_gross_winners_over20": 0.46740658874640384,
+  "overall_mean": 0.005491143297936689,
+  "max_ret": 0.5132868089762912,
+  "min_ret": -0.2810963017864949,
+  "median": -0.01807484980236629,
+  "available_features": [
+    "fb_open_cnt_1m",
+    "fb_turnover_after_seal_1m",
+    "fb_close_to_vwap",
+    "chip_overhang_60d",
+    "pre_limit_vcp_ratio",
+    "hist_limit_premium_120d",
+    "fb_first_seal_min",
+    "ind_seal_time_rank",
+    "ind_has_high_board",
+    "ind_d1_gap_excess"
+  ],
+  "unavailable_features": [
+    "auc_amt_to_yest",
+    "auc_gap_per_vol",
+    "auc_920_925_chg"
+  ]
+}

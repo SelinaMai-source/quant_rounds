@@ -1,0 +1,129 @@
+{
+  "status": "PARTIAL_MINUTE_PROXIES_ONLY",
+  "period": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "keys": 29191,
+  "days": 1457,
+  "source": "AmazingData close-limit selection and one-minute bars. Signal keys from the unfiltered candidate universe.",
+  "available_at": "Signal day close, 15:00 Asia/Shanghai. No next-session data read.",
+  "fields_available": [
+    "fb_open_cnt_1m",
+    "fb_turnover_after_seal_1m"
+  ],
+  "fields_unavailable": [
+    "auc_amt_to_yest",
+    "auc_gap_per_vol",
+    "auc_920_925_chg"
+  ],
+  "coverage": {
+    "auc_amt_to_yest": 0,
+    "auc_gap_per_vol": 0,
+    "auc_920_925_chg": 0,
+    "fb_open_cnt_1m": 29190,
+    "fb_turnover_after_seal_1m": 29190
+  },
+  "annual": {
+    "2018": {
+      "keys": 3241,
+      "days": 243,
+      "minute_rows": 777840,
+      "days_missing_file": 0,
+      "complete_sessions": 3241,
+      "invalid_price_sessions": 1,
+      "final_below_limit": 1,
+      "unusable_amount_only": 0,
+      "bars_0920": 0,
+      "bars_0925": 0,
+      "unmatched_limit": 0,
+      "fb_open_cnt_1m": 3240,
+      "fb_turnover_after_seal_1m": 3240
+    },
+    "2019": {
+      "keys": 4711,
+      "days": 244,
+      "minute_rows": 1130640,
+      "days_missing_file": 0,
+      "complete_sessions": 4711,
+      "invalid_price_sessions": 0,
+      "final_below_limit": 0,
+      "unusable_amount_only": 0,
+      "bars_0920": 0,
+      "bars_0925": 0,
+      "unmatched_limit": 0,
+      "fb_open_cnt_1m": 4711,
+      "fb_turnover_after_seal_1m": 4711
+    },
+    "2020": {
+      "keys": 5863,
+      "days": 243,
+      "minute_rows": 1407120,
+      "days_missing_file": 0,
+      "complete_sessions": 5863,
+      "invalid_price_sessions": 0,
+      "final_below_limit": 0,
+      "unusable_amount_only": 0,
+      "bars_0920": 0,
+      "bars_0925": 0,
+      "unmatched_limit": 0,
+      "fb_open_cnt_1m": 5863,
+      "fb_turnover_after_seal_1m": 5863
+    },
+    "2021": {
+      "keys": 5749,
+      "days": 243,
+      "minute_rows": 1379760,
+      "days_missing_file": 0,
+      "complete_sessions": 5749,
+      "invalid_price_sessions": 0,
+      "final_below_limit": 0,
+      "unusable_amount_only": 0,
+      "bars_0920": 0,
+      "bars_0925": 0,
+      "unmatched_limit": 0,
+      "fb_open_cnt_1m": 5749,
+      "fb_turnover_after_seal_1m": 5749
+    },
+    "2022": {
+      "keys": 5600,
+      "days": 242,
+      "minute_rows": 1344000,
+      "days_missing_file": 0,
+      "complete_sessions": 5600,
+      "invalid_price_sessions": 0,
+      "final_below_limit": 0,
+      "unusable_amount_only": 0,
+      "bars_0920": 0,
+      "bars_0925": 0,
+      "unmatched_limit": 0,
+      "fb_open_cnt_1m": 5600,
+      "fb_turnover_after_seal_1m": 5600
+    },
+    "2023": {
+      "keys": 4027,
+      "days": 242,
+      "minute_rows": 966480,
+      "days_missing_file": 0,
+      "complete_sessions": 4027,
+      "invalid_price_sessions": 0,
+      "final_below_limit": 0,
+      "unusable_amount_only": 0,
+      "bars_0920": 0,
+      "bars_0925": 0,
+      "unmatched_limit": 0,
+      "fb_open_cnt_1m": 4027,
+      "fb_turnover_after_seal_1m": 4027
+    }
+  },
+  "notes": {
+    "auction": "Local archive lacks an independently identified 09:25 matched amount or volume and a 09:20 indicative price. The 09:30 interval cannot isolate auction executions. These fields are null throughout.",
+    "h1_auction_volume_ratio": "Vendor OCVP is a daily ratio from a same-day close-limit subset. It is neither an auction notional nor admissible next-day pre-open data. Joining next-day coverage would condition on the future close.",
+    "fb_touch_count": "Vendor UP_LIMIT_REACHED_TIMES and repeated minute highs measure touches. Neither is used as a count of reopenings.",
+    "fb_open_cnt_1m": "Adjacent minute closes transition from the limit to below it. Half-cent tolerance. Lunch is skipped. Intraminute breaks and opening auction transitions are unobservable.",
+    "fb_turnover_after_seal_1m": "Traded amount strictly after the first minute whose high touches the upper limit, divided by the sum across all 240 bars. The first touched bar is excluded from the numerator. This measures a touch, not a confirmed queue lock.",
+    "validity": "Require the exact 09:30–11:29 and 13:00–14:59 local grids, positive prices, valid upper bound and final close at the limit. Amount must be complete and nonnegative with positive daily sum. Missing inputs remain null.",
+    "availability": "Historical archive timestamps document session coverage. They do not certify original vendor delivery latency or revision history."
+  },
+  "sha256": "e71bf7077690cd55c5363b8bda8239eb1eedff2fb59aba40487ce2f5c89159b8"
+}

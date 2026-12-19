@@ -1,0 +1,92 @@
+{
+  "registration_utc": "2026-12-19T11:01:52.128190+00:00",
+  "parent_commit": "710ce7cefead3dc2639b7a8b5f75db3ec6fa4acf",
+  "reference": "R7_FS01122_DUAL90_10_CLEAN",
+  "development": [
+    "2018-01-02",
+    "2023-12-29"
+  ],
+  "last_signal": "2023-12-28",
+  "scope": "Only the reference was replayed to check parity before registration. Paid calls disabled. All labels and market observations capped. No dates after 2023 for development; only prior hashes and frozen code allowed.",
+  "gate": "Each new second-slot policy must strictly beat R7 annual returns in >=4/6 calendar years AND the mean original net return of the matched completed trades selected for a reduction must be <0. No pooled pass, no holdout or full evaluation for failures. No second search. MARGIN is a development diagnostic and cannot unlock later data.",
+  "policies": {
+    "P2_HALF": "Frozen target.py cutoff and maturity, q75. Keep for genuinely new data without changing settings.",
+    "P2_COND": "HALF hit and (D+1 gap >=7% OR (industry first seal percentile >0.5 AND (relative opening gap <=0 OR 60d overhead amount share >0.5))). If peers missing use raw D+1 gap instead of sector excess. Missing ranks, gap or supply never assert a condition. Apply 0.5 to rank two only.",
+    "P2_SMOOTH": "Last 252 prior reference second slots in development with exit strictly before signal. Warm up 60. Interpolate inverse empirical quantile using tied midpoints. If prior 20 exchange days of realized upper-turnover-quartile event net returns average <0, scale by 1 - 0.7 * clip((pct - .75)/.25,0,1). Else 1. No same-day exits. No other reductions.",
+    "MARGIN": "One expanding annual walk, 2018-19 cold start unmodified. Pairwise ranker on frozen score as base_margin. Eligible features have max abs mean daily pairwise Spearman <0.50 against 14 originals in 2018-19. Train labels exited before 1 January of each test year. Explicit no-information fallback. Rebuild clean risk with original numerical thresholds."
+  },
+  "margin": {
+    "features": [
+      "chip_overhang_60d",
+      "fb_close_to_vwap",
+      "fb_open_cnt_1m",
+      "fb_turnover_after_seal_1m",
+      "hist_limit_premium_120d",
+      "ind_has_high_board",
+      "ind_seal_time_rank",
+      "pre_limit_vcp_ratio"
+    ],
+    "params": {
+      "objective": "rank:pairwise",
+      "eta": 0.02,
+      "max_depth": 1,
+      "reg_lambda": 30,
+      "min_child_weight": 100,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "nthread": 1,
+      "seed": 41017
+    },
+    "rounds": 20
+  },
+  "scenarios": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "execution": "Same native execution and 5bp sell tax. Truncated market, terminal marks, carry open positions at year end. Stress +10/+20 bp buy, block limit, half gap >=7%, omit gap >=9%; preserve original slots.",
+  "statistics": {
+    "annual_sessions": 252,
+    "calendar": 365.25,
+    "block": 20,
+    "draws": 5000,
+    "seed": 41017,
+    "DSR": [
+      5,
+      188
+    ]
+  },
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "decision_scope": "No new claim on later dates or future sample.",
+  "evidence": {
+    "forensic_protocol.json": "49b9d54e8e652c7115f822641830136b76a35dc85413bfbae24a7922c5a26920",
+    "reference_audit.json": "533fafcb575dd0ca764c03e296a02d9645d143d1f8824020f1e858719e906830",
+    "anchor.json": "b7b0ec641d8a2c488cfb09eb33b9a1a89f85fb814c6b5600542faaeed132492b",
+    "tail_comparison.csv": "c0e645a085fc033bf64080a191e9dbacf7af21fac7c9016df609eef5031401a0",
+    "tail_audit.json": "3b0caf14a448c85ef988abd20c2df27a959ec3076cd0f0fbb11c89979289ec3a",
+    "availability.csv": "249e33fcddf0fc81ee5990a7745630f1d89ac942edd02db44278d0d5f1e85de0",
+    "correlations.csv": "6c4d25e51470d7e6348fba5c531df6f6f09a78396bb3397fffd14a696e5a187a",
+    "warmup_corr.csv": "c5e35629a79875bfe523350f7614da7f1488e92019d4438ebb27c27b4b142985",
+    "multiple_testing_registry.csv": "fe3e54d85303ec06e472ca4c75a81724f3bb77e24ee88a20ac6d63306bfc3000"
+  },
+  "inputs": {
+    "daily.parquet": "09043e6cd22e556f1a3d476a3158f600c1d8064d1c4606d6380e13b7dd83510c",
+    "sector.parquet": "aa2956325fb4f6e6b148c834d68b532fd5af6693a00f2b972fd9a706c0c390e5",
+    "auction.parquet": "e71bf7077690cd55c5363b8bda8239eb1eedff2fb59aba40487ce2f5c89159b8",
+    "second.parquet": "0e067d25f6f7c5abed22e4840db2c145a59749ecd47ab353c4e2c3fe0bed291c",
+    "half.parquet": "2ac71b17add1c310b9c57f3db2170662961945bffcf7c090bd0be2e61e203124",
+    "market.parquet": "33bf76f0442e421b3d1df0b5f4450343c673f9e3530b3c2693bc38b792a2e465"
+  },
+  "frozen_code": {
+    "core/round40/target.py": "13b8708bf2d0c623bc9301939c9bf398234384d9bcba4e082b5601baa01f1d52",
+    "core/round40/accounts.py": "44124e6ed1a34cf937f92ce0cb1fa722a25c18323d074362c2456cfc41379a19",
+    "core/round7/risk.py": "aa88ff4253e4c1bcc30a410855ed96151b9e5ffacde1980fd4e68846ae9dcbef",
+    "core/local_executor.py": "241d9bb010a200e3a289bb92c857ba43d84f00aff09cf1878adcd5a278222aae",
+    "src/first_board_hermes/fixed_sleeve_backtest.py": "f940a0ae0e68cfebab30f166f550deef36af4c1db05f6eef510b41f579245200",
+    "core/round41/margin.py": "713af2141ab3e939e173a6f26910f3fb32622e87c0f0e9764f9cc7870cc87ffc"
+  }
+}
