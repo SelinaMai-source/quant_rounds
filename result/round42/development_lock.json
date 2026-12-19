@@ -1,0 +1,39 @@
+{
+  "manifest_sha256": "a4b5dc5dbf80904f643522e2d8c4b463d898fa608290d2b4eea81e46c34bdce7",
+  "locked_utc": "2026-12-19T12:24:33.202848+00:00",
+  "plans": {
+    "R42_A_P2_SMOOTH_MULTI": {
+      "status": "READY",
+      "selected": [
+        "60186737660f7b0e",
+        "b940d7996b045c7b",
+        "39b60f90dfb753a6"
+      ]
+    },
+    "R42_B_STABILITY_RESID": {
+      "status": "BLOCKED",
+      "selected": []
+    }
+  },
+  "input_keys": 29166,
+  "input_last_day": "2023-12-28",
+  "nonmissing": {
+    "23f0b6340c60476c": 29166,
+    "60186737660f7b0e": 29166,
+    "b940d7996b045c7b": 29076,
+    "50b102ccd377e121": 29166,
+    "e802bbf078d81152": 29166,
+    "dee45b87a123491a": 28877,
+    "d4632b03a211bc82": 29076,
+    "39b60f90dfb753a6": 29166,
+    "cd42c81d68aaf9d6": 29166,
+    "d81bb566f65d3440": 29076,
+    "75c91d73841b33f8": 29166,
+    "aeba18672b471c0c": 29124,
+    "f53de749b8d887b4": 29058
+  },
+  "artifacts": {
+    "ab_diagnostics.json": "2b1b87936597c317495163186d3d9f2349d1d8b20ebc7fa2a0cca80ef314fa03",
+    "private/ab_model.json": "b3690a50b18a99675e1daaf7aac6a2a1b8868c22682df80e9e10c3ff8350e280"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "parent": "bee3fe46f1e012a1245ece53dc903f8635912826",
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "alias": "baseline_v1",
+  "reference": {
+    "sharpe_zero_rate": 1.6684780129023091,
+    "annualized_return": 0.46980280179436673,
+    "max_drawdown": -0.25415996098636673,
+    "completed_trades": 2158,
+    "trade_win_rate": 0.4453197405004634
+  },
+  "periods": {
+    "full": [
+      "2018-01-02",
+      "2026-07-24"
+    ],
+    "dev": [
+      "2018-01-02",
+      "2023-12-29"
+    ],
+    "holdout": [
+      "2024-01-01",
+      "2026-07-24"
+    ]
+  },
+  "last_r7_signal": "2026-06-01",
+  "historically_observed_holdout": true,
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "retrain": false,
+  "subset_search": false,
+  "grid_search": false,
+  "fees": "ROUND7_FLAT_5BP",
+  "sha256": {
+    "core/local_executor.py": "241d9bb010a200e3a289bb92c857ba43d84f00aff09cf1878adcd5a278222aae",
+    "core/stock_readonly.py": "71351233f769fd79cf4cf294eb85094b88e8f657e5ee06f308ff828d99cb1ae7",
+    "core/round7/__init__.py": "72538e8710a74655f458ab3c28caf58e1899fcecca6a0348cbceadc28825ff11",
+    "core/round7/audit.py": "f5e3925058e1589cdd5a2315725109a23a523235b33442ca850835c162f2cf12",
+    "core/round7/blend.py": "0e32bf57611aa2ef94edf6805b4c205f9bddefad0c95d82da4e21b8037517808",
+    "core/round7/contract.py": "1301375a49380fca14aa3fae66d940c482bbc060128f83b58979bddf21340f89",
+    "core/round7/risk.py": "aa88ff4253e4c1bcc30a410855ed96151b9e5ffacde1980fd4e68846ae9dcbef",
+    "core/round7/runner.py": "9205c894e999fef67fa214781ffab1c9c8248066a7d47f37463070ae0ff1a769",
+    "core/round7/test_round7.py": "894ae9f4cf350ca3c86005414c26c6202d803a69b508bc9ed3d13cdc61d8c122",
+    "core/round7/train.py": "581f8f1fa8b1ba3b5fda289fc2cb02fdbf61d88362a876d731b54df8fb2b50cc",
+    "result/round7/conclusion.json": "9bc92f8d064301485eb2b2d2d738c41ffaba65770579e8a8d1a0d0efad62248b",
+    "result/round7/predictions/clean_risk/predictions.parquet": "5313ddea618ad66da5d622e1820153a6adf50e9568be962bc460ca979cdf88bf",
+    "result/round7/predictions/clean_risk/report.json": "9b3386d6e9d5fec1c59aff598f642042cddb9dd2e534f3eb345dd3639e192960",
+    "result/round7/predictions/dual90_10_gap_floor/predictions.parquet": "da06334c5113afc3c9671e477b25e07540ac89625902da6c79b135ec01860f4e",
+    "result/round7/R7_FS01122_DUAL90_10_CLEAN/nav.parquet": "90ab3cf6f0068a293d06e02ab8219b10a97e795c46dca7d696e1d786b3273b4a",
+    "result/round7/R7_FS01122_DUAL90_10_CLEAN/trades.parquet": "01d523a8923e09b8470e39bf12152b1b7db6971e3131271a208c24cca38f6048",
+    "result/round7/R7_FS01122_DUAL90_10_CLEAN/report.json": "b3fbccbf98d85f6b9e8774e5b76d9e33c6e0cee827d078ca7bfffa40acd4881e",
+    "result/round7/models/five/predictions.parquet": "8518ae7f32582dd42d068b0a7ff004b4a9a74970217eb86d5259645665213901",
+    "result/round7/models/ten/predictions.parquet": "19416b410c58458c123ac7a11da3a734ff20d24d2504a8e24460503a2fc1c97b",
+    "stock_executor": "b97e9bb3756c50c93eb8380699c82341f6f11baef550b7f41ba4b77295432a93",
+    "market_context": "bf1010d8bbfbbfb575002c571b31608982ceef4ba0a3844c9bd5b2e6d67bea9c",
+    "candidate_panel": "e3087779cdfb25549f267a49e1ba20fa9ea3ac5dc47a1ef5267a063277d233b3"
+  },
+  "snapshot": {
+    "snapshot_id": "hermes-cn-a-2010-20260724-v7-all-features",
+    "snapshot_fingerprint": "1306e83ba88ba79340d2a8d824b914938fe9808bfcb1560d6abcf3c3c188304c"
+  },
+  "controls": {
+    "P2_HALF": {
+      "orders": "90798177645847e89c52835b5a0e41543f8aeac1c388001242557c84c38bf987",
+      "trades": "a45695515bb5ee359a01de9d2f13463660c651a441f54abc0c244fb04d3a8391",
+      "nav": "ea191688274262defcabd721a8383bf2a206ec92e90d507c210f43e1197b4197"
+    },
+    "P2_SMOOTH": {
+      "orders": "bc0ace4066ade1db3b3aa44c36558471b8001117f8cbf3acf125a5ea101d76b3",
+      "trades": "74e118088681deb1baf83f727e1b625410b2d4b7a52c9b321321cf13df3267e3",
+      "nav": "f2d7e11914a285a9a3c35a85d477df37e5e9f8b6d067dab1e240a82d58801cde"
+    }
+  },
+  "external": {
+    "manifest_sha256": "d47fc4855209ef74d756d42f94e137ecae1fbce39b55dc97f8a91c9693e9620d",
+    "factors": {
+      "23f0b6340c60476c": {
+        "sha256": "a6b7c84fed7c75244f088fd78ba846dd8e64c01ae7a57f64b4d135c64895f731",
+        "rows": 9566575,
+        "finite": 9522631,
+        "verified_overlap": 7719245
+      },
+      "60186737660f7b0e": {
+        "sha256": "6e9924df470f2c152f0e1fa7325edfac2188dce66ca4e7567d257bc38b99c056",
+        "rows": 9566575,
+        "finite": 9514866,
+        "verified_overlap": 7719245
+      },
+      "b940d7996b045c7b": {
+        "sha256": "26b3b2c704ac3bc6181ceb755fe27c33fbd524d96077085a28fde9c9047eda33",
+        "rows": 9566575,
+        "finite": 9462345,
+        "verified_overlap": 7719245
+      },
+      "50b102ccd377e121": {
+        "sha256": "2cf0256c6b31e96b6202b94a4b7d2c93e258d7a6a4dbc34dae00079e7f4d3824",
+        "rows": 9566575,
+        "finite": 9529336,
+        "verified_overlap": 7719245
+      },
+      "e802bbf078d81152": {
+        "sha256": "71cf234421931ca1aaa32df51e8415f9b3ebb6c64edf78bf948a270d93c1a9f4",
+        "rows": 9566575,
+        "finite": 9522631,
+        "verified_overlap": 7719245
+      },
+      "dee45b87a123491a": {
+        "sha256": "7d0c54929f4242766952656c3709bd1ab69d5e1a5feaecc8f30c724d750fc2d8",
+        "rows": 9566575,
+        "finite": 9318726,
+        "verified_overlap": 7719245
+      },
+      "d4632b03a211bc82": {
+        "sha256": "124daebb5e6b3127264f99979a0ca54f0b5d52d2e82e2589f25fd87881dd105c",
+        "rows": 9566575,
+        "finite": 9462345,
+        "verified_overlap": 7719245
+      },
+      "39b60f90dfb753a6": {
+        "sha256": "f96cb612f213989b181d12c7beee6be705525a5796c91213ccefbd24bb0930c6",
+        "rows": 9566575,
+        "finite": 9512554,
+        "verified_overlap": 7719245
+      },
+      "cd42c81d68aaf9d6": {
+        "sha256": "75b8826ec13d7baf2a568cc1a4f59c3f6786ffd36bda343068a5557ccbd6163f",
+        "rows": 9566575,
+        "finite": 9555026,
+        "verified_overlap": 7719245
+      },
+      "d81bb566f65d3440": {
+        "sha256": "41b21c56fc1f941a9c88c509480e70d024eafdeda1a1c00995355c5f6d3b07e0",
+        "rows": 9566575,
+        "finite": 9466145,
+        "verified_overlap": 7719245
+      },
+      "75c91d73841b33f8": {
+        "sha256": "a3a67c7ee4c013b0ef3da0d1890d757891ecc4c6846af0f5f38623824f0d3636",
+        "rows": 9566575,
+        "finite": 9453537,
+        "verified_overlap": 7719245
+      },
+      "aeba18672b471c0c": {
+        "sha256": "73a46d3489819a62a6b2bf93cdd7c5acf55ece4d7d03e4b92e554a5c8babc526",
+        "rows": 9566575,
+        "finite": 9482933,
+        "verified_overlap": 7719245
+      },
+      "f53de749b8d887b4": {
+        "sha256": "f11e4ebf06f9ee86ccbe6bc2016c45efa87a9e816a5906dab80d9b94a48ff9ac",
+        "rows": 9566575,
+        "finite": 9461232,
+        "verified_overlap": 7719245
+      }
+    },
+    "requests": 160,
+    "candidate_attempts": 78
+  },
+  "designs": {
+    "R7_REF": "reference",
+    "P2_HALF": "control",
+    "P2_SMOOTH": "control",
+    "R42_A_P2_SMOOTH_MULTI": "candidate",
+    "R42_B_STABILITY_RESID": "candidate",
+    "SLEEVE_B_ONLY": "diagnostic",
+    "R42_C_80_20": "candidate",
+    "R42_C_70_30": "candidate"
+  },
+  "scenarios": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "trials": 246,
+  "registry_sha256": "7449466eee2014868a40a2786c798b4a766d18717be40808133e0329b01e93bb",
+  "A": [
+    "Development only. Mature actual exits of original second slot. Positive event net return < -5%. Orient once by AUC on cross-sectional daily percentile then require oriented AUC > .52 and annual AUC > .50 for at least five of six years.",
+    "Maximum absolute mean daily pairwise Spearman vs 14 original features < .50, at least three paired observations on same mature eligible R7 cross section. No single-name daily correlation.",
+    "All passers equal-weight oriented daily percentile mean. Empty set BLOCKED. Incomplete signal skips reduction. Same R7 first slot and weight. No replacement.",
+    "Same smooth filter. Most recent 252 mature second slots (min 60, strictly earlier exits, freeze at development end). If previous 20 trading days realized top-turnover-quartile mean < 0, scale second by 1 - .7 clip((p-.75)/.25,0,1).",
+    "Screening reuses the development years. Their account is descriptive in-sample."
+  ],
+  "B": [
+    "2018 warm-up. Expanding 2019 to 2023 annual OOF plus final fit through development end. Mature exits only at each cut. Pre-risk score, intercept and OLS calibration to net returns. Standardized residual and external daily percentile columns with training-mean imputation.",
+    "100 half-samples without replacement of non-overlapping blocks of 20 trading dates (keep last short block), seed 42042. ElasticNet alpha .03, l1 ratio .7. Selection frequency strictly > .8. Empty final support BLOCKED.",
+    "Training-fold Ridge alpha 10, project output off original raw score via linear fit. 95% original + 5% composite percentiles then frozen risk replay. No fold support or no signal uses original. No refitting of either original tree."
+  ],
+  "R42_C_CROSS_TRACK_SLEEVE": [
+    "Synthetic research sleeve, initial 300000. Every 5 sessions from first date at close, exclude ST, under one year, suspended, locked one-price limits. All 13 values required, equal mean of average increasing percentile ranks. Descending top 40, tie by id. Next open target 1/40 each, no replacement.",
+    "Net trades, adjusted fractional units. Sell first, carry blocked sales until next instructions. No opening limit-up buys or limit-down sells. Prorate buys for available cash. Cost 10 bp each side. Mark last available close, definite untradeable delisting written off. Terminal positions marked, partial reductions count separately.",
+    "R7 capital shares .80 and .70 reset before each first session of month, drift otherwise, 10 bp per unit transferred one way. Report component exits, no claim of executable joint fills."
+  ],
+  "stress": "S0 baseline. S1/S2 additional buy costs 10/20 bp. S3 reject opening upper limits (already applied in independent leg). S4 halve buys for gap >= .07. S5 refuse buys gap >= .09. Same original native rank budgets, no replacement.",
+  "placebo": "ALLNAN native reference, independent cash and corresponding mixtures. SHUFFLE same-date joint permutation seed 42042, frozen fits. Reverse sign after 2024-12-31, require identical earlier orders/choices and NAV. No selection on diagnostics.",
+  "statistics": "Paired same-day net return circular blocks 20 x 5000 draws. Annualized daily sample Sharpe sqrt(252), calendar CAGR 365.25. DSR skew/Pearson kurtosis, sample dispersion of S0 development daily Sharpes floored at 1/sqrt(n-1). Count requests and candidate attempts separately plus all eight designs even if blocked. Fixed stresses and placebos are diagnostics.",
+  "gates": "Full Sharpe delta >=.05, CAGR delta >=.01, DD delta >=-.02, terminal relative gain >=.01, greater compounded return excluding 2024 and 2025. Positive Sharpe and CAGR deltas held out and under each stress against matched R7, stress DD delta >=-.02. DSR >=.95. Review only.",
+  "registered_utc": "2026-12-19T12:23:34.117917+00:00"
+}

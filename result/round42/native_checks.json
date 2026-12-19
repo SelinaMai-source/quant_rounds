@@ -1,0 +1,32 @@
+{
+  "R42_A_P2_SMOOTH_MULTI": {
+    "unchanged_nav_days": 1699,
+    "future_cut": "2024-12-31",
+    "allnan_matches_archived_nav_trades": true,
+    "reduced_orders": 163,
+    "first_tickets_unchanged": 1238,
+    "hit_attribution": {
+      "full": {
+        "reference_exits": 147,
+        "mean_net": 0.0024454548515234916,
+        "median_net": -0.019134967709878103,
+        "loss_below_5pct": 53,
+        "wins_above_10pct": 20
+      },
+      "dev": {
+        "reference_exits": 91,
+        "mean_net": 0.004805526370208357,
+        "median_net": -0.01940251150268213,
+        "loss_below_5pct": 34,
+        "wins_above_10pct": 16
+      },
+      "holdout": {
+        "reference_exits": 56,
+        "mean_net": -0.0013896613663394136,
+        "median_net": -0.018153795749182466,
+        "loss_below_5pct": 19,
+        "wins_above_10pct": 4
+      }
+    }
+  }
+}
