@@ -1,0 +1,236 @@
+{
+  "AUTO_PROMOTE": false,
+  "LLM_CALLS": 0,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "accounts": 904,
+  "candidates": [
+    "R46_PURE2_HF_W03",
+    "R46_PURE2_HF_W05",
+    "R46_RESID_OPEN_HHI",
+    "R46_RESID_RIDGE3"
+  ],
+  "continuous_slices": {
+    "dev": [
+      2018,
+      2023
+    ],
+    "holdout": [
+      2024,
+      2025
+    ]
+  },
+  "controls": {
+    "ALLNAN": "Blank all candidate inputs. Require exact baseline scores, risk and daily books.",
+    "FUTURE": "Transform all candidate columns after 2023-12-29 to -1.73*x+0.91, refit, require identical prefixes.",
+    "fixed": "Hold R7 daily multiplier for every candidate and shuffle. S0 both phases.",
+    "seeds": [
+      46001,
+      46002,
+      46003,
+      46004,
+      46005,
+      46006,
+      46007,
+      46008,
+      46009,
+      46010,
+      46011,
+      46012,
+      46013,
+      46014,
+      46015,
+      46016,
+      46017,
+      46018,
+      46019,
+      46020,
+      46021,
+      46022,
+      46023,
+      46024,
+      46025,
+      46026,
+      46027,
+      46028,
+      46029,
+      46030,
+      46031,
+      46032,
+      46033,
+      46034,
+      46035,
+      46036,
+      46037,
+      46038,
+      46039,
+      46040,
+      46041,
+      46042,
+      46043,
+      46044,
+      46045,
+      46046,
+      46047,
+      46048,
+      46049,
+      46050
+    ],
+    "shuffle": "HF daily eligible scores before blending, paired across weights. For residuals, permute raw vectors together within date and missingness pattern, including training, refit both heads. Same seed schedule for all."
+  },
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083",
+  "fee": "ROUND7_FLAT_5BP",
+  "hf": {
+    "columns": [
+      "fb_open_count",
+      "ext_464a1a594ff43de4"
+    ],
+    "model": "Ten original 3 mature calendar years and forecast keys, label_exit_rule_net, XGBRanker rank:ndcg depth 2, 100 trees, five percentile seeds. Missing external before 2018 stays missing.",
+    "seeds": [
+      17,
+      42,
+      73,
+      101,
+      202
+    ],
+    "ten_five_hf": {
+      "R46_PURE2_HF_W03": [
+        0.87,
+        0.1,
+        0.03
+      ],
+      "R46_PURE2_HF_W05": [
+        0.85,
+        0.1,
+        0.05
+      ]
+    }
+  },
+  "inference": {
+    "bootstrap": "20-session paired circular blocks, 5000 draws, seed 44017, 95% equal tailed intervals",
+    "decision": "Apply R45 gates. Higher Sharpe and CAGR, growth Holm p<0.05 and DSR>=0.95, no Sharpe loss at S1-S3, both native and fixed Sharpe above null median in both phases, positive extension and >=5/8 reset wins. Controls ineligible. No automatic promotion.",
+    "family": 204,
+    "growth": "Joint one-sided paired log growth HAC(20) Holm for two stages. Separate Holm for Sharpe bootstrap. Absolute DSR. Add 302 prior trials as sensitivity.",
+    "holm_size": 408,
+    "padded_trials": 506,
+    "randomization": "Strictly lower share, worst tied Sharpe rank, upper add-one p. Separate Holm per risk over 4 candidates x 2 phases."
+  },
+  "initial_cash": 300000,
+  "parent": "40cf5d80d1ab56fad6864a2b6adfe51535c797a0",
+  "paths": 417,
+  "preobserved": "All intervals previously inspected. Comparisons are retrospective.",
+  "reference": "R7_FS01122_DUAL90_10_CLEAN",
+  "registry_sha256": "cec6a21e73be0fc8fe579af62bc33b1a447d3136af152604503adba24d70dac4",
+  "residual": {
+    "R46_RESID_OPEN_HHI": {
+      "method": "Two independent R44 screen.fold fits. Combine unscaled predictions before normalization.",
+      "weights": {
+        "fb_open_count": 0.5,
+        "hhi_pre20": 0.5
+      }
+    },
+    "R46_RESID_RIDGE3": {
+      "alpha": 100.0,
+      "columns": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4",
+        "hhi_pre20"
+      ],
+      "method": "OLS project features and target on original training inputs per head, then joint L2 with no intercept. Missing feature contributions zero at inference."
+    },
+    "base": "Retain both original scores. Fit Five and Ten separately. Mature 3 prior calendar years. Center cross-sectional percentiles. Same eligible universe as R44.",
+    "common": "Per head apply R44 overlay once after combination, daily sample sd 0.02 before clip +/-0.06, zero for negligible dispersion. Original ranking, 90/10, native risk and execution."
+  },
+  "schedule": "R7 and four candidates all S0-S3 and eight S0 cash resets. Every other path both stages S0.",
+  "sources": {
+    "external": {
+      "first": "2018-01-02",
+      "id": "464a1a594ff43de4",
+      "last": "2026-07-24",
+      "manifest_sha256": "042c8e330bfa0ad703bc7be508f252cdd624e4826a9905a025c8db6b2b5e1463",
+      "rows": 149271,
+      "sha256": "d0c0d401606bd0e7b5e69d8612e8a1f86767b82aa7cf0de504882283063d0b76",
+      "valid": 149184
+    },
+    "hhi": {
+      "archive_key_sha256": "6e6d6dc59a7ca1b3c9b61525d502cc557c8de9924e2db6e99f02323d09e71e74",
+      "archive_manifest_sha256": "58fd0d0b13a0753154f39890e9124d8931f8b56e3d57bd47bde845b8191bdc78",
+      "archived_rolling_replay_exact": true,
+      "clock": "available_at <= observation date",
+      "direct_formula_max_abs_error": 7.928067924378723e-12,
+      "extras_sha256": "3476295c16ffae6a08370254b2cb91f55618af0089a156f92815dc1ac7d907cc",
+      "first": "2015-01-05",
+      "formula": "sum(turnover_rate ** 2) / sum(turnover_rate) ** 2",
+      "history_sha256": "ad1f5d7682daf812702d134a30074629d0e9850aff0a8d738f39ba3f1b30e30c",
+      "key_sha256": "b9433d8a76abaec26521cb4ba603c0dd46e9db77124610013062021bbe288e67",
+      "last": "2026-07-24",
+      "native_sha256": {
+        "data/five_candidates.parquet": "745c69c507b88f5715d84e366ef22b0106ac568e83405f1a98d0125f0103ad98",
+        "data/five_train.parquet": "b703db905d85e493c8f855ba7ea6ab64e036247268acf80f805ab06434e1f497",
+        "data/ten_candidates.parquet": "e04072f225f891732ced1a38bedff5c2ea746f6495b5830ff18e0173dfe1ede9",
+        "data/ten_train.parquet": "b14cbb103ad2f5667f58b8e20ca78931a0e57f93d3bc5f6e8cc4403df1ab639d"
+      },
+      "origin": "Round38 hhi_pre",
+      "recipe_window_including_event": 21,
+      "recipes_sha256": "ad65a69be3b9a154e04663bdab707b3afd7e2f6d42095d235e21172ea37ba907",
+      "rows": 59310,
+      "sha256": "09d858db6d35de807fbf28ed1d06a0541afbcd518c40247b8c30f10a9cdf00a9",
+      "snapshot_sha256": "281ceafdce0c22b65f4b2820e83284f35027a6a7ad9806ab215a7973983e8eb4",
+      "valid": 59291,
+      "valid_windows_with_later_source_update": 28865,
+      "vintage_limit": "Daily availability only. Later source updates cannot establish historical revision vintages.",
+      "warmup": "2014-01-01",
+      "window": "20 prior active observations excluding T, no missing values, positive denominator"
+    },
+    "joined_sha256": "b84a9dc4d94ffdb4246df33595c270f62e5b412882bee72493d73b378c32423e",
+    "opening_sha256": "cb2b95a0ccc119725077801fa0bb55ffa31092382481ced741be08e9f9a8f5b8",
+    "rows": 59310
+  },
+  "stages": {
+    "reset_2018": [
+      "2018-01-01",
+      "2018-12-31"
+    ],
+    "reset_2019": [
+      "2019-01-01",
+      "2019-12-31"
+    ],
+    "reset_2020": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "reset_2021": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "reset_2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "reset_2023": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "reset_2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "reset_2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "stage1": [
+      "2018-01-01",
+      "2025-12-31"
+    ],
+    "stage2": [
+      "2026-01-01",
+      "2026-07-24"
+    ]
+  },
+  "stress": {
+    "S0": "S0_R7_ORIGINAL",
+    "S1": "S1_BUY_PLUS_10BP",
+    "S2": "S2_BUY_PLUS_20BP",
+    "S3": "S3_HISTORICAL_STAMP_TAX"
+  }
+}

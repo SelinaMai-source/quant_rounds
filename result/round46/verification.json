@@ -1,0 +1,64 @@
+{
+  "registered_books": 904,
+  "registry_sha256": "cec6a21e73be0fc8fe579af62bc33b1a447d3136af152604503adba24d70dac4",
+  "contract": "7a8407d6b9a514cf1b2c9c538f1b9536f05714791315c84c399e3836d1df1ad4",
+  "baseline_prior_accounts_exact": 16,
+  "controls": {
+    "R46_PURE2_HF_W03": {
+      "ALLNAN_exact_both": true,
+      "future_prefix_signals_and_daily_exact": true,
+      "prefix_days": 1457,
+      "suffix_changed": true,
+      "distinct_nulls": 50,
+      "fixed_multiplier_identity": true
+    },
+    "R46_PURE2_HF_W05": {
+      "ALLNAN_exact_both": true,
+      "future_prefix_signals_and_daily_exact": true,
+      "prefix_days": 1457,
+      "suffix_changed": true,
+      "distinct_nulls": 50,
+      "fixed_multiplier_identity": true
+    },
+    "R46_RESID_OPEN_HHI": {
+      "ALLNAN_exact_both": true,
+      "future_prefix_signals_and_daily_exact": true,
+      "prefix_days": 1457,
+      "suffix_changed": true,
+      "distinct_nulls": 50,
+      "fixed_multiplier_identity": true
+    },
+    "R46_RESID_RIDGE3": {
+      "ALLNAN_exact_both": true,
+      "future_prefix_signals_and_daily_exact": true,
+      "prefix_days": 1457,
+      "suffix_changed": true,
+      "distinct_nulls": 50,
+      "fixed_multiplier_identity": true
+    }
+  },
+  "domain": "041f30b0e02251926c5df867a80c8888c963e6975dc54ad97bda8be5b0322a12",
+  "checksums": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "brief.py": "6e23178344bffc9968b636f984304ef8e415e99dbc56a6d543546acb736486e1",
+    "diagnostics.py": "a2a5d25167e502767c07e4f98b5afba95a8cff68436826ccc43f7ac2db4a45ac",
+    "hf.py": "92084943e9da97c7e0052984e9ea4d201e79387c9b4b02529981d7a2e83b74ed",
+    "hhi.py": "e9b829ed6b6c540d2871646736cd55d52f290b85567d54717ba66aedda505b76",
+    "history.py": "0bd09f3c9478428b193770d34c685a8947bd9b30fe4acb48e0160977b5807be5",
+    "plot.py": "ed2e7dca9608fd5149b5c95ae26f8aac538c56b6394f3e416ab3b430253039fb",
+    "protocol.py": "2a4bc3869cc5200852cc4e1f258ea1a088accc1de73ce5f8e8f37b02d4224b1d",
+    "report.py": "fe43f40171cd9f218c3256312a44f02fbdecf07b51cf8166d37e0f371e0e5289",
+    "ridge.py": "8e4fe812fe4d6204059e96366fbf8c41e59dbf89665acb3d79d13d57e1c4c56f",
+    "run.py": "2e3aba3c495b8d58e5ede621858421c0f709583b3fc4275bf9b07fe310e291e6",
+    "signals.py": "afeb92a01c3d2fcae6f5b5ab2f0acf6e2c41fc169f6ac250d83f40fc0d56efcb",
+    "statistics.py": "1dbae83394773cec8243a9a2eccca4a0aadab9c8c0a2b2f839e419754ff719ff",
+    "test_hf.py": "524c7d1d6620718ae4ba44771035eb9c24a92d5c180ebdf23a9195cbc5288803",
+    "test_hhi.py": "b4257477a31f17cf6ce2060dd5f98c909f2235d09294bd0e36e5f28ec14f0bcf",
+    "test_history.py": "1425932141cfd76cd904cee239aa8d354fb9a1c00d3661000f63cd866d5fe476",
+    "test_protocol.py": "0a133a08b5fcddd541acac237e36bc97431fe1f2775efd279c4dbcdf04e3a25a",
+    "test_receipts.py": "046d9fbf1169bf22f4962b9d8a0f64da9324f436b90b883bbc4c2f948f90e003",
+    "test_ridge.py": "e6909a277812ca4f46547134bc0b73d0a675594ff5c28404c8e2715992906b4b",
+    "test_statistics.py": "91acc92c725bc46d8a4f9ea5049de2c00a417e81b4e9e9489fe9cca9cae61920",
+    "verify.py": "bdff87e53d60f3fec2e2c59a5c36d6e6dcd9e83efe0e47d61e265b5c1367d098"
+  }
+}

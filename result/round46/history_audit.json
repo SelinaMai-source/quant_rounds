@@ -1,0 +1,260 @@
+{
+  "source_sha256": {
+    "paired": "e4834d73254cbe98456928a844b900bbb32b449c435532f1ff37eaed6ad39f57",
+    "resets": "ecee8b24f1cd43af762d031891c84f5d4c8502c09c300f95e060b917dad3183a",
+    "residual_changes": "ebd526ad85edfbfa6d00b2c84eb77004cf811e3aadc01f5936f1b9dd254f172f",
+    "hf_changes": "b89d2f0bcab41ffd2e65c66104cb6e574d56abbbedbbced3936fbe3227c62bef",
+    "verification": "1e47717c445feaef19ccd2c540ba67fa7126a0127bed3723fba72bf68b45e85f",
+    "reference_parity": "3f7a28b75e4f7b6c69a4ca548f2838e2a72e33109472863e2dccc1362244cd84",
+    "reset_registry": "3214d3c448eb6dbeda530fbe9d219ce63111693910f95b61da9877a6c9ede16f",
+    "scaled_hhi_pre_five_accounts": "2530bc837a231451db07676e15e0b428779dfcb5943087705499c2e65e98a41d",
+    "scaled_hhi_pre_five_changes": "9d8ade1a200f45ff752588ff5556c5e5f788fd46e41b9c920b51be48177aca9e",
+    "add_turn_p5_five_accounts": "9c6d4b1a56fb6d97dfb5741e9c120ebe0854358c7758bc4e8fa20507bbb4e6eb",
+    "add_turn_p5_five_changes": "4443b36602d9d63811ec16c3df8cc728a8a71ffdc9bdb3f049989f01bfae0ca4"
+  },
+  "sources": {
+    "round45": [
+      "R7_REF",
+      "RESID_LINEAR",
+      "R45_HF_W05"
+    ],
+    "round38": [
+      "scaled_hhi_pre_five"
+    ],
+    "round38_extension": [
+      "add_turn_p5_five"
+    ]
+  },
+  "cutoff": "2026-07-24",
+  "fee": "S0_R7_ORIGINAL",
+  "new_accounts": 0,
+  "method": "Full-file hashes authenticate archived bytes. Read daily NAV through the cutoff with no terminal liquidation. All annual resets use fresh cash. Positive drawdown is a loss magnitude.",
+  "changes": "changed_days counts published pre-risk ordered Top2 differences. R38 phase two has only a through-November aggregate, so its pre-risk count is missing. Active-plan differences below are a separate measure based on nonzero allocations, with signals strictly before the final July valuation.",
+  "identity_limit": "Historical strategy summary input hashes are shared reference inputs. Candidate verification uses account registries, NAV and plans. It does not certify a newly fitted model.",
+  "receipts": {
+    "stage1": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "5b18caae817ca1045fd66d5b01130aab8d1c74b7ddce51903a131edb82d8458a",
+        "summary_sha256": "21741346f9d26bb738e9a48005d32f0cb7a5536486146e20f39b8ab8f7538aec",
+        "plans_sha256": "cd50fa4066a7afab693f6f0903c28bc4b99fc2228bf3bf7f17e88af6d45e7b4f",
+        "full_screen_control_verified": true,
+        "active_order_days": 0,
+        "active_first_rank_days": 0,
+        "active_second_rank_days": 0,
+        "active_risk_days": 0,
+        "active_union_days": 1175,
+        "sessions": 1942,
+        "different_nav_days": 0,
+        "different_daily_return_days": 0
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "de73a53dca45a5a9292f40ac7094524bc32b916d739c943316f714cc47acf885",
+        "summary_sha256": "e4f1659fe4b52e8a8b88a7914f9c39e0832509f3dd7dc9776a5e16b0322b62ed",
+        "plans_sha256": "c24b4e4a4674ba82304009f4c001ca82badf0d16b179d3ea6b84e0cd5c32481d",
+        "full_screen_control_verified": true,
+        "active_order_days": 21,
+        "active_first_rank_days": 8,
+        "active_second_rank_days": 21,
+        "active_risk_days": 0,
+        "active_union_days": 1175,
+        "sessions": 1942,
+        "different_nav_days": 1655,
+        "different_daily_return_days": 1407
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "24d0ffefaffcf2518384c7da2794df8a0c0ce997c82937c40cd45e41a82935d2",
+        "summary_sha256": "03abd93da21693980f3874b5628d6ddd434cfa0637c819d6ddaf0044a27dadb2",
+        "plans_sha256": "d2cf48709216ee150aff98e11fc2ccf80bb9be41cb547ff86440c3d326307762",
+        "full_screen_control_verified": true,
+        "active_order_days": 157,
+        "active_first_rank_days": 63,
+        "active_second_rank_days": 155,
+        "active_risk_days": 3,
+        "active_union_days": 1175,
+        "sessions": 1942,
+        "different_nav_days": 1883,
+        "different_daily_return_days": 1610
+      }
+    },
+    "stage2": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "88aa5c19fc15d3f3cf291f1ca37581bc09fc5214fec8b74013ee23ec734d56c5",
+        "summary_sha256": "552c3898f70a7ac62ae92a5f879bfd48d1b63c0623115913d8e0a0429ab98d5f",
+        "plans_sha256": "354ea02ee39e4a2aaa245f35e81d9446c6af8b0fea8f44e4e45c72a0fce642ec",
+        "active_order_days": 0,
+        "active_first_rank_days": 0,
+        "active_second_rank_days": 0,
+        "active_risk_days": 0,
+        "active_union_days": 88,
+        "sessions": 134,
+        "different_nav_days": 0,
+        "different_daily_return_days": 0
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "d9a444efa52d9b158446a7bb22f467b1f72fc8f49166e8d104e2bc3e7f4900c6",
+        "summary_sha256": "604e09c6991467e33f8963b6ca97804ef11ac3251d5d6a314e80cb4d108d7d58",
+        "plans_sha256": "5f863acb9e3a50c161add129cefc93dd19f786045a2f29549f7973cace49efb7",
+        "active_order_days": 2,
+        "active_first_rank_days": 1,
+        "active_second_rank_days": 2,
+        "active_risk_days": 0,
+        "active_union_days": 88,
+        "sessions": 134,
+        "different_nav_days": 111,
+        "different_daily_return_days": 101
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "52f31a159f401e17e5ffdc352f74085634f269841776e8a01332fa61e162518c",
+        "summary_sha256": "aa15a94b64cb8e962a1f52539b1ee4fa091c3a6742b7b872b2b35036d0de44c0",
+        "plans_sha256": "7f82fb683bb771a68c7b5ddfa544866b7da226ca93b43bcfdbb0b7dc907081fe",
+        "active_order_days": 14,
+        "active_first_rank_days": 4,
+        "active_second_rank_days": 14,
+        "active_risk_days": 0,
+        "active_union_days": 88,
+        "sessions": 134,
+        "different_nav_days": 129,
+        "different_daily_return_days": 116
+      }
+    }
+  },
+  "reset_receipts": {
+    "2018": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "1cf911e21779429512740ba52bcc4f01c07b1b3fcbd023291920871f91eca9cb",
+        "summary_sha256": "77837c7553f577081a9d2422c1f195c0aa5c7bae7cc2b14572021c221d00d69f",
+        "net_return": 0.22059979866132418
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "1cf911e21779429512740ba52bcc4f01c07b1b3fcbd023291920871f91eca9cb",
+        "summary_sha256": "ae33d5986ef36229f0f7b53d3246656692c29d734b6f2e00cf63b010d45485a4",
+        "net_return": 0.22059979866132418
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "94a12ae9b71081e84a40c0b6a1597661f74189e637b31fcaee78f80a2238a3cc",
+        "summary_sha256": "a56480f2d8fc7c72365cb20bbab71d4d88eefbd93dd1ec6850b50972eb1ca870",
+        "net_return": 0.22866871936874844
+      }
+    },
+    "2019": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "b396c425fb328ae4d656cdf5a89ddc61f732c7e1f68d2efa781f310b6e037239",
+        "summary_sha256": "c893bafc078b474988ad7d64befed4299b7694c9dd3c281ea4556d9da128c160",
+        "net_return": 0.09142556751060793
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "76d00beda608cc08910037bf00aae331112c2b3cc1380e78e811980fc318f955",
+        "summary_sha256": "6543bb1a0d37eb5259227d492077a83ee6f88347ddea9dd0a8c582d3dfcf901f",
+        "net_return": 0.10892370787308803
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "b2af8aa51703e71643cc4158cb80beab8953d6466d0cbc2a0ce257035f932b9c",
+        "summary_sha256": "c015d0712cfe4eae0f842f92e05dcfc232a0c9d05fdfbb04d65a10ec294b336b",
+        "net_return": 0.08455063732212831
+      }
+    },
+    "2020": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "4ce3b18bf2c99f20eb3b202ca8556cea0026adad1589ae85b6f4850d1fcb1be4",
+        "summary_sha256": "b843a986cb186c655e337da31bcf9a3f43fac427bf07dbf210fadc43954dfd81",
+        "net_return": 0.40266522308062247
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "ff4df236f8f319a46e5ac56111e583aee3163ef7bb0cf509e158b8715d372a22",
+        "summary_sha256": "c79fb1dc753ab0cd3c3765eecfa56669009dbc4d191022018e4799c9e4d193ab",
+        "net_return": 0.41280683935952345
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "2804b2b3ab70edb58e33e09a3937b2dad1250b00ff9aa8d21a1df90f2df8c423",
+        "summary_sha256": "3a98e7433b9f6182972f7b12b4aaae6906c2d613f087c0309476bd22af462665",
+        "net_return": 0.3948596747494264
+      }
+    },
+    "2021": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "edff126f1b44b13bcf6396564870ed856af24dbead21df11c0c7cbce524bb8ea",
+        "summary_sha256": "a23f61b975d19adc47a21c92887c0955ee8b5b1b9a29e850e818080b60b27541",
+        "net_return": 0.7651513113218302
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "c6a4e11f78a53ba4e8462e28dfcf70f028e0954b7be15cccaea4a14ec935bdd9",
+        "summary_sha256": "da1cedcb33e53f1826b3dcbfd3507685d6423abfb88690313a738a5eb0a923de",
+        "net_return": 0.7625449207821542
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "c4521bddc70a852ca9a71374e7cf5886210b6d48561851a4ae4eb2182fd26d3b",
+        "summary_sha256": "ee29beb2bb844e9618749bf5100f4c22f2f1f2a676ed58f97eae9e7cdb3405c1",
+        "net_return": 0.7331056004432901
+      }
+    },
+    "2022": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "319b825292fe090ae048ae502cb05c2e5618bc0fa2eecb1c63021e47c6df33c0",
+        "summary_sha256": "c7d2f14bd21a3a99ae861c64df248380cb47f728fb4ae628283a7d072291f5bf",
+        "net_return": -0.08271555205428471
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "b790a147167c792f428c17f6272da38f341d529fa79246fc2e1bfef433f16e19",
+        "summary_sha256": "0f670dfd879cbe82a6fcfa07941fa70c9e0db60ee8510b073ef1d8297b6c011a",
+        "net_return": -0.07630295259842146
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "a95779db01d12172b1f9ce8ea1f605de07f3e9bd98ee6d5e91209794347cc385",
+        "summary_sha256": "da1e6098b341e5efc579ed3f9b60762b30ff22bd6ea7284161cc69b8e7f49e8d",
+        "net_return": -0.0770962658185721
+      }
+    },
+    "2023": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "8a836b1e2274587f2ac0f0a9b441b24eb54c0925869a0c3ab31a26f3fe000891",
+        "summary_sha256": "76917f876d6feabc3002baacc5ba30f7b486e20a765faf83f2d2e1d62922bf8d",
+        "net_return": 0.7531410028495189
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "8a836b1e2274587f2ac0f0a9b441b24eb54c0925869a0c3ab31a26f3fe000891",
+        "summary_sha256": "6cede9a3dcc822eaf5cbbfc0d44c8c42f3ee1d2e21cb8a644e5ae390a6140985",
+        "net_return": 0.7531410028495189
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "81800f9581246b6556f210c1424e3ae864a25726a8220da520ad359510bcd35a",
+        "summary_sha256": "fa1951b5b8660937571ae7717b5ab75591d8cf22d29d5271ebb1ec8e9a5d2c50",
+        "net_return": 0.8821501339921711
+      }
+    },
+    "2024": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "0be2e8959ec2355bef0f72f246fbbde9c207693391b77eb074cbb0588648c776",
+        "summary_sha256": "4b2a91961eb86fc77e09dc8a78e4217c0a017f9089df7710ba41c8f10fb5af7a",
+        "net_return": 1.9329359099344061
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "11d4562c2b6084d0825b13fc1e9ed220d11f4c1b11026c648f9ffd2c84b8718e",
+        "summary_sha256": "86c845422d7bbe39e5d2940011ed05287478f6ffcec89d587985d64f456aefc6",
+        "net_return": 1.9546096822254655
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "f346e3875b8e7a27e4f312efac750f837b86907b59ca57ee083b75b1a973e073",
+        "summary_sha256": "8c2b7a40a1a581a9de352c97a3b5197759c1c0fdf649b81ddc5d7e2cb62185f2",
+        "net_return": 2.1187346120790296
+      }
+    },
+    "2025": {
+      "R34_E0_R7V1": {
+        "nav_sha256": "d23488b40a02b3e18d547a3a535117519f7c4b8eeac8d9088d1324e524104c19",
+        "summary_sha256": "fbeead05a0b31b25c555d27c7fdf3824558b25510ab6d2e77b1503d1db665281",
+        "net_return": 0.7512588590368745
+      },
+      "scaled_hhi_pre_five": {
+        "nav_sha256": "7512cfb381c47ef515558848ef277037573e8802a5f7d27cf7db4cae3654c2dd",
+        "summary_sha256": "da079fe3db44d30b947c01df2af03a47518c08dcb0e98ad62ca4f92b957478a4",
+        "net_return": 0.8022779139491532
+      },
+      "add_turn_p5_five": {
+        "nav_sha256": "7188dc6690b0085e1f7d79242eea2738bba10c01ad98ecf678a37af26377276d",
+        "summary_sha256": "e8c6a5285d5bd49e00d2f23a6eca7aaac44199dae64274063b1062713adc29e2",
+        "net_return": 0.7478693876529185
+      }
+    }
+  },
+  "data_version": "ccd80f3dacc8636c9a1ce5a1a1c96b738ab453246a051501b38fca9104488083"
+}

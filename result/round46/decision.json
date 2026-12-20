@@ -1,0 +1,112 @@
+{
+  "reference": "R7_FS01122_DUAL90_10_CLEAN",
+  "decision": "RETAIN_R7_REF",
+  "eligible": [],
+  "primary": {
+    "R46_PURE2_HF_W03": {
+      "status": "REJECT",
+      "gates": {
+        "five_reset_wins": true,
+        "positive_extension": false,
+        "stage1_sharpe": true,
+        "stage1_cagr": true,
+        "stage1_holm": false,
+        "stage1_dsr": true,
+        "stage1_stress": true,
+        "stage1_native_above_null_median": true,
+        "stage1_fixed_above_null_median": true,
+        "stage2_sharpe": false,
+        "stage2_cagr": false,
+        "stage2_holm": false,
+        "stage2_dsr": false,
+        "stage2_stress": false,
+        "stage2_native_above_null_median": false,
+        "stage2_fixed_above_null_median": false
+      }
+    },
+    "R46_PURE2_HF_W05": {
+      "status": "REJECT",
+      "gates": {
+        "five_reset_wins": false,
+        "positive_extension": false,
+        "stage1_sharpe": true,
+        "stage1_cagr": false,
+        "stage1_holm": false,
+        "stage1_dsr": true,
+        "stage1_stress": true,
+        "stage1_native_above_null_median": true,
+        "stage1_fixed_above_null_median": true,
+        "stage2_sharpe": false,
+        "stage2_cagr": false,
+        "stage2_holm": false,
+        "stage2_dsr": false,
+        "stage2_stress": false,
+        "stage2_native_above_null_median": false,
+        "stage2_fixed_above_null_median": false
+      }
+    },
+    "R46_RESID_OPEN_HHI": {
+      "status": "REJECT",
+      "gates": {
+        "five_reset_wins": false,
+        "positive_extension": false,
+        "stage1_sharpe": false,
+        "stage1_cagr": false,
+        "stage1_holm": false,
+        "stage1_dsr": true,
+        "stage1_stress": false,
+        "stage1_native_above_null_median": false,
+        "stage1_fixed_above_null_median": false,
+        "stage2_sharpe": false,
+        "stage2_cagr": false,
+        "stage2_holm": false,
+        "stage2_dsr": false,
+        "stage2_stress": false,
+        "stage2_native_above_null_median": false,
+        "stage2_fixed_above_null_median": false
+      }
+    },
+    "R46_RESID_RIDGE3": {
+      "status": "REJECT",
+      "gates": {
+        "five_reset_wins": false,
+        "positive_extension": false,
+        "stage1_sharpe": false,
+        "stage1_cagr": false,
+        "stage1_holm": false,
+        "stage1_dsr": false,
+        "stage1_stress": false,
+        "stage1_native_above_null_median": false,
+        "stage1_fixed_above_null_median": false,
+        "stage2_sharpe": false,
+        "stage2_cagr": false,
+        "stage2_holm": false,
+        "stage2_dsr": false,
+        "stage2_stress": false,
+        "stage2_native_above_null_median": false,
+        "stage2_fixed_above_null_median": false
+      }
+    }
+  },
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "AUTO_PROMOTE": false,
+  "LLM_CALLS": 0,
+  "manifest_sha256": "7a8407d6b9a514cf1b2c9c538f1b9536f05714791315c84c399e3836d1df1ad4",
+  "brief": {
+    "title": "精简后的四个方案，暂不替换 R7",
+    "rows": [
+      [
+        "保留观察  /  两因子第三头 3%",
+        "阶段一 Sharpe 增加 0.062，但最大回撤扩大 2.83 个百分点。2026 年收益落后 7.90 个百分点，置换排名 42/51。"
+      ],
+      [
+        "同权重比较  /  七列缩至两列",
+        "5% 版本的 2026 年收益从 -0.67% 升至 +0.78%，仍落后 R7。同期四个新方案按原生倍率与固定倍率回放，收益均一致。"
+      ],
+      [
+        "暂缓  /  两条残差路线",
+        "双残差与 Ridge 在两个阶段都落后。HHI 在旧版只调整 Five，在本轮同时进入双头，旧版的稳定性未能直接转移。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1736 @@
+{
+  "S0": [
+    {
+      "head": "HF_HEAD",
+      "year": 2018,
+      "train_start": 2015,
+      "train_end": 2017,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2017-12-29",
+      "training_rows": 11754,
+      "prediction_rows": 3168,
+      "training_days": 689,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 11724,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 3167,
+        "ext_464a1a594ff43de4": 3168
+      },
+      "fit_mask_sha256": "fcc28df921b32d4c672d81452241e385fccf459ec8c6c58222125b061bdf8fed",
+      "forecast_mask_sha256": "6a2e1a75dff68614b38e965cbefd5fe86b9e6dfb6c900e5ce4e70f9af9417edb",
+      "training_values_sha256": "fe6b73f515dc5e362cb3f7ebc0fef089f1748b16a95155a676ea805c80dccacf",
+      "forecast_values_sha256": "c9fd52456e86359bc48c530a7963be2fbafa56f97b29a5024446d953b38874ca",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1"
+      ],
+      "seed_forecast_hashes": [
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "ca861b4ac18ca480216ca0da3295104096109aa80c36f3018688c8db96c1a23b"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2019,
+      "train_start": 2016,
+      "train_end": 2018,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2018-12-28",
+      "training_rows": 8690,
+      "prediction_rows": 4698,
+      "training_days": 712,
+      "prediction_days": 244,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 8682,
+        "ext_464a1a594ff43de4": 3012
+      },
+      "forecast_observed": {
+        "fb_open_count": 4698,
+        "ext_464a1a594ff43de4": 4698
+      },
+      "fit_mask_sha256": "9bab91e5245bda903278bc155f78c9193c6bbdd2754c73af6720f84e79808d3f",
+      "forecast_mask_sha256": "278961e1b08eb46b95fb5b171afb869054e5d9c5f124a697cb2ce5c4b5d47ce1",
+      "training_values_sha256": "6cd4d3988f33554fe9bbb6e6e75651409ffa4c16a81e044a456e4754885f86be",
+      "forecast_values_sha256": "3e20b61cb21365ca95fbd96056a87facfe6d3fa80c221ecc0119bb914e15efe8",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f"
+      ],
+      "seed_forecast_hashes": [
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "97ab056d017bdd32675b888f64b5f9e7c94021a9b86325620f018900c744b221"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2020,
+      "train_start": 2017,
+      "train_end": 2019,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2019-12-31",
+      "training_rows": 9658,
+      "prediction_rows": 5848,
+      "training_days": 720,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 9654,
+        "ext_464a1a594ff43de4": 7411
+      },
+      "forecast_observed": {
+        "fb_open_count": 5848,
+        "ext_464a1a594ff43de4": 5848
+      },
+      "fit_mask_sha256": "d0c2b89744bbec9a49949c8cda5f91474fa647aa1936beb7aee56bf5a847355b",
+      "forecast_mask_sha256": "07ce23fe1d910f3c8472fdf9597d64b6a560d4c63021864311f4bb093c0cf4dd",
+      "training_values_sha256": "af0045b70a263aeb434c7cf1ea362ba1d86f20112586019531e76f13ae87940b",
+      "forecast_values_sha256": "ac428ad1aec81c4d074e1dbc964740d06cb7d1f06329dfb3d182f437e24bbbf0",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c"
+      ],
+      "seed_forecast_hashes": [
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "70465706cdf1e148eeab461db4cbf32af38904d4bac7ce992caecb83374081bd"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2021,
+      "train_start": 2018,
+      "train_end": 2020,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2020-12-31",
+      "training_rows": 12960,
+      "prediction_rows": 5736,
+      "training_days": 728,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 12959,
+        "ext_464a1a594ff43de4": 12960
+      },
+      "forecast_observed": {
+        "fb_open_count": 5736,
+        "ext_464a1a594ff43de4": 5736
+      },
+      "fit_mask_sha256": "5a68ad7d638297f2718749f2a9dafb9425a4fb3ca4af35c82adce59581ec806b",
+      "forecast_mask_sha256": "28ede24e7e79345e7364f5c555ce30156ef2b4d9c0ab89d410aae24abd1f2ec5",
+      "training_values_sha256": "ea2d4ee0b43b8c8d9e2479cbb7a7cafc0d9ad3a7e887745be4597a02e165c550",
+      "forecast_values_sha256": "24f2aa3639f9ec4cb77b56b643095ec80ccacb1dfc6b388bf4a894dbbeca2af4",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0"
+      ],
+      "seed_forecast_hashes": [
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "b91c4ed8c7d4884e2e9c5b485c680182e48bd876fa434eba977a926f9c4dff29"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2022,
+      "train_start": 2019,
+      "train_end": 2021,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2021-12-31",
+      "training_rows": 15488,
+      "prediction_rows": 5579,
+      "training_days": 728,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 15488,
+        "ext_464a1a594ff43de4": 15488
+      },
+      "forecast_observed": {
+        "fb_open_count": 5579,
+        "ext_464a1a594ff43de4": 5579
+      },
+      "fit_mask_sha256": "14cb9d31e5891c59af6374218fe5eb185e7018e5d62ae4e34846456161a06739",
+      "forecast_mask_sha256": "f1398cb7a6fec0bfde8038d3311b864860a23b21237b17abd54d8593da314303",
+      "training_values_sha256": "df18aeb0f7c5c13e630dd4267c573ee6ef55850813dd45343200d1f55a073454",
+      "forecast_values_sha256": "864853ca1cdd46e5b07476b64b82544c63a21c07d5a1051d2e1a24eeb0cf896b",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e"
+      ],
+      "seed_forecast_hashes": [
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "c25bf7403b490b917ed95a0a374f953ecfe6646f49b1942db12a24689cd6edd2"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2023,
+      "train_start": 2020,
+      "train_end": 2022,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2022-12-30",
+      "training_rows": 16422,
+      "prediction_rows": 4015,
+      "training_days": 725,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 16422,
+        "ext_464a1a594ff43de4": 16422
+      },
+      "forecast_observed": {
+        "fb_open_count": 4015,
+        "ext_464a1a594ff43de4": 4015
+      },
+      "fit_mask_sha256": "304f2022ef1e15816e17288bcc33f030d862e83af4129c734e73eace0b8b00dd",
+      "forecast_mask_sha256": "3e1c808ac764a7fbb7f39bed3afe117a77ad2db2c80f9be5f31576d05e136dc1",
+      "training_values_sha256": "bbcd2a25ee53f0473c084679f02000d21f96a81a1135fe02dd99720d3bf2920a",
+      "forecast_values_sha256": "61eea340a4e9a754eb3757b0ad6c81e608e2f4a4cf8a32a45353fba90667798a",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32"
+      ],
+      "seed_forecast_hashes": [
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "3d326434d962ed1f5cda76fb39ec72811080214974310fff8c789a685931fddd"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2024,
+      "train_start": 2021,
+      "train_end": 2023,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2023-12-29",
+      "training_rows": 14644,
+      "prediction_rows": 6784,
+      "training_days": 724,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 14644,
+        "ext_464a1a594ff43de4": 14644
+      },
+      "forecast_observed": {
+        "fb_open_count": 6784,
+        "ext_464a1a594ff43de4": 6784
+      },
+      "fit_mask_sha256": "cf37b97a4f219a4b3da290530013ed11c7ac104ef42a73f4837cf0d1ecc80e6c",
+      "forecast_mask_sha256": "2dd2012391eeb49c7ffb24056ece3ff457b90849e43c01f7a84c061cf32dd5bc",
+      "training_values_sha256": "36bba09fe92a3b43e95a7726e327c2fff439f76c2045fe9081d6e08a77ccdfcf",
+      "forecast_values_sha256": "83fdc4c2ea503037dd92b54037c6746bc8dfd0de021f35fb22597987a10f0ddc",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd"
+      ],
+      "seed_forecast_hashes": [
+        "dfda6b22c519542a91f141d0394d2bacdc6dceb7ec3e6f7251b87ab4328d4a5c",
+        "dfda6b22c519542a91f141d0394d2bacdc6dceb7ec3e6f7251b87ab4328d4a5c",
+        "dfda6b22c519542a91f141d0394d2bacdc6dceb7ec3e6f7251b87ab4328d4a5c",
+        "dfda6b22c519542a91f141d0394d2bacdc6dceb7ec3e6f7251b87ab4328d4a5c",
+        "dfda6b22c519542a91f141d0394d2bacdc6dceb7ec3e6f7251b87ab4328d4a5c"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "4090cd63516b28a2a53a896b8024e8b06b44e80cf2e138de6a1cffe4686548a6"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2025,
+      "train_start": 2022,
+      "train_end": 2024,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2024-12-31",
+      "training_rows": 15168,
+      "prediction_rows": 6563,
+      "training_days": 723,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 15168,
+        "ext_464a1a594ff43de4": 15168
+      },
+      "forecast_observed": {
+        "fb_open_count": 6563,
+        "ext_464a1a594ff43de4": 6563
+      },
+      "fit_mask_sha256": "971261352e48d95f746f4075be1450a993ad163b2b39b83d9e7dc168689811ba",
+      "forecast_mask_sha256": "4b17bf8d80beeae2f75eafd6afaedd773a09276e7f53dceaae3dc470221a9145",
+      "training_values_sha256": "72588b6d4678a080286b719b866a05b9aa60cee214bb6b17d8b661acfeb64677",
+      "forecast_values_sha256": "a82bb75ee52ef4b54ed1c0bef404a9edb883f8adc3a9ce63b742914715f8c13b",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "7010b455f7b7064ff90bbac2a531a7b429cd829c576b8b4eb07592d9a146abfa",
+        "7010b455f7b7064ff90bbac2a531a7b429cd829c576b8b4eb07592d9a146abfa",
+        "7010b455f7b7064ff90bbac2a531a7b429cd829c576b8b4eb07592d9a146abfa",
+        "7010b455f7b7064ff90bbac2a531a7b429cd829c576b8b4eb07592d9a146abfa",
+        "7010b455f7b7064ff90bbac2a531a7b429cd829c576b8b4eb07592d9a146abfa"
+      ],
+      "seed_forecast_hashes": [
+        "dbad51783eb83d5a4dd8baa01968e51f6bda2dbc210cb966c358792d0b23bdae",
+        "dbad51783eb83d5a4dd8baa01968e51f6bda2dbc210cb966c358792d0b23bdae",
+        "dbad51783eb83d5a4dd8baa01968e51f6bda2dbc210cb966c358792d0b23bdae",
+        "dbad51783eb83d5a4dd8baa01968e51f6bda2dbc210cb966c358792d0b23bdae",
+        "dbad51783eb83d5a4dd8baa01968e51f6bda2dbc210cb966c358792d0b23bdae"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "28c14954a98f504f8626c0505c068f2b59d18eb22c82f3b54584bf852e8945b0"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2026,
+      "train_start": 2023,
+      "train_end": 2025,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2025-12-31",
+      "training_rows": 15997,
+      "prediction_rows": 4122,
+      "training_days": 725,
+      "prediction_days": 133,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 15997,
+        "ext_464a1a594ff43de4": 15997
+      },
+      "forecast_observed": {
+        "fb_open_count": 4122,
+        "ext_464a1a594ff43de4": 4122
+      },
+      "fit_mask_sha256": "f0440a136b1fe1570ce307dc58715d1c065a7f396e9be7eccbb91f2df5209243",
+      "forecast_mask_sha256": "df192214f27875043aedfd7f6343de5eb0566e9ab97c27ce7389cda5fbd56597",
+      "training_values_sha256": "093ab9c56feb3e92e3dc5f1edca6482d1c0349bf7a71800a0eb40c5c47606d1f",
+      "forecast_values_sha256": "8cfcc96ecab7680e9e73d6ba201fe69380e900d0a0530d536e9fcbac556e624c",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "61742b88d9a5c18aff0d33c7751b2f9d414d79fc4280efac7f054ce86b032fc0",
+        "61742b88d9a5c18aff0d33c7751b2f9d414d79fc4280efac7f054ce86b032fc0",
+        "61742b88d9a5c18aff0d33c7751b2f9d414d79fc4280efac7f054ce86b032fc0",
+        "61742b88d9a5c18aff0d33c7751b2f9d414d79fc4280efac7f054ce86b032fc0",
+        "61742b88d9a5c18aff0d33c7751b2f9d414d79fc4280efac7f054ce86b032fc0"
+      ],
+      "seed_forecast_hashes": [
+        "5f773c088f0d03e1adcb673d7ca50efda26237fb7cd89e5f19683d9e5a343dea",
+        "5f773c088f0d03e1adcb673d7ca50efda26237fb7cd89e5f19683d9e5a343dea",
+        "5f773c088f0d03e1adcb673d7ca50efda26237fb7cd89e5f19683d9e5a343dea",
+        "5f773c088f0d03e1adcb673d7ca50efda26237fb7cd89e5f19683d9e5a343dea",
+        "5f773c088f0d03e1adcb673d7ca50efda26237fb7cd89e5f19683d9e5a343dea"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "b2268050cfab261f7e1f0e91ec57d95aab1151889ad25af7aef8f8a477369651"
+    }
+  ],
+  "ALLNAN": [
+    {
+      "head": "HF_HEAD",
+      "year": 2018,
+      "train_start": 2015,
+      "train_end": 2017,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2017-12-29",
+      "training_rows": 11754,
+      "prediction_rows": 3168,
+      "training_days": 689,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "fcc28df921b32d4c672d81452241e385fccf459ec8c6c58222125b061bdf8fed",
+      "forecast_mask_sha256": "6a2e1a75dff68614b38e965cbefd5fe86b9e6dfb6c900e5ce4e70f9af9417edb",
+      "training_values_sha256": "5637ca5ee7374057271ab63ec0743b20f321235235f2e42cb730290839a132db",
+      "forecast_values_sha256": "72715a669fc99f9d26fc97af168b8dc3f1b08c946271f6191f4edfeff88ad534",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "05f2ea31f8bce47bdce77fa96c082295722baf71342dd348dafaaaceaca2475a"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2019,
+      "train_start": 2016,
+      "train_end": 2018,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2018-12-28",
+      "training_rows": 8690,
+      "prediction_rows": 4698,
+      "training_days": 712,
+      "prediction_days": 244,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "9bab91e5245bda903278bc155f78c9193c6bbdd2754c73af6720f84e79808d3f",
+      "forecast_mask_sha256": "278961e1b08eb46b95fb5b171afb869054e5d9c5f124a697cb2ce5c4b5d47ce1",
+      "training_values_sha256": "ab456c690d99fa88d6a47317c7cbb00e01acf9570a8657fe8a11d928aeb3bd28",
+      "forecast_values_sha256": "a2c9b1e99ed43600e8b6ad3adda2e7f6e967ab061128bebea308162bc5d666bf",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "71bd0a3d2a255c9cf4bca23259ceae2fc92604a1eb6a7d5a60bbce7238f27fa2"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2020,
+      "train_start": 2017,
+      "train_end": 2019,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2019-12-31",
+      "training_rows": 9658,
+      "prediction_rows": 5848,
+      "training_days": 720,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "d0c2b89744bbec9a49949c8cda5f91474fa647aa1936beb7aee56bf5a847355b",
+      "forecast_mask_sha256": "07ce23fe1d910f3c8472fdf9597d64b6a560d4c63021864311f4bb093c0cf4dd",
+      "training_values_sha256": "ad1dab38e6d0873282bdbdb76a162bc5c90575bb63bc8e8dd05193999bdb985a",
+      "forecast_values_sha256": "e176c70219f73a389bc0ead62dc2a356e41ee2a37d59a98759694f7161310a9d",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "23a75bb8bf84047a0d8d2b04041f0e1432194c97950a747e3a78229ddd1cd00b"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2021,
+      "train_start": 2018,
+      "train_end": 2020,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2020-12-31",
+      "training_rows": 12960,
+      "prediction_rows": 5736,
+      "training_days": 728,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "5a68ad7d638297f2718749f2a9dafb9425a4fb3ca4af35c82adce59581ec806b",
+      "forecast_mask_sha256": "28ede24e7e79345e7364f5c555ce30156ef2b4d9c0ab89d410aae24abd1f2ec5",
+      "training_values_sha256": "b727fc9ad0c873611c89436e1b40a505fac6fd979db5f190c194dabf731fdd70",
+      "forecast_values_sha256": "d0b1745bc214e3a68c38af76f196214f46c7b4aabdeda5e6317808f116f26def",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "e2190b77a9c0b6136636c77ad157a69a6d03f8bda03fcd39fd28deda91df1d98"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2022,
+      "train_start": 2019,
+      "train_end": 2021,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2021-12-31",
+      "training_rows": 15488,
+      "prediction_rows": 5579,
+      "training_days": 728,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "14cb9d31e5891c59af6374218fe5eb185e7018e5d62ae4e34846456161a06739",
+      "forecast_mask_sha256": "f1398cb7a6fec0bfde8038d3311b864860a23b21237b17abd54d8593da314303",
+      "training_values_sha256": "2999945db928d670c52c2893096c24a12e149897c2ab6d76a9fa5f8ee3c62b9d",
+      "forecast_values_sha256": "f3e5c810ef9634e8bfe4f591db795a72999d62c2a700548c454ea04f1fc11e86",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "597675fd9c1bfb9d230d7979baa2815b97b278d942a4c622d4c71a9a0632ddcb"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2023,
+      "train_start": 2020,
+      "train_end": 2022,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2022-12-30",
+      "training_rows": 16422,
+      "prediction_rows": 4015,
+      "training_days": 725,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "304f2022ef1e15816e17288bcc33f030d862e83af4129c734e73eace0b8b00dd",
+      "forecast_mask_sha256": "3e1c808ac764a7fbb7f39bed3afe117a77ad2db2c80f9be5f31576d05e136dc1",
+      "training_values_sha256": "15db11120716d64e9f513f8f0d186e648789129c4ca6f35e7d6defa6d32719f0",
+      "forecast_values_sha256": "0bacd5c45c213e777753f318e654f58e990051dcc221ab898e2cdf2d9ba9080d",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "f08e91b5f47e312050b55829faaf12a80afbfb05a7bed0475237d84075730fd3"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2024,
+      "train_start": 2021,
+      "train_end": 2023,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2023-12-29",
+      "training_rows": 14644,
+      "prediction_rows": 6784,
+      "training_days": 724,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "cf37b97a4f219a4b3da290530013ed11c7ac104ef42a73f4837cf0d1ecc80e6c",
+      "forecast_mask_sha256": "2dd2012391eeb49c7ffb24056ece3ff457b90849e43c01f7a84c061cf32dd5bc",
+      "training_values_sha256": "d4d24fe861f63e7581410c0ba032e66b48012925882b425b62cca686c7d27c34",
+      "forecast_values_sha256": "d66f8275bc63211bda8758cab65eb998f2502aaef56a68fbda9a0e275098c012",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "7c21a8e5c657ec31282b96a649c761281c513852ffd844390c8182645216f00f"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2025,
+      "train_start": 2022,
+      "train_end": 2024,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2024-12-31",
+      "training_rows": 15168,
+      "prediction_rows": 6563,
+      "training_days": 723,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "971261352e48d95f746f4075be1450a993ad163b2b39b83d9e7dc168689811ba",
+      "forecast_mask_sha256": "4b17bf8d80beeae2f75eafd6afaedd773a09276e7f53dceaae3dc470221a9145",
+      "training_values_sha256": "1e7748360289c168665e6f2b274bdac1135873b8043f7385d3cc550942d936d6",
+      "forecast_values_sha256": "8e026cdeaf7b923ae01dbe5dd8d99d0462a348aba482dc667733fa98a47253c4",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "34b33f0cfb944bfb8ba1e9c19986fe541b5a12b792ed83590ea0ceb749d1f154"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2026,
+      "train_start": 2023,
+      "train_end": 2025,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2025-12-31",
+      "training_rows": 15997,
+      "prediction_rows": 4122,
+      "training_days": 725,
+      "prediction_days": 133,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 0,
+        "ext_464a1a594ff43de4": 0
+      },
+      "fit_mask_sha256": "f0440a136b1fe1570ce307dc58715d1c065a7f396e9be7eccbb91f2df5209243",
+      "forecast_mask_sha256": "df192214f27875043aedfd7f6343de5eb0566e9ab97c27ce7389cda5fbd56597",
+      "training_values_sha256": "1682d054c24befa548a1e2b8726a86ffae1140d608bcde4877a75e3e9adff27b",
+      "forecast_values_sha256": "24563a9cd2fba5b4b950111791e2fd16a9e4565945baea5d54c3006ee1106c5a",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [],
+      "model_hashes": [],
+      "seed_forecast_hashes": [],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "ALLNAN",
+      "seed_rank_invariance": null,
+      "prediction_values_sha256": "8e44a3ea92a355c78defda3491585040b42962614831c27a2ee78ab6cca8068a"
+    }
+  ],
+  "FUTURE": [
+    {
+      "head": "HF_HEAD",
+      "year": 2018,
+      "train_start": 2015,
+      "train_end": 2017,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2017-12-29",
+      "training_rows": 11754,
+      "prediction_rows": 3168,
+      "training_days": 689,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 11724,
+        "ext_464a1a594ff43de4": 0
+      },
+      "forecast_observed": {
+        "fb_open_count": 3167,
+        "ext_464a1a594ff43de4": 3168
+      },
+      "fit_mask_sha256": "fcc28df921b32d4c672d81452241e385fccf459ec8c6c58222125b061bdf8fed",
+      "forecast_mask_sha256": "6a2e1a75dff68614b38e965cbefd5fe86b9e6dfb6c900e5ce4e70f9af9417edb",
+      "training_values_sha256": "fe6b73f515dc5e362cb3f7ebc0fef089f1748b16a95155a676ea805c80dccacf",
+      "forecast_values_sha256": "c9fd52456e86359bc48c530a7963be2fbafa56f97b29a5024446d953b38874ca",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1",
+        "284b9fea29bfebbabf88cf64c601d366676a81efe7b9216669a975095481d7e1"
+      ],
+      "seed_forecast_hashes": [
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0",
+        "482bdf4cb37a1aa020d0bcfc641c6f8c150f788895359b42f582de74c8f95de0"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "ca861b4ac18ca480216ca0da3295104096109aa80c36f3018688c8db96c1a23b"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2019,
+      "train_start": 2016,
+      "train_end": 2018,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2018-12-28",
+      "training_rows": 8690,
+      "prediction_rows": 4698,
+      "training_days": 712,
+      "prediction_days": 244,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 8682,
+        "ext_464a1a594ff43de4": 3012
+      },
+      "forecast_observed": {
+        "fb_open_count": 4698,
+        "ext_464a1a594ff43de4": 4698
+      },
+      "fit_mask_sha256": "9bab91e5245bda903278bc155f78c9193c6bbdd2754c73af6720f84e79808d3f",
+      "forecast_mask_sha256": "278961e1b08eb46b95fb5b171afb869054e5d9c5f124a697cb2ce5c4b5d47ce1",
+      "training_values_sha256": "6cd4d3988f33554fe9bbb6e6e75651409ffa4c16a81e044a456e4754885f86be",
+      "forecast_values_sha256": "3e20b61cb21365ca95fbd96056a87facfe6d3fa80c221ecc0119bb914e15efe8",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f",
+        "e0b43dfe28b8e01cf465d1c0a946dc868c82e14eb9a0ab65a15217f11840a03f"
+      ],
+      "seed_forecast_hashes": [
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e",
+        "3596f8be17f98830a41255fdd70ff5393b703f9cdce97ca08b874c56373bd82e"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "97ab056d017bdd32675b888f64b5f9e7c94021a9b86325620f018900c744b221"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2020,
+      "train_start": 2017,
+      "train_end": 2019,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2019-12-31",
+      "training_rows": 9658,
+      "prediction_rows": 5848,
+      "training_days": 720,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 9654,
+        "ext_464a1a594ff43de4": 7411
+      },
+      "forecast_observed": {
+        "fb_open_count": 5848,
+        "ext_464a1a594ff43de4": 5848
+      },
+      "fit_mask_sha256": "d0c2b89744bbec9a49949c8cda5f91474fa647aa1936beb7aee56bf5a847355b",
+      "forecast_mask_sha256": "07ce23fe1d910f3c8472fdf9597d64b6a560d4c63021864311f4bb093c0cf4dd",
+      "training_values_sha256": "af0045b70a263aeb434c7cf1ea362ba1d86f20112586019531e76f13ae87940b",
+      "forecast_values_sha256": "ac428ad1aec81c4d074e1dbc964740d06cb7d1f06329dfb3d182f437e24bbbf0",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c",
+        "cd3b3e5f6e8e4b0a1d9dff7096e344d09ef41b5fa9a4ed4e122a5e8bb060914c"
+      ],
+      "seed_forecast_hashes": [
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22",
+        "e5614618880ca0bfb18451b8d474b72a9cf4fc7060755511ff57dde15b8e2e22"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "70465706cdf1e148eeab461db4cbf32af38904d4bac7ce992caecb83374081bd"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2021,
+      "train_start": 2018,
+      "train_end": 2020,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2020-12-31",
+      "training_rows": 12960,
+      "prediction_rows": 5736,
+      "training_days": 728,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 12959,
+        "ext_464a1a594ff43de4": 12960
+      },
+      "forecast_observed": {
+        "fb_open_count": 5736,
+        "ext_464a1a594ff43de4": 5736
+      },
+      "fit_mask_sha256": "5a68ad7d638297f2718749f2a9dafb9425a4fb3ca4af35c82adce59581ec806b",
+      "forecast_mask_sha256": "28ede24e7e79345e7364f5c555ce30156ef2b4d9c0ab89d410aae24abd1f2ec5",
+      "training_values_sha256": "ea2d4ee0b43b8c8d9e2479cbb7a7cafc0d9ad3a7e887745be4597a02e165c550",
+      "forecast_values_sha256": "24f2aa3639f9ec4cb77b56b643095ec80ccacb1dfc6b388bf4a894dbbeca2af4",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0",
+        "2beaee08f187259bc1e77a2c20699532d1a9d68e017f395fc4c682d6845563b0"
+      ],
+      "seed_forecast_hashes": [
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2",
+        "9ba45a04411b2dc6c6835697ec92e49282656533118eebb53fa2146dc5db87d2"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "b91c4ed8c7d4884e2e9c5b485c680182e48bd876fa434eba977a926f9c4dff29"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2022,
+      "train_start": 2019,
+      "train_end": 2021,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2021-12-31",
+      "training_rows": 15488,
+      "prediction_rows": 5579,
+      "training_days": 728,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 15488,
+        "ext_464a1a594ff43de4": 15488
+      },
+      "forecast_observed": {
+        "fb_open_count": 5579,
+        "ext_464a1a594ff43de4": 5579
+      },
+      "fit_mask_sha256": "14cb9d31e5891c59af6374218fe5eb185e7018e5d62ae4e34846456161a06739",
+      "forecast_mask_sha256": "f1398cb7a6fec0bfde8038d3311b864860a23b21237b17abd54d8593da314303",
+      "training_values_sha256": "df18aeb0f7c5c13e630dd4267c573ee6ef55850813dd45343200d1f55a073454",
+      "forecast_values_sha256": "864853ca1cdd46e5b07476b64b82544c63a21c07d5a1051d2e1a24eeb0cf896b",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e",
+        "cdc31cd8ddd92aaf2f6b5b6bf3d56b94158bcf071efad68b4d6e30ba1928ab8e"
+      ],
+      "seed_forecast_hashes": [
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f",
+        "c41b7018ba668525113460172e1ce29002bf7fb55bf0a80b27ac0088db8cb09f"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "c25bf7403b490b917ed95a0a374f953ecfe6646f49b1942db12a24689cd6edd2"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2023,
+      "train_start": 2020,
+      "train_end": 2022,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2022-12-30",
+      "training_rows": 16422,
+      "prediction_rows": 4015,
+      "training_days": 725,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 16422,
+        "ext_464a1a594ff43de4": 16422
+      },
+      "forecast_observed": {
+        "fb_open_count": 4015,
+        "ext_464a1a594ff43de4": 4015
+      },
+      "fit_mask_sha256": "304f2022ef1e15816e17288bcc33f030d862e83af4129c734e73eace0b8b00dd",
+      "forecast_mask_sha256": "3e1c808ac764a7fbb7f39bed3afe117a77ad2db2c80f9be5f31576d05e136dc1",
+      "training_values_sha256": "bbcd2a25ee53f0473c084679f02000d21f96a81a1135fe02dd99720d3bf2920a",
+      "forecast_values_sha256": "61eea340a4e9a754eb3757b0ad6c81e608e2f4a4cf8a32a45353fba90667798a",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32",
+        "04c4acaf4486e8418f363ad801329c8284517714d45ea73bbf6aff8048659d32"
+      ],
+      "seed_forecast_hashes": [
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95",
+        "955b03ca57b563b3327e683fea81de8f6f9c61000bc98c2e1d5ad77034b6ed95"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "3d326434d962ed1f5cda76fb39ec72811080214974310fff8c789a685931fddd"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2024,
+      "train_start": 2021,
+      "train_end": 2023,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2023-12-29",
+      "training_rows": 14644,
+      "prediction_rows": 6784,
+      "training_days": 724,
+      "prediction_days": 242,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 14644,
+        "ext_464a1a594ff43de4": 14644
+      },
+      "forecast_observed": {
+        "fb_open_count": 6784,
+        "ext_464a1a594ff43de4": 6784
+      },
+      "fit_mask_sha256": "cf37b97a4f219a4b3da290530013ed11c7ac104ef42a73f4837cf0d1ecc80e6c",
+      "forecast_mask_sha256": "2dd2012391eeb49c7ffb24056ece3ff457b90849e43c01f7a84c061cf32dd5bc",
+      "training_values_sha256": "36bba09fe92a3b43e95a7726e327c2fff439f76c2045fe9081d6e08a77ccdfcf",
+      "forecast_values_sha256": "8e2d6d309f7df1fe1d4ccaea94c68efdb31d9ef39045e719320a592adb2722ff",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd",
+        "3318033c117ad660365091882cac0c107e90e68c136a40133fba2d8c8f1f02cd"
+      ],
+      "seed_forecast_hashes": [
+        "4dce937d77bc05fe88780490648567b5300cf311e8dca849cb8fbca05ff0facf",
+        "4dce937d77bc05fe88780490648567b5300cf311e8dca849cb8fbca05ff0facf",
+        "4dce937d77bc05fe88780490648567b5300cf311e8dca849cb8fbca05ff0facf",
+        "4dce937d77bc05fe88780490648567b5300cf311e8dca849cb8fbca05ff0facf",
+        "4dce937d77bc05fe88780490648567b5300cf311e8dca849cb8fbca05ff0facf"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "223c59a63f0ab626c4e729887288a5b46221aab3ade89053592624ed025a9581"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2025,
+      "train_start": 2022,
+      "train_end": 2024,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2024-12-31",
+      "training_rows": 15168,
+      "prediction_rows": 6563,
+      "training_days": 723,
+      "prediction_days": 243,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 15168,
+        "ext_464a1a594ff43de4": 15168
+      },
+      "forecast_observed": {
+        "fb_open_count": 6563,
+        "ext_464a1a594ff43de4": 6563
+      },
+      "fit_mask_sha256": "971261352e48d95f746f4075be1450a993ad163b2b39b83d9e7dc168689811ba",
+      "forecast_mask_sha256": "4b17bf8d80beeae2f75eafd6afaedd773a09276e7f53dceaae3dc470221a9145",
+      "training_values_sha256": "1427cc314ce78e3997dafcbf9012ed0c9e7c7970459e83c4f4b53ab7e6d6fd34",
+      "forecast_values_sha256": "38a480a0be7d199607781f315d46effcc9db251bcbb47353fec24575914b3ff4",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "024bce4a59d2a1843f07b802b52cd6f76d413cb53769bb010f3735a34e678541",
+        "024bce4a59d2a1843f07b802b52cd6f76d413cb53769bb010f3735a34e678541",
+        "024bce4a59d2a1843f07b802b52cd6f76d413cb53769bb010f3735a34e678541",
+        "024bce4a59d2a1843f07b802b52cd6f76d413cb53769bb010f3735a34e678541",
+        "024bce4a59d2a1843f07b802b52cd6f76d413cb53769bb010f3735a34e678541"
+      ],
+      "seed_forecast_hashes": [
+        "c1575e20c02246585390a8fb8c5aab4e1d4e6c0d0233af45991f36b092fe38b4",
+        "c1575e20c02246585390a8fb8c5aab4e1d4e6c0d0233af45991f36b092fe38b4",
+        "c1575e20c02246585390a8fb8c5aab4e1d4e6c0d0233af45991f36b092fe38b4",
+        "c1575e20c02246585390a8fb8c5aab4e1d4e6c0d0233af45991f36b092fe38b4",
+        "c1575e20c02246585390a8fb8c5aab4e1d4e6c0d0233af45991f36b092fe38b4"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "2c86a055ac915544813f78d85f7aa96395095926da17313a700562d587cc2bee"
+    },
+    {
+      "head": "HF_HEAD",
+      "year": 2026,
+      "train_start": 2023,
+      "train_end": 2025,
+      "label": "label_exit_rule_net",
+      "maturity_column": "actual_exit_date",
+      "max_label_maturity": "2025-12-31",
+      "training_rows": 15997,
+      "prediction_rows": 4122,
+      "training_days": 725,
+      "prediction_days": 133,
+      "actual_features": [
+        "fb_open_count",
+        "ext_464a1a594ff43de4"
+      ],
+      "training_observed": {
+        "fb_open_count": 15997,
+        "ext_464a1a594ff43de4": 15997
+      },
+      "forecast_observed": {
+        "fb_open_count": 4122,
+        "ext_464a1a594ff43de4": 4122
+      },
+      "fit_mask_sha256": "f0440a136b1fe1570ce307dc58715d1c065a7f396e9be7eccbb91f2df5209243",
+      "forecast_mask_sha256": "df192214f27875043aedfd7f6343de5eb0566e9ab97c27ce7389cda5fbd56597",
+      "training_values_sha256": "ff511fb8b9e9bbcb00e543677f962f7eb844b1c10aa115bf897c61a0d416027e",
+      "forecast_values_sha256": "055d6e8f8978e8b08c7e9bd43cd7b402dffadc9998ecb88aa4f9252eb840a8c2",
+      "rank_n_bins": 10,
+      "xgboost_version": "3.3.0",
+      "seeds": [
+        17,
+        42,
+        73,
+        101,
+        202
+      ],
+      "model_hashes": [
+        "5f2971817f81d113240b95d063c1c05a767d671f422ff8af478a083a3a87c082",
+        "5f2971817f81d113240b95d063c1c05a767d671f422ff8af478a083a3a87c082",
+        "5f2971817f81d113240b95d063c1c05a767d671f422ff8af478a083a3a87c082",
+        "5f2971817f81d113240b95d063c1c05a767d671f422ff8af478a083a3a87c082",
+        "5f2971817f81d113240b95d063c1c05a767d671f422ff8af478a083a3a87c082"
+      ],
+      "seed_forecast_hashes": [
+        "03a53553e166fbeb89a9d4f5f0bdb315a1ac7c8742fbddd5e3e4c0fd64de4d70",
+        "03a53553e166fbeb89a9d4f5f0bdb315a1ac7c8742fbddd5e3e4c0fd64de4d70",
+        "03a53553e166fbeb89a9d4f5f0bdb315a1ac7c8742fbddd5e3e4c0fd64de4d70",
+        "03a53553e166fbeb89a9d4f5f0bdb315a1ac7c8742fbddd5e3e4c0fd64de4d70",
+        "03a53553e166fbeb89a9d4f5f0bdb315a1ac7c8742fbddd5e3e4c0fd64de4d70"
+      ],
+      "parameters": {
+        "objective": "rank:ndcg",
+        "eval_metric": "ndcg@2",
+        "ndcg_exp_gain": true,
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 1.0,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "n_jobs": 2
+      },
+      "status": "TRAINED",
+      "seed_rank_invariance": true,
+      "prediction_values_sha256": "70a6329bdfef87e7a86265da45c21e2ac7712a240d8061a7b7e8b26181051332"
+    }
+  ]
+}

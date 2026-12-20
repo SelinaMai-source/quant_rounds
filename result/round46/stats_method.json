@@ -1,0 +1,54 @@
+{
+  "periods": {
+    "stage1": [
+      2018,
+      2025
+    ],
+    "stage2": [
+      2026,
+      2026
+    ],
+    "dev": [
+      2018,
+      2023
+    ],
+    "holdout": [
+      2024,
+      2025
+    ]
+  },
+  "partial_year_end": "2026-07-24",
+  "daily_books": 888,
+  "nulls": {
+    "R46_PURE2_HF_W03": 50,
+    "R46_PURE2_HF_W05": 50,
+    "R46_RESID_OPEN_HHI": 50,
+    "R46_RESID_RIDGE3": 50
+  },
+  "family_size": 204,
+  "holm_size_each_endpoint": 408,
+  "earlier_trials_per_phase": 302,
+  "family_size_padded": 506,
+  "permutation_holm_size_per_risk": 8,
+  "minimum_p_perm": 0.0196078431372549,
+  "minimum_p_perm_holm": 0.1568627450980392,
+  "holm_size_padded_each_endpoint": 1012,
+  "primary": "One-sided Bartlett HAC(20) for positive mean paired daily log growth.",
+  "supplement": "Centered upper-tail bootstrap for annual Sharpe differences. Count undefined draws against rejection and add one.",
+  "holm": "Separate endpoints across both phases at S0. Sensitivity pads each phase with earlier p-values of one. Carry slices and years are diagnostic. The candidate randomization tests use distinct families.",
+  "sampling": {
+    "scheme": "paired circular blocks",
+    "sessions": 20,
+    "draws": 5000,
+    "seed": 44017,
+    "interval": "95% equal-tailed percentiles",
+    "minimum_p_sharpe": 0.0001999600079984003,
+    "minimum_p_sharpe_holm": 0.08158368326334733,
+    "minimum_p_sharpe_holm_padded": 0.20235952809438112
+  },
+  "dsr": "Absolute daily Sharpe adjusted for skew and Pearson kurtosis. S0 dispersion includes the reference and native books and is floored at one null standard error. Sensitivity raises only the trial count. Neither DSR tests relative improvement.",
+  "metrics": "Cash starts include day one at zero. CAGR uses 365.25 calendar days. Carry slices retain the first return from the prior close. Positive drawdown is a loss magnitude. Trades and net wins count by exit date.",
+  "resets": "Independent S0 cash starts for the reference and four real proposals only. Stage two is a separate partial-year cash start. Reset ties use 1e-11 absolute return tolerance.",
+  "permutation": "Sharpe versus corresponding S0 shuffles, separately by risk policy. Percentile is 100 times the strictly lower null fraction. Worst tied rank is 1 plus the number of nulls at least as high. Upper one-sided randomization p is rank divided by one plus the null count. Undefined Sharpe invalidates the comparison. IQR uses linear quantiles. Four real signals across the two primary phases form one Holm family per risk policy. Undefined comparisons consume a slot at p=1.",
+  "counterfactual": "Native minus reference equals fixed minus reference plus native minus fixed in net return points. The latter captures all downstream path changes from recomputing risk. Annual rows use continuous books. Ties are not identified by this identity."
+}
