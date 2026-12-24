@@ -1,0 +1,112 @@
+{
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "admitted": [],
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "candidates": [
+    {
+      "authorized": false,
+      "cagr": 0.27992288001617394,
+      "checks": {
+        "drawdown": false,
+        "permutation": false,
+        "sharpe": false,
+        "years": false
+      },
+      "code": "R48_C1_OWN_TOP1",
+      "decision": "STOPPED_AT_DEV",
+      "loss_year": 3,
+      "max_dd": 0.26786746658459426,
+      "p_randomization": 0.5098039215686274,
+      "rank": 26,
+      "sharpe": 1.2448646392284497,
+      "ties": 0,
+      "wins_year": 3
+    },
+    {
+      "authorized": false,
+      "cagr": 0.29007587252213685,
+      "checks": {
+        "drawdown": true,
+        "permutation": false,
+        "sharpe": false,
+        "years": false
+      },
+      "code": "R48_C2_OWN_TOP1_L15",
+      "decision": "STOPPED_AT_DEV",
+      "loss_year": 5,
+      "max_dd": 0.24702732562477192,
+      "p_randomization": 0.7647058823529411,
+      "rank": 39,
+      "sharpe": 1.2573841327895634,
+      "ties": 0,
+      "wins_year": 1
+    },
+    {
+      "authorized": false,
+      "code": "R48_C3_EXT_TOP1",
+      "decision": "BLOCKED",
+      "inputs": [],
+      "remove": "g1_ret_5",
+      "status": "BLOCKED"
+    },
+    {
+      "authorized": false,
+      "code": "R48_C4_RESEAL_COMP",
+      "decision": "BLOCKED",
+      "inputs": [],
+      "remove": "g1_ret_5",
+      "status": "BLOCKED"
+    }
+  ],
+  "comparison": [
+    {
+      "annual_wlt": "—",
+      "cagr": 0.297900645823175,
+      "code": "R7_REF",
+      "decision": "REFERENCE",
+      "max_drawdown": -0.25415996098636673,
+      "net_return": 3.764897023756813,
+      "permutation_rank": null,
+      "sharpe": 1.286810733526648
+    },
+    {
+      "annual_wlt": "3/3/0",
+      "cagr": 0.3042427163793582,
+      "code": "F11_rawF_open",
+      "decision": "REFERENCE",
+      "max_drawdown": -0.2167121813205028,
+      "net_return": 3.906019462094199,
+      "permutation_rank": null,
+      "sharpe": 1.3072428935580915
+    },
+    {
+      "annual_wlt": "3/3/0",
+      "cagr": 0.27992288001617394,
+      "code": "R48_C1_OWN_TOP1",
+      "decision": "STOPPED_AT_DEV",
+      "max_drawdown": -0.26786746658459426,
+      "net_return": 3.3831090521306955,
+      "permutation_rank": 26,
+      "sharpe": 1.2448646392284497
+    },
+    {
+      "annual_wlt": "1/5/0",
+      "cagr": 0.29007587252213685,
+      "code": "R48_C2_OWN_TOP1_L15",
+      "decision": "STOPPED_AT_DEV",
+      "max_drawdown": -0.24702732562477192,
+      "net_return": 3.5954569454156315,
+      "permutation_rank": 39,
+      "sharpe": 1.2573841327895634
+    }
+  ],
+  "cost_stress": "NOT_APPLICABLE_NO_ADMISSIONS",
+  "decision": "KEEP_R7",
+  "forward_observations": 0,
+  "holdout_runs": 0,
+  "holdout_status": "NOT_OPENED",
+  "lock_commit": "a4d26bd5c479e48b13c2fb7da46cf944df435e5f",
+  "opened": false,
+  "prior": "F11_rawF_open remains a research reference only"
+}

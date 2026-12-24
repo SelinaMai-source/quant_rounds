@@ -1,28 +1,21 @@
-# Round 47 · 因子删减与替换
+# Round 48 · Five 模型分钟因子替换
 
-[研究报告](result/round47/ROUND47_RESEARCH_REPORT.md) · [Excel 工作簿](result/round47/R47_因子删减与替换.xlsx) · [506 组完整结果](result/round47/all_metrics.csv) · [研究代码](core/round47/) · [统计检验](result/round47/inference.csv)
+[完整报告](result/round48/ROUND48_RESEARCH_REPORT.md) · [裁决](result/round48/FINAL_DECISION.md) · [研究代码](core/round48/) · [开发期锁定结果](result/round48/development_lock.json)
 
-**保留 R7 为唯一基准。** 在保留六个核心字段的 198 组同模型替换中，只有 A 的长期 Sharpe、年化收益、最大回撤和 2026 年阶段收益四项均优于 R7、只删和只加三个对照。A 在 Five 中以开板次数替换五日涨幅，Ten 保持原样。相对 R7 的长期 Sharpe 差为 +0.0337，95% 区间为 [−0.116, +0.176]，尚不足以确认稳定改善。
+**保留 R7，后续账户检验未开启。** 本轮只更换 Five 的一个输入。Ten 保留原有 13 列和全部预测。预先限定四个方案，其中两个满足输入条件。两项实测的开发期 Sharpe 都低于基准。
 
-## 六组候选与基准
+| 2018–2023 | Sharpe | 年化 | 最大回撤 | 年度胜/负/平 | 置换排名 |
+|---|---:|---:|---:|---:|---:|
+| R7 | 1.2868 | 29.79% | −25.42% | — | — |
+| F11 历史参照 | 1.3072 | 30.42% | −21.67% | 3/3/0 | — |
+| C1 替换五日涨幅 | 1.2449 | 27.99% | −26.79% | 3/3/0 | 26/51 |
+| C2 替换尾盘量比 | 1.2574 | 29.01% | −24.70% | 1/5/0 | 39/51 |
 
-Sharpe、年化和最大回撤取 2018–2025 年连续账户。年度胜负按每年独立重置现金后的收益与 R7 比较。2026 年收益来自另一个独立账户，截止日为 7 月 24 日。
+唯一通过预筛的触板前成交额突增因子，在 808 个有效配对上的方向胜率为 52.72%。C1 中两侧都成交但换股的 72 对交易平均净收益提高，单边成交的交易却不利于候选。C2 的 70 对换股平均净收益从 +1.17% 降至 −0.16%。
 
-| 档号 | 实验编号 | 变动 | Sharpe | 年化 | 最大回撤 | 胜/负/平 | 2026 收益 |
-|---|---|---|---:|---:|---:|---:|---:|
-| R7 | `R7_REF` | 冻结基准 | 1.7518 | 50.22% | -25.42% | — | +7.52% |
-| 2026-12-20_A | `F11_rawF_open` | 五日涨幅换开板次数 | 1.7856 | 51.66% | -21.67% | 4/4/0 | +8.84% |
-| 2026-12-20_B | `F06_rawF_ext2` | 尾盘量比换外部分钟因子二 | 1.7900 | 50.63% | -22.94% | 5/3/0 | +7.58% |
-| 2026-12-20_C | `F06_drop` | 仅删尾盘量比 | 1.8161 | 51.84% | -24.79% | 4/4/0 | +7.40% |
-| 2026-12-20_D | `F01_ores` | 删价量相关，加入开板次数残差 | 1.9055 | 55.81% | -22.14% | 3/5/0 | +18.25% |
-| 2026-12-20_E | `F01_hf7` | 删价量相关，加入七因子模型（5%） | 1.9415 | 57.48% | -23.04% | 7/1/0 | -0.14% |
-| 2026-12-20_F | `F02_hf2` | 删封板时长，加入两因子模型（3%） | 1.8916 | 54.66% | -22.09% | 6/2/0 | +3.61% |
+## 数据与检验
 
-D 的 2026 年阶段收益在六组中最高，但八个独立年度中仅三年胜过 R7。E 的长期 Sharpe 和年化最高，2026 年阶段收益却为负。所有区间都已参与历史研究，多重比较校正后没有候选显示出显著优势。
-
-## 结果索引
-
-- [冻结设计](result/round47/frozen_manifest.json)和[实验登记](result/round47/registry.csv)记录基准、模型输入、改动位置和对照关系。
-- [额外买入成本测试](result/round47/stress.csv)覆盖 20 组方案及对照，买入成本增加 20 个基点。
-- [历史账户核对](result/round47/verified_history.csv)与[年度重置核对](result/round47/verified_resets.csv)分别覆盖 98 条和 48 条路径。
-- [代码与校验说明](core/round47/README.md)列出依赖、发布范围和离线核对方法。
+- [筛选表](result/round48/screen.csv) · [逐年覆盖率](result/round48/coverage.csv) · [与原 14 列的相关性](result/round48/correlations.csv)
+- [冻结方案](result/round48/frozen_manifest.json) · [121 份账户摘要](result/round48/accounts.csv) · [F11 同期参照](result/round48/prior_dev.csv)
+- [同名次换股](result/round48/slot_attribution.csv) · [共同及单边成交](result/round48/completed_trades.csv) · [成对检验](result/round48/development_inference.csv)
+- [预注册提交](https://github.com/SelinaMai-source/quant_rounds/commit/1052ada6576f3a35b9741e69f7cee36c3a372ef1) · [开发锁提交](https://github.com/SelinaMai-source/quant_rounds/commit/a4d26bd5c479e48b13c2fb7da46cf944df435e5f)
