@@ -1,0 +1,39 @@
+{
+  "folds": [
+    {
+      "year": 2024,
+      "train": 14489,
+      "test": 6784,
+      "maturity": "2023-12-29"
+    },
+    {
+      "year": 2025,
+      "train": 14942,
+      "test": 6563,
+      "maturity": "2024-12-31"
+    },
+    {
+      "year": 2026,
+      "train": 15774,
+      "test": 4122,
+      "maturity": "2025-12-31"
+    }
+  ],
+  "match_original_five": true,
+  "match_original_ten": true,
+  "match_rebuilt_five": true,
+  "match_archived_plans": true,
+  "changed_top2": {
+    "2024": 20,
+    "2025": 28,
+    "2026": 11
+  },
+  "changed_risk": {
+    "2024": 1,
+    "2025": 0,
+    "2026": 0
+  },
+  "protocol_sha256": "aa9929af40ce3d31114bf825e170a6f9ce4313ca457854a2d9064c8e50431db6",
+  "verified_engine": "f940a0ae0e68cfebab30f166f550deef36af4c1db05f6eef510b41f579245200",
+  "ten": "865e421cca09269f973de78ca73494cb6196fc1c67cd1f5fc5bf90a4222a6bec"
+}

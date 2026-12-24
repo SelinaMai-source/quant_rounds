@@ -1,4 +1,19 @@
-# Round 48 · Five 模型分钟因子替换
+# Round 47 · F11 开板次数替换复核
+
+[连续账户报告](research/r47_f11_replay_20261224/README.md) · [Excel 净值图与分年明细](research/r47_f11_replay_20261224/F11_2024-2026.xlsx) · [开发期归因](research/r47_dev_attribution_20261224/README.md) · [复核方法](research/r47_f11_replay_20261224/REPRODUCE.md)
+
+2024 年初至 2026 年 7 月 24 日，F11 仅在 Five 用开板次数替换五日涨幅。两组从 30 万元空仓启动，跨年连续持仓。
+
+| 方案 | 期末资产（元） | 年化收益 | 夏普 | 最大回撤 | 已平仓 |
+|---|---:|---:|---:|---:|---:|
+| R7 | 1,619,623.08 | 93.36% | 2.3310 | −20.31% | 698 |
+| F11 | 1,749,476.33 | 99.28% | 2.4040 | −19.10% | 700 |
+
+夏普差为 +0.0730，95% 区间为 [−0.2309, +0.3341]。历史选优已使用该段数据，结果仅作冻结方案复核。正式基准仍为 R7。本次独立复核未启用 Round 48 的任何新候选。
+
+---
+
+## Round 48 · Five 模型分钟因子替换
 
 [完整报告](result/round48/ROUND48_RESEARCH_REPORT.md) · [裁决](result/round48/FINAL_DECISION.md) · [研究代码](core/round48/) · [开发期锁定结果](result/round48/development_lock.json)
 

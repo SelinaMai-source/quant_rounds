@@ -1,0 +1,73 @@
+{
+  "reference": "R7_FS01122_DUAL90_10_CLEAN",
+  "source": "6e91d15",
+  "engine": "8269e4e",
+  "source_sha256": "0ecb8b1911f08a9793c473f1990e321f3b6affc7d17a542157fe29654904d094",
+  "plans": {
+    "F11_rawF_open": "8379cddf1f79cf3cbf9f799c506fe0601e0eca6b95156f0421727c219118962c",
+    "R7_REF": "3bd00ebc34d7ea32720e7012d52c2ee0a6dcf24f2f13f3d26b942c7135176830"
+  },
+  "scores": {
+    "five_full_orig": "07a4b93a8e5b08e19b89ff4bda8e417b4fd50bd627fe902aedcb7c0a949e94f4",
+    "five_g1_ret_5_open": "2d13f43a83aad4e73aa7a5b5a8124412458a4ad13377b4876d394b6ee8e6bebc",
+    "ten_full_orig": "68f79e123ee22e440b74b96bfbdf18933fcdc99b5a4b23c3eb50bd7426b486f0"
+  },
+  "models": [
+    {
+      "code": "R7_REF",
+      "group": "full",
+      "mode": "-",
+      "removed": "full",
+      "method": "drop",
+      "five": "full",
+      "ten": "full",
+      "five_add": "",
+      "ten_add": "",
+      "core_kept": true,
+      "kind": "control"
+    },
+    {
+      "code": "F11_rawF_open",
+      "group": "F11",
+      "mode": "F",
+      "removed": "g1_ret_5",
+      "method": "rawF_open",
+      "five": "g1_ret_5",
+      "ten": "full",
+      "five_add": "open",
+      "ten_add": "",
+      "core_kept": true,
+      "kind": "direct"
+    }
+  ],
+  "period": [
+    "2024-01-01",
+    "2026-07-24"
+  ],
+  "window": "previously inspected by original selection",
+  "book": "start flat at 300000, no prior order, continuous across year-end, mark open holdings at cutoff",
+  "model": "fixed annual three-year trailing fits, labels mature before scoring year; no retrospective tuning",
+  "allocation": "Ten 90%, Five 10%, frozen original risk thresholds, top two",
+  "primary": "S0 ROUND7_FLAT_5BP",
+  "sensitivity": [
+    "S1 buy +10bp",
+    "S2 buy +20bp",
+    "S3 historical stamp tax"
+  ],
+  "inference": "Paired daily returns, circular 20 session blocks, 5000 draws, seed 44017. Descriptive only.",
+  "summaries": [
+    "2024-2026",
+    "2024-2025",
+    "2024",
+    "2025",
+    "2026 partial"
+  ],
+  "checks": "Compare archived separate cash resets, same date/rank switches, contribution concentration, leave one year and two best days out. No candidate selection.",
+  "approved": [
+    "R7_REF",
+    "F11_rawF_open"
+  ],
+  "forward_start_excluded": "2026-07-25",
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false
+}
