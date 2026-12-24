@@ -1,0 +1,85 @@
+{
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "approved": [],
+  "baseline": "R7_FS01122_DUAL90_10_CLEAN",
+  "candidates": [
+    {
+      "authorized": false,
+      "cagr": 0.27992288001617394,
+      "checks": {
+        "drawdown": false,
+        "permutation": false,
+        "sharpe": false,
+        "years": false
+      },
+      "code": "R48_C1_OWN_TOP1",
+      "decision": "STOPPED_AT_DEV",
+      "loss_year": 3,
+      "max_dd": 0.26786746658459426,
+      "p_randomization": 0.5098039215686274,
+      "rank": 26,
+      "sharpe": 1.2448646392284497,
+      "ties": 0,
+      "wins_year": 3
+    },
+    {
+      "authorized": false,
+      "cagr": 0.29007587252213685,
+      "checks": {
+        "drawdown": true,
+        "permutation": false,
+        "sharpe": false,
+        "years": false
+      },
+      "code": "R48_C2_OWN_TOP1_L15",
+      "decision": "STOPPED_AT_DEV",
+      "loss_year": 5,
+      "max_dd": 0.24702732562477192,
+      "p_randomization": 0.7647058823529411,
+      "rank": 39,
+      "sharpe": 1.2573841327895634,
+      "ties": 0,
+      "wins_year": 1
+    },
+    {
+      "authorized": false,
+      "code": "R48_C3_EXT_TOP1",
+      "decision": "BLOCKED",
+      "inputs": [],
+      "remove": "g1_ret_5",
+      "status": "BLOCKED"
+    },
+    {
+      "authorized": false,
+      "code": "R48_C4_RESEAL_COMP",
+      "decision": "BLOCKED",
+      "inputs": [],
+      "remove": "g1_ret_5",
+      "status": "BLOCKED"
+    }
+  ],
+  "last_observation": "2023-12-29",
+  "manifest_sha256": "e70dc24695b1ded4b99f42014932bd46a7eb100cbfca090681a602207d585cec",
+  "ref": {
+    "cagr": 0.297900645823175,
+    "code": "R7_REF",
+    "daily_sha256": "0783200dd90778f1364ee1bc04090c9556c59c0f84b707d30b5cd7c4a6f04401",
+    "end": "2023-12-29",
+    "five_digest": "4b6d07878dca287d1b14de6d694538638c29d7200b7a922668f26226ade25123",
+    "max_dd": 0.25415996098636673,
+    "n": 1457,
+    "nav": 1429469.107127044,
+    "net_return": 3.764897023756813,
+    "seed": 0,
+    "sharpe": 1.286810733526648,
+    "start": "2018-01-02",
+    "start_nav": 300000.0,
+    "ten_digest": "ab570e0c0b07a7054c73713880e1ad866da930139c254fcbb77b80b637908cce",
+    "terminal_positions": 3,
+    "trades": 1501,
+    "win_rate": 0.44103930712858097,
+    "wins": 662
+  },
+  "results_sha256": "2b22350f60c9259eb6ba007ddaab95060b7f05ba7f01d563499a3672227d11d4"
+}
