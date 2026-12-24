@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "rows": 506,
+  "verified_native_receipts": 5100,
+  "prior_phase_paths": 98,
+  "prior_reset_paths": 48,
+  "hf": "Both reproduced, all 9 fold hashes match",
+  "holm_family_per_endpoint": 1010,
+  "seed": 44017,
+  "draws": 5000,
+  "block": 20,
+  "min_holm": 1.0,
+  "min_sharpe_holm": 1.0,
+  "config_sha": "0ecb8b1911f08a9793c473f1990e321f3b6affc7d17a542157fe29654904d094",
+  "scripts": {
+    "analysis.py": "e1882e73beadfe9453e6b1c92146fca227564842867290cdae84e8abe9cb33f4",
+    "design.py": "6b912a52b06e347c60205f6cb770fbf90fbb30a4a41024d40f3503fea5e52e0c",
+    "residual.py": "e30d248014b48fb897899fc3e28a66e8fa9c3fecc45509d6101a741b136fcb1e",
+    "direct.py": "75313ff575b36ffdfc0b7eb9a82cfda6ab6a85fb304b7a8680ca6e04be1b25bc",
+    "summary.py": "c2fa5b283ddb843e12dd74498ffc5a6af7d3dadf974790dc32a65be8f4327bf3",
+    "history.py": "bd390bc32b6e52b1b20511a2c669886f6b1ae5e74fed940fd20e875f13d090a9",
+    "check_main.py": "0e14273f0903017524f96e450419aad3c379929eb2e645a22d2d5a03321a4f8e",
+    "train.py": "ebc6843378e40bddce52b8e2e95b6ddff58cebc20fa304ab13346aae0a015dd4",
+    "backtest.py": "222ef7c58dcea97df24f6028922fe130687f10597c30550fd09e7900bd36d5f3"
+  }
+}
