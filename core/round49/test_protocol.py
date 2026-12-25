@@ -70,3 +70,29 @@ def test_correlation_by_common_pair_and_date():
     )
     r = daily(frame, "a", "b")
     assert r["days"] == 2 and r["mean_spearman"] == 0 and r["mean_abs_spearman"] == 1
+
+
+def test_holm_multiple_comparisons():
+    from verify import holm
+
+    assert np.allclose(holm([0.1, 0.001, 0.02]), [0.1, 0.003, 0.04])
+
+
+def test_frozen_lock_and_no_validation():
+    from common import OUT, read, sha
+
+    f = OUT / "development_lock.json"
+    if not f.exists():
+        pytest.skip("Run after development has been sealed")
+    decision = read(f)
+    assert len(decision["approved"]) <= 3
+    assert decision["validation_opened"] is False
+    assert all(sha(OUT / k) == v for k, v in decision["files"].items())
+    assert all(
+        (row["code"] in decision["approved"]) == (row["decision"] == "APPROVED_FOR_VALIDATION")
+        for row in decision["candidates"]
+    )
+    for row in decision["candidates"]:
+        if row["code"] in decision["approved"]:
+            assert row["clock"] == "close" and row["pass90"] >= 85 and row["passed_metrics"]
+    assert decision["accounts"] == 90 * (decision["phase1"] + decision["phase2"] + 4)
