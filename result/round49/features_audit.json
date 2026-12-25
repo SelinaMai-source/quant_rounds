@@ -1,0 +1,28 @@
+{
+  "rows": 77219,
+  "first": "2015-01-05",
+  "last": "2023-12-29",
+  "instruments": 4500,
+  "sessions": 2184,
+  "close_fields": [
+    "chip_overhang_60d",
+    "pre_limit_vcp_ratio",
+    "ind_seal_rate_excess",
+    "ind_has_high_board"
+  ],
+  "next_open_fields": [
+    "d1_open_gap",
+    "ind_d1_gap_excess"
+  ],
+  "excluded_unverified": [
+    "h4_large_net_to_turnover",
+    "h4_retail_net_to_turnover",
+    "h1_consistent_buy_ratio"
+  ],
+  "source_coverage": "Event keys from 2015 through 2023, historical bars from 2014. No outcome filters.",
+  "prices": "Observed prices on exchange dates. Retrospective market snapshots, no tick-level vendor release proof.",
+  "industry": "SW_L1:SW before 2021-12-13 and SW_L1:V2021 thereafter. Effective and known by the signal date.",
+  "funding": "The cached vendor fields do not have continuous contemporaneous release evidence.",
+  "open": "First succeeding exchange date only. Observation after opening, no guarantee of execution at that price.",
+  "sha256": "a54517abf8c3894aeafa5e8495f41085992a7a0765992fdac580001b46b44c1e"
+}
