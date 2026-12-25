@@ -1,0 +1,33 @@
+{
+  "comparisons": [
+    "Native full ledger vs optimized: exact",
+    "Two sets of three group ranks: exact",
+    "6 first-tie NAVs vs archived through penultimate day: exact"
+  ],
+  "count": 360,
+  "days": 1457,
+  "end": "2023-12-29 00:00:00",
+  "executor_sha256": "31d22099578069dbf8f4378cd4738624942c12ae2c99089cbe1d29c6a723eeed",
+  "fee": {
+    "commission_bps": 2.0,
+    "cost_overrides": {
+      "stock": {
+        "buy_tax_bps": 0.0,
+        "transfer_fee_bps": 0.1
+      }
+    },
+    "impact_coefficient_bps": 0.0,
+    "max_impact_bps": 0.0,
+    "minimum_commission": 5.0,
+    "slippage_bps": 12.3,
+    "stock_sell_tax_bps": 5.0
+  },
+  "nav": {
+    "BASE_A": "149236cd9791f66f2f727e51433bb3bcc988709efed3ec239c07aa7e75a57b19",
+    "BASE_AB_P1": "3bb097d838219f0cbacf80e582de5d290a90cf46bfdc0347b6fe947e2bdb4a92",
+    "BASE_AB_P2": "f453879c4976c8ac4d01a175ce572a431666e3ab68ee30022737f97b2ec8b18d",
+    "BASE_B": "562c6b2bae26c6c451c14cc2ada95541c08c878632e90c30de92ac9bebd09e7d"
+  },
+  "start": "2018-01-02 00:00:00",
+  "stock_sha256": "b97e9bb3756c50c93eb8380699c82341f6f11baef550b7f41ba4b77295432a93"
+}
