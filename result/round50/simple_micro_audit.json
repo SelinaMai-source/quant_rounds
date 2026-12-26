@@ -1,0 +1,28 @@
+{
+  "rows": 77179,
+  "development_rows": 49946,
+  "first": "2015-01-05",
+  "last": "2023-12-28",
+  "input_sha256": "5903fcda4b49d434e5027fd4302c4f16c351ccec0d588a1947a26d60679954bf",
+  "sha256": "3ed9aed1e4fcf38de1733795bce57119f79fef98d010e14c1108a201b498e3dc",
+  "availability": "240 unique minute bars known by 15:00 Asia/Shanghai",
+  "seal_vol_decay": "Sealed volume during final 30 slots divided by sealed volume during slots 1 to 30 after the first minute close at limit, clipped to the session. Zero denominator is missing.",
+  "reseal_max_dd": "First high at limit. Fractional drop from limit to the minimum of the touch-minute close and subsequent lows. Missing if no later minute exists.",
+  "up_down_min_vol_ratio": "Natural log of rising / falling minute turnover. Direction uses prior close, or current open at the first minute. Flat bars excluded. Both sides must be positive.",
+  "development_counts": {
+    "complete": 49946,
+    "touch_precedes_seal": 6857,
+    "deeper_than_post_seal": 4859,
+    "newly_observable": 50
+  },
+  "valid": {
+    "seal_vol_decay": 48617,
+    "reseal_max_dd": 49864,
+    "up_down_min_vol_ratio": 47859
+  },
+  "coverage": {
+    "seal_vol_decay": 0.9733912625635687,
+    "reseal_max_dd": 0.9983582268850358,
+    "up_down_min_vol_ratio": 0.9582148720618268
+  }
+}
