@@ -26,7 +26,9 @@ def test_no_daily_lookahead_or_cross_stock():
     z = history(
         raw,
         pd.DataFrame(
-            dict(instrument_id=["a", "b", "a"], trade_date=[days[-1], days[-1], days[1]])
+            dict(
+                instrument_id=["a", "b", "a"], trade_date=[days[-1], days[-1], days[1]]
+            )
         ),
     )
     np.testing.assert_allclose(z.loc[0, s.DAILY].astype(float), [0.01, 0.05, 1, 0.01])
@@ -43,7 +45,9 @@ def test_pass_requires_matching_three(monkeypatch, tmp_path):
         return {"mean_spearman": dict(F15=0.44999, F20=-0.45).get(other, 0.2)}
 
     monkeypatch.setattr(s, "daily", f)
-    d = pd.DataFrame(dict(trade_date=[s.FIRST - pd.Timedelta(days=1), s.FIRST], new=[2.0, 3.0]))
+    d = pd.DataFrame(
+        dict(trade_date=[s.FIRST - pd.Timedelta(days=1), s.FIRST], new=[2.0, 3.0])
+    )
     found = s.design(d, "new", ["new"])
     assert set(found) == {"A_new_P1", "A_new_P2"}
     assert calls == s.BASES["A"] + s.BASES["B"]
@@ -53,7 +57,9 @@ def test_read_only_cut_and_identity(tmp_path, monkeypatch):
     monkeypatch.setattr("import51.ROOT", tmp_path / "repo")
     p = tmp_path / "h.parquet"
     key = pd.DataFrame(
-        dict(trade_date=[s.FIRST, s.END, s.END + pd.Timedelta(days=4)], instrument_id="a")
+        dict(
+            trade_date=[s.FIRST, s.END, s.END + pd.Timedelta(days=4)], instrument_id="a"
+        )
     )
     table = key.rename(columns={"trade_date": "date"}).assign(value=[3.0, 4.0, 100.0])
     table.to_parquet(p, index=False)
@@ -120,7 +126,9 @@ def test_orders_by_weaker_mode():
     rows = []
     for mode in ["original", "ten"]:
         for name in ["a", "b", "BASE"]:
-            x = {"BASE": 0.02, "a": 0.3 if mode == "original" else 0.03, "b": 0.08}[name]
+            x = {"BASE": 0.02, "a": 0.3 if mode == "original" else 0.03, "b": 0.08}[
+                name
+            ]
             rows.append(
                 dict(
                     scenario=mode,
@@ -132,4 +140,6 @@ def test_orders_by_weaker_mode():
                     passed=0,
                 )
             )
-    assert compare(pd.DataFrame(rows), {"a": True, "b": True})[1].code.iloc[0] == "B_b_P2"
+    assert (
+        compare(pd.DataFrame(rows), {"a": True, "b": True})[1].code.iloc[0] == "B_b_P2"
+    )

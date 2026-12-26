@@ -38,7 +38,9 @@ def block(path, table, year, cols):
     ).to_pandas(date_as_object=False)
     x[DAY] = x[DAY].astype("datetime64[ns]")
     check(
-        x[DAY].dt.year.eq(year).all() and x[DAY].le(END).all() and not x.duplicated(KEYS).any(),
+        x[DAY].dt.year.eq(year).all()
+        and x[DAY].le(END).all()
+        and not x.duplicated(KEYS).any(),
         table,
     )
     return x
@@ -56,7 +58,9 @@ def history(raw, events):
 
     def lag(name):
         return np.where(
-            ok, price[name].to_numpy(dtype=float, na_value=np.nan)[np.maximum(ix, 0)], np.nan
+            ok,
+            price[name].to_numpy(dtype=float, na_value=np.nan)[np.maximum(ix, 0)],
+            np.nan,
         )
 
     r = lag("close") / lag("pre_close") - 1
@@ -65,7 +69,9 @@ def history(raw, events):
     s = t.sum(1)
     out = events.copy()
     out[DAILY[0]] = np.square(np.minimum(r, 0)).mean(1)
-    out[DAILY[1]] = np.divide((t * t).sum(1), s * s, out=np.full_like(s, np.nan), where=s > 0)
+    out[DAILY[1]] = np.divide(
+        (t * t).sum(1), s * s, out=np.full_like(s, np.nan), where=s > 0
+    )
     out[DAILY[2]] = t[:, :5].mean(1)
     out[DAILY[3]] = np.mean(np.abs(r[:, :20]) / np.where(amt > 0, amt, np.nan), axis=1)
     return out
@@ -76,7 +82,9 @@ def build(root, reference):
     prev = []
     frames = []
     for y in range(2014, 2024):
-        bars = block(root, "daily_raw", y, ["close", "pre_close", "amount", "volume", "paused"])
+        bars = block(
+            root, "daily_raw", y, ["close", "pre_close", "amount", "volume", "paused"]
+        )
         bars = bars[
             (~bars.paused.fillna(True))
             & (bars.volume > 0)
@@ -86,7 +94,9 @@ def build(root, reference):
         val = block(root, "daily_valuation", y, ["turnover_rate", "available_at"])
         available = pd.to_datetime(val.available_at).dt.normalize().le(val[DAY])
         val = val[available & (val.turnover_rate >= 0)]
-        z = bars.merge(val[KEYS + ["turnover_rate"]], on=KEYS, how="left", validate="1:1")
+        z = bars.merge(
+            val[KEYS + ["turnover_rate"]], on=KEYS, how="left", validate="1:1"
+        )
         prev.append(z)
         if y > 2014:
             frames.append(
@@ -114,7 +124,9 @@ def build(root, reference):
         report[k] = dict(
             total=len(a),
             observed=int((a.notna() & b.notna()).sum()),
-            unequal=int((~np.isclose(a, b, atol=1e-12, rtol=1e-8, equal_nan=True)).sum()),
+            unequal=int(
+                (~np.isclose(a, b, atol=1e-12, rtol=1e-8, equal_nan=True)).sum()
+            ),
             max_abs=float(abs(a - b).max()),
         )
     old = P50 / "simple_daily.parquet"

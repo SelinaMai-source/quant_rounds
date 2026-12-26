@@ -1,0 +1,33 @@
+{
+  "count": {
+    "closing_cross_share": 49946,
+    "downhill_liquidity": 49946,
+    "last_cross_pressure": 49946,
+    "limit_absorption": 49946,
+    "minute_amt_conc": 49946,
+    "opening_burst": 49945,
+    "peak_flow_discount": 49946,
+    "price_cost_spread": 49946
+  },
+  "definition": {
+    "closing_cross_share": "收盘集合竞价成交占比，最后三个分钟桶成交额之和 / 全天成交额",
+    "downhill_liquidity": "低于日内累计均价成交的金额占比，累计均价仅取上一分钟及之前",
+    "last_cross_pressure": "最后三分钟平均每分钟成交额 / 此前最后半小时平均每分钟成交额",
+    "limit_absorption": "分钟最低价到涨停且全分钟处于涨停价的成交额 / 全日成交额",
+    "minute_amt_conc": "各分钟成交额占全天成交额比重的平方和",
+    "opening_burst": "首个分钟桶成交额 / 早盘首半小时成交额",
+    "peak_flow_discount": "成交额最大一分钟的均价相对当日均价折价",
+    "price_cost_spread": "按分钟成交量加权的分钟均价标准差 / 当日成交均价"
+  },
+  "fields": [
+    "closing_cross_share",
+    "opening_burst",
+    "price_cost_spread",
+    "minute_amt_conc",
+    "limit_absorption",
+    "peak_flow_discount",
+    "downhill_liquidity",
+    "last_cross_pressure"
+  ],
+  "sha256": "ac308b167a23292c7446aec355348fef925b70638d9a34f042d357e651371fa3"
+}

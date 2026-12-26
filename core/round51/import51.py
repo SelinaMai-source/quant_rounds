@@ -51,7 +51,8 @@ def project(x, p, info, name, start):
         z = batch.to_pandas()
         check(z.date.between(start, END).all(), "physical horizon")
         check(
-            not z[["date", "instrument_id"]].isna().any().any() and not np.isinf(z.value).any(),
+            not z[["date", "instrument_id"]].isna().any().any()
+            and not np.isinf(z.value).any(),
             "invalid rows",
         )
         index = keys.get_indexer(pd.MultiIndex.from_frame(z[["date", "instrument_id"]]))
@@ -69,7 +70,9 @@ def load(folder, required, keys, group):
     verify(p)
     report = read(p)
     entries = (
-        report if isinstance(report, list) else report.get("files", report.get("factors", []))
+        report
+        if isinstance(report, list)
+        else report.get("files", report.get("factors", []))
     )
     result = {}
     records = {}
@@ -85,7 +88,10 @@ def load(folder, required, keys, group):
             "unsafe id",
         )
         fn = item.get("file", full + ".parquet")
-        check(fn in [full + ".parquet", name + ".parquet"] and Path(fn).name == fn, "flat file")
+        check(
+            fn in [full + ".parquet", name + ".parquet"] and Path(fn).name == fn,
+            "flat file",
+        )
         values = project(
             keys,
             folder / fn,
@@ -116,6 +122,11 @@ def make(x, items, stage):
             z[col] = values
         receipt.update(r)
         print(group, len(cols), flush=True)
+    if stage == "new":
+        seal(
+            OUT / "new_manifest_audit.json",
+            dict(sha256=sha(items[0][0] / "manifest.json"), received=list(receipt)),
+        )
     path = V / (stage + ".parquet")
     z.to_parquet(path, index=False)
     seal(

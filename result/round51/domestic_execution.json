@@ -1,0 +1,87 @@
+{
+  "config": {
+    "cohort_cash_fraction": 1.0,
+    "costs": {
+      "commission_bps": 2.0,
+      "sell_tax_bps": 5.0,
+      "slippage_bps": 12.3,
+      "transfer_fee_bps": 0.1
+    },
+    "exit_mode": "close_from_d2",
+    "high_gap_extra_entry_slippage_bps": 0.0,
+    "high_gap_threshold": null,
+    "initial_cash": 300000.0,
+    "limit_up_tolerance": 0.005,
+    "lot_size": 100,
+    "ma_window": 5,
+    "market_up_ratio_full_allocation_min": null,
+    "market_up_ratio_min": null,
+    "max_holding_sessions": 10,
+    "minimum_score": null,
+    "name_budget": 10000.0,
+    "name_budget_nav_fraction": null,
+    "open_gap_max": null,
+    "open_gap_min": null,
+    "rank_name_budget_nav_fractions": [
+      0.13333333333333333,
+      0.13333333333333333,
+      0.13333333333333333
+    ],
+    "reduced_name_budget_nav_fraction": null,
+    "sleeve_cash": 150000.0,
+    "sleeve_count": 2,
+    "top_k": 3
+  },
+  "cost": {
+    "commission_bps": 2.0,
+    "cost_overrides": {
+      "stock": {
+        "buy_tax_bps": 0.0,
+        "transfer_fee_bps": 0.1
+      }
+    },
+    "impact_coefficient_bps": 0.0,
+    "max_impact_bps": 0.0,
+    "minimum_commission": 5.0,
+    "slippage_bps": 12.3,
+    "stock_sell_tax_bps": 5.0
+  },
+  "days": 1457,
+  "engine": "b97e9bb3756c50c93eb8380699c82341f6f11baef550b7f41ba4b77295432a93",
+  "executor": "31d22099578069dbf8f4378cd4738624942c12ae2c99089cbe1d29c6a723eeed",
+  "nav": {
+    "A_dist_to_120d_high_P1": "557ab19a615d8b0d1baf90ce541eb5c8cfed9e6b171d5e385de16278e8e7c596",
+    "A_dist_to_120d_high_P2": "0b7ced2ff50ea99c3847d0def1b840a01c51be2afd144a0f804aab0f15f36d95",
+    "A_down_p60_P1": "8bc281c6f5676fefe9c6488324ecbb6632c0ce0a8a06733449b5d3e128dd0508",
+    "A_down_p60_P2": "72ef694351b3accdad71a4779e1e17347527ea0603cf4b67a4fe9878b0179bfc",
+    "A_hhi_pre20_P1": "50d46e7d12b55237e148ed749471a7c631781edfab269b566e6476ede6f421bb",
+    "A_hhi_pre20_P2": "3ee5a82469b77f399414d31836814760daf6d9ecf097737b8d253276f0317f64",
+    "A_hist_limit_cnt_120d_P1": "a84eaa76f64fa18aeda6e464125b87d6bb743a2a515ca36abc041b12bb21b97a",
+    "A_hist_limit_cnt_120d_P2": "cad5325429a0a8b13a966750e5b4eb2261015b73bd3f327d3af6cbe755d202fb",
+    "A_hist_limit_premium_250d_P1": "86e00a54a5eac74bb4ad4b14b078971c85d944d54cd4d2d94631e8cf5a5d520c",
+    "A_hist_limit_premium_250d_P2": "c43272809c2314b65f55773ff84209bc2c78d55981154ab3e78dcabbcef921a8",
+    "A_impact_p20_P1": "c12ef9dc5f6fd79bd8663fa297fef5a874c83cf02b1d3d2b99d8e9461341a7c8",
+    "A_impact_p20_P2": "ae8e6dd45c5fca2a240110173a222430182907f06e78bfc73441320c1f9db39f",
+    "A_turn_p5_P1": "e321f456b66fda8fb093c684ebec7c37014774c08b35f11e69d72fc9b089a5d0",
+    "A_turn_p5_P2": "618ad9df32e552ccafa731c32deb3838fa293b0d94becbe36cb0e5df13011a2c",
+    "A_vol_ratio_5_60_P1": "d3a18df61ee18922b102fefb9b7521b646e6e4fe8aa4745e8bc2f6ceab0858a2",
+    "A_vol_ratio_5_60_P2": "297e5a41d75aea6f076145adbe75106d30c3413d21a38e97d3944bb008d37db8",
+    "B_dist_to_120d_high_P1": "26ca7041327091905b94c49b7b09fc13e6508c8765e623efc75fe569c3e4d636",
+    "B_dist_to_120d_high_P2": "7f2c52fea56e03226dbdb47ea2d5e21a4af659366b38b1086efdddd743eafe9b",
+    "B_down_p60_P1": "e50d58ba90509fa7e90dbef453de4cb396f8260655f84a9733aae35bdd11c759",
+    "B_down_p60_P2": "634c95a0315c7362d7bfcd5bb72c6ebf596ac4c97d4351d3a126896a4547efa4",
+    "B_hhi_pre20_P1": "6850ccbdaef2ede41e498cfb56ffdf7335e3a3164812890c0370dae5c4494027",
+    "B_hhi_pre20_P2": "dac03137df774cc4bc41bd42842e98e141759f98c8458c788a397d8ce57610d6",
+    "B_hist_limit_cnt_120d_P1": "3dc9b023ba5c12434dc8d952e08fc105ceee204778a1644096b124da33d974e7",
+    "B_hist_limit_cnt_120d_P2": "a4cfac61906840dc32d8112a5effc74601b807f17185f5d56f0378916e70863b",
+    "B_hist_limit_premium_250d_P1": "045941e3e6e557f834e7d1d650536b3da550c7b025fc4ebbbaf546558eeff36f",
+    "B_hist_limit_premium_250d_P2": "13cda42a8eb0260fd42bffc9d33d9515700825b53a41aac75a4ae1b2ab3000bd",
+    "B_impact_p20_P1": "279bf195b4c2186baa9821fa4292da44b5654f3d4a92b1e65667850bf8ae40c8",
+    "B_impact_p20_P2": "9d317050fa1b7860c31e81af515b0dc0756efaf2ae60dbfe0e2cf409b7cf4d29",
+    "B_turn_p5_P1": "d6f3920d948e2915970913a24a26df8b1446ab4193aa19409751600d759ce3a9",
+    "B_turn_p5_P2": "d58f5062e0f2394546cb59b058ee80587a6f9d2e424c28698da4ef80ef8a20e9",
+    "B_vol_ratio_5_60_P1": "b26aa2d0bd73e77bf562760b29574d166138a1c8108a7c5b7c911eb003e0a838",
+    "B_vol_ratio_5_60_P2": "f128080814373ab9503f42a577fb0002408b43ded8f0bb9c5158f10fa88f3f42"
+  },
+  "paths": 2912
+}

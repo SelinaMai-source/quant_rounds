@@ -1,0 +1,170 @@
+{
+  "candidates": {
+    "A_closing_cross_share_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "closing_cross_share"
+      ]
+    ],
+    "A_closing_cross_share_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "closing_cross_share"
+      ]
+    ],
+    "A_downhill_liquidity_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "downhill_liquidity"
+      ]
+    ],
+    "A_downhill_liquidity_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "downhill_liquidity"
+      ]
+    ],
+    "A_opening_burst_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "opening_burst"
+      ]
+    ],
+    "A_opening_burst_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "opening_burst"
+      ]
+    ],
+    "A_peak_flow_discount_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "peak_flow_discount"
+      ]
+    ],
+    "A_peak_flow_discount_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "peak_flow_discount"
+      ]
+    ],
+    "A_price_cost_spread_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "price_cost_spread"
+      ]
+    ],
+    "A_price_cost_spread_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "price_cost_spread"
+      ]
+    ],
+    "B_closing_cross_share_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "closing_cross_share"
+      ]
+    ],
+    "B_closing_cross_share_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "closing_cross_share"
+      ]
+    ],
+    "B_downhill_liquidity_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "downhill_liquidity"
+      ]
+    ],
+    "B_downhill_liquidity_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "downhill_liquidity"
+      ]
+    ],
+    "B_opening_burst_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "opening_burst"
+      ]
+    ],
+    "B_opening_burst_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "opening_burst"
+      ]
+    ],
+    "B_price_cost_spread_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "price_cost_spread"
+      ]
+    ],
+    "B_price_cost_spread_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "price_cost_spread"
+      ]
+    ]
+  },
+  "phase": "supplemental, after primary development, before holdout",
+  "protocol": "0dac6af57eab848a7266a1a58d22f80b17bdb0bcac1b2cb93097005bd37f6bf9",
+  "rule": "Same parent and gate. Eliminate if the deterministic ten fails. Only survivors run 90 accounts. Count every trial. One pooled holdout list, at most three.",
+  "source": "458d47659af9f999b0d0ab6e60df9a5ea0a3adc0b5ee3679b65e67b79a37c2f8"
+}

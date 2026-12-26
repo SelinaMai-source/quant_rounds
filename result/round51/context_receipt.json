@@ -1,0 +1,33 @@
+{
+  "count": {
+    "leader_liquidity": 47453,
+    "leader_open": 47453,
+    "leader_runup": 47453,
+    "leader_surprise": 47453,
+    "peer_breadth": 47453,
+    "peer_corr60": 47453,
+    "peer_overnight": 47453,
+    "relative_strength": 47453
+  },
+  "definition": {
+    "leader_liquidity": "本股前 20 日平均成交额相对最近邻的对数比",
+    "leader_open": "本股事件当天开盘收益减最近邻事件当天开盘收益",
+    "leader_runup": "本股过去 20 日累计收益减最相近同日事件股前 20 日累计收益",
+    "leader_surprise": "本股当日相对前 20 日放量倍数与最近邻放量倍数之比",
+    "peer_breadth": "本股与同日其余事件股历史正相关系数的均方",
+    "peer_corr60": "当日其他事件股中与本股过去 60 日涨跌幅的最高相关系数",
+    "peer_overnight": "过去 20 日涨幅中隔夜累计对数收益减日内累计对数收益",
+    "relative_strength": "前 20 日涨幅减当日同池其他股票的历史涨幅中位数"
+  },
+  "fields": [
+    "peer_corr60",
+    "peer_breadth",
+    "leader_runup",
+    "leader_liquidity",
+    "leader_open",
+    "leader_surprise",
+    "relative_strength",
+    "peer_overnight"
+  ],
+  "sha256": "f8168b7afc365766ec22cdc0afd684ef71b9d950137651a1bb1cb39829209a18"
+}

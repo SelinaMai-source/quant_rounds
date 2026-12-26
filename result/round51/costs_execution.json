@@ -1,0 +1,57 @@
+{
+  "config": {
+    "cohort_cash_fraction": 1.0,
+    "costs": {
+      "commission_bps": 2.0,
+      "sell_tax_bps": 5.0,
+      "slippage_bps": 12.3,
+      "transfer_fee_bps": 0.1
+    },
+    "exit_mode": "close_from_d2",
+    "high_gap_extra_entry_slippage_bps": 0.0,
+    "high_gap_threshold": null,
+    "initial_cash": 300000.0,
+    "limit_up_tolerance": 0.005,
+    "lot_size": 100,
+    "ma_window": 5,
+    "market_up_ratio_full_allocation_min": null,
+    "market_up_ratio_min": null,
+    "max_holding_sessions": 10,
+    "minimum_score": null,
+    "name_budget": 10000.0,
+    "name_budget_nav_fraction": null,
+    "open_gap_max": null,
+    "open_gap_min": null,
+    "rank_name_budget_nav_fractions": [
+      0.13333333333333333,
+      0.13333333333333333,
+      0.13333333333333333
+    ],
+    "reduced_name_budget_nav_fraction": null,
+    "sleeve_cash": 150000.0,
+    "sleeve_count": 2,
+    "top_k": 3
+  },
+  "cost": {
+    "commission_bps": 2.0,
+    "cost_overrides": {
+      "stock": {
+        "buy_tax_bps": 0.0,
+        "transfer_fee_bps": 0.1
+      }
+    },
+    "impact_coefficient_bps": 0.0,
+    "max_impact_bps": 0.0,
+    "minimum_commission": 5.0,
+    "slippage_bps": 12.3,
+    "stock_sell_tax_bps": 5.0
+  },
+  "days": 1457,
+  "engine": "b97e9bb3756c50c93eb8380699c82341f6f11baef550b7f41ba4b77295432a93",
+  "executor": "31d22099578069dbf8f4378cd4738624942c12ae2c99089cbe1d29c6a723eeed",
+  "nav": {
+    "A_closing_cross_share_P1": "98816d706cca85c6056e63b8e3b5aec433ad886f587cb9dc71ee8f06e74e39c5",
+    "A_price_cost_spread_P1": "93df0268387697b592677b11322c2ada0a30137c6327c0bff59db572abc4a40c"
+  },
+  "paths": 182
+}

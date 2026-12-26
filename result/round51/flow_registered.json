@@ -1,0 +1,152 @@
+{
+  "candidates": {
+    "A_flow_absorb_p10_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "flow_absorb_p10"
+      ]
+    ],
+    "A_flow_absorb_p10_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "flow_absorb_p10"
+      ]
+    ],
+    "A_flow_opposed_p5_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "flow_opposed_p5"
+      ]
+    ],
+    "A_flow_opposed_p5_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "flow_opposed_p5"
+      ]
+    ],
+    "A_liq_burst_bias_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "liq_burst_bias"
+      ]
+    ],
+    "A_liq_burst_bias_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "liq_burst_bias"
+      ]
+    ],
+    "A_liq_down_absorb_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "liq_down_absorb"
+      ]
+    ],
+    "A_liq_down_absorb_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F18",
+        "liq_down_absorb"
+      ]
+    ],
+    "B_flow_absorb_p10_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "flow_absorb_p10"
+      ]
+    ],
+    "B_flow_absorb_p10_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "flow_absorb_p10"
+      ]
+    ],
+    "B_flow_opposed_p5_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "flow_opposed_p5"
+      ]
+    ],
+    "B_flow_opposed_p5_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "flow_opposed_p5"
+      ]
+    ],
+    "B_liq_burst_bias_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "liq_burst_bias"
+      ]
+    ],
+    "B_liq_burst_bias_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "liq_burst_bias"
+      ]
+    ],
+    "B_liq_down_absorb_P1": [
+      "P1",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "liq_down_absorb"
+      ]
+    ],
+    "B_liq_down_absorb_P2": [
+      "P2",
+      [
+        "F02",
+        "F15",
+        "F20",
+        "liq_down_absorb"
+      ]
+    ]
+  },
+  "phase": "supplemental, after primary development, before holdout",
+  "protocol": "0dac6af57eab848a7266a1a58d22f80b17bdb0bcac1b2cb93097005bd37f6bf9",
+  "rule": "Same parent and gate. Eliminate if the deterministic ten fails. Only survivors run 90 accounts. Count every trial. One pooled holdout list, at most three.",
+  "source": "2240804722bd070c298b2a7551e8243b9545d52dae30147253f2de97b37cef0e"
+}

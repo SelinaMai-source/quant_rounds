@@ -38,13 +38,18 @@ def batches(panel, columns):
             train.groupby("trade_date").instrument_id.transform("size") >= 2
         ].reset_index(drop=True)
         te = panel[panel.trade_date.dt.year == y]
-        check(tr.actual_exit_date.max() < pd.Timestamp(y, 1, 1) and len(te) > 0, "year barrier")
+        check(
+            tr.actual_exit_date.max() < pd.Timestamp(y, 1, 1) and len(te) > 0,
+            "year barrier",
+        )
         yield (
             y,
             (
                 tr[columns],
                 te[columns],
-                daily_relevance(tr, target="label_exit_rule_net", n_bins=10).to_numpy("i"),
+                daily_relevance(tr, target="label_exit_rule_net", n_bins=10).to_numpy(
+                    "i"
+                ),
                 tr.trade_date.factorize(sort=True)[0],
                 te.trade_date.to_numpy(),
             ),
@@ -74,7 +79,9 @@ def fit(job):
 def combine(code):
     results = []
     for y in YEARS:
-        z = np.concatenate([np.load(V / code / f"{y}_{i}.npy") for i in range(0, 150, 10)])
+        z = np.concatenate(
+            [np.load(V / code / f"{y}_{i}.npy") for i in range(0, 150, 10)]
+        )
         blends = z.reshape(3, 50, -1).mean(axis=1)
         results.append(np.vstack([blends, ensemble(z[:10], folds[y][-1])]))
     rank = np.concatenate(results, axis=1)
@@ -88,7 +95,7 @@ def combine(code):
     return sha(V / code / "rank.npy")
 
 
-def launch(stage, workers):
+def launch(stage, workers, replay_recent=False):
     global folds, specs
     check(not LOCK.exists(), "development closed")
     check(xgb.__version__ == read(PRIOR / "protocol.json")["xgb"], "xgboost")
@@ -98,7 +105,8 @@ def launch(stage, workers):
     check(sha(path) == receipt["sha256"], "factor delivery")
     z = pd.read_parquet(path)
     check(
-        z[KEYS].equals(x[KEYS]) and list(z.columns[2:]) == receipt["fields"], "event alignment"
+        z[KEYS].equals(x[KEYS]) and list(z.columns[2:]) == receipt["fields"],
+        "event alignment",
     )
     cols = receipt["fields"]
     x = x.join(z[cols])
@@ -108,6 +116,14 @@ def launch(stage, workers):
         return
     use = sorted(set(t for _, c in specs.values() for t in c))
     folds = dict(batches(x, use))
+    replay = {}
+    if replay_recent:
+        from cache51 import recent
+
+        check(stage == "domestic", "recent scores only")
+        for c in specs:
+            (V / c).mkdir(exist_ok=True)
+        replay = recent()
     jobs = []
     info = []
     for code, (profile, features) in specs.items():
@@ -133,7 +149,7 @@ def launch(stage, workers):
                     backoff=len(features) == 4 and tr[features[-1]].nunique() < 2,
                 )
             )
-            if info[-1]["backoff"]:
+            if info[-1]["backoff"] or code in replay:
                 # The three-column parent is identical by construction. Use its immutable seed ranks.
                 continue
             jobs.extend(
@@ -148,7 +164,7 @@ def launch(stage, workers):
             if i % 90 == 89:
                 print(i + 1, job, flush=True)
     for r in info:
-        if r["backoff"]:
+        if r["backoff"] and r["code"] not in replay:
             code = r["code"]
             y = r["year"]
             parent = code[0] + "_BASE_" + code[-2:]
@@ -158,12 +174,19 @@ def launch(stage, workers):
                 if not dst.exists():
                     dst.hardlink_to(src)
                 check(sha(dst) == sha(src), "parent replay")
-    seal(OUT / f"{stage}_models.json", {code: combine(code) for code in specs})
+    seal(
+        OUT / f"{stage}_models.json",
+        {
+            code: (replay[code]["current"] if code in replay else combine(code))
+            for code in specs
+        },
+    )
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("stage", choices=["archive", "domestic", "alternative", "new"])
     p.add_argument("--workers", type=int, default=34)
+    p.add_argument("--replay-recent", action="store_true")
     args = p.parse_args()
-    launch(args.stage, args.workers)
+    launch(args.stage, args.workers, args.replay_recent)

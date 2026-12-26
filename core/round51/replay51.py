@@ -16,7 +16,9 @@ def standard(code):
     # Independent stable tie resolution and schedule. No optimized schedule in this replay.
     ref = (
         n.P.assign(score=score)
-        .sort_values(["signal_date", "score", "instrument_id"], ascending=[True, False, True])
+        .sort_values(
+            ["signal_date", "score", "instrument_id"], ascending=[True, False, True]
+        )
         .groupby("signal_date")
         .head(3)
     )
@@ -68,5 +70,18 @@ if __name__ == "__main__":
     import argparse
 
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["archive", "domestic", "alternative", "new"])
+    p.add_argument(
+        "stage",
+        choices=[
+            "archive",
+            "domestic",
+            "alternative",
+            "new",
+            "costs",
+            "flow",
+            "context",
+            "pressure",
+            "participation",
+        ],
+    )
     audit(p.parse_args().stage)

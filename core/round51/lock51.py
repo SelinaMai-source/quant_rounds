@@ -32,7 +32,10 @@ METRICS = ["annual", "sharpe", "dd", "ex1", "ex2", "ex3"] + [str(y) for y in YEA
 QUARTET = ["annual", "sharpe", "dd", "ex3"]
 
 
-def cohort(stage, cols, dates, files):
+EXTRAS = ["costs", "flow", "context"]
+
+
+def cohort(stage, cols, dates, files, skipped):
     def include(name):
         files.append(stage + "_" + name)
         return OUT / files[-1]
@@ -43,7 +46,9 @@ def cohort(stage, cols, dates, files):
         expected.update(f"{base}_BASE_{p}" for base in BASES for p in MODELS)
     if cols:
         s = pd.read_csv(
-            include("correlation.csv"), dtype={"left": str}, float_precision="round_trip"
+            include("correlation.csv"),
+            dtype={"left": str},
+            float_precision="round_trip",
         )
         check(set(s.left) == set(cols), "all pairs")
         check(len(s) == len(cols) * 6, "correlation matrix")
@@ -55,6 +60,43 @@ def cohort(stage, cols, dates, files):
                 check(part.eligible.eq(ok).all(), "threshold")
                 if ok:
                     expected.update(f"{bid}_{name}_{p}" for p in MODELS)
+    if stage in EXTRAS:
+        prereg = read(include("registered.json"))
+        check(
+            set(prereg["candidates"]) == expected
+            and prereg["protocol"] == sha(PLAN)
+            and prereg["source"] == sha(OUT / (stage + "_receipt.json")),
+            "additional candidates",
+        )
+        folds = pd.read_csv(include("all_folds.csv"))
+        check(
+            len(folds) == 6 * len(expected) and set(folds.code) == expected,
+            "training days",
+        )
+        early = pd.read_csv(include("ten.csv"), float_precision="round_trip")
+        check(
+            set(early.code) == expected and len(early) == len(expected),
+            "ten-seed coverage",
+        )
+        parents = pd.read_csv(
+            OUT / "archive_accounts.csv", float_precision="round_trip"
+        )
+        parents = (
+            parents[(parents.factor == "BASE") & (parents.scenario == "ten")]
+            .set_index("code")
+            .to_dict("index")
+        )
+        for t in early.to_dict("records"):
+            par = parents[t["parent"]]
+            check(
+                t["parent"] == t["code"][0] + "_BASE_" + t["code"][-2:],
+                "parent identity",
+            )
+            decision = all(gates(t, par).values()) and t["passed"] >= par["passed"]
+            check(decision == t["advance"], "ordered veto")
+            if not decision:
+                skipped.append(dict(stage=stage, status="STOPPED_AT_TEN", **t))
+        expected = set(early.loc[early.advance, "code"])
     check(expected == set(design), "design completeness")
     if not expected:
         return []
@@ -72,6 +114,14 @@ def cohort(stage, cols, dates, files):
         set(df.code) == expected and len(df) == ledger["paths"] == len(design) * 91,
         "model completion",
     )
+    if stage in EXTRAS:
+        left = early[early.advance].set_index("code").sort_index()
+        right = df[df.scenario == "ten"].set_index("code").sort_index()
+        check(
+            left.index.equals(right.index)
+            and np.array_equal(left[METRICS].values, right[METRICS].values),
+            "ten recomputation",
+        )
     replay = pd.read_csv(include("replay.csv"))
     check(
         set(replay.code) == expected
@@ -79,14 +129,32 @@ def cohort(stage, cols, dates, files):
         and len(replay) == len(expected),
         "independent execution",
     )
+    event_years = pd.read_parquet(
+        D / "base.parquet",
+        columns=["trade_date"],
+        filters=[("trade_date", ">=", FIRST)],
+    ).trade_date.dt.year.to_numpy()
     for code in sorted(expected):
         check(
             design[code]
-            == [code[-2:], BASES[code[0]] + ([] if code[2:-3] == "BASE" else [code[2:-3]])],
+            == [
+                code[-2:],
+                BASES[code[0]] + ([] if code[2:-3] == "BASE" else [code[2:-3]]),
+            ],
             "features",
         )
         mfolds = train[train.code == code]
         check(sorted(mfolds.year) == YEARS, "fold membership")
+        for year in mfolds.loc[mfolds.backoff, "year"]:
+            ix = event_years == year
+            parent = code[0] + "_BASE_" + code[-2:]
+            check(
+                np.array_equal(
+                    np.load(V / code / "rank.npy")[:, ix],
+                    np.load(V / parent / "rank.npy")[:, ix],
+                ),
+                "cold-start value",
+            )
         folder = V / code
         check(
             sha(folder / "assets.npy") == ledger["nav"][code]
@@ -97,7 +165,8 @@ def cohort(stage, cols, dates, files):
         check(
             list(zip(x.scenario, x.batch, x.tie))
             == [
-                (scenario(g), g % 3, 735100 + i if g != 3 else -1) for _, g, i in jobs_for(code)
+                (scenario(g), g % 3, 735100 + i if g != 3 else -1)
+                for _, g, i in jobs_for(code)
             ],
             "pairing",
         )
@@ -185,37 +254,71 @@ def compare(scores, verified):
 
 def main():
     check(not LOCK.exists(), "already adjudicated")
-    files = ["protocol.json", "alt51_audit.json"]
+    files = ["protocol.json", "alt51_audit.json", "new_manifest_audit.json"]
+    if (OUT / "identical_fold_replay.json").is_file():
+        files.append("identical_fold_replay.json")
+        ranks = read(OUT / "domestic_models.json")
+        prior = read(OUT.parent / "round50/local_models.json")
+        receipt = read(OUT / files[-1])
+        check(
+            set(receipt) == {k for k in ranks if k[2:-3] in RECENT},
+            "expected score replays",
+        )
+        for k, record in receipt.items():
+            check(
+                record["prior"] == prior[k] and record["current"] == ranks[k],
+                "prior scores",
+            )
     cfg = read(PLAN)
     check(
-        sha(D / "market.parquet") == cfg["raw_development"]["market.parquet"], "calendar input"
+        sha(D / "market.parquet") == cfg["raw_development"]["market.parquet"],
+        "calendar input",
     )
     dates = pd.DatetimeIndex(
-        pd.read_parquet(D / "market.parquet", columns=["trade_date"]).trade_date.unique()
+        pd.read_parquet(
+            D / "market.parquet", columns=["trade_date"]
+        ).trade_date.unique()
     ).sort_values()
-    check(len(dates) == 1457 and dates.min() == FIRST and dates.max() == END, "calendar")
+    check(
+        len(dates) == 1457 and dates.min() == FIRST and dates.max() == END, "calendar"
+    )
     verified = {}
     scans = []
     unavailable = []
+    skipped = []
+    files.append("flow_audit.json")
     for stage, required in [
         ("archive", WIDE + EARLY),
         ("domestic", DAILY + RECENT),
         ("alternative", ALT),
         ("new", None),
+        *[(k, None) for k in EXTRAS],
     ]:
         files.append(stage + "_receipt.json")
         receipt = read(OUT / files[-1])
         names = receipt["fields"]
+        if stage == "new":
+            check(
+                names == read(OUT / "new_manifest_audit.json")["received"],
+                "new identifiers",
+            )
         check(sha(V / (stage + ".parquet")) == receipt["sha256"], "materialized values")
         check(
-            len(set(names)) == len(names) and not set(names) & (set(verified) | set(CORE)),
+            len(set(names)) == len(names)
+            and not set(names) & (set(verified) | set(CORE)),
             "duplicate field",
         )
         if stage == "alternative":
             unavailable = receipt.get("unavailable", [])
             check(set(unavailable).isdisjoint(names), "availability")
             check(
-                all(isinstance(receipt["verified"][k], bool) for k in names), "clock evidence"
+                all(isinstance(receipt["verified"][k], bool) for k in names),
+                "clock evidence",
+            )
+            audit = read(OUT / "alt51_audit.json")
+            check(
+                all(audit["verified"][k] is receipt["verified"][k] for k in names),
+                "clock mismatch",
             )
             verified.update({k: receipt["verified"][k] for k in names})
         else:
@@ -225,7 +328,9 @@ def main():
                 set(names + receipt.get("unavailable", [])) == set(required),
                 "research universe",
             )
-        scans += cohort(stage, names, dates, files)
+        scans += cohort(stage, names, dates, files, skipped)
+    files.append("screened_out.csv")
+    pd.DataFrame(skipped).to_csv(OUT / files[-1], index=False)
     df = pd.concat(scans, ignore_index=True)
     scores = summarise(df)
     comp, ranking = compare(scores, verified)
@@ -246,6 +351,8 @@ def main():
             validation=cfg["validation"],
             artifacts={f: sha(OUT / f) for f in files},
             development_accounts=len(df),
+            stopped_at_ten=skipped,
+            screen_only_paths=len(skipped),
             ranking=ranking.to_dict(orient="records"),
             matched_deltas=comp.to_dict(orient="records"),
             summary=scores.to_dict(orient="records"),

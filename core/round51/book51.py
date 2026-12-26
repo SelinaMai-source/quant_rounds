@@ -123,7 +123,20 @@ def launch(stage, workers):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=("archive", "domestic", "alternative", "new"))
+    p.add_argument(
+        "stage",
+        choices=(
+            "archive",
+            "domestic",
+            "alternative",
+            "new",
+            "costs",
+            "flow",
+            "context",
+            "pressure",
+            "participation",
+        ),
+    )
     p.add_argument("--workers", type=int, default=30)
     args = p.parse_args()
     launch(args.stage, args.workers)

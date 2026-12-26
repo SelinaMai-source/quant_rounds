@@ -1,0 +1,41 @@
+{
+  "availability": "Turnover series follow archived available_at date, not proof of first-release vintage.",
+  "fields": [
+    "down_p60",
+    "hhi_pre20",
+    "turn_p5",
+    "impact_p20",
+    "dist_to_120d_high",
+    "hist_limit_cnt_120d",
+    "hist_limit_premium_250d",
+    "vol_ratio_5_60"
+  ],
+  "overlap": {
+    "down_p60": {
+      "max_abs": 8.673617379884035e-19,
+      "observed": 29153,
+      "total": 29166,
+      "unequal": 0
+    },
+    "hhi_pre20": {
+      "max_abs": 7.928067924378723e-12,
+      "observed": 29166,
+      "total": 29166,
+      "unequal": 0
+    },
+    "impact_p20": {
+      "max_abs": 1.852884572118782e-22,
+      "observed": 29166,
+      "total": 29166,
+      "unequal": 0
+    },
+    "turn_p5": {
+      "max_abs": 4.996003610813204e-16,
+      "observed": 29166,
+      "total": 29166,
+      "unequal": 0
+    }
+  },
+  "recent_sha256": "6bb32d9e1363e390af8f13f98b735f0b59afab748e3af0900f36c3e88fa35f7b",
+  "sha256": "b83930949df2fea3563a146f2cc69cc4999a5774b5ca92be7b2548f1b6393c2d"
+}

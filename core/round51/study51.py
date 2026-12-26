@@ -99,9 +99,13 @@ def base():
         and sha(D / "base.parquet") == cfg["raw_development"]["base.parquet"],
         "protocol",
     )
-    x = parquet(D / "base.parquet", KEYS + CORE + ["actual_exit_date", "label_exit_rule_net"])
+    x = parquet(
+        D / "base.parquet", KEYS + CORE + ["actual_exit_date", "label_exit_rule_net"]
+    )
     check(
-        len(x) == 77179 and x.trade_date.max() < END and x.actual_exit_date.max().year <= 2022,
+        len(x) == 77179
+        and x.trade_date.max() < END
+        and x.actual_exit_date.max().year <= 2022,
         "universe or maturity",
     )
     return x
@@ -123,7 +127,10 @@ def design(x, stage, names):
                 if not ok:
                     continue
             for p in MODELS:
-                tested[f"{key}_{col or 'BASE'}_{p}"] = (p, cols + ([col] if col else []))
+                tested[f"{key}_{col or 'BASE'}_{p}"] = (
+                    p,
+                    cols + ([col] if col else []),
+                )
     if screen:
         pd.DataFrame(screen).to_csv(OUT / f"{stage}_correlation.csv", index=False)
     seal(OUT / f"{stage}_design.json", tested)
@@ -133,7 +140,8 @@ def design(x, stage, names):
 def ensemble(ranks, dates):
     n = pd.Series(dates).groupby(dates).transform("size").to_numpy()
     check(
-        ranks.shape == (10, len(n)) and np.isfinite(ranks).all(), "ten complete seeds required"
+        ranks.shape == (10, len(n)) and np.isfinite(ranks).all(),
+        "ten complete seeds required",
     )
     twice = 2 * ranks * n
     check(np.allclose(twice, np.rint(twice), rtol=0, atol=1e-7), "daily ranks")

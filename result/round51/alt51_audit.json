@@ -1,0 +1,1438 @@
+{
+  "annual_coverage": {
+    "2015": {
+      "lhb_buy1_conc": 2581,
+      "lhb_inst_net_ratio": 2581,
+      "lhb_lhasa_net_ratio": 2581,
+      "lhb_net_buy_ratio": 2581,
+      "margin_bal_chg_5d": 5338,
+      "margin_net_buy_ratio": 1542,
+      "rows": 17994
+    },
+    "2016": {
+      "lhb_buy1_conc": 2254,
+      "lhb_inst_net_ratio": 2254,
+      "lhb_lhasa_net_ratio": 2254,
+      "lhb_net_buy_ratio": 2254,
+      "margin_bal_chg_5d": 1385,
+      "margin_net_buy_ratio": 615,
+      "rows": 5875
+    },
+    "2017": {
+      "lhb_buy1_conc": 1891,
+      "lhb_inst_net_ratio": 1891,
+      "lhb_lhasa_net_ratio": 1891,
+      "lhb_net_buy_ratio": 1891,
+      "margin_bal_chg_5d": 699,
+      "margin_net_buy_ratio": 320,
+      "rows": 3364
+    },
+    "2018": {
+      "lhb_buy1_conc": 2165,
+      "lhb_inst_net_ratio": 2165,
+      "lhb_lhasa_net_ratio": 2165,
+      "lhb_net_buy_ratio": 2165,
+      "margin_bal_chg_5d": 937,
+      "margin_net_buy_ratio": 413,
+      "rows": 5066
+    },
+    "2019": {
+      "lhb_buy1_conc": 2505,
+      "lhb_inst_net_ratio": 2505,
+      "lhb_lhasa_net_ratio": 2505,
+      "lhb_net_buy_ratio": 2505,
+      "margin_bal_chg_5d": 2081,
+      "margin_net_buy_ratio": 895,
+      "rows": 7870
+    },
+    "2020": {
+      "lhb_buy1_conc": 2831,
+      "lhb_inst_net_ratio": 2831,
+      "lhb_lhasa_net_ratio": 2831,
+      "lhb_net_buy_ratio": 2831,
+      "margin_bal_chg_5d": 4186,
+      "margin_net_buy_ratio": 1653,
+      "rows": 10099
+    },
+    "2021": {
+      "lhb_buy1_conc": 2672,
+      "lhb_inst_net_ratio": 2672,
+      "lhb_lhasa_net_ratio": 2672,
+      "lhb_net_buy_ratio": 2672,
+      "margin_bal_chg_5d": 4646,
+      "margin_net_buy_ratio": 2144,
+      "rows": 10487
+    },
+    "2022": {
+      "lhb_buy1_conc": 2286,
+      "lhb_inst_net_ratio": 2286,
+      "lhb_lhasa_net_ratio": 2286,
+      "lhb_net_buy_ratio": 2286,
+      "margin_bal_chg_5d": 3679,
+      "margin_net_buy_ratio": 1669,
+      "rows": 10207
+    },
+    "2023": {
+      "lhb_buy1_conc": 2520,
+      "lhb_inst_net_ratio": 2520,
+      "lhb_lhasa_net_ratio": 2520,
+      "lhb_net_buy_ratio": 2520,
+      "margin_bal_chg_5d": 3103,
+      "margin_net_buy_ratio": 1337,
+      "rows": 6217
+    }
+  },
+  "base_sha256": "5903fcda4b49d434e5027fd4302c4f16c351ccec0d588a1947a26d60679954bf",
+  "clock": "2015–2017 warm-up. 2018–2023 development. Latest exchange session 2023-12-29.",
+  "coverage": {
+    "lhb_buy1_conc": {
+      "rate": 0.29990389620790453,
+      "valid": 14979
+    },
+    "lhb_inst_net_ratio": {
+      "rate": 0.29990389620790453,
+      "valid": 14979
+    },
+    "lhb_lhasa_net_ratio": {
+      "rate": 0.29990389620790453,
+      "valid": 14979
+    },
+    "lhb_net_buy_ratio": {
+      "rate": 0.29990389620790453,
+      "valid": 14979
+    },
+    "margin_bal_chg_5d": {
+      "rate": 0.3730428863172226,
+      "valid": 18632
+    },
+    "margin_net_buy_ratio": {
+      "rate": 0.16239538701797943,
+      "valid": 8111
+    }
+  },
+  "development_clock_counts": {
+    "flow_incomplete": 28,
+    "friday_pre0915": 1651,
+    "local_available_and_updated_by_0915": 1762,
+    "local_change_nonmissing": 18636,
+    "local_matches": 18730,
+    "local_net_nonmissing": 18730,
+    "official_confirmed_net": 8111,
+    "official_direct_repayment": 8977,
+    "official_five_day_change": 18632,
+    "official_preceding_balance_missing": 28,
+    "public_local_same": 18726,
+    "public_matches": 18726,
+    "published_balance_flow_agree": 17842,
+    "published_balance_flow_disagree": 856,
+    "signals": 49946,
+    "sz_diagnostic_matches": 9731
+  },
+  "development_rows": 49946,
+  "event_clock": [
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 17,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 2459,
+      "local_matches": 2487,
+      "local_net_nonmissing": 2487,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 2443,
+      "official_preceding_balance_missing": 17,
+      "public_local_same": 2471,
+      "public_matches": 2471,
+      "published_balance_flow_agree": 2454,
+      "published_balance_flow_disagree": 0,
+      "signals": 11699,
+      "sz_diagnostic_matches": 2454,
+      "year": 2015
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 31,
+      "friday_pre0915": 201,
+      "local_available_and_updated_by_0915": 210,
+      "local_change_nonmissing": 2895,
+      "local_matches": 2944,
+      "local_net_nonmissing": 2944,
+      "official_confirmed_net": 1542,
+      "official_direct_repayment": 2944,
+      "official_five_day_change": 2895,
+      "official_preceding_balance_missing": 31,
+      "public_local_same": 2944,
+      "public_matches": 2944,
+      "published_balance_flow_agree": 1542,
+      "published_balance_flow_disagree": 1371,
+      "signals": 6295,
+      "sz_diagnostic_matches": 0,
+      "year": 2015
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 0,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 695,
+      "local_matches": 695,
+      "local_net_nonmissing": 695,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 692,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 692,
+      "public_matches": 692,
+      "published_balance_flow_agree": 692,
+      "published_balance_flow_disagree": 0,
+      "signals": 4041,
+      "sz_diagnostic_matches": 692,
+      "year": 2016
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 1,
+      "friday_pre0915": 97,
+      "local_available_and_updated_by_0915": 100,
+      "local_change_nonmissing": 693,
+      "local_matches": 694,
+      "local_net_nonmissing": 694,
+      "official_confirmed_net": 615,
+      "official_direct_repayment": 694,
+      "official_five_day_change": 693,
+      "official_preceding_balance_missing": 1,
+      "public_local_same": 694,
+      "public_matches": 694,
+      "published_balance_flow_agree": 615,
+      "published_balance_flow_disagree": 78,
+      "signals": 1834,
+      "sz_diagnostic_matches": 0,
+      "year": 2016
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 0,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 344,
+      "local_matches": 345,
+      "local_net_nonmissing": 345,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 341,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 342,
+      "public_matches": 342,
+      "published_balance_flow_agree": 342,
+      "published_balance_flow_disagree": 0,
+      "signals": 2225,
+      "sz_diagnostic_matches": 342,
+      "year": 2017
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 0,
+      "friday_pre0915": 65,
+      "local_available_and_updated_by_0915": 67,
+      "local_change_nonmissing": 358,
+      "local_matches": 360,
+      "local_net_nonmissing": 360,
+      "official_confirmed_net": 320,
+      "official_direct_repayment": 360,
+      "official_five_day_change": 358,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 360,
+      "public_matches": 360,
+      "published_balance_flow_agree": 320,
+      "published_balance_flow_disagree": 40,
+      "signals": 1139,
+      "sz_diagnostic_matches": 0,
+      "year": 2017
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 0,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 482,
+      "local_matches": 484,
+      "local_net_nonmissing": 484,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 482,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 484,
+      "public_matches": 484,
+      "published_balance_flow_agree": 484,
+      "published_balance_flow_disagree": 0,
+      "signals": 3503,
+      "sz_diagnostic_matches": 484,
+      "year": 2018
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 0,
+      "friday_pre0915": 85,
+      "local_available_and_updated_by_0915": 89,
+      "local_change_nonmissing": 455,
+      "local_matches": 455,
+      "local_net_nonmissing": 455,
+      "official_confirmed_net": 413,
+      "official_direct_repayment": 455,
+      "official_five_day_change": 455,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 455,
+      "public_matches": 455,
+      "published_balance_flow_agree": 413,
+      "published_balance_flow_disagree": 42,
+      "signals": 1563,
+      "sz_diagnostic_matches": 0,
+      "year": 2018
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 14,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 1092,
+      "local_matches": 1123,
+      "local_net_nonmissing": 1123,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 1089,
+      "official_preceding_balance_missing": 14,
+      "public_local_same": 1120,
+      "public_matches": 1120,
+      "published_balance_flow_agree": 1106,
+      "published_balance_flow_disagree": 0,
+      "signals": 5344,
+      "sz_diagnostic_matches": 1106,
+      "year": 2019
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 7,
+      "friday_pre0915": 176,
+      "local_available_and_updated_by_0915": 199,
+      "local_change_nonmissing": 992,
+      "local_matches": 1005,
+      "local_net_nonmissing": 1005,
+      "official_confirmed_net": 895,
+      "official_direct_repayment": 1005,
+      "official_five_day_change": 992,
+      "official_preceding_balance_missing": 7,
+      "public_local_same": 1005,
+      "public_matches": 1005,
+      "published_balance_flow_agree": 895,
+      "published_balance_flow_disagree": 103,
+      "signals": 2526,
+      "sz_diagnostic_matches": 0,
+      "year": 2019
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 1,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 2253,
+      "local_matches": 2256,
+      "local_net_nonmissing": 2256,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 2253,
+      "official_preceding_balance_missing": 1,
+      "public_local_same": 2256,
+      "public_matches": 2256,
+      "published_balance_flow_agree": 2255,
+      "published_balance_flow_disagree": 0,
+      "signals": 6347,
+      "sz_diagnostic_matches": 2255,
+      "year": 2020
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 1,
+      "friday_pre0915": 309,
+      "local_available_and_updated_by_0915": 347,
+      "local_change_nonmissing": 1933,
+      "local_matches": 1934,
+      "local_net_nonmissing": 1934,
+      "official_confirmed_net": 1653,
+      "official_direct_repayment": 1934,
+      "official_five_day_change": 1933,
+      "official_preceding_balance_missing": 1,
+      "public_local_same": 1934,
+      "public_matches": 1934,
+      "published_balance_flow_agree": 1653,
+      "published_balance_flow_disagree": 280,
+      "signals": 3752,
+      "sz_diagnostic_matches": 0,
+      "year": 2020
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 0,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 2193,
+      "local_matches": 2197,
+      "local_net_nonmissing": 2197,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 2193,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 2197,
+      "public_matches": 2197,
+      "published_balance_flow_agree": 2197,
+      "published_balance_flow_disagree": 0,
+      "signals": 5628,
+      "sz_diagnostic_matches": 2197,
+      "year": 2021
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 0,
+      "friday_pre0915": 440,
+      "local_available_and_updated_by_0915": 459,
+      "local_change_nonmissing": 2453,
+      "local_matches": 2454,
+      "local_net_nonmissing": 2454,
+      "official_confirmed_net": 2144,
+      "official_direct_repayment": 2454,
+      "official_five_day_change": 2453,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 2454,
+      "public_matches": 2454,
+      "published_balance_flow_agree": 2144,
+      "published_balance_flow_disagree": 310,
+      "signals": 4859,
+      "sz_diagnostic_matches": 0,
+      "year": 2021
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 3,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 1937,
+      "local_matches": 1960,
+      "local_net_nonmissing": 1960,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 1937,
+      "official_preceding_balance_missing": 3,
+      "public_local_same": 1960,
+      "public_matches": 1960,
+      "published_balance_flow_agree": 1957,
+      "published_balance_flow_disagree": 0,
+      "signals": 6018,
+      "sz_diagnostic_matches": 1957,
+      "year": 2022
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 2,
+      "friday_pre0915": 358,
+      "local_available_and_updated_by_0915": 372,
+      "local_change_nonmissing": 1742,
+      "local_matches": 1756,
+      "local_net_nonmissing": 1756,
+      "official_confirmed_net": 1669,
+      "official_direct_repayment": 1756,
+      "official_five_day_change": 1742,
+      "official_preceding_balance_missing": 2,
+      "public_local_same": 1756,
+      "public_matches": 1756,
+      "published_balance_flow_agree": 1669,
+      "published_balance_flow_disagree": 85,
+      "signals": 4189,
+      "sz_diagnostic_matches": 0,
+      "year": 2022
+    },
+    {
+      "exchange": "XSHE",
+      "flow_incomplete": 0,
+      "friday_pre0915": 0,
+      "local_available_and_updated_by_0915": 0,
+      "local_change_nonmissing": 1731,
+      "local_matches": 1733,
+      "local_net_nonmissing": 1733,
+      "official_confirmed_net": 0,
+      "official_direct_repayment": 0,
+      "official_five_day_change": 1730,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 1732,
+      "public_matches": 1732,
+      "published_balance_flow_agree": 1732,
+      "published_balance_flow_disagree": 0,
+      "signals": 3544,
+      "sz_diagnostic_matches": 1732,
+      "year": 2023
+    },
+    {
+      "exchange": "XSHG",
+      "flow_incomplete": 0,
+      "friday_pre0915": 283,
+      "local_available_and_updated_by_0915": 296,
+      "local_change_nonmissing": 1373,
+      "local_matches": 1373,
+      "local_net_nonmissing": 1373,
+      "official_confirmed_net": 1337,
+      "official_direct_repayment": 1373,
+      "official_five_day_change": 1373,
+      "official_preceding_balance_missing": 0,
+      "public_local_same": 1373,
+      "public_matches": 1373,
+      "published_balance_flow_agree": 1337,
+      "published_balance_flow_disagree": 36,
+      "signals": 2673,
+      "sz_diagnostic_matches": 0,
+      "year": 2023
+    }
+  ],
+  "exchange_spot_checks": {
+    "2018": {
+      "XSHE": {
+        "amount_tolerance_yuan": 1.0,
+        "available": 1,
+        "different_lengths": 0,
+        "max_error_yuan": 0.46,
+        "symbols": 1,
+        "within_tolerance": 1
+      },
+      "XSHG": {
+        "amount_tolerance_yuan": 0.01,
+        "available": 9,
+        "different_lengths": 0,
+        "max_error_yuan": 0.0,
+        "symbols": 9,
+        "within_tolerance": 9
+      },
+      "day": "2018-06-15"
+    },
+    "2019": {
+      "XSHE": {
+        "amount_tolerance_yuan": 1.0,
+        "available": 1,
+        "different_lengths": 0,
+        "max_error_yuan": 0.4,
+        "symbols": 1,
+        "within_tolerance": 1
+      },
+      "XSHG": {
+        "amount_tolerance_yuan": 0.01,
+        "available": 11,
+        "different_lengths": 0,
+        "max_error_yuan": 0.0,
+        "symbols": 11,
+        "within_tolerance": 11
+      },
+      "day": "2019-06-17"
+    },
+    "2020": {
+      "XSHE": {
+        "amount_tolerance_yuan": 1.0,
+        "available": 1,
+        "different_lengths": 0,
+        "max_error_yuan": 0.31,
+        "symbols": 1,
+        "within_tolerance": 1
+      },
+      "XSHG": {
+        "amount_tolerance_yuan": 0.01,
+        "available": 11,
+        "different_lengths": 0,
+        "max_error_yuan": 0.0,
+        "symbols": 11,
+        "within_tolerance": 11
+      },
+      "day": "2020-06-15"
+    },
+    "2021": {
+      "XSHE": {
+        "amount_tolerance_yuan": 1.0,
+        "available": 1,
+        "different_lengths": 0,
+        "max_error_yuan": 0.48,
+        "symbols": 1,
+        "within_tolerance": 1
+      },
+      "XSHG": {
+        "amount_tolerance_yuan": 0.01,
+        "available": 10,
+        "different_lengths": 0,
+        "max_error_yuan": 0.0,
+        "symbols": 10,
+        "within_tolerance": 10
+      },
+      "day": "2021-06-15"
+    },
+    "2022": {
+      "XSHE": {
+        "amount_tolerance_yuan": 1.0,
+        "available": 1,
+        "different_lengths": 0,
+        "max_error_yuan": 0.45,
+        "symbols": 1,
+        "within_tolerance": 1
+      },
+      "XSHG": {
+        "amount_tolerance_yuan": 0.01,
+        "available": 17,
+        "different_lengths": 0,
+        "max_error_yuan": 0.0,
+        "symbols": 17,
+        "within_tolerance": 17
+      },
+      "day": "2022-06-15"
+    },
+    "2023": {
+      "XSHE": {
+        "amount_tolerance_yuan": 1.0,
+        "available": 1,
+        "different_lengths": 0,
+        "max_error_yuan": 0.0,
+        "symbols": 1,
+        "within_tolerance": 1
+      },
+      "XSHG": {
+        "amount_tolerance_yuan": 0.01,
+        "available": 15,
+        "different_lengths": 0,
+        "max_error_yuan": 0.8,
+        "symbols": 15,
+        "within_tolerance": 14
+      },
+      "day": "2023-06-15"
+    }
+  },
+  "first_release_verified": {
+    "lhb_buy1_conc": false,
+    "lhb_inst_net_ratio": false,
+    "lhb_net_buy_ratio": false,
+    "margin_bal_chg_5d": false,
+    "margin_net_buy_ratio": false
+  },
+  "from": "2015-01-05",
+  "lhb_buy1_conc": "Largest buy-side amount divided by the sum of all five buy-side amounts. Missing on incomplete lists.",
+  "lhb_by_year": {
+    "2015": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 1557,
+      "institution_zero_by_verified_absence": 1024,
+      "matched_keys": 2581,
+      "repeated_reasons": 180,
+      "source_counts": {
+        "buy": 93721,
+        "institution": 10267,
+        "net": 19400,
+        "sell": 96214
+      },
+      "source_daily_matches": 2761,
+      "source_hashes": {
+        "buy": "d948714b59ab8bff667e27f30db737db8a45e9e56b722d395b90281fbd85f435",
+        "inst": "0e3f1b9ac2148e542456e93128a86215fc37e6560773483f9a49be2b968ed7b2",
+        "net": "dd8299d6ec7bf6744b057725b064020b4504b313cd42e7d0fa21f66b6e5d7896",
+        "sell": "6831b046bba018cc2dd1326fe59c3b8feb8620e516bbd1ec52139f48e6afdb2c"
+      },
+      "turnover_disagreement_gt_1pct": 54
+    },
+    "2016": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 1187,
+      "institution_zero_by_verified_absence": 1067,
+      "matched_keys": 2254,
+      "repeated_reasons": 226,
+      "source_counts": {
+        "buy": 59054,
+        "institution": 5486,
+        "net": 12849,
+        "sell": 63679
+      },
+      "source_daily_matches": 2480,
+      "source_hashes": {
+        "buy": "b8a50ae245bbfb0ce15d9d169e9405264b50ae5fa01a3691928654b5f4aa5d14",
+        "inst": "d0c2653975fac038daab76617ffe02e82b65cbb2d662182b32b6cc771fa98bf0",
+        "net": "57c0ffd867bac59f971eb02d553be208aa29d28731e9fc90b64c43f3ff8f7e67",
+        "sell": "4019df3eb290632749df94406d1c0fd98b380a50352aa6377333597b456fe10e"
+      },
+      "turnover_disagreement_gt_1pct": 66
+    },
+    "2017": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 662,
+      "institution_zero_by_verified_absence": 1229,
+      "matched_keys": 1891,
+      "repeated_reasons": 148,
+      "source_counts": {
+        "buy": 62146,
+        "institution": 4151,
+        "net": 13746,
+        "sell": 67915
+      },
+      "source_daily_matches": 2039,
+      "source_hashes": {
+        "buy": "aa9ae8955323485d66753c60de5949af67be4642ef4b790287c5fd009914ab93",
+        "inst": "5da395633dcf5a3e14463c89626b2c9558c37a3a8284d72b0a01b668b8ccc5be",
+        "net": "188192071f2cd09cba21781838d661743ca5f97d1f0a0d6c1b25828c57f6e456",
+        "sell": "72abb677ab3a205be6c25d1c099e5670483be062febc0678319d73664579b8ec"
+      },
+      "turnover_disagreement_gt_1pct": 36
+    },
+    "2018": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 542,
+      "institution_zero_by_verified_absence": 1623,
+      "matched_keys": 2165,
+      "repeated_reasons": 185,
+      "source_counts": {
+        "buy": 73547,
+        "institution": 3237,
+        "net": 14940,
+        "sell": 73044
+      },
+      "source_daily_matches": 2350,
+      "source_hashes": {
+        "buy": "6ba061760abfcea211a009b14a263feed98747a77d087e7e47ca9a08a759a15c",
+        "inst": "d31a2a2b5c512d46caa9eb698333af7415796b38467d670d313440a8fba0e071",
+        "net": "b6830418fa19d02f2ddf42bbaa47cf0905ef6a05e5e281dc5dea493cdbcc00a5",
+        "sell": "98abe4de8216663288b976e51d3dd41127ea685c30b980b890facec523d6558a"
+      },
+      "turnover_disagreement_gt_1pct": 18
+    },
+    "2019": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 679,
+      "institution_zero_by_verified_absence": 1826,
+      "matched_keys": 2505,
+      "repeated_reasons": 195,
+      "source_counts": {
+        "buy": 76935,
+        "institution": 3319,
+        "net": 15578,
+        "sell": 77237
+      },
+      "source_daily_matches": 2700,
+      "source_hashes": {
+        "buy": "bac0c4f8ba56787bfaeab07678d1f17bae2a5d246bf33bdc32603256f8a82504",
+        "inst": "bd27cdd6b34611c1caffc64b8ca3a622c01fe915fb15bc7bdd0413b361209760",
+        "net": "ce5db8685e634bf1cd5ca66c77ed51f29c7c91c11e79e53cae9d763415644c48",
+        "sell": "d39c39b6c70129bdb7b984508e9e8ac1ab225cb53b0d714dd24a7cf9744d0b1b"
+      },
+      "turnover_disagreement_gt_1pct": 39
+    },
+    "2020": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 1309,
+      "institution_zero_by_verified_absence": 1522,
+      "matched_keys": 2831,
+      "repeated_reasons": 229,
+      "source_counts": {
+        "buy": 88620,
+        "institution": 6567,
+        "net": 17957,
+        "sell": 89033
+      },
+      "source_daily_matches": 3060,
+      "source_hashes": {
+        "buy": "92ebe8fdef5defa35f034fcc9dfb99137293b5fa451c4aa3b1c6c98403acd6e3",
+        "inst": "71ecf82ca7c2417eae9f23032b90ce5a0a3bebbde6efcc1d2daa9b180744bce2",
+        "net": "51eeda9e4983d4e18e8a8a4756d3a4763bc972475f9ff3adfb99883b7b3b102f",
+        "sell": "e76fc4f87eb2474d16dfc4d8ac77658dee96683a4a9823f5eadbd30027ae666f"
+      },
+      "turnover_disagreement_gt_1pct": 44
+    },
+    "2021": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 1524,
+      "institution_zero_by_verified_absence": 1148,
+      "matched_keys": 2672,
+      "repeated_reasons": 174,
+      "source_counts": {
+        "buy": 83865,
+        "institution": 8412,
+        "net": 16877,
+        "sell": 83720
+      },
+      "source_daily_matches": 2846,
+      "source_hashes": {
+        "buy": "1b2e140d1bd042593e05e133a022064b25d8c56f35511045473cc0e8c728774b",
+        "inst": "6754f2d9d85b09b119babcaf764d63cee989cdfeba64049fcd33cbd73537c637",
+        "net": "2d9ffda66109e9478c38d9d4ce7ff7482156573516f142b9c6bac5c9beeefb1c",
+        "sell": "2e5039b55a949fc7184e3783af9994843f9d04bf16983f388dfaca34d86fcc95"
+      },
+      "turnover_disagreement_gt_1pct": 0
+    },
+    "2022": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 1201,
+      "institution_zero_by_verified_absence": 1085,
+      "matched_keys": 2286,
+      "repeated_reasons": 185,
+      "source_counts": {
+        "buy": 85012,
+        "institution": 7893,
+        "net": 17052,
+        "sell": 85122
+      },
+      "source_daily_matches": 2471,
+      "source_hashes": {
+        "buy": "0a6aefce35a7d08c7ac74078cca1e9c26a93e63cac457766f9fe74289e3dd7a4",
+        "inst": "d9b77ad332dc10b3af221af42ee434d8db69656eff80e6a5df96219734e9a015",
+        "net": "8d997004646bb81099fe1c2142e46f5a8abbabcdd2dc460e7cf55fbfb4c2ae52",
+        "sell": "dc54e4bb39a94296f681b986aff02ef4b5e94f687b5c97d0031bb1621400f399"
+      },
+      "turnover_disagreement_gt_1pct": 0
+    },
+    "2023": {
+      "conflicts": {
+        "lhb_buy1_conc": 0,
+        "lhb_inst_net_ratio": 0,
+        "lhb_lhasa_net_ratio": 0,
+        "lhb_net_buy_ratio": 0
+      },
+      "institution_reported": 1601,
+      "institution_zero_by_verified_absence": 919,
+      "matched_keys": 2520,
+      "repeated_reasons": 207,
+      "source_counts": {
+        "buy": 76270,
+        "institution": 8197,
+        "net": 15286,
+        "sell": 76311
+      },
+      "source_daily_matches": 2727,
+      "source_hashes": {
+        "buy": "795909dfc7b79e6abe7a01ff5a29bf43469295db4e7e85a3dfd4d8b0985fd3f8",
+        "inst": "93423dc4c9227a4466baf23aaf285b6bd33330218507d15f81668dfcd88caa90",
+        "net": "b09fb3d3e2d99f6713213804e3af2fddb049730f2bb3b11c81fddebf820a9f24",
+        "sell": "50e727c4cf3cded2cff46f2dad96fdb1d09e9f33694aa25ba5b33dff60ddf340"
+      },
+      "turnover_disagreement_gt_1pct": 0
+    }
+  },
+  "lhb_inst_net_ratio": "One-day reported institutional net buy / local T-day turnover. Zero only when both five-seat lists are complete and identify no institutional seat or when the source reports zero.",
+  "lhb_lhasa_net_ratio": "Reference only. Net of disclosed seats with 拉萨 in the department name over T turnover. Exact mirrored entries counted once. No inference about investor identity.",
+  "lhb_net_buy_ratio": "One-day reported net buy / local T-day turnover. Multiple equivalent reasons count once. Multi-session and financing-only bulletins excluded.",
+  "lhb_spot_method": "June 15, or the next weekday, each development year. All Shanghai main-board daily A-share reason codes 11-14, plus the first single-session stock on the first Shenzhen public results page. Compare the ordered buy and sell amounts independently. No model output or event key was used in sample selection.",
+  "lhb_time": "The historical vendor reports carry trade dates, not verifiable publication or revision times. Only same-day variables were requested for archived pages. All three columns are time-assumption diagnostics, never validation inputs.",
+  "margin_bal_chg_5d": "Both exchanges. Published balance at T divided by positive published balance five exchange sessions earlier, minus one. Missing on either end remains missing.",
+  "margin_net_buy_ratio": "Shanghai only. Published financing purchases minus published repayments, divided by local T-day turnover. Retain only if also equal to the change in published financing balance from T-1 to T within one cent. Never infer an unobserved repayment.",
+  "margin_revision": "Shanghai uses the last submission by 22:00 for public figures. Shenzhen specifies regulatory-only corrections, with ordinary or emergency submissions used for disclosure. A vendor update timestamp may reflect late loading. We cannot rule out later changes to the historical download itself.",
+  "margin_time": "Both exchanges prescribe pre-open disclosure. These downloads have no immutable record of the original minute or revisions. A venue disclosure rule is not evidence of receipt before the 09:15 call auction.",
+  "missing": "Non-disclosures and missing instrument dates are not filled. Repeat reasons with conflicting values are excluded by field. Reference and sensitivity data are not eligible factors.",
+  "official": {
+    "2015": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 97047
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 97047
+          },
+          "local_only": 244,
+          "matched": 97047,
+          "public_only": 1708
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 98755,
+        "sha256": "c30dc337eddceab95358d244782a82924a0eb46685e814389ec325c05254ae3f"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 120725
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 120725
+          },
+          "local_only": 0,
+          "matched": 120725,
+          "public_only": 3106,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 120725
+          }
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 123831,
+        "sha256": "40793250967b4be6d82e0cd1a5f87f8babcb45ba32a9646b0095307c135fae31"
+      }
+    },
+    "2016": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 95803
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 95803
+          },
+          "local_only": 259,
+          "matched": 95803,
+          "public_only": 1723
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 97526,
+        "sha256": "b6b44b5f275d016ee7e2bbc891982d724e0788d3132255261317021b33e8563c"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 119454
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 119454
+          },
+          "local_only": 0,
+          "matched": 119454,
+          "public_only": 3904,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 119454
+          }
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 123358,
+        "sha256": "a12314a04f8967a37d98512a5034b653ea10ee1cf6eb601a772b5c3be6dd4b26"
+      }
+    },
+    "2017": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 103091
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 103091
+          },
+          "local_only": 488,
+          "matched": 103091,
+          "public_only": 2296
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 105387,
+        "sha256": "1dd03a245a2a9caa6cdb6586e70b9890382a6396fa3a68694ae3be6dabe881cb"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 127176
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 127176
+          },
+          "local_only": 0,
+          "matched": 127176,
+          "public_only": 3588,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 127176
+          }
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 130764,
+        "sha256": "f1b5668cb0e0b110320275ed8c86986c817cb1013806c5661470d22e7ea62518"
+      }
+    },
+    "2018": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 102782
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 102782
+          },
+          "local_only": 483,
+          "matched": 102782,
+          "public_only": 3190
+        },
+        "days": 243,
+        "missing": [],
+        "rows": 105972,
+        "sha256": "28d1e2a7fafdf71ba86045b4e84d223b74fabc5a1efb0e61267e3f3b643e3356"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 127214
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 127214
+          },
+          "local_only": 0,
+          "matched": 127214,
+          "public_only": 5634,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 127214
+          }
+        },
+        "days": 243,
+        "missing": [],
+        "rows": 132848,
+        "sha256": "4f2197eea0aeb73ed1c4a32b623a9d3f88257f59caa4ca2dd68dc9e9b4c001ec"
+      }
+    },
+    "2019": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 137582
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 137582
+          },
+          "local_only": 232,
+          "matched": 137582,
+          "public_only": 4652
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 142234,
+        "sha256": "3e09ff591909a28a973ccbb22d153e4ccd09eea1eee6908e6e127206093ed0b1"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 157210
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 157210
+          },
+          "local_only": 0,
+          "matched": 157210,
+          "public_only": 9777,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 157210
+          }
+        },
+        "days": 244,
+        "missing": [],
+        "rows": 166987,
+        "sha256": "b1568fff54c509a1e4b6c5405986c5fc335807ed71ee292e6e489ea5edeb2d31"
+      }
+    },
+    "2020": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 197472
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 197472
+          },
+          "local_only": 0,
+          "matched": 197472,
+          "public_only": 7425
+        },
+        "days": 243,
+        "missing": [],
+        "rows": 204897,
+        "sha256": "8316c49108071bfbef9503b342b7fc9fac483f2df3f0bf91dc83b1e45d3b39ee"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 226537
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 226537
+          },
+          "local_only": 0,
+          "matched": 226537,
+          "public_only": 15738,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 226537
+          }
+        },
+        "days": 243,
+        "missing": [],
+        "rows": 242275,
+        "sha256": "617afa6307dee23d841d0b8705f915962608e96ce03ac1cd7dfa50f19cdc5d08"
+      }
+    },
+    "2021": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 231352
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 231352
+          },
+          "local_only": 0,
+          "matched": 231352,
+          "public_only": 10825
+        },
+        "days": 243,
+        "missing": [],
+        "rows": 242177,
+        "sha256": "72929ee731f5aa726094827df0b1b52182349ab51b0247f65b83c5dbe712c940"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 265927
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 265927
+          },
+          "local_only": 0,
+          "matched": 265927,
+          "public_only": 24679,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 265927
+          }
+        },
+        "days": 243,
+        "missing": [],
+        "rows": 290606,
+        "sha256": "dbeff77180ead043689eb1f01a6f9b8e4a4dc83beec7d7ed609bd98bae848134"
+      }
+    },
+    "2022": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 294460
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 294460
+          },
+          "local_only": 50,
+          "matched": 294460,
+          "public_only": 16658
+        },
+        "days": 242,
+        "missing": [],
+        "rows": 311118,
+        "sha256": "6f619ad81cdfb42d85d8b70042bbc202aff33ec5cf36cc2ce26679594285dd1b"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 308909
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 308909
+          },
+          "local_only": 0,
+          "matched": 308909,
+          "public_only": 30028,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 308909
+          }
+        },
+        "days": 242,
+        "missing": [],
+        "rows": 338937,
+        "sha256": "29cc3c1f1504a8de3e3e6fa0e448b6dfaf7220967269c680966a6b3e5d7836b9"
+      }
+    },
+    "2023": {
+      "XSHE": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 404107
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 404107
+          },
+          "local_only": 242,
+          "matched": 404107,
+          "public_only": 22313
+        },
+        "days": 242,
+        "missing": [],
+        "rows": 426420,
+        "sha256": "76fae0fb624e358e3e23d6e1067c606767b148ac57c4c237f3da84d2e184b79d"
+      },
+      "XSHG": {
+        "comparison": {
+          "balance": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 372984
+          },
+          "buy": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 372984
+          },
+          "local_only": 0,
+          "matched": 372984,
+          "public_only": 39114,
+          "repay": {
+            "differ": 0,
+            "max_abs_diff": 0.0,
+            "missing_pair": 0,
+            "within_cent": 372984
+          }
+        },
+        "days": 242,
+        "missing": [],
+        "rows": 412098,
+        "sha256": "6a635203d3c31e8394fb1036749d5e9d26459e00f4fa2cd205f7db7a2c489cbc"
+      }
+    }
+  },
+  "official_comparison": {
+    "XSHE": {
+      "balance": {
+        "differ": 0,
+        "max_abs_diff": 0,
+        "missing_pair": 0,
+        "within_cent": 1663696
+      },
+      "buy": {
+        "differ": 0,
+        "max_abs_diff": 0,
+        "missing_pair": 0,
+        "within_cent": 1663696
+      },
+      "days": 2189,
+      "local_only": 1998,
+      "matched": 1663696,
+      "public_only": 70790,
+      "rows": 1734486
+    },
+    "XSHG": {
+      "balance": {
+        "differ": 0,
+        "max_abs_diff": 0,
+        "missing_pair": 0,
+        "within_cent": 1826136
+      },
+      "buy": {
+        "differ": 0,
+        "max_abs_diff": 0,
+        "missing_pair": 0,
+        "within_cent": 1826136
+      },
+      "days": 2189,
+      "local_only": 0,
+      "matched": 1826136,
+      "public_only": 135568,
+      "repay": {
+        "differ": 0,
+        "max_abs_diff": 0,
+        "missing_pair": 0,
+        "within_cent": 1826136
+      },
+      "rows": 1961704
+    }
+  },
+  "reports": {
+    "buy": "RPT_BILLBOARD_DAILYDETAILSBUY",
+    "inst": "RPT_ORGANIZATION_TRADE_DETAILS",
+    "net": "RPT_DAILYBILLBOARD_DETAILSNEW",
+    "sell": "RPT_BILLBOARD_DAILYDETAILSSELL"
+  },
+  "rows": 77179,
+  "sensitivity_sha256": "0214047f154871fa05250e4855b7109d39c9240cf96d176ab5fe04c663b415d4",
+  "sha256": "23b730f3ad85a92924cd422cf61d9cbf0c77754742288d53844c0dfc4966d151",
+  "shenzhen": "No repayment column in the public XLSX. File date from the request is corroborated by same-day local buy amount and balance. Local repayments are excluded from confirmed flows. The separate diagnostic requires agreement of buy, balance, and adjacent balance change.",
+  "source_clock": "Local availability day no later than T+1 and UTC update converted to Asia/Shanghai strictly earlier than T+1 09:15. Clock check only. Not used for selection.",
+  "source_urls": {
+    "billboard": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "exchange_rules_sse": "https://www.sse.com.cn/services/tradingservice/margin/rules/c/c_20150912_3987306.shtml",
+    "exchange_rules_szse": "https://investor.szse.cn/knowledge/stock/margin/t20190724_568897.html",
+    "sse_margin": "https://www.sse.com.cn/market/othersdata/margin/detail/",
+    "sse_reporting": "https://www.sse.com.cn/lawandrules/guide2025/stock/jyglywznylc/zn/c/c_20230404_10797853.shtml",
+    "sse_seats": "https://www.sse.com.cn/disclosure/diclosure/public/inquirydata/index.shtml",
+    "szse_margin": "https://www.szse.cn/disclosure/margin/margin/index.html",
+    "szse_reporting": "https://docs.static.szse.cn/www/lawrules/service/member/W020230901534859402978.pdf#page=17",
+    "szse_seats": "https://www.szse.cn/disclosure/deal/public/index.html"
+  },
+  "turnover_check": "Denominator is always the same local daily_raw.amount (CNY). Counts of vendor turnover differences greater than 1% are diagnostic only.",
+  "until": "2023-12-28",
+  "verification_definition": "True denotes a rule-based reconstruction from public exchange bulletins with the stated checks. It does not establish a timestamped original vintage or actual broker delivery.",
+  "verified": {
+    "lhb_buy1_conc": false,
+    "lhb_inst_net_ratio": false,
+    "lhb_net_buy_ratio": false,
+    "margin_bal_chg_5d": true,
+    "margin_net_buy_ratio": true
+  },
+  "verified_before_0915": {
+    "lhb_buy1_conc": false,
+    "lhb_inst_net_ratio": false,
+    "lhb_net_buy_ratio": false,
+    "margin_bal_chg_5d": false,
+    "margin_net_buy_ratio": false
+  }
+}

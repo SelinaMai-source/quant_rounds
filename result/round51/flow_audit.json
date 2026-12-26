@@ -1,0 +1,539 @@
+{
+  "file": "flow52.parquet",
+  "sha256": "a94a819aaecdb285bd048325492f1bd5b993f990a82c343e4c8835c1891d84c5",
+  "row_count": 77179,
+  "ordered_keys_sha256": "c7b1de626c70ee6aeddf133f0e47b4c889a9f755329b6585421a2fe3979f95c3",
+  "key_columns": [
+    "trade_date",
+    "instrument_id"
+  ],
+  "columns": [
+    "liq_burst_bias",
+    "liq_down_absorb",
+    "liq_close_pressure",
+    "flow_opposed_p5",
+    "flow_absorb_p10",
+    "flow_block_surprise_t"
+  ],
+  "source_key_columns": [
+    "trade_date",
+    "instrument_id"
+  ],
+  "timezone": "Asia/Shanghai",
+  "period": {
+    "warmup_from": "2015-01-05",
+    "research_from": "2018-01-01",
+    "physical_end": "2023-12-29",
+    "last_event": "2023-12-28",
+    "research_rows": 49946
+  },
+  "definitions": {
+    "liq_burst_bias": {
+      "name": "放量方向偏差",
+      "formula": "sum(a² s)/sum(a²) − sum(a s)/sum(a)",
+      "hypothesis": "放大高成交额分钟的权重，衡量大额成交时段相对平时偏向上涨还是下跌。",
+      "unit": "dimensionless",
+      "input_window": "T 日 240 个交易分钟",
+      "visible_by": "T 15:00",
+      "observed": 49946,
+      "coverage": 1.0,
+      "first": "2018-01-02",
+      "cross_sections_varying": 1456
+    },
+    "liq_down_absorb": {
+      "name": "下跌成交吸收差",
+      "formula": "sum(a 1[d<0])/sum(a 1[d!=0]) − sum(max(-d,0))/sum(abs(d))",
+      "hypothesis": "下跌分钟消耗的成交额份额超过价格下行份额时，下行单位位移需要更多成交。",
+      "unit": "dimensionless",
+      "input_window": "T 日 240 个交易分钟",
+      "visible_by": "T 15:00",
+      "observed": 49739,
+      "coverage": 0.9958555239658832,
+      "first": "2018-01-02",
+      "cross_sections_varying": 1456
+    },
+    "liq_close_pressure": {
+      "name": "分钟收盘位置压力",
+      "formula": "sum(a (2C−H−L)/(H−L))/sum(a), H>L",
+      "hypothesis": "比较有波动的成交分钟里，收盘价靠近当分钟高点还是低点。",
+      "unit": "dimensionless",
+      "input_window": "T 日 240 个交易分钟",
+      "visible_by": "T 15:00",
+      "observed": 49946,
+      "coverage": 1.0,
+      "first": "2018-01-02",
+      "cross_sections_varying": 1456
+    },
+    "flow_opposed_p5": {
+      "name": "五日主散对立",
+      "formula": "sum(sign(B) min(abs(B),abs(S)) 1[B*S<0])/sum(A), T−5..T−1",
+      "hypothesis": "仅累计大额净买与小额净卖或其反向对立中相互匹配的部分。",
+      "unit": "dimensionless",
+      "input_window": "T−5 至 T−1",
+      "visible_by": "T 日终",
+      "observed": 28310,
+      "coverage": 0.5668121571297001,
+      "first": "2020-09-25",
+      "cross_sections_varying": 790
+    },
+    "flow_absorb_p10": {
+      "name": "十日下跌日吸筹",
+      "formula": "sum(B 1[close<pre_close])/sum(A 1[close<pre_close]), T−10..T−1",
+      "hypothesis": "用下跌日实际成交额归一化这些交易日的大额净流入。",
+      "unit": "dimensionless",
+      "input_window": "T−10 至 T−1",
+      "visible_by": "T 日终",
+      "observed": 27157,
+      "coverage": 0.5437272254034358,
+      "first": "2020-09-25",
+      "cross_sections_varying": 790
+    },
+    "flow_block_surprise_t": {
+      "name": "大额参与度异常",
+      "formula": "G_T/U_T − sum(G)/sum(U), T−5..T−1",
+      "hypothesis": "当日大额资金双边参与比例相对过去五日的变化。",
+      "unit": "dimensionless",
+      "input_window": "T−5 至 T",
+      "visible_by": "T 日终",
+      "observed": 20063,
+      "coverage": 0.40169382933568254,
+      "first": "2020-09-25",
+      "cross_sections_varying": 589
+    }
+  },
+  "lineage": {
+    "minute": "AmazingData minute_bars. a 为成交额，C/H/L 为收盘/最高/最低价，d 为当分钟收盘价减上一分钟收盘价，首分钟相对自身开盘，s = sign(d)。11:30 与 15:00 尾笔并入前一分钟。使用完整 240 桶，所有 bar_time ≤ event_available_at ≤ 当日 15:00（上海时间）。",
+    "flow": "Hermes daily_money_flow. B 为大单与超大单净流入之和，S 为小单净流入，A 为 turnover_value。G 为大单与超大单流入流出之和，U 为全体 inflow 与 outflow 之和，均为人民币元。要求交易日期 ≤ available_at 且不晚于 T，source_updated_at 转上海时间的日期也须在同一范围。大额净流入对照 main_net_inflow，小单净额对照 inflow_s − outflow_s，容差 1 元。",
+    "lag": "用沪深两市交易日历的去重交易日序号逐期回溯，不跳过停牌或历史缺口。逆势条件取 daily_raw 当日收盘与前收盘之比的方向，要求未停牌且源更新时间不晚于 T 日终。其他日线仅用于核对，未进入分钟信号计算。",
+    "limitations": "分钟量价只能代理成交方向，不能识别委托大小或真实主买方。交易时点来自归档事件可用时间，独立历史首发版本不可恢复。日频资金因子最早在 T 日终可计算，不能解释为 T 收盘即可用。数据晚到、窗口不全、分母为零均留空，未设阈值筛选收益，也没有用历史回填。"
+  },
+  "check_definitions": {
+    "daily_crosscheck": "同日分钟合计成交额及股数相对日线误差不超过 0.1%，收盘价差不超过 0.005 元。timestamp_verified 另要求日线更新不晚于 T。仅作描述，不按核对结果回筛样本。",
+    "fund_check": "same_day 与 prior_day 为 T 和 T−1 更新及时且成交额为正的样本。checked 要求两张表均及时并有正成交额，matches 为差额不超过 1 元，components 为资金净额内部恒等式成立。"
+  },
+  "years": [
+    {
+      "year": 2015,
+      "rows": 17994,
+      "fund_check": {
+        "same_day": 0,
+        "prior_day": 0,
+        "same_day_checked": 0,
+        "same_day_matches": 0,
+        "prior_day_checked": 0,
+        "prior_day_matches": 0,
+        "same_day_components": 0,
+        "prior_day_components": 0
+      },
+      "minutes": {
+        "bars": 4318560,
+        "valid_240": 17994,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 17994,
+            "within_tolerance": 17928,
+            "timestamp_verified": 718,
+            "timestamp_verified_matches": 718
+          },
+          "amount": {
+            "checked": 17994,
+            "within_tolerance": 17994,
+            "timestamp_verified": 718,
+            "timestamp_verified_matches": 718
+          },
+          "volume": {
+            "checked": 17994,
+            "within_tolerance": 17994,
+            "timestamp_verified": 718,
+            "timestamp_verified_matches": 718
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 17994,
+        "liq_down_absorb": 17967,
+        "liq_close_pressure": 17994,
+        "flow_opposed_p5": 0,
+        "flow_absorb_p10": 0,
+        "flow_block_surprise_t": 0
+      }
+    },
+    {
+      "year": 2016,
+      "rows": 5875,
+      "fund_check": {
+        "same_day": 0,
+        "prior_day": 0,
+        "same_day_checked": 0,
+        "same_day_matches": 0,
+        "prior_day_checked": 0,
+        "prior_day_matches": 0,
+        "same_day_components": 0,
+        "prior_day_components": 0
+      },
+      "minutes": {
+        "bars": 1410000,
+        "valid_240": 5875,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 5875,
+            "within_tolerance": 5869,
+            "timestamp_verified": 716,
+            "timestamp_verified_matches": 716
+          },
+          "amount": {
+            "checked": 5875,
+            "within_tolerance": 5875,
+            "timestamp_verified": 716,
+            "timestamp_verified_matches": 716
+          },
+          "volume": {
+            "checked": 5875,
+            "within_tolerance": 5875,
+            "timestamp_verified": 716,
+            "timestamp_verified_matches": 716
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 5875,
+        "liq_down_absorb": 5859,
+        "liq_close_pressure": 5875,
+        "flow_opposed_p5": 0,
+        "flow_absorb_p10": 0,
+        "flow_block_surprise_t": 0
+      }
+    },
+    {
+      "year": 2017,
+      "rows": 3364,
+      "fund_check": {
+        "same_day": 0,
+        "prior_day": 0,
+        "same_day_checked": 0,
+        "same_day_matches": 0,
+        "prior_day_checked": 0,
+        "prior_day_matches": 0,
+        "same_day_components": 0,
+        "prior_day_components": 0
+      },
+      "minutes": {
+        "bars": 807360,
+        "valid_240": 3364,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 3364,
+            "within_tolerance": 3359,
+            "timestamp_verified": 970,
+            "timestamp_verified_matches": 970
+          },
+          "amount": {
+            "checked": 3364,
+            "within_tolerance": 3364,
+            "timestamp_verified": 970,
+            "timestamp_verified_matches": 970
+          },
+          "volume": {
+            "checked": 3364,
+            "within_tolerance": 3364,
+            "timestamp_verified": 970,
+            "timestamp_verified_matches": 970
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 3364,
+        "liq_down_absorb": 3359,
+        "liq_close_pressure": 3364,
+        "flow_opposed_p5": 0,
+        "flow_absorb_p10": 0,
+        "flow_block_surprise_t": 0
+      }
+    },
+    {
+      "year": 2018,
+      "rows": 5066,
+      "fund_check": {
+        "same_day": 0,
+        "prior_day": 0,
+        "same_day_checked": 0,
+        "same_day_matches": 0,
+        "prior_day_checked": 0,
+        "prior_day_matches": 0,
+        "same_day_components": 0,
+        "prior_day_components": 0
+      },
+      "minutes": {
+        "bars": 1215840,
+        "valid_240": 5066,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 5066,
+            "within_tolerance": 5064,
+            "timestamp_verified": 2867,
+            "timestamp_verified_matches": 2867
+          },
+          "amount": {
+            "checked": 5066,
+            "within_tolerance": 5066,
+            "timestamp_verified": 2867,
+            "timestamp_verified_matches": 2867
+          },
+          "volume": {
+            "checked": 5066,
+            "within_tolerance": 5066,
+            "timestamp_verified": 2867,
+            "timestamp_verified_matches": 2867
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 5066,
+        "liq_down_absorb": 5042,
+        "liq_close_pressure": 5066,
+        "flow_opposed_p5": 0,
+        "flow_absorb_p10": 0,
+        "flow_block_surprise_t": 0
+      }
+    },
+    {
+      "year": 2019,
+      "rows": 7870,
+      "fund_check": {
+        "same_day": 0,
+        "prior_day": 0,
+        "same_day_checked": 0,
+        "same_day_matches": 0,
+        "prior_day_checked": 0,
+        "prior_day_matches": 0,
+        "same_day_components": 0,
+        "prior_day_components": 0
+      },
+      "minutes": {
+        "bars": 1888800,
+        "valid_240": 7870,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 7870,
+            "within_tolerance": 7870,
+            "timestamp_verified": 7418,
+            "timestamp_verified_matches": 7418
+          },
+          "amount": {
+            "checked": 7870,
+            "within_tolerance": 7870,
+            "timestamp_verified": 7418,
+            "timestamp_verified_matches": 7418
+          },
+          "volume": {
+            "checked": 7870,
+            "within_tolerance": 7870,
+            "timestamp_verified": 7418,
+            "timestamp_verified_matches": 7418
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 7870,
+        "liq_down_absorb": 7828,
+        "liq_close_pressure": 7870,
+        "flow_opposed_p5": 0,
+        "flow_absorb_p10": 0,
+        "flow_block_surprise_t": 0
+      }
+    },
+    {
+      "year": 2020,
+      "rows": 10099,
+      "fund_check": {
+        "same_day": 625,
+        "prior_day": 1545,
+        "same_day_checked": 601,
+        "same_day_matches": 601,
+        "prior_day_checked": 1519,
+        "prior_day_matches": 1519,
+        "same_day_components": 625,
+        "prior_day_components": 1545
+      },
+      "minutes": {
+        "bars": 2423760,
+        "valid_240": 10099,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 10099,
+            "within_tolerance": 10099,
+            "timestamp_verified": 9639,
+            "timestamp_verified_matches": 9639
+          },
+          "amount": {
+            "checked": 10099,
+            "within_tolerance": 10099,
+            "timestamp_verified": 9639,
+            "timestamp_verified_matches": 9639
+          },
+          "volume": {
+            "checked": 10099,
+            "within_tolerance": 10099,
+            "timestamp_verified": 9639,
+            "timestamp_verified_matches": 9639
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 10099,
+        "liq_down_absorb": 10049,
+        "liq_close_pressure": 10099,
+        "flow_opposed_p5": 1536,
+        "flow_absorb_p10": 1500,
+        "flow_block_surprise_t": 622
+      }
+    },
+    {
+      "year": 2021,
+      "rows": 10487,
+      "fund_check": {
+        "same_day": 3474,
+        "prior_day": 10487,
+        "same_day_checked": 3314,
+        "same_day_matches": 3314,
+        "prior_day_checked": 10103,
+        "prior_day_matches": 10103,
+        "same_day_components": 3474,
+        "prior_day_components": 10487
+      },
+      "minutes": {
+        "bars": 2516880,
+        "valid_240": 10487,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 10487,
+            "within_tolerance": 10487,
+            "timestamp_verified": 9967,
+            "timestamp_verified_matches": 9967
+          },
+          "amount": {
+            "checked": 10487,
+            "within_tolerance": 10487,
+            "timestamp_verified": 9967,
+            "timestamp_verified_matches": 9967
+          },
+          "volume": {
+            "checked": 10487,
+            "within_tolerance": 10487,
+            "timestamp_verified": 9967,
+            "timestamp_verified_matches": 9967
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 10487,
+        "liq_down_absorb": 10449,
+        "liq_close_pressure": 10487,
+        "flow_opposed_p5": 10418,
+        "flow_absorb_p10": 9970,
+        "flow_block_surprise_t": 3451
+      }
+    },
+    {
+      "year": 2022,
+      "rows": 10207,
+      "fund_check": {
+        "same_day": 9839,
+        "prior_day": 10207,
+        "same_day_checked": 9353,
+        "same_day_matches": 9353,
+        "prior_day_checked": 9855,
+        "prior_day_matches": 9855,
+        "same_day_components": 9839,
+        "prior_day_components": 10207
+      },
+      "minutes": {
+        "bars": 2449680,
+        "valid_240": 10207,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 10207,
+            "within_tolerance": 10207,
+            "timestamp_verified": 9719,
+            "timestamp_verified_matches": 9719
+          },
+          "amount": {
+            "checked": 10207,
+            "within_tolerance": 10207,
+            "timestamp_verified": 9719,
+            "timestamp_verified_matches": 9719
+          },
+          "volume": {
+            "checked": 10207,
+            "within_tolerance": 10207,
+            "timestamp_verified": 9719,
+            "timestamp_verified_matches": 9719
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 10207,
+        "liq_down_absorb": 10173,
+        "liq_close_pressure": 10207,
+        "flow_opposed_p5": 10162,
+        "flow_absorb_p10": 9745,
+        "flow_block_surprise_t": 9796
+      }
+    },
+    {
+      "year": 2023,
+      "rows": 6217,
+      "fund_check": {
+        "same_day": 6217,
+        "prior_day": 6217,
+        "same_day_checked": 5891,
+        "same_day_matches": 5891,
+        "prior_day_checked": 5989,
+        "prior_day_matches": 5989,
+        "same_day_components": 6217,
+        "prior_day_components": 6217
+      },
+      "minutes": {
+        "bars": 1492080,
+        "valid_240": 6217,
+        "missing_event": 0,
+        "daily_crosscheck": {
+          "px": {
+            "checked": 6217,
+            "within_tolerance": 6217,
+            "timestamp_verified": 5891,
+            "timestamp_verified_matches": 5891
+          },
+          "amount": {
+            "checked": 6217,
+            "within_tolerance": 6217,
+            "timestamp_verified": 5891,
+            "timestamp_verified_matches": 5891
+          },
+          "volume": {
+            "checked": 6217,
+            "within_tolerance": 6217,
+            "timestamp_verified": 5891,
+            "timestamp_verified_matches": 5891
+          }
+        }
+      },
+      "observed": {
+        "liq_burst_bias": 6217,
+        "liq_down_absorb": 6198,
+        "liq_close_pressure": 6217,
+        "flow_opposed_p5": 6194,
+        "flow_absorb_p10": 5942,
+        "flow_block_surprise_t": 6194
+      }
+    }
+  ]
+}
