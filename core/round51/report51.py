@@ -259,10 +259,15 @@ A 组为 F02 尾盘连续封板、F15 开板次数与 F18 行业首封顺序。B
 - [预注册方案](protocol.json) · [开发期封存](development_lock.json) · [复现说明](../../core/round51/README.md)
 """
     )
-    (OUT / "ROUND51_RESEARCH_REPORT.md").write_text(report)
+    from findings51 import findings
+
+    intro, more = findings()
+    rest = report.split("\n\n", 1)[1]
+    (OUT / "ROUND51_RESEARCH_REPORT.md").write_text(
+        intro + "\n" + more + "\n## 首轮研究 · 将第四项直接加入排序树\n\n" + rest
+    )
     (OUT / "WEEKLY_BRIEF_SUMMARY.md").write_text(
-        summary
-        + "\n\n[完整研究与风险说明](ROUND51_RESEARCH_REPORT.md) · [全表](summary.csv)\n"
+        intro + "\n\n[完整研究与逐年表现](ROUND51_RESEARCH_REPORT.md)\n"
     )
 
 

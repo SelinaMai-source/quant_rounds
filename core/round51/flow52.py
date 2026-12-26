@@ -1,5 +1,6 @@
 """Point-in-time order-size and minute participation features. No target or score input."""
 
+import os
 import hashlib
 import json
 import re
@@ -11,7 +12,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
-TOP = HERE.parents[1]
+TOP = Path(os.environ["TOP"]).resolve()
 KEYS = ["trade_date", "instrument_id"]
 START = "2015-01-05"
 END = "2023-12-29"
@@ -404,7 +405,10 @@ def metadata(keys, out, stats, path):
 def main():
     keys = event_keys(BASE)
     frame, stats = compute(keys, COLUMNS, TOP.parents[1], END)
-    path = HERE / "flow52.parquet"
+    from study51 import V, OUT, LOCK, seal
+
+    require(not LOCK.exists(), "closed")
+    path = V / "flow.parquet"
     if path.exists():
         old = pd.read_parquet(path)
         pd.testing.assert_frame_equal(old, frame, atol=1e-12, rtol=1e-12)
@@ -412,7 +416,9 @@ def main():
     else:
         frame.to_parquet(path, index=False)
     manifest = metadata(keys, frame, stats, path)
-    target = HERE / "flow52.json"
+    manifest["file"] = "flow52.parquet"  # original archive name
+    seal(OUT / "flow_receipt.json", dict(fields=COLUMNS, sha256=sha(path)))
+    target = OUT / "flow_audit.json"
     if target.exists():
         require(json.loads(target.read_text()) == manifest, "Frozen metadata changed")
     else:

@@ -1,3 +1,11 @@
+# Round 51 · 三因子底座的第四项增量
+
+[完整研究](result/round51/ROUND51_RESEARCH_REPORT.md) · [精简对照](result/round51/WEEKLY_BRIEF_SUMMARY.md) · [配对差异](result/round51/additive/matched.csv) · [研究实现](core/round51/)
+
+2018–2025 年历史比较中，保留 F02、F15、F18 的 P1 预测，将分钟成交均价的离散程度作为第四项加入排序，年化由 38.63% 提高至 39.93%，去三年化由 19.24% 提高至 21.28%，达标数保持 90/90。2024 和 2025 年均落后，年化差的置信区间包含零。暂列研究候选。
+
+---
+
 # Round 48 · Five 模型分钟因子替换
 
 [完整报告](result/round48/ROUND48_RESEARCH_REPORT.md) · [裁决](result/round48/FINAL_DECISION.md) · [研究代码](core/round48/) · [开发期锁定结果](result/round48/development_lock.json)

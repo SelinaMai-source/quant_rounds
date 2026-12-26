@@ -1,0 +1,48 @@
+{
+  "annual_wins": 4,
+  "calendar_block": 20,
+  "dates": [
+    "2018-01-02",
+    "2025-12-31"
+  ],
+  "days_with_signals": 1941,
+  "detail_ledgers": 8,
+  "draws": 5000,
+  "files": {
+    "basket_changes.csv": "f2d237c3926c958388eaaa8cc89b55ff6523aa9e92a163d3b2a7c98d09b63acb",
+    "history.csv": "15b1a27766b98e4a1fdca38feaef07b31a9433c00f41cba903a153f254dc4c13",
+    "history_paths.csv": "9a0233e79efe99c7165c8aeda7e525f69ed0999fde1f1f6be6f376405ed71be1",
+    "lock.json": "77803c6cda70feaa83767f7cc5ceaf5353ef7268e8eeae61188836fb8ec8b214",
+    "matched.csv": "2a6b561710db840a710901968ad3ba10deefd9512bcf2419a40db2eb730088ee"
+  },
+  "intervals": {
+    "original": {
+      "annual": [
+        -0.0037303170630882477,
+        0.030328062594444143
+      ],
+      "sharpe": [
+        -0.007556128302827076,
+        0.07228926810566863
+      ]
+    },
+    "ten": {
+      "annual": [
+        -0.023295078618524184,
+        0.023754295296320924
+      ],
+      "sharpe": [
+        -0.061452258580005366,
+        0.06265415574200266
+      ]
+    }
+  },
+  "mean_basket_change": 33.08888888888889,
+  "mean_top1_change": 18.333333333333332,
+  "nav_identical": true,
+  "paths": 182,
+  "seed": 510227,
+  "selection_adjusted": false,
+  "sessions": 1942,
+  "standard_schedule": true
+}
