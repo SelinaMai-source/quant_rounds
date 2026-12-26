@@ -15,7 +15,7 @@
 | `replay50.py` | 对十种子账户使用原调度重新生成账本，核对全部选股、净值、成交、费用和拒单。 |
 | `lock50.py` | 核对模型、净值摘要和种子配对，按预先固定的准入门槛封存名单。 |
 
-输入为第 49 轮冻结的基础事件、行情和原执行环境。基础面板只投影事件键、F02、F15、F18、F20 以及训练所需的成熟标签和退出日期。外部列只通过命令行读取。目录须在仓库外且只读，文件模式为 0444。`manifest.json` 中 `factors` 数组要求 `short_id`、`file`、`sha256`、`oriented` 四项，其中 `oriented` 必须为真。每个文件仅有 `date, instrument_id, value`，按日和证券唯一。逐行组检查日期后再读取数值。
+输入为第 49 轮冻结的基础事件、行情和原执行环境。基础面板只投影事件键、F02、F15、F18、F20 以及训练所需的成熟标签和退出日期。外部列只通过命令行读取。目录须在仓库外且只读，文件模式为 0444。`manifest.json` 中 `factors` 数组要求 `short_id`、`file`、`sha256`、`oriented` 四项，其中 `oriented` 必须为真。每个值文件仅有 `date, instrument_id, value`，按日和证券唯一。逐行组检查日期后再读取数值。
 
 ## 复现开发期
 
@@ -44,6 +44,7 @@ python "$A/fit50.py" --external-factor-dir "$RO_INPUT"
 python "$A/book50.py" external
 python "$A/replay50.py" external
 python "$A/lock50.py"
+python "$A/ledger_review.py"
 ```
 
 全量测试还需 DuckDB 1.4.3，使用 `PYTHONPATH=".:src:core/round49:core/round50:$TOP/../../src" python -m pytest -q -p no:cacheprovider`。固定十种子是确定性预测。单颗与五十颗的随机打散均使用 735100 至 735129，转为配对时保持底座、参数、批次和打散序号一致。所有原始值和逐日账本只保存在本地。
