@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "panel_sha256": "6bb32d9e1363e390af8f13f98b735f0b59afab748e3af0900f36c3e88fa35f7b",
+  "yearly": {
+    "2015": {
+      "population": 17994,
+      "checked": 290,
+      "first": "2015-01-05",
+      "last": "2015-12-31",
+      "cases": {
+        "changing_adjustment_120": 132,
+        "paused_session_60": 115,
+        "premiums_maturing_on_signal_date": 0,
+        "signal_day_limit_excluded": 290,
+        "incomplete_251": 40,
+        "skipped_paused_following_session": 42,
+        "no_mature_premium": 14
+      }
+    },
+    "2016": {
+      "population": 5875,
+      "checked": 284,
+      "first": "2016-01-05",
+      "last": "2016-12-30",
+      "cases": {
+        "changing_adjustment_120": 68,
+        "paused_session_60": 76,
+        "premiums_maturing_on_signal_date": 0,
+        "skipped_paused_following_session": 39,
+        "signal_day_limit_excluded": 284,
+        "incomplete_251": 39,
+        "no_mature_premium": 4
+      }
+    },
+    "2017": {
+      "population": 3364,
+      "checked": 284,
+      "first": "2017-01-03",
+      "last": "2017-12-29",
+      "cases": {
+        "changing_adjustment_120": 97,
+        "paused_session_60": 55,
+        "premiums_maturing_on_signal_date": 0,
+        "skipped_paused_following_session": 37,
+        "signal_day_limit_excluded": 284,
+        "incomplete_251": 53,
+        "no_mature_premium": 40
+      }
+    },
+    "2018": {
+      "population": 5066,
+      "checked": 286,
+      "first": "2018-01-02",
+      "last": "2018-12-28",
+      "cases": {
+        "changing_adjustment_120": 110,
+        "paused_session_60": 46,
+        "premiums_maturing_on_signal_date": 0,
+        "signal_day_limit_excluded": 286,
+        "skipped_paused_following_session": 16,
+        "no_mature_premium": 43,
+        "incomplete_251": 33
+      }
+    },
+    "2019": {
+      "population": 7870,
+      "checked": 284,
+      "first": "2019-01-02",
+      "last": "2019-12-31",
+      "cases": {
+        "changing_adjustment_120": 73,
+        "paused_session_60": 18,
+        "no_mature_premium": 26,
+        "signal_day_limit_excluded": 284,
+        "premiums_maturing_on_signal_date": 0,
+        "incomplete_251": 22,
+        "skipped_paused_following_session": 8
+      }
+    },
+    "2020": {
+      "population": 10099,
+      "checked": 284,
+      "first": "2020-01-02",
+      "last": "2020-12-31",
+      "cases": {
+        "changing_adjustment_120": 90,
+        "paused_session_60": 10,
+        "premiums_maturing_on_signal_date": 0,
+        "signal_day_limit_excluded": 284,
+        "no_mature_premium": 28,
+        "incomplete_251": 23,
+        "skipped_paused_following_session": 4
+      }
+    },
+    "2021": {
+      "population": 10487,
+      "checked": 287,
+      "first": "2021-01-04",
+      "last": "2021-12-31",
+      "cases": {
+        "changing_adjustment_120": 110,
+        "paused_session_60": 11,
+        "premiums_maturing_on_signal_date": 0,
+        "signal_day_limit_excluded": 287,
+        "no_mature_premium": 18,
+        "incomplete_251": 24,
+        "skipped_paused_following_session": 6
+      }
+    },
+    "2022": {
+      "population": 10207,
+      "checked": 287,
+      "first": "2022-01-04",
+      "last": "2022-12-30",
+      "cases": {
+        "changing_adjustment_120": 75,
+        "paused_session_60": 10,
+        "premiums_maturing_on_signal_date": 0,
+        "signal_day_limit_excluded": 287,
+        "skipped_paused_following_session": 8,
+        "incomplete_251": 18,
+        "no_mature_premium": 23
+      }
+    },
+    "2023": {
+      "population": 6217,
+      "checked": 281,
+      "first": "2023-01-03",
+      "last": "2023-12-28",
+      "cases": {
+        "changing_adjustment_120": 72,
+        "paused_session_60": 5,
+        "premiums_maturing_on_signal_date": 0,
+        "signal_day_limit_excluded": 281,
+        "no_mature_premium": 45,
+        "incomplete_251": 17,
+        "skipped_paused_following_session": 3
+      }
+    }
+  },
+  "fields": {
+    "hist_limit_cnt_120d": {
+      "both_missing": 162,
+      "both_observed": 2405,
+      "max_abs_error": 0.0
+    },
+    "hist_limit_premium_250d": {
+      "both_missing": 510,
+      "both_observed": 2057,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "dist_to_120d_high": {
+      "both_missing": 162,
+      "both_observed": 2405,
+      "max_abs_error": 2.220446049250313e-16
+    },
+    "vol_ratio_5_60": {
+      "both_missing": 36,
+      "both_observed": 2531,
+      "max_abs_error": 1.7763568394002505e-15
+    }
+  },
+  "checked_rows": 2567,
+  "checked_cells": 10268,
+  "development_rows": 1709,
+  "tolerance_absolute": 1e-12,
+  "random_rows_per_year": 256,
+  "seed_plus_year": 5004,
+  "extra_rows": "First and last event key per year, up to eight examples per missingness pattern, deduplicated.",
+  "calendar_start": "2013-01-04",
+  "calendar_end": "2023-12-29",
+  "clock": "Count and peak from T-120 to T-1. Premium events T-250 to T-1, next exchange opening by T. Turnover through T-1.",
+  "scope": "Sampled event-time calculation and missingness. Historical source revisions are not independently verified."
+}

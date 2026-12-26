@@ -1,0 +1,75 @@
+{
+  "config": {
+    "cohort_cash_fraction": 1.0,
+    "costs": {
+      "commission_bps": 2.0,
+      "sell_tax_bps": 5.0,
+      "slippage_bps": 12.3,
+      "transfer_fee_bps": 0.1
+    },
+    "exit_mode": "close_from_d2",
+    "high_gap_extra_entry_slippage_bps": 0.0,
+    "high_gap_threshold": null,
+    "initial_cash": 300000.0,
+    "limit_up_tolerance": 0.005,
+    "lot_size": 100,
+    "ma_window": 5,
+    "market_up_ratio_full_allocation_min": null,
+    "market_up_ratio_min": null,
+    "max_holding_sessions": 10,
+    "minimum_score": null,
+    "name_budget": 10000.0,
+    "name_budget_nav_fraction": null,
+    "open_gap_max": null,
+    "open_gap_min": null,
+    "rank_name_budget_nav_fractions": [
+      0.13333333333333333,
+      0.13333333333333333,
+      0.13333333333333333
+    ],
+    "reduced_name_budget_nav_fraction": null,
+    "sleeve_cash": 150000.0,
+    "sleeve_count": 2,
+    "top_k": 3
+  },
+  "cost": {
+    "commission_bps": 2.0,
+    "cost_overrides": {
+      "stock": {
+        "buy_tax_bps": 0.0,
+        "transfer_fee_bps": 0.1
+      }
+    },
+    "impact_coefficient_bps": 0.0,
+    "max_impact_bps": 0.0,
+    "minimum_commission": 5.0,
+    "slippage_bps": 12.3,
+    "stock_sell_tax_bps": 5.0
+  },
+  "days": 1457,
+  "engine": "b97e9bb3756c50c93eb8380699c82341f6f11baef550b7f41ba4b77295432a93",
+  "executor": "31d22099578069dbf8f4378cd4738624942c12ae2c99089cbe1d29c6a723eeed",
+  "nav": {
+    "A_BASE_P1": "0fc63569b5aca36c1211295fd7747f8e3718d08471d3d256ad8335e74364ec6b",
+    "A_BASE_P2": "e508003a36d05a9299b152be9be597cfe4974e857d6fed8d3426591c68caea3d",
+    "A_dist_to_120d_high_P1": "a81d2a3859448bf4d8986270a71fb6431cd1c206d78e13a327f097b05f6715f5",
+    "A_dist_to_120d_high_P2": "76675712022564c27c788afebcee9ecc05dd0c2d86bb831ab482bb4788de1b04",
+    "A_hist_limit_cnt_120d_P1": "eb7642fc4ba2658aab742086cd753adad034feb3258bb2a6731182778e725ea2",
+    "A_hist_limit_cnt_120d_P2": "021b46c96d4042a6da1ea3844a05ab63a64e6b20c07f27a7ab635dc06f0fac74",
+    "A_hist_limit_premium_250d_P1": "6b151b9e66dc7cb82047e06b312555216426e33f7c97ba27168c8c05d0f9bc9a",
+    "A_hist_limit_premium_250d_P2": "b690af364d8a506d5e866d127f78cfde52b7d3e3c1404588e50ac6cf3ac713f1",
+    "A_vol_ratio_5_60_P1": "f4d7343ec8579c9d9e6cfc9fa2017e165b41be8f07438b9cd1b922692645ac3c",
+    "A_vol_ratio_5_60_P2": "1f9b193ede5dd93c0e10f5a0c30b18e040b9300a5afd29a98adf7669a3b635d3",
+    "B_BASE_P1": "648a40db0fc0a677229cd609548101293c7e64971f07c63b64ca2b3a30e65843",
+    "B_BASE_P2": "3d65f72c116593627af8076dd05939e31c994942397d9f2024af195d4b1c3ddb",
+    "B_dist_to_120d_high_P1": "609b238f237a38f110a5bc230e410b9051204cb1a7c13e9e79d97e2cd2cedf82",
+    "B_dist_to_120d_high_P2": "8d1e0d4ed6f7e104711f1d088abf69cec2d8a132d02f0ca62ad1697b56760af8",
+    "B_hist_limit_cnt_120d_P1": "55e685b12856a7c3072d576b19fa6cc2e5c5568ccad9de85e8e1307d490ba6f7",
+    "B_hist_limit_cnt_120d_P2": "924b67494935acf0ddb6867d76d0b9ab53064626fc14ec3b66e14f58d0ccf939",
+    "B_hist_limit_premium_250d_P1": "25b9503003ebdd31b4bf60560b70f81316ebb260a9fe5024c795118bff1f9da1",
+    "B_hist_limit_premium_250d_P2": "1e7fc943bc84fc3990d6f1c6535977a88e951c1298459de34095811cfa68c51f",
+    "B_vol_ratio_5_60_P1": "9c7a6c1f8133da9c963475ad2a89e7858ad858a1bb40df395ad692e188793dbd",
+    "B_vol_ratio_5_60_P2": "565859e8ce81edd431a2428ff36050a895b3682ac3818c6f5aa284012a06f5a3"
+  },
+  "paths": 3620
+}
