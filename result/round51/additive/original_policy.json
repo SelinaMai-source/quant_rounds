@@ -1,0 +1,40 @@
+{
+  "cutoff": "2023-12-29",
+  "definition": "Add centered within-day midrank divided by 50 times the square root of universe size. Missing is neutral. One factor per test, no extra execution filters.",
+  "features": {
+    "context": {
+      "leader_liquidity": -1,
+      "leader_open": 1,
+      "leader_runup": 1,
+      "leader_surprise": 1,
+      "peer_breadth": 1,
+      "peer_corr60": 1,
+      "peer_overnight": -1,
+      "relative_strength": 1
+    },
+    "costs": {
+      "closing_cross_share": -1,
+      "downhill_liquidity": -1,
+      "opening_burst": 1,
+      "peak_flow_discount": 1,
+      "price_cost_spread": -1
+    },
+    "flow": {
+      "flow_absorb_p10": 1,
+      "flow_block_surprise_t": 1,
+      "flow_opposed_p5": 1,
+      "liq_burst_bias": 1,
+      "liq_close_pressure": 1,
+      "liq_down_absorb": 1
+    }
+  },
+  "gate": "Per matched base/profile require annual, Sharpe, ex3 strictly higher; dd >= parent - .01; absolute passes >= parent in BOTH original and ten. Unverified clocks are diagnostic only.",
+  "history": "Top 3 at most under one separate lock. Descriptive 2018-2025 comparison only. 2026 excluded.",
+  "order": [
+    "minimum delta ex3 descending",
+    "minimum delta Sharpe descending",
+    "minimum delta annual descending",
+    "code ascending"
+  ],
+  "parent": "A_BASE_P1"
+}

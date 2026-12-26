@@ -1,0 +1,95 @@
+{
+  "AUTO_PROMOTE": false,
+  "PRODUCTION_CONFIG_CHANGED": false,
+  "approved": [
+    "A_price_cost_spread_P1"
+  ],
+  "codes": [
+    "A_BASE_P1",
+    "A_price_cost_spread_P1"
+  ],
+  "development_commit": "7bccd9cf918f70907865bee7f1ac5f22cd06bcc9",
+  "factors": {
+    "A_BASE_P1": [
+      "F02",
+      "F15",
+      "F18"
+    ],
+    "A_price_cost_spread_P1": [
+      "F02",
+      "F15",
+      "F18",
+      "price_cost_spread"
+    ]
+  },
+  "files": {
+    "HOLDOUT.md": "dbd6c9febf0a31679d4ae03c7207148fe998d130481c205c1f22477952944d22",
+    "anchor_reconciliation.csv": "6b94b8799802c6d1a88a499f695c63454dd19a875a20d2f8eb4106750d429f1e",
+    "holdout.csv": "ee242cb76e63549af0a4e9124dae2c4b5422a9bff87aaa342fbe80f86d8dcd20",
+    "holdout_accounts.csv": "13bda4123301836a5ab854e9a262057d38629f467abdb2f48a13e925a5d4ef05"
+  },
+  "panel": "e89b694fb9305c9e829264cf10e5470749082df61a292f41f108d8e03a96281b",
+  "paths": 364,
+  "permit": "4357d3647a839dfe0fe64a11aeb58778223d0ee2c64920f458d2fa3eae1e9bf6",
+  "prediction": {
+    "folds": [
+      {
+        "last_exit": "2022-12-30",
+        "predict": 6257,
+        "purpose": "close_2023_boundary",
+        "train": 29443,
+        "year": 2023
+      },
+      {
+        "last_exit": "2023-12-29",
+        "predict": 11596,
+        "purpose": "extension",
+        "train": 25783,
+        "year": 2024
+      },
+      {
+        "last_exit": "2024-12-31",
+        "predict": 11231,
+        "purpose": "extension",
+        "train": 26078,
+        "year": 2025
+      },
+      {
+        "last_exit": "2025-12-31",
+        "predict": 7716,
+        "purpose": "extension",
+        "train": 26940,
+        "year": 2026
+      }
+    ],
+    "rank_sha256": {
+      "A_BASE_P1": "2ff2965ebf4931595b2af81d0d2a0210ba05451fdcd952a471b9b801fbdd7d94",
+      "A_price_cost_spread_P1": "6f71c174192ba672da4dc1b6b3dd65a584a29951bf2cc2e23c10afe539508439"
+    }
+  },
+  "ranking": {
+    "A_BASE_P1": "1293b584fc96e956b5018b4e0f38a526c0e6233b850d9d0d2d657f33d1326924",
+    "A_price_cost_spread_P1": "1f306721fa65370955fba1d22265e2fee2b492039f009ff04bdaf72301eb69e3"
+  },
+  "selection": "4f194e0aee413f436b0eb742eb8fac73fc3d4b6cc25303d0340baee6558e4c70",
+  "stock_2018_25": "09ae535a999455da47f2c4f1b61351746b48af0e3522f5f9b54c91c24bad37a1",
+  "stock_extension": "d2f17f68b700c505932be463ef72a185d16066cb84acd6df9f29eed207c43c74",
+  "windows": {
+    "extension": {
+      "events": 30543,
+      "fast": true,
+      "first": "2024-01-02",
+      "last": "2026-07-24",
+      "sessions": 619,
+      "signals": 618
+    },
+    "history": {
+      "events": 72770,
+      "fast": true,
+      "first": "2018-01-02",
+      "last": "2025-12-31",
+      "sessions": 1942,
+      "signals": 1941
+    }
+  }
+}

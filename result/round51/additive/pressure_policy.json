@@ -1,0 +1,29 @@
+{
+  "cutoff": "2023-12-29",
+  "definition": "Add centered within-day midrank divided by 50 times the square root of universe size. Missing is neutral. One factor per test, no extra execution filters.",
+  "features": {
+    "pressure": {
+      "adverse_gap_absorption": 1,
+      "closing_recovery": 1,
+      "down_cash_fraction": -1,
+      "gap_in_range": 1,
+      "late_chasers": -1,
+      "liquidity_slope": -1,
+      "overnight_reversal": 1,
+      "prior_selloff_volume": 1,
+      "range_participation": 1,
+      "retail_tick": -1,
+      "reversal_asymmetry": 1,
+      "void_above": 1
+    }
+  },
+  "gate": "Per matched base/profile require annual, Sharpe, ex3 strictly higher; dd >= parent - .01; absolute passes >= parent in BOTH original and ten. Unverified clocks are diagnostic only.",
+  "history": "Top 3 at most under one separate lock. Descriptive 2018-2025 comparison only. 2026 excluded.",
+  "order": [
+    "minimum delta ex3 descending",
+    "minimum delta Sharpe descending",
+    "minimum delta annual descending",
+    "code ascending"
+  ],
+  "parent": "A_BASE_P1"
+}
